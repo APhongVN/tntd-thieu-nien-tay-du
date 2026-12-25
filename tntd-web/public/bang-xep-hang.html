@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Bảng xếp hạng — TNTD</title></head>
+<body style="background:#151824;color:#F3F1E7;font-family:system-ui">
+<h1 style="color:#E6C15A">Bảng xếp hạng tu vi</h1>
+<p>Nguồn dữ liệu: <code>leaderboard.json</code> (từ SnapshotExporter / seed_fake_db.py — chưa có dữ liệu thật thì bảng trống).</p>
+<table id="t" border="1" cellpadding="6" style="border-collapse:collapse"></table>
+<script>
+fetch('leaderboard.json').then(r=>r.json()).then(rows=>{const t=document.getElementById('t');t.innerHTML='<tr><th>#</th><th>Tên</th><th>Bậc</th><th>Tổng XP</th></tr>';rows.forEach((r,i)=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'</td><td>'+r.name+'</td><td>'+r.rank+'</td><td>'+r.totalXp+'</td>';t.appendChild(tr)})}).catch(()=>{document.getElementById('t').innerHTML='<tr><td>Chưa có dữ liệu xếp hạng</td></tr>'})
+</script>
+</body></html>

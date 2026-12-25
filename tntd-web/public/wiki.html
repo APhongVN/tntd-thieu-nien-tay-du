@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Wiki — TNTD</title></head>
+<body style="background:#151824;color:#F3F1E7;font-family:system-ui">
+<h1 style="color:#E6C15A">Wiki</h1>
+<input id="q" placeholder="Tìm tiếng Việt không dấu, ví dụ: tuan tu / cuong hoa / boss" style="width:100%;padding:.6rem">
+<ul id="out"></ul>
+<script>
+const docs=[["Tu vi","Tu vi 9 bac x 9 tang, dot pha can Linh Thach, that bai mat XP. Dung /tuvi."],["Cuong hoa","Cuong hoa vu khi +0..+12, moi cap +2% sat thuong. Tu +7 co the tut cap, co Pity va Bua Ho Khi."],["Cho","/cho dang ban, mua, huy. Thue 1% dang tin, 5% khi ban. Do khoa /khoa khong ban duoc."],["Boss","5 boss xuat hien theo lich 20:00 cac ngay trong tuan, chia thuong theo dong gop."],["Nguyen lieu","Diem nguyen lieu trong 5 coi, hai bang chuot phai vao node (Interaction hitbox)."]];
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+const q=document.getElementById('q'),out=document.getElementById('out');
+function render(){const k=norm(q.value);out.innerHTML='';for(const d of docs){if(!k||norm(d[0]).includes(k)||norm(d[1]).includes(k)){const li=document.createElement('li');li.innerHTML='<b>'+d[0]+'</b>: '+d[1];out.appendChild(li)}}}
+q.addEventListener('input',render);render();
+</script>
+</body></html>

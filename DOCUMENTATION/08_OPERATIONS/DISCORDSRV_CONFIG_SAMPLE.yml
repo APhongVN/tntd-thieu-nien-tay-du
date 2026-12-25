@@ -1,0 +1,22 @@
+# DISCORDSRV_CONFIG_SAMPLE.yml — mẫu cấu hình an toàn, KHÔNG chứa token thật (IDEA-0930)
+BotToken: "CHANGE_ME_FROM_ENV"
+GuildId: "0"
+Channels:
+  Main: "thong-bao"
+  Log: "nhat-ky-quan-tri"
+  Chat: "chat-ingame"
+DiscordChatChannelMinecraftToDiscord: true
+DiscordChatChannelDiscordToMinecraft: true
+DiscordChatChannelPrefixRequiredToWebhooks:
+  - "!"
+# Tắt đồng bộ tài khoản/mật khẩu 2 chiều
+RequireLinkedAccount: false
+LinkChannels:
+  Enable: false
+# Không bao giờ cho Discord chạy lệnh admin
+MinecraftConsoleChannel: "0"
+DisabledCommands: ["op", "ban", "stop", "reload", "restart", "phongadmin", "tntdguard"]
+# Role sync một chiều: Minecraft -> Discord
+AccountLink: {}
+# Không bật mention @everyone từ game
+DiscordChatChannelBlockedWords: ["@everyone", "@here"]
