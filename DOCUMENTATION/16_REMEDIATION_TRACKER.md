@@ -168,6 +168,15 @@
 ### 7.3 Điểm tạm sau Chặng 4 (trung thực)**
 - **56.0 / 100** (từ 53.5; +1.5 Chất lượng Java do ItemCodec/api-version/ArchRules; +0.5 Gameplay do ISSUE-014 targeter đúng 0 WARN; +0.5 Kiến trúc/QA do Database v7 MIGRATIONS 2D + ai_audit_log + GUI base tests). Vẫn NO-GO vì thiếu runtime P1 và test client/30-bot/API thật.
 
+## 8. CHẶNG 5 — MMORPG DEPTH & PIXEL-ART PACK (nhánh `feat/p3-mmorpg-depth-and-assets`)
+
+- **A.1 SSOT 10 tướng × 40 kỹ năng:** `PROJECTS\content\heroes\tntd_heroes.yml` (role, stats, 40 chiêu cd/mana/dmg/range/type) khớp 100% `SkillCatalog.java`; `HeroBalanceMath` (DPS score, mana/sec, median, variance ≤ 1.5× trung vị cùng vai trò); `HeroBalanceMathTest` **3/3 PASS**.
+- **B Resource Pack pixel-art CC0:** `generate_tntd_assets.py` (Pillow) sinh **27 icon nguyên liệu 16×16 + 10 vũ khí 32×32 × 3 bậc (+0/+5/+9, glow) + badge atlas 256×32 + font JSON PUA + sounds.json attenuation/pitch + 2 .bbmodel Blockbench** → `build_pack.py` Full **200 entries / 60.8 KB** (SHA-1 `88f71b1f…`) + Lite 30.5 KB, UUID v5 `c05a7a58-…`; `validate_pack.py` PASS; `ASSET_LICENSE_LEDGER.csv` ghi CC0-1.0 Original procedural.
+- **ADR 0001..0006** đã tạo trong `DOCUMENTATION\ADR\`.
+- **Báo cáo chi tiết:** `DOCUMENTATION\13_REPORTS\P28_CHANG5_BAO_CAO_20261225.md`.
+- **Chưa làm:** HeroSelectGui runtime, 5 boss mới First-Kill SQLite, Hồi 1 10 quest chính + 10 daily + nonce reply + QuestJournalGui + WaypointGuide, Bestiary/CodexGui, Bazaar/Auction/Cosmetic/SeasonPass/CheckIn/Giftcode/Arena/RecipeLookup/Salvage/BankNote, web 2 theme + SEO/sitemap/robots/rss + validator, Gradle composite build + JaCoCo/SpotBugs/SBOM, **Bot Integration Test mineflayer 10 kịch bản (chưa chạy — chờ D7; C: còn 7.65 GB)**.
+- **Tổng test:** 176 test (ước tính, cần chạy lại toàn bộ); điểm tạm **~56.5/100**.
+
 ## 5. Việc kế tiếp khi chủ quay lại
 1. Chủ trả lời D1..D7 trong `DECISIONS_NEEDED_FROM_OWNER.md`.
 2. Có xác nhận → chạy staging cổng 25577: deployment thử các JAR vừa build (`gradle build`), chạy 20 mục EXPLOIT_CHECKLIST trên server thật, `spark` benchmark.

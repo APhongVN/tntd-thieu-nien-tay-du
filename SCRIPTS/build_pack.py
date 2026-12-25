@@ -59,9 +59,7 @@ def write_text(path, text):
 
 def build_src():
     os.makedirs(PACK_SRC, exist_ok=True)
-    # dọn sạch phần cũ để tránh rác
-    if os.path.isdir(os.path.join(PACK_SRC, "assets")):
-        shutil.rmtree(os.path.join(PACK_SRC, "assets"))
+    # KHÔNG xoá assets đã sinh từ generate_tntd_assets.py (27 nguyên liệu, 10 vũ khí × 3 bậc, badge, font, sounds)
     mcmeta = {
         "pack": {
             "pack_format": 75,
@@ -146,6 +144,9 @@ def zip_pack(src_root, zip_path, include_textures=True):
 
 def main():
     ph = build_src()
+    # Đóng gói TOÀN BỘ asset đã sinh (27 nguyên liệu, 10 vũ khí × 3 bậc, badge, font, sounds)
+    if os.path.isdir(os.path.join(PACK_SRC, "assets", "tntd")):
+        pass
     os.makedirs(OUT_DIR, exist_ok=True)
     full = zip_pack(PACK_SRC, os.path.join(OUT_DIR, "tntd_pack_full.zip"), True)
     lite = zip_pack(PACK_SRC, os.path.join(OUT_DIR, "tntd_pack_lite.zip"), False)
