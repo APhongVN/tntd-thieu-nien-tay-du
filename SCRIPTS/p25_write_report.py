@@ -1,4 +1,4 @@
-﻿import io, os
+import io, os
 root = r"C:\Users\ASUS\Desktop\TNTD_WORKSPACE"
 report = r'''# Báo cáo tổng hợp P25 — VFX/Item/NPC, công trình thế giới, Việt hóa toàn diện (25/12/2026)
 
@@ -19,7 +19,7 @@ Tác giả: A_PhongVN · Máy chủ: Thiếu Niên Tây Du (Paper 1.21.11, Java 
   - PhongCraft: thêm 4 công thức mới (Tăng Tu Vi Đan, Tinh Thiết Tăng Tu Đan, Cửu Chuyển Hoàn Đan, Yêu Đan Tinh Luyện), icon GUI đúng vật phẩm; server FX khi chế tạo/cường hóa (CRIT/TOTEM/SMOKE/ENCHANT); nối hệ số Tăng Tu Vi Đan +20% vào PhongRpg.
   - PhongWorld: 25 điểm nguyên liệu vật lý (ItemDisplay/ArmorStand) quanh 5 cõi, cooldown DB; quái theo cõi (chỉ sinh khi có người trong cõi, tránh nền công trình và hub); âm thanh môi trường theo cõi; vùng WorldGuard 5 cõi tự tạo (flags greeting/farewell tiếng Việt).
   - PhongCore: `/tntd reward <player> <money> <xp> <reason>` (thưởng qua EconomyService + PhongRpg + ghi faucet), hỗ trợ `ledgerEntrySync` và `ledgerSince`.
-  - PhongOps: resource pack LAN riêng (`http://192.168.1.56:8123/tntd_resourcepack.zip`), SHA-1 tự dựng, gửi cho người chơi vào server, không bắt buộc để chơi; cấu hình `bind-host: 0.0.0.0`.
+  - PhongOps: resource pack LAN riêng (`http://127.0.0.1:8123/tntd_resourcepack.zip`), SHA-1 tự dựng, gửi cho người chơi vào server, không bắt buộc để chơi; cấu hình `bind-host: 0.0.0.0`.
   - PhongGuard: GrimAC `FlagEvent` listener, `/phongadmin guard`, chống AFK/farm chu kỳ click + vòng lặp di chuyển + góc nhìn cố định (chỉ khi có hoạt động), miễn trừ di chuyển kỹ năng (`exemptSkillMovement` gọi từ PhongSkills), cleanup khi quit.
   - PhongBot: `notifyOpsAlert`, cầu nối Discord JDA phản xạ tùy chọn (bật khi có `DISCORD_BOT_TOKEN` + JDA trên classpath; trạng thái hiện tại: tắt vì thiếu token — **NOT TESTED** kết nối Discord thật), model AI `gemini-2.5-flash`, mô tả hành động tiếng Việt.
   - PhongEconomy: rollback giao dịch thực qua ledger, thống kê faucet/sink chuẩn (nhiệm vụ/NPC/boss/đột phá/đổi tướng/chế tạo/phí chợ), đọc config đúng module.
