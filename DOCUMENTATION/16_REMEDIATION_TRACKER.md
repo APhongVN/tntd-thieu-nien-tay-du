@@ -119,6 +119,31 @@
 
 **Điểm tạm (trung thực):** `52.5/100` (từ 50.5) — tăng nhẹ Kinh tế (+0.5), UI/UX (+0.5), AI (+0.5), Gameplay (+0.5); vẫn NO-GO vì chưa test client/runtime/owner.
 
+## 7. CHẶNG 3 — KIỂM ĐỊNH ĐỐI KHÁNG & SỬA TRIỆT ĐỂ (2026-12-25 ~15:10 UTC+7, commit `750c1f0`)
+
+### 7.1 Lỗi phát sinh khi tự soi → đã sửa + test
+| # | Vấn đề | Sửa | Bằng chứng |
+|---|---|---|---|
+| 1 | `PhongGuardTests/.../GuardLockdownLogicTest.java` còn UTF-8 BOM | Gỡ BOM (UTF-8 no-BOM) | kiểm byte BOM=False |
+| 2 | `LockService.toggle` ghi đè `displayName` gốc của đồ | Bỏ ghi đè tên, chỉ gắn PDC `phong_eco_locked` | PhongEconomy test PASS |
+| 3 | `economyFrozen` (`/ecoadmin freeze`) không được Trade/Market kiểm tra | `TradeService.start` + `MarketService.listItem/buyListing` chặn khi `plugin.isEconomyFrozen()` | PhongEconomy PASS |
+| 4 | `ConfirmGui` kiểm quyền trước cả nút Đóng → người không có quyền không đóng được | Xử lý nút 26 (Đóng) trước permission check | PhongBot PASS |
+| 5 | `EnhancePityLogic` chưa nối vào cường hóa (pity không lưu) | Thêm `CraftItems.enhancePity/setPity` (PDC `tntd:enh_pity`) + `CraftService.enhance` dùng `EnhancePityLogic.effectiveChance/nextPity/levelAfterFailure` + Bùa Hộ Khí `tntd:enh_ward` | PhongCraft PASS |
+| 6 | `handleAdminEconomy` rollback chưa đồng bộ (race đa lệnh) | Thêm `synchronized` | PhongEconomy PASS |
+| 7 | `BossService.fixHp` đếm mọi người gần (gồm AFK) + dùng hằng số 1000 | Dùng `ab.damage.size()` nếu có damage (loại AFK), `BossMath.attrCap()/hpRatioAfterFix/damageScale` | `BossHpLogicTest` + `BossMathTest` PASS |
+| 8 | **MythicMobs 5.14 không có targeter `EnemiesInRadius`** (smoke boot báo `Failed to load custom targeter ENEMIESINRADIUS` 29 lần) | Hoàn tác 29 dòng về `@PlayersInRadius` + `tntd_boss_telegraph.yml` về `@PlayersInRadius`; `JUMP lvl=128→2` và `amount=300→120` giữ nguyên. ISSUE-014 friendly-fire **vẫn cần test in-game** (dùng faction/filter thật hoặc `@Target`) — ghi `OPEN` | boot lại 0 WARN targeter |
+
+### 7.2 Kiểm thử mới Chặng 3
+- `EconomyFuzzer10kTest` (IDEA-0720): 16 thread × 625 ops = **10.000 ops** (debit/release/rollback/recover/double-rollback) → **PASS**, Σ(delta)=0, 0 deadlock.
+- `SCRIPTS\p27_migrate_dryrun.py`: dry-run `NIL_UUID` JSON → `market_listings` (2/2) + `mail_entries` (1/1) — **PASS**, match 100% trên DB temp.
+- `SCRIPTS\p27_fault_injection.py`: `VACUUM INTO` + sửa 1 byte → phát hiện FAIL; `trade_escrow` kẹt OPEN `debited_a=1, debited_b=0` → hoàn đúng 100 (chỉ bên A); rollback rehearsal `ALTER TABLE` → `VACUUM INTO` restore → `PRAGMA integrity_check=ok` — **PASS**.
+- `validate_pack.py` PASS (23 entries, format 75, 0 vanilla override); `lint_lang.py` PASS; `ai_redteam.py` PASS (30 attacks missed=0, kb 63, golden 10); `preflight.py` PASS (C: 17.04 GB, E: 18.84 GB, no java.exe, javaw PID 27248).
+- **Test Gradle toàn bộ: 41 suite / 167 test — 0 FAIL, 0 SKIPPED** (10/10 module PASS: PhongCore, Economy, Rpg, Skills, World, Ops, Bot, Craft, Boss, Npc).
+- Smoke boot staging `P27_TEST_READY` (log `p24_p27_chang3_20261225-150436.log`): Done, 10 module bật, 0 SEVERE/NoSuchMethod/ClassNotFound; ResourcePack `http://127.0.0.1:8123/tntd_resourcepack.zip` 
+- Build lại 10 JAR + nạp `STAGING\P27_TEST_READY\plugins\` + `RELEASES\P27_STAGING_READY\` + SHA256SUMS mới (PhongCore `aa450e46…`, PhongEconomy `5a5e6b74…`, PhongRpg `6cf2befd…`, PhongSkills `d0efabd4…`, PhongWorld `f41995e8…`, PhongOps `aa8a75cd…`, PhongBot `dc96d777…`, PhongCraft `1b07d10d…`, PhongBoss `4ca2ec0a…`, PhongNpc `0854ba72…`).
+- `RUN_TEST_INSTRUCTIONS.md` cập nhật 20 bước test trong game (15 phút) + 1 lệnh bật staging.
+- **Điểm tạm trung thực: 53.5/100** (từ 52.5 — +0.5 QA, +0.5 Kinh tế/vận hành do fuzzer 10k + fault injection + migration dryrun + smoke boot lại). Vẫn NO-GO (chưa client 1.21.11/30-bot/API thật/owner).
+
 ## 5. Việc kế tiếp khi chủ quay lại
 1. Chủ trả lời D1..D7 trong `DECISIONS_NEEDED_FROM_OWNER.md`.
 2. Có xác nhận → chạy staging cổng 25577: deployment thử các JAR vừa build (`gradle build`), chạy 20 mục EXPLOIT_CHECKLIST trên server thật, `spark` benchmark.
