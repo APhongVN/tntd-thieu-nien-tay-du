@@ -100,6 +100,25 @@
 - `ISSUE-016` migration `NIL_UUID` JSON: mới làm logic chặn đồ custom + test, chưa chạy migration thật (đúng quy tắc chỉ dry-run DB temp).
 - Staging/benchmark spark/ảnh client/API key thật: chưa chạy (D7).
 
+## 6. CHẶNG 2 — P1 (nhánh `feat/p1-mmorpg-foundation`, commit `b1a5661`, `4e25d41`, `42fc2a3`)
+
+| Nhóm | Đã code (đầy đủ, không stub) | Test thật |
+|---|---|---|
+| **A. Kinh tế** | `CurrencyFormat` (modal `12.500.000 LT`, scoreboard `12,5 Tr LT`, `addExact/subtractExact`); `CurrencyRules` (Công Đức soulbound cấm trade/pay/market); `MeritStore`; `MailRules`; `MarketTaxLogic` (thuế 1% đăng + 5% bán, slot chợ, khóa đồ); `ItemLock` + `LockService` (`/khoa` chặn drop/market); `EcoMetrics` (Gini, M1, cảnh báo lạm phát); `MarketService.listItem` áp phí 1% + chặn đồ khóa; `PhongEconomyPlugin`: `/khoa`, `/ecoadmin freeze on|off|report|trace`, `MeritStore` | `CurrencyFormatTest` 4 PASS, `EconomyDepthLogicTest` 4 PASS |
+| **A. Craft** | `EnhancePityLogic` (pity tăng/reset, ngưỡng 12/25, Bùa Hộ Khí, xác nhận >= +7) | `EnhancePityLogicTest` 4 PASS |
+| **B. UI/UX** | `UiText` (palette Đông Phương 8 hex, `escapeMiniMessage` chống `<click:run_command>`, `wrapPreservingTags` không cắt thẻ, indicator mù màu, ERR-XXXX); `ScreenLayout` (thanh 45/46/49/52/53, debounce 250ms); `ItemLoreBuilder` 5 khối wrap 34–38; `ChatFormatter` (prefix, ẩn lệnh admin); `/uitest diacritics` (`UiTestCommand` + lệnh `uitest` PhongRpg) | `UiTextTest` 4 PASS, `UiComponentsTest` 3 PASS, `lint_lang.py` PASS |
+| **C. Gameplay/World** | `WorldIntegrityLogic` (PEACEFUL + thiếu cờ WG `tntd_spawn`); `FeatureFlags`; `EventCalendar` (`Asia/Ho_Chi_Minh`, 5 sự kiện tuần); **staging**: vá `tntd_skills.yml` 29 dòng debuff `@PlayersInRadius→@EnemiesInRadius`, `JUMP lvl=128→2`, `amount=300→120`; `mobs/tntd_bosses_staging.yml` (5 boss BossBar) + `skills/tntd_boss_telegraph.yml` (telegraph 16–20 tick) | `EventCalendarTest` 2 PASS, `WorldIntegrityLogicTest` 3 PASS |
+| **D. AI + Web** | `GeminiKeyManager` (xoay vòng key, backoff 429, fingerprint ẩn); `RequestCoalescer` (`runAsync` gộp request); `ResponseVerifier` (chặn AI bịa lệnh `/​xxx`); `SCRIPTS\ai_redteam.py` (kb_generated 63 dòng, golden_50 10 câu, 30 injection 0 sót); `tntd-web/public/` 9 trang tĩnh + `_headers` CSP + `events.ics` + `leaderboard.json`; `DISCORD_BLUEPRINT.md` + `DISCORDSRV_CONFIG_SAMPLE.yml`; `GLOSSARY_VN.md`; `ASSET_LICENSE_LEDGER.csv` | `AdvancedAiLogicTest` 3 PASS, `ai_redteam.py` PASS offline |
+| **Pack** | `SCRIPTS\build_pack.py` → `RESOURCEPACKS\tntd_pack\` (pack.mcmeta 75 + min/max, `assets/tntd/items|models|textures`, `sounds.json`, `CREDITS.md`) → `PACK_DIST\tntd_pack_full.zip` (7667 B SHA-1 `5e8f0169…`) + `tntd_pack_lite.zip` (3782 B) + `PACK_SUMMARY.json` + UUID v5 `ed7b304d-…`; copy vào `RELEASES\P27_STAGING_READY\` | `validate_pack.py` PASS (23 entries, format 75, namespace tntd, 0 vanilla override) |
+
+**Build + nạp staging:** 10/10 JAR build lại PASS, nạp `STAGING\P27_TEST_READY\plugins\` + `RELEASES\P27_STAGING_READY\` + `SHA256SUMS.txt` (PhongCore `aa450e46…`, PhongEconomy `0f068f60…`, PhongRpg `6cf2befd…`, PhongSkills `d0efabd4…`, PhongWorld `f41995e8…`, PhongOps `aa8a75cd…`, PhongBot `c09674a8…`, PhongCraft `1cde615b…`, PhongBoss `6093943e…`, PhongNpc `0854ba72…`). `RUN_TEST_INSTRUCTIONS_P1.md` 12 bước test.
+
+**Tổng test Gradle hiện tại: 40 suite / 166 test — 0 FAIL** (+27 test mới).
+
+**Chưa chạy/NOT TESTED:** client 1.21.11 ảnh; 2-client friendly-fire; spawn boss MythicMobs trong game; API key AI thật; deploy Internet; bot 30 người.
+
+**Điểm tạm (trung thực):** `52.5/100` (từ 50.5) — tăng nhẹ Kinh tế (+0.5), UI/UX (+0.5), AI (+0.5), Gameplay (+0.5); vẫn NO-GO vì chưa test client/runtime/owner.
+
 ## 5. Việc kế tiếp khi chủ quay lại
 1. Chủ trả lời D1..D7 trong `DECISIONS_NEEDED_FROM_OWNER.md`.
 2. Có xác nhận → chạy staging cổng 25577: deployment thử các JAR vừa build (`gradle build`), chạy 20 mục EXPLOIT_CHECKLIST trên server thật, `spark` benchmark.
