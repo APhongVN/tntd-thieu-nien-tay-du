@@ -177,6 +177,15 @@
 - **Chưa làm:** HeroSelectGui runtime, 5 boss mới First-Kill SQLite, Hồi 1 10 quest chính + 10 daily + nonce reply + QuestJournalGui + WaypointGuide, Bestiary/CodexGui, Bazaar/Auction/Cosmetic/SeasonPass/CheckIn/Giftcode/Arena/RecipeLookup/Salvage/BankNote, web 2 theme + SEO/sitemap/robots/rss + validator, Gradle composite build + JaCoCo/SpotBugs/SBOM, **Bot Integration Test mineflayer 10 kịch bản (chưa chạy — chờ D7; C: còn 7.65 GB)**.
 - **Tổng test:** 176 test (ước tính, cần chạy lại toàn bộ); điểm tạm **~56.5/100**.
 
+## 9. CHẶNG 6 — RED-TEAM ĐỐI KHÁNG & CHỐT ĐIỂM (2026-12-25 ~17:05 UTC+7)
+
+- **Test toàn bộ 10 module:** 10/10 PASS · **46 suite / 178 test — 0 FAIL, 0 SKIPPED** (tăng từ 176: +`NumericGuardTest` 2).
+- **Lỗi mới phát hiện & vá:** F3 `PhongCore.handleReward` lọt `NaN/Infinity` (đã thêm `Double.isFinite` → `NumericGuardTest` 2 PASS); F4 `PhongOps/config.yml` còn IP LAN `192.168.1.56` → đã đổi `127.0.0.1`; secret scan sau sửa 0 hit.
+- **Suite thực tế:** `ai_redteam.py` mở rộng **50 đòn** (gồm homoglyph Cyrillic `А_PhongVN`, indirect injection `/baoloi`) → **missed=0**; `p29_web_validator.py` PASS (9 trang, headers đủ, 0 link gãy, 0 cookie, 0 secret); `validate_pack` PASS; `lint_lang` PASS; `p27_fault_injection` PASS; `p27_migrate_dryrun` PASS; `ArchRulesTest` PASS; Fuzzer 10k PASS; Database 16-thread PASS; ai_audit_log append-only PASS.
+- **Benchmark spark/30-bot:** **SKIPPED_RESOURCE_GUARD** — RAM trống 1.23 GB (< 2.5 GB), C: 7.64 GB (< 10 GB) → lưu `DOCUMENTATION\QA\P29_SPARK_BENCHMARK.md` + `perf_baseline.json` (tps_30_bots=null). **20 mục EXPLOIT runtime = NOT TESTED / NEEDS_HUMAN_CLIENT**.
+- **JAR cập nhật:** `PhongCore-2.0.0.jar` SHA-256 `b2472602e6e6…`, `PhongOps-1.0.0.jar` `dddba370d5aa…` đã nạp staging + `RELEASES\P28_STAGING_READY\`.
+- **Điểm Chặng 6 trung thực: 58.0/100** (từ 53.5; báo cáo chi tiết `DOCUMENTATION\18_FINAL_READINESS_AND_100PT_REPORT.md`). Vẫn **NO-GO công khai**.
+
 ## 5. Việc kế tiếp khi chủ quay lại
 1. Chủ trả lời D1..D7 trong `DECISIONS_NEEDED_FROM_OWNER.md`.
 2. Có xác nhận → chạy staging cổng 25577: deployment thử các JAR vừa build (`gradle build`), chạy 20 mục EXPLOIT_CHECKLIST trên server thật, `spark` benchmark.
