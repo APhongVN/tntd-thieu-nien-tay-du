@@ -86,7 +86,7 @@
 | 019 ResourcePack | FIXED_TESTED_UNIT | FIXED_TESTED_UNIT | 4 test + validate_pack PASS |
 | 020 UI/bold/GUI | FIXED_TESTED_UNIT (một phần) | **FIXED_TESTED_UNIT** | 10 GUI MenuService + ArchRules hard-ban createInventory; `/caidat` `/trogiup` `/tntd`; chat listener; 0 bold |
 
-**Thống kê:** `FIXED_TESTED_UNIT` = 14; một phần = 1 (018); `PATCHED_NEEDS_CLIENT` = 3 (007, 009, 012, 014 → 4 thực tế: 007/009/012/014); `BLOCKED_OWNER` = 2 (011, 013); `OPEN` = 0 (tổng 20). Chưa có ISSUE nào `FIXED_TESTED_STAGING` (chưa chạy 20 bước trong game).
+**Thống kê:** `FIXED_TESTED_UNIT` = 13 (001–006, 008, 010, 015–017, 019–020); một phần = 1 (018); `PATCHED_NEEDS_CLIENT` = 4 (007, 009, 012, 014); `BLOCKED_OWNER` = 2 (011, 013); `OPEN` = 0 (tổng 20). Chưa có ISSUE nào `FIXED_TESTED_STAGING` (chưa chạy 20 bước trong game).
 
 **IDEA đã chạm (có code/test thật): ~82/1.000 (8.2%)** — P0: 36/101 (35.6%), P1: 34/288 (11.8%), P2: 11/363 (3.0%), P3: 1/248 (0.4%). Hoàn toàn đầy đủ: ~22; một phần: ~60.
 
