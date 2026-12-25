@@ -1,0 +1,4 @@
+[
+ {"type":"bot","script":"p24_m3_enhance.js","out":"p24_m3_enhance_out.txt","args":["25577","M2Bot01","TestPass123"],"timeout":60,"wait":1.0},
+ {"type":"cmd","cmd":"phongadmin economy report","wait":1.0}
+]

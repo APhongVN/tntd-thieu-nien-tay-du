@@ -1,0 +1,9 @@
+[
+ {"type":"bot","script":"p24_m2_bot.js","out":"p24_m2_prep_out.txt","args":["25577","M2Bot01","TestPass123","prep"],"timeout":60,"wait":1.5},
+ {"type":"cmd","cmd":"eco give M2Bot01 20000","wait":1.2},
+ {"type":"cmd","cmd":"phongadmin rpg set M2Bot01 7000","wait":1.2},
+ {"type":"bot","script":"p24_m2_bot.js","out":"p24_m2_flow_out.txt","args":["25577","M2Bot01","TestPass123","flow"],"timeout":70,"wait":1.5},
+ {"type":"cmd","cmd":"phongadmin rpg give M2Bot01 100","wait":1.2},
+ {"type":"cmd","cmd":"phongadmin rpg resetfails M2Bot01","wait":1.2},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.2}
+]

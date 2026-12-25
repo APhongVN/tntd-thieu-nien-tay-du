@@ -1,0 +1,17 @@
+[
+ {
+  "type": "cmd",
+  "cmd": "op M2Bot01",
+  "wait": 0.5
+ },
+ {
+  "type": "bot",
+  "script": "p25_we_debug.js",
+  "out": "p25_we_debug_out.txt",
+  "args": [
+   "25577"
+  ],
+  "timeout": 30,
+  "wait": 1.0
+ }
+]

@@ -1,0 +1,29 @@
+name: TNTD CI
+on:
+  push:
+    branches: [main, feat/p0-p1-remediation]
+  pull_request:
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test PhongCore
+        run: cd PROJECTS/PhongCore && gradle test --no-daemon
+      - name: Test modules
+        run: |
+          for m in PhongEconomy PhongRpg PhongSkills PhongWorld PhongOps PhongBot PhongCraft PhongBoss; do
+            (cd PROJECTS/$m && gradle test --no-daemon) || exit 1
+          done
+      - name: Lint lang
+        run: python3 SCRIPTS/lint_lang.py
+      - name: Validate pack
+        run: python3 SCRIPTS/validate_pack.py
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

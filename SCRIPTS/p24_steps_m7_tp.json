@@ -1,0 +1,7 @@
+[
+ {"type":"bot_bg","script":"p24_m8_flag.js","out":"p24_m8_tp_out.txt","args":["25577","M2Bot01","TestPass123"],"wait":8.5},
+ {"type":"cmd","cmd":"tp M2Bot01 600 150 -600","wait":1.2},
+ {"type":"cmd","cmd":"tp M2Bot01 -600 150 600","wait":1.2},
+ {"type":"cmd","cmd":"tp M2Bot01 0 142 0","wait":1.0},
+ {"type":"join","timeout":40,"wait":1.0}
+]

@@ -1,0 +1,15 @@
+[
+ {"type":"bot_bg","script":"p24_m8_flag.js","out":"p24_m8_flag_out.txt","args":["25577","M2Bot01","TestPass123"],"wait":8.0},
+ {"type":"cmd","cmd":"tp M2Bot01 120 150 120","wait":0.6},
+ {"type":"cmd","cmd":"execute at M2Bot01 run summon minecraft:husk ~1 ~ ~","wait":0.4},
+ {"type":"cmd","cmd":"execute at M2Bot01 run summon minecraft:husk ~-1 ~ ~","wait":0.4},
+ {"type":"cmd","cmd":"tntdguard chunkstatus M2Bot01","wait":0.6},
+ {"type":"cmd","cmd":"tntdguard testxp M2Bot01 10","wait":0.6},
+ {"type":"cmd","cmd":"tntdguard flag M2Bot01 3","wait":0.6},
+ {"type":"cmd","cmd":"tntdguard testxp M2Bot01 10","wait":0.6},
+ {"type":"cmd","cmd":"tntdguard flag M2Bot01 1","wait":0.6},
+ {"type":"cmd","cmd":"tntdguard testxp M2Bot01 10","wait":0.6},
+ {"type":"cmd","cmd":"tntdguard flag M2Bot01 0","wait":0.6},
+ {"type":"cmd","cmd":"tntdguard testxp M2Bot01 10","wait":0.6},
+ {"type":"join","timeout":40,"wait":1.0}
+]

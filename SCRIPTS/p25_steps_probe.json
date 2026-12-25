@@ -1,0 +1,97 @@
+[
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld positioned -600 300 -600 run summon armor_stand ~ ~ ~ {Tags:[\"p25probe_hoaquason\"],NoGravity:0b,Invulnerable:1b}",
+  "wait": 0.7
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld positioned 600 300 -600 run summon armor_stand ~ ~ ~ {Tags:[\"p25probe_longcung\"],NoGravity:0b,Invulnerable:1b}",
+  "wait": 0.7
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld positioned -600 300 600 run summon armor_stand ~ ~ ~ {Tags:[\"p25probe_diaphu\"],NoGravity:0b,Invulnerable:1b}",
+  "wait": 0.7
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld positioned 600 300 600 run summon armor_stand ~ ~ ~ {Tags:[\"p25probe_thiendinh\"],NoGravity:0b,Invulnerable:1b}",
+  "wait": 0.7
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld positioned 0 300 -1400 run summon armor_stand ~ ~ ~ {Tags:[\"p25probe_taythien\"],NoGravity:0b,Invulnerable:1b}",
+  "wait": 0.7
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld positioned 0 300 0 run summon armor_stand ~ ~ ~ {Tags:[\"p25probe_hub\"],NoGravity:0b,Invulnerable:1b}",
+  "wait": 0.7
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin world status",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "data get entity @e[tag=p25probe_hoaquason,limit=1] Pos",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "kill @e[tag=p25probe_hoaquason]",
+  "wait": 0.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "data get entity @e[tag=p25probe_longcung,limit=1] Pos",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "kill @e[tag=p25probe_longcung]",
+  "wait": 0.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "data get entity @e[tag=p25probe_diaphu,limit=1] Pos",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "kill @e[tag=p25probe_diaphu]",
+  "wait": 0.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "data get entity @e[tag=p25probe_thiendinh,limit=1] Pos",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "kill @e[tag=p25probe_thiendinh]",
+  "wait": 0.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "data get entity @e[tag=p25probe_taythien,limit=1] Pos",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "kill @e[tag=p25probe_taythien]",
+  "wait": 0.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "data get entity @e[tag=p25probe_hub,limit=1] Pos",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "kill @e[tag=p25probe_hub]",
+  "wait": 0.5
+ }
+]

@@ -1,0 +1,8 @@
+﻿[
+ {"type":"bot_bg","script":"p24_m2_bot.js","out":"p24_m2_bt3_out.txt","args":["25577","M2Bot03","TestPass123","bt"],"wait":8.5},
+ {"type":"cmd","cmd":"phongadmin rpg set M2Bot03 8881","wait":1.0},
+ {"type":"cmd","cmd":"eco give M2Bot03 20000","wait":0.8},
+ {"type":"join","timeout":60,"wait":1.0},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.0}
+]
+

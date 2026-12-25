@@ -1,0 +1,5 @@
+[
+ {"type":"bot","script":"p24_m3_bot.js","out":"p24_m3_cast2_out.txt","args":["25577","M2Bot01","TestPass123","cast"],"timeout":60,"wait":1.0},
+ {"type":"bot","script":"p24_m3_bot.js","out":"p24_m3_stress_out.txt","args":["25577","M2Bot01","TestPass123","stress"],"timeout":75,"wait":1.0},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.0}
+]

@@ -1,0 +1,78 @@
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    uuid_names, bridge_profiles, mod_uuids, authme_accounts = collect_uuids()
+    all_uuids = sorted(uuid_names.keys())
+    rows, skipped, scanned = scan(all_uuids)
+
+    with open(os.path.join(OUT, "P23_3A_INVENTORY_FILES.csv"), "w", newline="",
+              encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["path", "category", "format", "bytes",
+                                           "uuid_hits", "uuids", "note"])
+        w.writeheader()
+        for r in sorted(rows, key=lambda x: x["path"]):
+            w.writerow(r)
+
+    with open(os.path.join(OUT, "P23_3A_INVENTORY_SOURCES.csv"), "w", newline="",
+              encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["path", "owner_plugin", "storage", "scope", "records_found",
+                    "fields_candidate"])
+        for path, owner, storage, scope, fields in SOURCES:
+            rec = count(path.replace("/", "\\")) if not path.endswith(
+                (".json", ".db", ".duckdb", "-v2.mv.db", "regions.yml")) else 0
+            if path.endswith("tntd_bridge_players.json"):
+                rec = len(bridge_profiles)
+            elif path.endswith("authme.db"):
+                rec = len(authme_accounts)
+            elif path.endswith("data_overworld.json"):
+                rec = len(mod_uuids)
+            w.writerow([path, owner, storage, scope, rec, fields])
+
+    with open(os.path.join(OUT, "P23_3A_UUID_MAP.csv"), "w", newline="",
+              encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["uuid", "name", "sources", "bridge_hero", "bridge_xp"])
+        for u in all_uuids:
+            name = ""
+            for s in uuid_names[u]:
+                if s.startswith("usercache.json:"):
+                    name = s.split(":", 1)[1]
+            hero, xp = bridge_profiles.get(u, ("", ""))
+            w.writerow([u, name, "|".join(sorted(uuid_names[u])), hero, xp])
+
+    hits = [r for r in rows if r["uuid_hits"] > 0]
+    out = []
+    out.append("P23.3-A INVENTORY (read-only) - %s" % stamp)
+    out.append("SERVER_PAPER = %s" % SRV)
+    out.append("UUID authority set: %d" % len(all_uuids))
+    out.append("Files enumerated: %d   bodies scanned: %d" % (len(rows), scanned))
+    out.append("Files with >=1 player UUID: %d" % len(hits))
+    out.append("Bridge store profiles: %d (xp>0: %d, hero set: %d)" % (
+        len(bridge_profiles),
+        sum(1 for v in bridge_profiles.values() if v[1] > 0),
+        sum(1 for v in bridge_profiles.values() if v[0])))
+    out.append("AuthMe accounts: %d (NGOAI PHAM VI)" % len(authme_accounts))
+    out.append("")
+    out.append("Files with UUID, by category:")
+    cats = {}
+    for r in hits:
+        cats[r["category"]] = cats.get(r["category"], 0) + 1
+    for k in sorted(cats):
+        out.append("  %-26s %d" % (k, cats[k]))
+    out.append("")
+    out.append("Skipped directories (reason):")
+    for p, why in skipped:
+        out.append("  %-48s %s" % (p, why))
+    with open(os.path.join(OUT, "P23_3A_INVENTORY_SUMMARY.txt"), "w",
+              encoding="utf-8") as fh:
+        fh.write("\n".join(out) + "\n")
+
+    print("\n".join(out))
+    print("OUT:", OUT)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

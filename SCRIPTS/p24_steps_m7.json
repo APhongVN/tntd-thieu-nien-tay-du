@@ -1,0 +1,6 @@
+[
+ {"type":"cmd","cmd":"nhiemvu","wait":1.0},
+ {"type":"cmd","cmd":"nhiemvu claim 1","wait":1.0},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.0},
+ {"type":"cmd","cmd":"tp M2Bot01 -600 150 -600","wait":1.0}
+]

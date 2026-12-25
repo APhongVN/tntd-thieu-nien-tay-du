@@ -1,0 +1,5 @@
+[
+ {"type":"bot","script":"p24_m1_bot.js","out":"p24_m1_bot_out.txt","args":["25577","M1Bot01","TestPass123"],"timeout":70,"wait":2},
+ {"type":"cmd","cmd":"eco give M1Bot01 1000","wait":1.5},
+ {"type":"cmd","cmd":"papi parse M1Bot01 %tntd_bac%|%tntd_bac_ten%|%tntd_xp%|%tntd_tuong%|%tntd_rong%","wait":1.5}
+]

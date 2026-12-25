@@ -1,0 +1,7 @@
+[
+ {"type":"cmd","cmd":"eco give M2Bot01 5000","wait":1.0},
+ {"type":"cmd","cmd":"eco give M2Bot02 5000","wait":1.0},
+ {"type":"cmd","cmd":"give M2Bot01 minecraft:apple 5","wait":1.0},
+ {"type":"bot","script":"p24_m4_bots.js","out":"p24_m4_out.txt","args":["25577"],"timeout":60,"wait":1.5},
+ {"type":"cmd","cmd":"phongadmin economy report","wait":1.0}
+]

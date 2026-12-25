@@ -1,0 +1,8 @@
+[
+ {"type":"bot_bg","script":"p24_m5_bot.js","out":"p24_m5_out.txt","args":["25577","M2Bot01","TestPass123"],"wait":6.5},
+ {"type":"cmd","cmd":"chetao give DaoTien 3","wait":0.5},
+ {"type":"cmd","cmd":"chetao give LinhTuyen 2","wait":0.5},
+ {"type":"cmd","cmd":"eco give M2Bot01 3000","wait":0.5},
+ {"type":"join","timeout":60,"wait":1.0},
+ {"type":"cmd","cmd":"phongadmin craft","wait":1.0}
+]

@@ -1,0 +1,7 @@
+[
+ {"type":"cmd","cmd":"tntdguard status","wait":1.0},
+ {"type":"cmd","cmd":"tntdguard lockdown on","wait":0.8},
+ {"type":"cmd","cmd":"tntdguard status","wait":0.8},
+ {"type":"cmd","cmd":"tntdguard lockdown off","wait":0.8},
+ {"type":"cmd","cmd":"phongadmin guard","wait":1.0}
+]

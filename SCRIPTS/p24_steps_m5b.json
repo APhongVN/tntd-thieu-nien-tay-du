@@ -1,0 +1,6 @@
+[
+ {"type":"bot_bg","script":"p24_m5_bot.js","out":"p24_m5_out2.txt","args":["25577","M2Bot01","TestPass123"],"wait":6.5},
+ {"type":"cmd","cmd":"chetao give M2Bot01 DaoTien 3","wait":0.5},
+ {"type":"cmd","cmd":"chetao give M2Bot01 LinhTuyen 2","wait":0.5},
+ {"type":"join","timeout":60,"wait":1.0}
+]

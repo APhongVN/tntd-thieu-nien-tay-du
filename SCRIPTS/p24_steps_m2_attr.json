@@ -1,0 +1,5 @@
+[
+ {"type":"bot_bg","script":"p24_m2_bot.js","out":"p24_m2_attr_out.txt","args":["25577","M2Bot03","TestPass123","prep"],"wait":8.5},
+ {"type":"cmd","cmd":"data get entity M2Bot03 attributes","wait":1.0},
+ {"type":"join","timeout":60,"wait":1.0}
+]

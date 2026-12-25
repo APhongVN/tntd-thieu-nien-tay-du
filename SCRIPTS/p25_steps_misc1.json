@@ -1,0 +1,96 @@
+[
+ {
+  "type": "cmd",
+  "cmd": "op M2Bot01",
+  "wait": 0.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin status",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin npc list",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin guard",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin world regions",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin world nodes",
+  "wait": 1.5
+ },
+ {
+  "type": "bot",
+  "script": "p25_misc_bot.js",
+  "out": "p25_npc_out.txt",
+  "args": [
+   "25577",
+   "M2Bot01",
+   "TestPass123",
+   "npc"
+  ],
+  "timeout": 40,
+  "wait": 1.0
+ },
+ {
+  "type": "bot",
+  "script": "p25_misc_bot.js",
+  "out": "p25_quest_out.txt",
+  "args": [
+   "25577",
+   "M2Bot01",
+   "TestPass123",
+   "quest"
+  ],
+  "timeout": 40,
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin rpg set M2Bot01 760000",
+  "wait": 1.5
+ },
+ {
+  "type": "bot",
+  "script": "p25_misc_bot.js",
+  "out": "p25_phaptuong_out.txt",
+  "args": [
+   "25577",
+   "M2Bot01",
+   "TestPass123",
+   "phaptuong"
+  ],
+  "timeout": 45,
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute if entity @e[tag=phong_phaptuong]",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute as @e[tag=phong_phaptuong] run data get entity @s id",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "tntdguard alerts",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin economy report",
+  "wait": 1.0
+ }
+]

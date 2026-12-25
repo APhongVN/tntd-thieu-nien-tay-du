@@ -1,0 +1,10 @@
+[
+ {"type":"cmd","cmd":"tp M2Bot01 120 150 120","wait":0.8},
+ {"type":"bot_bg","script":"p24_m2_kill.js","out":"p24_m2_kill_out.txt","args":["25577","M2Bot01","TestPass123"],"wait":5.5},
+ {"type":"cmd","cmd":"execute at M2Bot01 run summon minecraft:husk ~1 ~ ~","wait":0.6},
+ {"type":"cmd","cmd":"execute at M2Bot01 run summon minecraft:husk ~-1 ~ ~1","wait":0.6},
+ {"type":"cmd","cmd":"execute at M2Bot01 run summon minecraft:husk ~ ~ ~-1","wait":0.6},
+ {"type":"cmd","cmd":"execute at M2Bot01 run summon minecraft:husk ~1 ~ ~-1","wait":0.6},
+ {"type":"join","timeout":40,"wait":1.0},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.0}
+]

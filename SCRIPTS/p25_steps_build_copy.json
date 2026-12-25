@@ -1,0 +1,347 @@
+[
+ {
+  "type": "cmd",
+  "cmd": "forceload add -690 -690 -510 -510",
+  "wait": 2.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -680 140 -680 -520 140 -520 minecraft:stone",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -680 141 -680 -520 141 -520 minecraft:grass_block",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -680 142 -680 -520 142 -680 minecraft:stone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -680 142 -520 -520 142 -520 minecraft:stone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -680 142 -680 -680 142 -520 minecraft:stone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -520 142 -680 -520 142 -520 minecraft:stone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "forceload add 510 -690 690 -510",
+  "wait": 2.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 520 140 -680 680 140 -520 minecraft:prismarine",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 520 141 -680 680 141 -520 minecraft:prismarine_bricks",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 520 142 -680 680 142 -680 minecraft:sea_lantern",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 520 142 -520 680 142 -520 minecraft:sea_lantern",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 520 142 -680 520 142 -520 minecraft:sea_lantern",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 680 142 -680 680 142 -520 minecraft:sea_lantern",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "forceload add -690 510 -510 690",
+  "wait": 2.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -680 140 520 -520 140 680 minecraft:basalt",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -680 141 520 -520 141 680 minecraft:blackstone",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -680 142 520 -520 142 520 minecraft:polished_blackstone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -680 142 680 -520 142 680 minecraft:polished_blackstone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -680 142 520 -680 142 680 minecraft:polished_blackstone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -520 142 520 -520 142 680 minecraft:polished_blackstone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "forceload add 510 510 690 690",
+  "wait": 2.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 520 140 520 680 140 680 minecraft:quartz_bricks",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 520 141 520 680 141 680 minecraft:quartz_block",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 520 142 520 680 142 520 minecraft:chiseled_quartz_block",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 520 142 680 680 142 680 minecraft:chiseled_quartz_block",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 520 142 520 520 142 680 minecraft:chiseled_quartz_block",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 680 142 520 680 142 680 minecraft:chiseled_quartz_block",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "forceload add -90 -1490 90 -1310",
+  "wait": 2.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -80 140 -1480 80 140 -1320 minecraft:stone",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -80 141 -1480 80 141 -1320 minecraft:grass_block",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -80 142 -1480 80 142 -1480 minecraft:stone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -80 142 -1320 80 142 -1320 minecraft:stone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill -80 142 -1480 -80 142 -1320 minecraft:stone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "cmd",
+  "cmd": "fill 80 142 -1480 80 142 -1320 minecraft:stone_bricks",
+  "wait": 0.8
+ },
+ {
+  "type": "bot",
+  "script": "p25_schem_bot.js",
+  "out": "p25_schem_hoaquason_out.txt",
+  "args": [
+   "25577",
+   "M2Bot01",
+   "TestPass123",
+   "-600",
+   "142",
+   "-600",
+   "hoaquason"
+  ],
+  "timeout": 35,
+  "wait": 0.5
+ },
+ {
+  "type": "bot",
+  "script": "p25_schem_bot.js",
+  "out": "p25_schem_longcung_out.txt",
+  "args": [
+   "25577",
+   "M2Bot01",
+   "TestPass123",
+   "600",
+   "142",
+   "-600",
+   "longcung"
+  ],
+  "timeout": 35,
+  "wait": 0.5
+ },
+ {
+  "type": "bot",
+  "script": "p25_schem_bot.js",
+  "out": "p25_schem_diaphu_out.txt",
+  "args": [
+   "25577",
+   "M2Bot01",
+   "TestPass123",
+   "-600",
+   "142",
+   "600",
+   "diaphu"
+  ],
+  "timeout": 35,
+  "wait": 0.5
+ },
+ {
+  "type": "bot",
+  "script": "p25_schem_bot.js",
+  "out": "p25_schem_thiendinh_out.txt",
+  "args": [
+   "25577",
+   "M2Bot01",
+   "TestPass123",
+   "600",
+   "142",
+   "600",
+   "thiendinh"
+  ],
+  "timeout": 35,
+  "wait": 0.5
+ },
+ {
+  "type": "bot",
+  "script": "p25_schem_bot.js",
+  "out": "p25_schem_taythien_out.txt",
+  "args": [
+   "25577",
+   "M2Bot01",
+   "TestPass123",
+   "0",
+   "142",
+   "-1400",
+   "taythien"
+  ],
+  "timeout": 35,
+  "wait": 0.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:temple/temple_hills -612 142 -586",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template panda_temple:panda_temple/panda_temple -574 142 -578",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template panda_temple:shrines/valuable/diamond_block -598 142 -588",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:temple/temple_desert/base 614 142 -612",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:fleet/ship_1_bulk 590 142 -586",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:fleet/ship_1_front 590 142 -538",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:tower/tower_1 -625 142 577",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template aiostructures:grave_dungeon -580 142 586",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template aiostructures:graveyard -592 142 616",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:sky_palace/sky_palace_1 616 142 586",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:sky_palace/sky_palace_4 580 142 616",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:temple/temple_sunflower 614 142 618",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:buddha/desert/desert_buddha_1 -24 142 -1424",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:buddha/jungle/jungle_buddha_1 26 142 -1424",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "execute in minecraft:overworld run place template mcs:temple/temple_snowyplains 0 142 -1360",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin npc respawn",
+  "wait": 3.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin npc list",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin world status",
+  "wait": 1.5
+ }
+]

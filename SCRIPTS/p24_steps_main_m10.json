@@ -1,0 +1,6 @@
+[
+ {"type":"cmd","cmd":"phongadmin ops health","wait":1.0},
+ {"type":"cmd","cmd":"phongadmin ops backup","wait":20.0},
+ {"type":"cmd","cmd":"phongadmin ops list","wait":2.0},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.0}
+]

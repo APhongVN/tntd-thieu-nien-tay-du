@@ -1,0 +1,11 @@
+[
+ {"type":"bot_bg","script":"p24_m2_bot.js","out":"p24_m2_relog_out.txt","args":["25577","M2Bot03","TestPass123","relog"],"wait":7.5},
+ {"type":"cmd","cmd":"phongadmin rpg give M2Bot03 500","wait":0.8},
+ {"type":"cmd","cmd":"dotpha","wait":0.3},
+ {"type":"cmd","cmd":"data get entity M2Bot03 Attributes","wait":1.0},
+ {"type":"cmd","cmd":"phongadmin rpg set M2Bot03 8881","wait":0.5},
+ {"type":"join","timeout":60,"wait":1.5},
+ {"type":"bot_bg","script":"p24_m2_bot.js","out":"p24_m2_relog2_out.txt","args":["25577","M2Bot03","TestPass123","relog"],"wait":1.0},
+ {"type":"join","timeout":60,"wait":1.0},
+ {"type":"cmd","cmd":"papi parse M2Bot03 %tntd_bac%|%tntd_bac_ten%|%tntd_xp%|%tntd_tuong%|%tntd_rong%","wait":1.0}
+]

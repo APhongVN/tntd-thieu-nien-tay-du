@@ -1,0 +1,22 @@
+[
+ {
+  "type": "cmd",
+  "cmd": "data get entity @e[type=minecraft:mannequin,limit=1]",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "data get entity @e[type=minecraft:mannequin,limit=1] profile",
+  "wait": 1.5
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin npc list",
+  "wait": 1.0
+ },
+ {
+  "type": "cmd",
+  "cmd": "phongadmin npc status",
+  "wait": 1.0
+ }
+]

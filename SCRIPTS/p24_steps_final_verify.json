@@ -1,0 +1,8 @@
+[
+ {"type":"bot_bg","script":"p24_m2_bot.js","out":"p24_m2_final_out.txt","args":["25577","M2Bot03","TestPass123","prep"],"wait":8.5},
+ {"type":"cmd","cmd":"phongadmin rpg resetfails M2Bot03","wait":1.0},
+ {"type":"cmd","cmd":"papi parse M2Bot03 %tntd_bac%|%tntd_bac_ten%|%tntd_xp%|%tntd_tuong%|%tntd_rong%","wait":1.0},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.0},
+ {"type":"cmd","cmd":"phongadmin backup","wait":1.5},
+ {"type":"join","timeout":60,"wait":1.0}
+]

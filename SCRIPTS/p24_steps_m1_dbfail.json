@@ -1,0 +1,4 @@
+﻿[
+ {"type":"bot","script":"p24_m2_bot.js","out":"p24_m2_dbfail_out.txt","args":["25577","M2Bot03","TestPass123","prep"],"timeout":40,"wait":1.5},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.0}
+]

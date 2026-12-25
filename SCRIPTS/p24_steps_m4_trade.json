@@ -1,0 +1,11 @@
+[
+ {"type":"bot_bg","script":"p24_m4_trade.js","out":"p24_m4_trade_out.txt","args":["25577"],"wait":6.0},
+ {"type":"cmd","cmd":"tp M2Bot01 0 142 0","wait":0.5},
+ {"type":"cmd","cmd":"tp M2Bot02 0 142 2","wait":0.5},
+ {"type":"cmd","cmd":"eco give M2Bot01 1000","wait":0.5},
+ {"type":"cmd","cmd":"eco give M2Bot02 1000","wait":0.5},
+ {"type":"cmd","cmd":"give M2Bot01 minecraft:apple 1","wait":0.5},
+ {"type":"cmd","cmd":"give M2Bot01 minecraft:bread 1","wait":0.5},
+ {"type":"join","timeout":60,"wait":1.0},
+ {"type":"cmd","cmd":"phongadmin economy report","wait":1.0}
+]

@@ -1,0 +1,280 @@
+<USER_REQUEST>
+TNTD — Thiết kế hệ thống & Master Prompt (Module 1–2)
+Thiếu Niên Tây Du · || WindyzPhong || · A_PhongVN · 24/12/2026
+1. Hệ sinh thái
+Cốt truyện: Chân Kinh Vỡ Ấn. Chân Kinh vỡ thành nhiều mảnh, rơi xuống năm cõi: Hoa Quả Sơn, Long Cung, Địa Phủ, Thiên Đình, Tây Thiên. Người chơi chọn một trong 10 tướng, tu luyện, vượt từng cõi, hạ yêu vương và ghép lại Chân Kinh. Mỗi mùa mở thêm một chương.
+Vòng chơi: làm nhiệm vụ và đánh quái → tăng tu vi → đột phá → mở chiêu, pháp bảo, cõi mới → săn boss theo lịch → giao dịch nguyên liệu.
+Trụ cột	Phương án
+Tu luyện	9 bậc, mỗi bậc 9 tầng, đột phá có bảo hiểm thất bại
+Chiến đấu	10 tướng × 4 chiêu giữ nguyên, thêm nội tại; sát thương theo % máu mục tiêu, có trần với boss
+Hiệu ứng	Particle, âm thanh, ItemDisplay; không dùng BlockDisplay
+Kinh tế	Một loại tiền qua EssentialsX + Vault, mọi biến động ghi sổ cái
+Giao dịch	GUI hai bên cùng khóa và xác nhận, chống nhân đôi vật phẩm
+Boss	Lịch cố định trong tuần, thưởng theo đóng góp sát thương
+AI + Discord	Bot chỉ gọi được danh sách hành động cho phép, không chạy shell hay lệnh tự do
+Chống gian lận	GrimAC cho di chuyển; luật riêng chống AFK và farm XP
+RAM thấp	Xmx4G, view-distance 7, simulation-distance 5, giới hạn particle mỗi người
+2. Quyết định tôi đã chốt
+• Giữ các quyết định đã khóa: Paper 1.21.11, Java 25, client vanilla, 0 đồng, chưa mở Internet.
+• Đa phiên bản: 1.21.11 là bản chính. 1.16.5–1.20.x là chế độ tương thích cho plugin tự viết (cần Java 16 trở lên, hiệu ứng giản lược vì bản cũ thiếu ItemDisplay). Plugin bên thứ ba phải kiểm riêng. Bản 26.x chưa cam kết khi chưa test.
+• Đa launcher: mọi thứ chạy phía server nên không cần mod.
+• Không viết lại từ đầu: nâng cấp 3 plugin đang có và giữ nguyên dữ liệu người chơi.
+Trước khi code, hãy làm trên bản sao rồi mới áp bản chính: đặt /difficulty normal, tắt restart-on-crash, sao lưu world và plugins.
+3. Kiến trúc module
+#	Module	Nhiệm vụ	Phụ thuộc
+1	PhongCore	Nền chung: dữ liệu, menu, thông báo, quản trị	Vault
+2	PhongRpg (thay TntdRpgBridge)	Tướng, tu vi, XP, đột phá	1
+3	PhongSkills	Chiêu, vũ khí, VFX, MythicMobs	1, 2
+4	PhongEconomy	Sổ cái, shop, giao dịch an toàn	1
+5	PhongCraft	Nguyên liệu, chế tạo, cường hóa	1, 4
+6	PhongBoss	Boss, sự kiện, phần thưởng	1–3
+7	PhongWorld	Hub, 5 cõi, warp, nhiệm vụ	1, 2
+8	PhongGuard	Chống bot, spam, AFK, farm	1
+9	PhongBot	AI quản trị + Discord	1, các API công khai
+10	PhongOps	Sao lưu, đo hiệu năng, resource pack	1
+Luật chung: module chỉ nói chuyện với nhau qua API và event của PhongCore, không đọc file dữ liệu của nhau. Mỗi lần giao cho AI Coding đúng một module.
+4. Master Prompt — Module 1: PhongCore
+Dán nguyên khối vào Cursor hoặc Cline.
+ROLE: Senior Paper/Spigot plugin engineer. Upgrade the existing plugin PhongCore 1.6.0 to 2.0.0.
+
+WORKSPACE: C:\Users\ASUS\Desktop\TNTD_WORKSPACE
+FIRST: read DOCUMENTATION\00_PROJECT_CONTROL\MASTER_PROJECT_STATUS.md, DECISION_REGISTER.md, the current PhongCore, TntdRpgBridge and PhongGuard sources, and SCRIPTS\p23_4d_build_*.ps1. List existing commands, features and data files, then give a short plan. Do not remove any existing feature (sectioned sidebar, tab, /menu, /tntd, /hoso).
+
+SAFETY: back up with a SHA-256 manifest before any change. Test only on a copy server (port 25577). Never edit third-party JARs. Never report PASS for something you did not run; write NOT TESTED.
+
+BUILD
+- Gradle multi-project producing ONE jar: core-api, core (--release 16, compiled against Paper API 1.16.5), adapter-legacy (1.16.5-1.20.x), adapter-modern (1.21.11, --release 21).
+- PlatformAdapter is loaded by server version via reflection and covers renamed particles, sounds, attributes, and ItemDisplay availability (1.19.4+).
+- plugin.yml: api-version '1.16'; soft depend Vault, PlaceholderAPI, AuthMe.
+
+SERVICES (register through Bukkit ServicesManager)
+- ProfileService: getCached(uuid), loadAsync(uuid, name), markDirty.
+- EconomyService: wraps Vault; every change carries a reason and a unique transaction id and is written to a ledger; never allow negative balance.
+- MenuService: inventory GUI framework using a custom InventoryHolder; cancel click, shift-click, number-key, offhand swap and drag.
+- MessageService: all player text from messages_vi.yml, full Vietnamese with diacritics.
+- SidebarService: modules contribute sections; update only changed lines, every 20 ticks.
+- AdminRegistry: modules add pages to /phongadmin.
+
+STORAGE
+- SQLite plugins/PhongCore/phong.db, WAL mode, a single writer thread, schema_version table with ordered migrations.
+- Tables: players(uuid, name, first_join, last_seen), module_data(uuid, module, json, updated), ledger(tx_id, uuid, delta, reason, time).
+- Load at AsyncPlayerPreLoginEvent; flush dirty data every 60 s, on quit, and on disable. No database I/O on the main thread.
+- Server is offline-mode: keep the name column so UUIDs can be remapped if online-mode is enabled later.
+- If loading fails, block saving for that player so good data is never overwritten by an empty profile.
+
+TEXT STYLE (titles and ranks)
+- TextStyle.smallCaps(s): NFD-decompose, map base letters to small-caps glyphs, re-attach combining marks, NFC. Keep đ and letters without a safe glyph unchanged.
+- Config switch to keep accented letters unchanged if glyphs render badly on a vanilla client.
+- Force bold=false and italic=false on every component, including item names and lore (lore is italic by default).
+
+COMMANDS AND PERMISSIONS
+- /menu (phong.menu, default true), /hoso [player] (phong.profile; phong.profile.others), /tntd (phong.info)
+- /phongadmin status|reload|backup|migrate <dry-run|apply> (phong.admin, default op)
+
+GUI /menu, 27 slots: 4 = player head with profile; 10 = Hero; 12 = Cultivation; 14 = Skills; 16 = Quests; 20 = Market; 22 = Events; 24 = Guide; 26 = Close. Slots of missing modules show "Sắp mở". Sounds: UI_BUTTON_CLICK on click, ENTITY_VILLAGER_NO when locked.
+
+ADMIN PAGE: module state, TPS, MSPT, used heap, pending DB writes, last backup time.
+
+PERFORMANCE: under 1 ms MSPT with 30 players, measured with spark. No per-tick loops over all players.
+
+ACCEPTANCE
+1. Plugin loads on 1.21.11 with the current 24-JAR set, no errors.
+2. Data survives restart; a forced DB failure does not wipe profiles.
+3. GUI cannot be used to take or duplicate items.
+4. Small-caps Vietnamese checked on a real vanilla client, or marked NOT TESTED.
+5. 1.16.5 smoke test on Java 16, or marked NOT TESTED.
+DELIVER: source, jar, SHA-256, config, rollback steps, short test report in DOCUMENTATION\13_REPORTS.
+5. Master Prompt — Module 2: PhongRpg
+Chỉ chạy sau khi Module 1 đạt nghiệm thu. Các con số là điểm khởi đầu để cân bằng.
+ROLE: Senior Paper RPG engineer. Build PhongRpg 2.0.0, replacing TntdRpgBridge 1.4.0, on top of the PhongCore 2.0 API.
+
+FIRST: read TntdRpgBridge source (including XpEngine and SkillItems), plugins\TntdRpgBridge\tntd_bridge_players.json, tntd_skills.yml, and PROJECTS\ThieuNienTayDu as design reference only. Reuse the existing 9 rank names, hero ids and 40 MythicMobs skill ids. Do not invent replacements. Same safety and testing rules as Module 1.
+
+HEROES (10): Tôn Ngộ Không, Trư Bát Giới, Thái Thượng Lão Quân, Dương Ngọc Hoàn, Phi Thiên, Hàng Ma, Như Lai, Bạch Cốt Phu Nhân, Lục Nhĩ Mĩ Hầu, Đường Tam Tạng. First choice free; changing costs 5000 and has a 72 h cooldown; XP is kept.
+
+PROGRESSION
+- 9 ranks x 9 stages = 81 positions. Step index i = (rank-1)*9 + stage, from 1 to 81.
+- XP from step i to i+1 = floor(80 * i^1.5), about 1.86 million XP in total. Put the formula in config.
+- Stages 1-8 advance automatically. Stage 9 to next rank requires /dotpha.
+- Breakthrough from rank b (1-8): cost 500*b^2 through EconomyService; success % = min(95, 90 - 5*(b-1) + 10*previous_fails).
+- On failure: cost is spent, lose 10% of the current step requirement, never drop rank, fails+1. On success fails=0.
+- While waiting for breakthrough, banked XP is capped at the step requirement.
+- Per rank above 1: max health +2, outgoing damage +2%, using keyed attribute modifiers that never stack after relog.
+
+XP SOURCES: hostile mob 3, animal 1, boss 100 (split by damage share, minimum 5%), activity 1 per 30 s.
+
+ANTI-AUTOFARM
+- Activity XP requires at least 8 blocks of horizontal movement and a view change since the last sample; none while in a vehicle, gliding, flying or pushed by water.
+- Spawner mobs give 25%. More than 40 kills in one chunk within 10 minutes gives 10%.
+- Mob kill XP requires at least 30% of damage from the player.
+- Daily mob XP: first 8000 at 100%, next 8000 at 50%, then 10%. Boss XP exempt.
+- No XP inside the safe zone (keep isInSafeZone) or before AuthMe login.
+
+PVP: allowed only when rank difference is 2 or less; safe zone always blocks.
+
+EFFECTS
+- Stage up: rising spiral particle ring, ENTITY_PLAYER_LEVELUP.
+- Breakthrough: 3 s charge ring, then success = TOTEM_OF_UNDYING burst + UI_TOAST_CHALLENGE_COMPLETE + title; failure = smoke + low BLOCK_ANVIL_LAND.
+- Max 150 particles per tick per event, shown only within 32 blocks. No fire, no block changes.
+
+COMMANDS: /tuvi, /tuvi top, /chontuong, /chieu, /dotpha (phong.rpg.use, default true); /phongadmin rpg give|set|resetfails <player> (phong.rpg.admin, op). Every admin change is logged.
+
+GUI (27 slots): hero selection with 10 heads and a confirm screen; cultivation screen with progress bar, next cost, success chance and breakthrough button. Vietnamese only. Rank titles use TextStyle.smallCaps, never bold or italic.
+
+INTEGRATION: fire PhongXpGainEvent (cancellable) and PhongRankUpEvent. Provide PlaceholderAPI %tntd_*% with the same keys as today; only one plugin may register the tntd expansion, so move it out of PhongGuard. Keep the four Linh Bài right-click items working.
+
+MIGRATION: dry-run report first (27 profiles, 9 with XP, 41 XP total as of 24/12/2026; recount before applying), then back up, import total XP and hero, and verify totals match. Keep the old JSON untouched. Never run old and new plugins at the same time.
+
+ACCEPTANCE
+1. Unit tests for XP curve, breakthrough odds and daily limits.
+2. Migration totals match exactly.
+3. Relog does not stack bonuses; breakthrough cannot charge twice on spam click.
+4. AFK pool and spawner farm tests show the reduced XP.
+5. All 40 skills still cast. Anything untested is marked NOT TESTED.
+DELIVER: source, jar, SHA-256, config, migration report, rollback steps.
+6. Khối luật chung cho Module 3–10
+Dán khối này trước prompt của từng module.
+COMMON RULES
+- Workspace C:\Users\ASUS\Desktop\TNTD_WORKSPACE. Read MASTER_PROJECT_STATUS.md, DECISION_REGISTER.md and the PhongCore 2.0 API first. Work on this one module only.
+- Paper 1.21.11 (Java 25 runtime) is the primary target. Keep the PhongCore multi-version layout (1.16.5-1.20.x compatibility through PlatformAdapter, simpler effects).
+- Free only. Vanilla client. No BlockDisplay. Money only through PhongCore EconomyService (EssentialsX/Vault). Never edit third-party JARs.
+- All player text in Vietnamese with diacritics, from messages_vi.yml. Titles and ranks use TextStyle.smallCaps. No bold, no italic.
+- No database or network I/O on the main thread. Target under 1 ms MSPT per module with 30 players, measured with spark.
+- Permissions default: player nodes true, admin nodes op. Admin pages register in /phongadmin.
+- Back up first, test on the copy server (port 25577), never claim PASS for untested work.
+- Deliver source, jar, SHA-256, config, rollback steps, test report.
+7. Module 3: PhongSkills
+Build PhongSkills 1.0 (depends: PhongCore, PhongRpg, MythicMobs). Keep the 40 existing skill ids and the Linh Bài items; take skill behaviour from tntd_skills.yml.
+
+DAMAGE = max(floor, targetMaxHp * p) * (1 + bonus)
+- Slots 1-4: p = 4%, 6%, 8%, 15%; floor = 3, 5, 7, 12; cooldown 5, 10, 18, 60 s; unlock at rank 1, 2, 4, 6.
+- bonus = rank bonus + weapon bonus, capped at 40%. Against bosses cap one hit at 1.5% max HP. PvP multiplier 0.4, PvP rank gap rule applies.
+- One damage pipeline only: MythicMobs does visuals, this plugin applies damage (no double damage).
+
+PASSIVES (one per hero, all values in config)
+Tôn Ngộ Không: 10% dodge. Trư Bát Giới: +4 max health. Thái Thượng Lão Quân: cooldowns -10%. Dương Ngọc Hoàn: heal nearby allies 1 per 5 s. Phi Thiên: no fall damage. Hàng Ma: +10% damage to undead. Như Lai: 10% damage reduction. Bạch Cốt Phu Nhân: 5% lifesteal. Lục Nhĩ Mĩ Hầu: +15% speed for 3 s after a hit taken. Đường Tam Tạng: +10% XP to nearby allies, never to himself.
+
+WEAPONS AND SKILL MODE
+- Weapons: Gậy Như Ý, Đinh Ba, Phất Trần, Lụa Nghê Thường, Tỳ Bà, Hàng Ma Trượng, Kim Liên, Cốt Trảo, Thiết Bổng, Tích Trượng (same order as heroes).
+- Toggle with sneak + swap-hand key (F). Persist the original hotbar to the database BEFORE replacing it; restore on exit, quit, death, restart. Weapons cannot be dropped, moved, stored or used to place blocks. No item may ever be lost or duplicated.
+
+VFX/SFX: each skill = wind-up (0.3 s ring), cast (hero colour dust + one sound), impact (burst + sound). Staff sweeps arc, rake tears claw lines, lotus opens in layers. Max 150 particles per tick per cast, 600 server-wide, visible within 32 blocks. Rank 7+ may show a Pháp Tướng made of ItemDisplay entities, removed on quit and on restart.
+
+TARGET HP: sidebar section showing the last hit mob name and HP for 5 s. No floating text bars.
+
+COMMANDS: /chieu, /kynang (GUI 27 slots: 4 skills + passive, damage, cooldown, unlock rank). Perms phong.skill.use, phong.skill.admin.
+ACCEPT: all 40 skills cast; hotbar survives forced server kill; no leftover entities; 30-cast stress test measured.
+8. Module 4: PhongEconomy
+Build PhongEconomy 1.0 (depends: PhongCore, Vault). Display currency name: Linh Thạch.
+
+FAUCETS: 3 daily quests x 100; boss pools; NPC material selling capped at 2000 per player per day.
+SINKS: breakthrough, hero change, crafting, enhancement, market fee 5%.
+
+DIRECT TRADE /giaodich <player>: both within 10 blocks; GUI 54 slots split in two sides; states OPEN -> LOCKED -> CONFIRMED -> COMMIT. Any change resets both locks; 3 s delay before confirm. Commit is one atomic transaction with an escrow record written first; on quit, death, inventory full or restart, return everything.
+
+MARKET /cho: list, buy, cancel, expire after 48 h, mailbox /hopthu for returns and earnings, max 10 listings, price 1 to 1,000,000. A listing can be bought once even with simultaneous clicks.
+
+SHOP /shop: prices in config. No buy/sell/craft loop may yield profit; add a unit test that checks this.
+COMMANDS: /giaodich, /cho, /shop, /hopthu; /phongadmin economy report|rollback <tx>. Perms phong.eco.trade, phong.eco.market, phong.eco.admin.
+SFX: chime on sale, villager-no on failure.
+ACCEPT: two bots spam click, disconnect mid-trade and fill inventory with zero item or money duplication; daily faucet/sink report.
+9. Module 5: PhongCraft (gồm cường hóa)
+Build PhongCraft 1.0 (depends: PhongCore, PhongEconomy, PhongSkills). Items identified by PersistentDataContainer id + item uuid, never by name.
+
+27 MATERIALS
+Hoa Quả Sơn: Đào Tiên, Linh Mộc, Hầu Mao, Thạch Nhũ, Linh Tuyền.
+Long Cung: Long Lân, Trân Châu, San Hô Huyết, Hải Tâm Thiết, Giao Tiêu.
+Địa Phủ: Minh Thiết, Hồn Hỏa, Bỉ Ngạn Hoa, U Minh Thạch, Vong Xuyên Thủy.
+Thiên Đình: Tinh Thần Sa, Vân Cẩm, Lôi Tinh, Tiên Ngọc, Cửu Thiên Thiết.
+Tây Thiên: Bồ Đề Tử, Kim Liên Tử, Xá Lợi, Phạn Diệp, Phật Quang Sa.
+Boss: Yêu Đan, Chân Kinh Tàn Phiến.
+
+RECIPES in YAML: weapon tiers, pills (XP boost capped +20% for 30 min, no stacking), talismans. Vanilla crafting and anvils must not consume or create these items.
+
+ENHANCEMENT +0..+12 (current level L): cost 100*(L+1)^2 plus materials; success = min(95, max(20, 100 - 7*L) + 8*fails)%, except L=0 is 100%. Each level +2% weapon bonus. Failure from +7 upward drops one level; items are never destroyed.
+
+GUI /chetao (54 slots, recipe list, have/need counts), /cuonghoa (27 slots, shows chance and cost). Server-side re-check at click time.
+VFX/SFX: anvil sound + sparks; success totem burst; broadcast at +10 and above.
+Perms phong.craft.use, phong.craft.admin.
+ACCEPT: odds unit tests; spam click cannot double-consume; renamed vanilla items are rejected.
+10. Module 6: PhongBoss
+Build PhongBoss 1.0 (depends: PhongCore, PhongRpg, PhongSkills, MythicMobs).
+
+BOSSES: Hỗn Thế Ma Vương (Hoa Quả Sơn, Mon), Đà Long (Long Cung, Wed), Hắc Bạch Vô Thường (Địa Phủ, Fri), Cự Linh Thần (Thiên Đình, Sat), Đại Bằng Kim Sí Điểu (Tây Thiên, Sun). 20:00 server time, warnings at 10, 5 and 1 min, despawn after 20 min.
+HP = base * (1 + 0.6 * (players - 1)), fixed 60 s after spawn.
+PHASES at 70% and 35%. Every heavy attack shows a ground warning for at least 1.5 s. Leash to arena; reset if empty for 60 s.
+REWARDS: each player with 5%+ damage (healing counts) gets XP share of 100, a money share of a 2000-5000 pool and their own loot roll (Yêu Đan; Chân Kinh Tàn Phiến 5% with pity at 20 kills). One reward per boss per player per spawn, stored in DB; offline winners get mailbox delivery.
+UI: boss bar, title on phase change, top-5 damage in chat.
+COMMANDS: /boss (GUI schedule); /phongadmin boss spawn|stop. Perms phong.boss.join, phong.boss.admin.
+ACCEPT: restart mid-fight leaves no orphan boss; no double reward.
+11. Module 7: PhongWorld
+Build PhongWorld 1.0 (depends: PhongCore, PhongRpg, WorldGuard, WorldEdit, EssentialsX, Quests).
+
+LAYOUT (x, z; pick y from terrain): hub 0,0 (spawn 0 142 0 kept); Hoa Quả Sơn -600,-600 rank 1; Long Cung 600,-600 rank 3; Địa Phủ -600,600 rank 5; Thiên Đình 600,600 rank 7; Tây Thiên 0,-1400 rank 9.
+BUILD: inventory the templates in the mcs datapack, place with /place template on the COPY world first, record every placement in a manifest, show screenshots to the owner before touching the main world. Never overwrite existing builds; save a WorldEdit schematic of each area before placing.
+Each realm: WorldGuard region, warp, arena, material nodes (respawn 5-15 min, per-node cooldown in DB), mob spawn table, entry title and ambient sound.
+TRAVEL /dichchuyen (GUI, locked realms greyed): 3 s still warm-up, cancelled by damage or movement.
+QUESTS: read the installed Quests 5.3.2 sample format; write a main chain of 5 quests per realm plus 3 rotating daily quests; rewards through PhongCore commands. Replace the default sample quests only after backup.
+Perms phong.world.travel, phong.world.admin.
+ACCEPT: rank gate cannot be bypassed by warp, /tpa, /home or portal; all quests completable by a test player.
+12. Module 8: PhongGuard 2.0
+Upgrade PhongGuard 1.1.0; keep /tntdguard.
+- Chat and command token buckets, repeat-message filter, join throttle per IP and name.
+- Entity and dropped-item limits per chunk with warnings before cleanup; never remove named, tamed, boss or player-owned entities.
+- Anti-autofarm: detect fixed view angle, periodic click intervals, identical movement loops. Output a flag that lowers XP through PhongXpGainEvent; never auto-ban. Staff review in /phongadmin guard.
+- Anti-xray: configure Paper's built-in anti-xray (paper-world-defaults.yml) before considering any new plugin.
+- GrimAC: collect alerts for a week, identify false positives (lag, skill movement), exempt skill movement through its API, then tune punishments. Do not blanket-disable checks.
+- Lockdown mode /tntdguard lockdown on|off: only known accounts may join.
+Perms phong.guard.alerts, phong.guard.admin, phong.guard.bypass (nobody by default).
+ACCEPT: bot spam test blocked; normal fast players not flagged.
+13. Module 9: PhongBot (AI + Discord)
+Build PhongBot 1.0 (depends: PhongCore). JDA loaded via plugin.yml libraries. AI provider behind an interface (free-tier Gemini first; read current official docs for model names and limits, keep them in config). Without AI, fall back to keyword FAQ.
+
+ACTION REGISTRY (the AI may only choose from it)
+- READ: online list, TPS, boss schedule, own profile.
+- NOTIFY: announcement, remind event.
+- CONFIRM (owner presses a Discord button): mute, kick, start backup, spawn boss.
+- FORBIDDEN, not implemented at all: console passthrough, shell, op, permissions, money, items, ban, file access.
+Check the Discord/in-game permission of the requester in code, never from the model's answer. Treat chat text as untrusted data. Never send IPs, passwords or AuthMe data to the AI.
+LINK: /lienket gives a one-time code (10 min), only after AuthMe login.
+Tokens in environment variables, never in logs, reports or git. Rate limit 5 requests per user per minute, daily quota cap. Every action is audited.
+COMMANDS: /hoi <question>, /lienket; Discord /status, /boss, /hoi. Perms phong.bot.use, phong.bot.admin.
+ACCEPT: prompt-injection tests cannot reach any action above the requester's level; server keeps running when Discord or AI is down.
+14. Module 10: PhongOps
+Build PhongOps 1.0 (depends: PhongCore).
+BACKUP every 6 h: save-off, save-all flush, copy worlds, plugin data and configs (use SQLite backup API for phong.db), save-on (always, even on error), zip asynchronously, SHA-256 manifest. Keep 4 recent, 7 daily, 4 weekly. Skip and alert if free disk < 5 GB.
+RESTORE: offline script with dry-run; do one real restore drill on the copy server.
+HEALTH: TPS, MSPT, heap, disk; alert in game and via PhongBot.
+PROFILE: Xmx4G, view-distance 7, simulation-distance 5; compare spark reports before and after; load test with 10, 20, 30 bots.
+RESOURCE PACK: optional original pack (icons, weapon models, small-caps font), build zip + SHA-1, serve on LAN only; the game must stay playable without it.
+COMMANDS: /phongadmin ops backup|list|health. Perm phong.ops.admin.
+15. Thứ tự triển khai
+1.  Module 1, sau đó phần sao lưu của Module 10.
+2.  Module 2, rồi Module 3.
+3.  Module 7, để người chơi có chỗ chơi.
+4.  Module 4, 5 và 6.
+5.  Module 8, rồi 9, cuối cùng là phần còn lại của Module 10.
+Mỗi module phải nghiệm thu xong mới sang module tiếp theo.Yêu cầu
+{
+  "tham chiếu": {
+    "đối tượng": "nút",
+    "id": "00f3efdb-953b"
+  },
+  "container": {
+    "loại": "dự án",
+    "id": "a39f7f4a-4a02-4416-bdec-015ad30a360e"
+  },
+  "động cơ": "văn xuôi",
+  "payload": "{\"ops\":[{\"op\":\"insert\",\"target\":{\"kind\":\"root\"},\"side\":\"end\",\"source\":{\"from\":{\"kind\":\"inline\",\"content\":\"## 6. Khối luật chung cho Module 3–10\\n\\nDán khối này **trước** prompt của từng module.\\n\\n```text\\nCOMMON RULES\\n- Workspace C:\\\\Users\\\\ASUS\\\\Desktop\\\\TNTD_WORKSPACE. Read MASTER_PROJECT_STATUS.md, DECISION_REGISTER.md and the PhongCore 2.0 API first. Work on this one module only.\\n- Paper 1.21.11 (Java 25 runtime) is the primary target. Keep the PhongCore multi-version layout (1.16.5-1.20.x compatibility through PlatformAdapter, simpler effects).\\n- Free only. Vanilla client. No BlockDisplay. Money only through PhongCore EconomyService (EssentialsX/Vault). Never edit third-party JARs.\\n- All player text in Vietnamese with diacritics, from messages_vi.yml. Titles and ranks use TextStyle.smallCaps. No bold, no italic.\\n- No database or network I/O on the main thread. Target under 1 ms MSPT per module with 30 players, measured with spark.\\n- Permissions default: player nodes true, admin nodes op. Admin pages register in /phongadmin.\\n- Back up first, test on the copy server (port 25577), never claim PASS for untested work.\\n- Deliver source, jar, SHA-256, config, rollback steps, test report.\\n```\\n\\n## 7. Module 3: PhongSkills\\n\\n```text\\nBuild PhongSkills 1.0 (depends: PhongCore, PhongRpg, MythicMobs). Keep the 40 existing skill ids and the Linh Bài items; take skill behaviour from tntd_skills.yml.\\n\\nDAMAGE = max(floor, targetMaxHp * p) * (1 + bonus)\\n- Slots 1-4: p = 4%, 6%, 8%, 15%; floor = 3, 5, 7, 12; cooldown 5, 10, 18, 60 s; unlock at rank 1, 2, 4, 6.\\n- bonus = rank bonus + weapon bonus, capped at 40%. Against bosses cap one hit at 1.5% max HP. PvP multiplier 0.4, PvP rank gap rule applies.\\n- One damage pipeline only: MythicMobs does visuals, this plugin applies damage (no double damage).\\n\\nPASSIVES (one per hero, all values in config)\\nTôn Ngộ Không: 10% dodge. Trư Bát Giới: +4 max health. Thái Thượng Lão Quân: cooldowns -10%. Dương Ngọc Hoàn: heal nearby allies 1 per 5 s. Phi Thiên: no fall damage. Hàng Ma: +10% damage to undead. Như Lai: 10% damage reduction. Bạch Cốt Phu Nhân: 5% lifesteal. Lục Nhĩ Mĩ Hầu: +15% speed for 3 s after a hit taken. Đường Tam Tạng: +10% XP to nearby allies, never to himself.\\n\\nWEAPONS AND SKILL MODE\\n- Weapons: Gậy Như Ý, Đinh Ba, Phất Trần, Lụa Nghê Thường, Tỳ Bà, Hàng Ma Trượng, Kim Liên, Cốt Trảo, Thiết Bổng, Tích Trượng (same order as heroes).\\n- Toggle with sneak + swap-hand key (F). Persist the original hotbar to the database BEFORE replacing it; restore on exit, quit, death, restart. Weapons cannot be dropped, moved, stored or used to place blocks. No item may ever be lost or duplicated.\\n\\nVFX/SFX: each skill = wind-up (0.3 s ring), cast (hero colour dust + one sound), impact (burst + sound). Staff sweeps arc, rake tears claw lines, lotus opens in layers. Max 150 particles per tick per cast, 600 server-wide, visible within 32 blocks. Rank 7+ may show a Pháp Tướng made of ItemDisplay entities, removed on quit and on restart.\\n\\nTARGET HP: sidebar section showing the last hit mob name and HP for 5 s. No floating text bars.\\n\\nCOMMANDS: /chieu, /kynang (GUI 27 slots: 4 skills + passive, damage, cooldown, unlock rank). Perms phong.skill.use, phong.skill.admin.\\nACCEPT: all 40 skills cast; hotbar survives forced server kill; no leftover entities; 30-cast stress test measured.\\n```\\n\\n## 8. Module 4: PhongEconomy\\n\\n```text\\nBuild PhongEconomy 1.0 (depends: PhongCore, Vault). Display currency name: Linh Thạch.\\n\\nFAUCETS: 3 daily quests x 100; boss pools; NPC material selling capped at 2000 per player per day.\\nSINKS: breakthrough, hero change, crafting, enhancement, market fee 5%.\\n\\nDIRECT TRADE /giaodich <player>: both within 10 blocks; GUI 54 slots split in two sides; states OPEN -> LOCKED -> CONFIRMED -> COMMIT. Any change resets both locks; 3 s delay before confirm. Commit is one atomic transaction with an escrow record written first; on quit, death, inventory full or restart, return everything.\\n\\nMARKET /cho: list, buy, cancel, expire after 48 h, mailbox /hopthu for returns and earnings, max 10 listings, price 1 to 1,000,000. A listing can be bought once even with simultaneous clicks.\\n\\nSHOP /shop: prices in config. No buy/sell/craft loop may yield profit; add a unit test that checks this.\\nCOMMANDS: /giaodich, /cho, /shop, /hopthu; /phongadmin economy report|rollback <tx>. Perms phong.eco.trade, phong.eco.market, phong.eco.admin.\\nSFX: chime on sale, villager-no on failure.\\nACCEPT: two bots spam click, disconnect mid-trade and fill inventory with zero item or money duplication; daily faucet/sink report.\\n```\\n\\n## 9. Module 5: PhongCraft (gồm cường hóa)\\n\\n```text\\nBuild PhongCraft 1.0 (depends: PhongCore, PhongEconomy, PhongSkills). Items identified by PersistentDataContainer id + item uuid, never by name.\\n\\n27 MATERIALS\\nHoa Quả Sơn: Đào Tiên, Linh Mộc, Hầu Mao, Thạch Nhũ, Linh Tuyền.\\nLong Cung: Long Lân, Trân Châu, San Hô Huyết, Hải Tâm Thiết, Giao Tiêu.\\nĐịa Phủ: Minh Thiết, Hồn Hỏa, Bỉ Ngạn Hoa, U Minh Thạch, Vong Xuyên Thủy.\\nThiên Đình: Tinh Thần Sa, Vân Cẩm, Lôi Tinh, Tiên Ngọc, Cửu Thiên Thiết.\\nTây Thiên: Bồ Đề Tử, Kim Liên Tử, Xá Lợi, Phạn Diệp, Phật Quang Sa.\\nBoss: Yêu Đan, Chân Kinh Tàn Phiến.\\n\\nRECIPES in YAML: weapon tiers, pills (XP boost capped +20% for 30 min, no stacking), talismans. Vanilla crafting and anvils must not consume or create these items.\\n\\nENHANCEMENT +0..+12 (current level L): cost 100*(L+1)^2 plus materials; success = min(95, max(20, 100 - 7*L) + 8*fails)%, except L=0 is 100%. Each level +2% weapon bonus. Failure from +7 upward drops one level; items are never destroyed.\\n\\nGUI /chetao (54 slots, recipe list, have/need counts), /cuonghoa (27 slots, shows chance and cost). Server-side re-check at click time.\\nVFX/SFX: anvil sound + sparks; success totem burst; broadcast at +10 and above.\\nPerms phong.craft.use, phong.craft.admin.\\nACCEPT: odds unit tests; spam click cannot double-consume; renamed vanilla items are rejected.\\n```\\n\\n## 10. Module 6: PhongBoss\\n\\n```text\\nBuild PhongBoss 1.0 (depends: PhongCore, PhongRpg, PhongSkills, MythicMobs).\\n\\nBOSSES: Hỗn Thế Ma Vương (Hoa Quả Sơn, Mon), Đà Long (Long Cung, Wed), Hắc Bạch Vô Thường (Địa Phủ, Fri), Cự Linh Thần (Thiên Đình, Sat), Đại Bằng Kim Sí Điểu (Tây Thiên, Sun). 20:00 server time, warnings at 10, 5 and 1 min, despawn after 20 min.\\nHP = base * (1 + 0.6 * (players - 1)), fixed 60 s after spawn.\\nPHASES at 70% and 35%. Every heavy attack shows a ground warning for at least 1.5 s. Leash to arena; reset if empty for 60 s.\\nREWARDS: each player with 5%+ damage (healing counts) gets XP share of 100, a money share of a 2000-5000 pool and their own loot roll (Yêu Đan; Chân Kinh Tàn Phiến 5% with pity at 20 kills). One reward per boss per player per spawn, stored in DB; offline winners get mailbox delivery.\\nUI: boss bar, title on phase change, top-5 damage in chat.\\nCOMMANDS: /boss (GUI schedule); /phongadmin boss spawn|stop. Perms phong.boss.join, phong.boss.admin.\\nACCEPT: restart mid-fight leaves no orphan boss; no double reward.\\n```\\n\\n## 11. Module 7: PhongWorld\\n\\n```text\\nBuild PhongWorld 1.0 (depends: PhongCore, PhongRpg, WorldGuard, WorldEdit, EssentialsX, Quests).\\n\\nLAYOUT (x, z; pick y from terrain): hub 0,0 (spawn 0 142 0 kept); Hoa Quả Sơn -600,-600 rank 1; Long Cung 600,-600 rank 3; Địa Phủ -600,600 rank 5; Thiên Đình 600,600 rank 7; Tây Thiên 0,-1400 rank 9.\\nBUILD: inventory the templates in the mcs datapack, place with /place template on the COPY world first, record every placement in a manifest, show screenshots to the owner before touching the main world. Never overwrite existing builds; save a WorldEdit schematic of each area before placing.\\nEach realm: WorldGuard region, warp, arena, material nodes (respawn 5-15 min, per-node cooldown in DB), mob spawn table, entry title and ambient sound.\\nTRAVEL /dichchuyen (GUI, locked realms greyed): 3 s still warm-up, cancelled by damage or movement.\\nQUESTS: read the installed Quests 5.3.2 sample format; write a main chain of 5 quests per realm plus 3 rotating daily quests; rewards through PhongCore commands. Replace the default sample quests only after backup.\\nPerms phong.world.travel, phong.world.admin.\\nACCEPT: rank gate cannot be bypassed by warp, /tpa, /home or portal; all quests completable by a test player.\\n```\\n\\n## 12. Module 8: PhongGuard 2.0\\n\\n```text\\nUpgrade PhongGuard 1.1.0; keep /tntdguard.\\n- Chat and command token buckets, repeat-message filter, join throttle per IP and name.\\n- Entity and dropped-item limits per chunk with warnings before cleanup; never remove named, tamed, boss or player-owned entities.\\n- Anti-autofarm: detect fixed view angle, periodic click intervals, identical movement loops. Output a flag that lowers XP through PhongXpGainEvent; never auto-ban. Staff review in /phongadmin guard.\\n- Anti-xray: configure Paper's built-in anti-xray (paper-world-defaults.yml) before considering any new plugin.\\n- GrimAC: collect alerts for a week, identify false positives (lag, skill movement), exempt skill movement through its API, then tune punishments. Do not blanket-disable checks.\\n- Lockdown mode /tntdguard lockdown on|off: only known accounts may join.\\nPerms phong.guard.alerts, phong.guard.admin, phong.guard.bypass (nobody by default).\\nACCEPT: bot spam test blocked; normal fast players not flagged.\\n```\\n\\n## 13. Module 9: PhongBot (AI + Discord)\\n\\n```text\\nBuild PhongBot 1.0 (depends: PhongCore). JDA loaded via plugin.yml libraries. AI provider behind an interface (free-tier Gemini first; read current official docs for model names and limits, keep them in config). Without AI, fall back to keyword FAQ.\\n\\nACTION REGISTRY (the AI may only choose from it)\\n- READ: online list, TPS, boss schedule, own profile.\\n- NOTIFY: announcement, remind event.\\n- CONFIRM (owner presses a Discord button): mute, kick, start backup, spawn boss.\\n- FORBIDDEN, not implemented at all: console passthrough, shell, op, permissions, money, items, ban, file access.\\nCheck the Discord/in-game permission of the requester in code, never from the model's answer. Treat chat text as untrusted data. Never send IPs, passwords or AuthMe data to the AI.\\nLINK: /lienket gives a one-time code (10 min), only after AuthMe login.\\nTokens in environment variables, never in logs, reports or git. Rate limit 5 requests per user per minute, daily quota cap. Every action is audited.\\nCOMMANDS: /hoi <question>, /lienket; Discord /status, /boss, /hoi. Perms phong.bot.use, phong.bot.admin.\\nACCEPT: prompt-injection tests cannot reach any action above the requester's level; server keeps running when Discord or AI is down.\\n```\\n\\n## 14. Module 10: PhongOps\\n\\n```text\\nBuild PhongOps 1.0 (depends: PhongCore).\\nBACKUP every 6 h: save-off, save-all flush, copy worlds, plugin data and configs (use SQLite backup API for phong.db), save-on (always, even on error), zip asynchronously, SHA-256 manifest. Keep 4 recent, 7 daily, 4 weekly. Skip and alert if free disk < 5 GB.\\nRESTORE: offline script with dry-run; do one real restore drill on the copy server.\\nHEALTH: TPS, MSPT, heap, disk; alert in game and via PhongBot.\\nPROFILE: Xmx4G, view-distance 7, simulation-distance 5; compare spark reports before and after; load test with 10, 20, 30 bots.\\nRESOURCE PACK: optional original pack (icons, weapon models, small-caps font), build zip + SHA-1, serve on LAN only; the game must stay playable without it.\\nCOMMANDS: /phongadmin ops backup|list|health. Perm phong.ops.admin.\\n```\\n\\n## 15. Thứ tự triển khai\\n\\n1. Module 1, sau đó phần sao lưu của Module 10.\\n2. Module 2, rồi Module 3.\\n3. Module 7, để người chơi có chỗ chơi.\\n4. Module 4, 5 và 6.\\n5. Module 8, rồi 9, cuối cùng là phần còn lại của Module 10.\\n\\nMỗi module phải nghiệm thu xong mới sang module tiếp theo.\\n\"},\"as\":\"markdown\"}}]}"
+}
+Phản hồi
+{"phán quyết":"cho phép","bản sửa đổi":2,"phiên":"mme60ym4tz3","xml":"<doc op='0'><paragraph id='mme60ym4tz3.10413' h='b8bc21a3' heading='2'>6. Khối lu…</paragraph><paragraph id='.10448' h='1671f9cc'><text id='.10449'>Dán khối này</text><text id='.10462'><bold></bold></text><text id='.10467'> prompt củ…</text></paragraph><codeBlock id='.10491' h='a6fd9677' language='text'>QUY TẮC CHUNG…</codeBlock><paragraph id='.11487' h='6f6b19cd' heading='2'>7. Module …</paragraph><codeBlock id='.11512' h='56cac44e' 8. Mô-đun …</paragraph><codeBlock id='.13618' h='084dd84c' heading='2'>8. Mô-đun …</paragraph><codeBlock id='.13644' h='74323f13' language='text'>Xây dựng Phon…</codeBlock><paragraph id='.14845' h='1edef9ad' heading='2'>9. Mô-đun …</paragraph><codeBlock id='.14885' h='3b9c3392' language='text'>Xây dựng Phon…</codeBlock><paragraph id='.16190' h='c48f1f5b' heading='2'>10. Mô-đun…</paragraph><codeBlock id='.16214' h='79bd3160' language='text'>Xây dựng Điện thoại…</codeBlock><paragraph id='.17241' h='39609d3c' heading='2'>11. Mô-đun…</paragraph><codeBlock id='.17266' h='af6c81f1' language='text'>Xây dựng Điện thoại…</codeBlock><paragraph id='.18480' h='42bcc0c7' heading='2'>12. Mô-đun…</paragraph><codeBlock id='.18509' h='0f0cecfb' language='text'>Nâng cấp Điện thoại…</codeBlock><paragraph id='.19484' h='c75e8e17' heading='2'>13. Mô-đun…</paragraph><codeBlock id='.19522' h='c6660d15' language='text'>Xây dựng Điện thoại…</codeBlock><paragraph id='.20750' h='56c90991' heading='2'>14. Module…</paragraph><codeBlock id='.20774' h='4a441fdd' language='text'>Build Phon…</codeBlock><paragraph id='.21575' h='3bfc1765' heading='2'>15. Thứ tự…</paragraph><list id='.21597' h='c2905e8a' kind='ordered'><gap blocks='5'/></list><paragraph id='.21785' h='146003ab'>Mỗi module…</paragraph></doc>","dữ liệu":{"thông báo":[{"mã":"written_not_proposed"}]}}
+
+Một bản cập nhật ở đây đã được ghi vào chính tài liệu., không được đề xuất: `payload` của nó không chứa `"đề xuất"`. Với `"gợi ý":đúng` ở đó, một phần tử chèn, Thay thế hoặc xóa được đề xuất thay thế bằng cách khác., và chờ người có quyền chỉnh sửa. Câu trả lời này bằng tiếng Anh bất kể người đó viết bằng ngôn ngữ nào; câu trả lời của bạn cho họ cũng bằng ngôn ngữ của họ.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-24T23:50:40+07:00.
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to DeepSeek V4.1 Flash 1214 (Extra High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>

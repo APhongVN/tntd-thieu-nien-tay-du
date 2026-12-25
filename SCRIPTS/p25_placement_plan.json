@@ -1,0 +1,122 @@
+[
+ [
+  "hoaquason",
+  "mcs:temple/temple_hills",
+  -612,
+  43,
+  -586,
+  "Đền núi Hoa Quả Sơn"
+ ],
+ [
+  "hoaquason",
+  "panda_temple:panda_temple/panda_temple",
+  -574,
+  43,
+  -578,
+  "Bảo tháp Gấu Trúc"
+ ],
+ [
+  "hoaquason",
+  "panda_temple:shrines/valuable/diamond_block",
+  -598,
+  43,
+  -588,
+  "Miếu nhỏ Hoa Quả Sơn"
+ ],
+ [
+  "longcung",
+  "mcs:temple/temple_desert/base",
+  614,
+  65,
+  -612,
+  "Long Cung Điện"
+ ],
+ [
+  "longcung",
+  "mcs:fleet/ship_1_bulk",
+  590,
+  65,
+  -586,
+  "Chiến thuyền Long Cung"
+ ],
+ [
+  "longcung",
+  "mcs:fleet/ship_1_front",
+  590,
+  65,
+  -538,
+  "Mũi thuyền Long Cung"
+ ],
+ [
+  "diaphu",
+  "mcs:tower/tower_1",
+  -625,
+  47,
+  577,
+  "Âm Phủ Tháp"
+ ],
+ [
+  "diaphu",
+  "aiostructures:grave_dungeon",
+  -580,
+  47,
+  586,
+  "Hầm Mộ Địa Phủ"
+ ],
+ [
+  "diaphu",
+  "aiostructures:graveyard",
+  -592,
+  47,
+  616,
+  "Nghĩa Địa Địa Phủ"
+ ],
+ [
+  "thiendinh",
+  "mcs:sky_palace/sky_palace_1",
+  616,
+  79,
+  586,
+  "Thiên Cung Trang"
+ ],
+ [
+  "thiendinh",
+  "mcs:sky_palace/sky_palace_4",
+  580,
+  79,
+  616,
+  "Tháp Tiên Giới"
+ ],
+ [
+  "thiendinh",
+  "mcs:temple/temple_sunflower",
+  614,
+  79,
+  618,
+  "Đền Mặt Trời"
+ ],
+ [
+  "taythien",
+  "mcs:buddha/desert/desert_buddha_1",
+  -24,
+  50,
+  -1424,
+  "Đại Phật Tây Thiên"
+ ],
+ [
+  "taythien",
+  "mcs:buddha/jungle/jungle_buddha_1",
+  26,
+  50,
+  -1424,
+  "Phật Rừng Tây Thiên"
+ ],
+ [
+  "taythien",
+  "mcs:temple/temple_snowyplains",
+  0,
+  50,
+  -1360,
+  "Thiền Viện Tây Thiên"
+ ]
+]

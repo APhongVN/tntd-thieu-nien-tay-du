@@ -1,0 +1,9 @@
+[
+ {"type":"cmd","cmd":"tntdguard testxp M2Bot01 10","wait":0.8},
+ {"type":"cmd","cmd":"tntdguard flag M2Bot01 3","wait":0.8},
+ {"type":"cmd","cmd":"tntdguard testxp M2Bot01 10","wait":0.8},
+ {"type":"cmd","cmd":"tntdguard flag M2Bot01 1","wait":0.8},
+ {"type":"cmd","cmd":"tntdguard testxp M2Bot01 10","wait":0.8},
+ {"type":"cmd","cmd":"tntdguard flag M2Bot01 0","wait":0.8},
+ {"type":"cmd","cmd":"phongadmin guard","wait":1.0}
+]

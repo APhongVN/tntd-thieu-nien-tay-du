@@ -1,0 +1,8 @@
+[
+ {"type":"cmd","cmd":"boss","wait":1.0},
+ {"type":"cmd","cmd":"phongadmin boss","wait":1.0},
+ {"type":"cmd","cmd":"phongadmin boss spawn HonTheMaVuong","wait":2.0},
+ {"type":"cmd","cmd":"execute at @e[type=zombie] run summon zombie","wait":0.5},
+ {"type":"cmd","cmd":"phongadmin boss stop","wait":1.0},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.0}
+]

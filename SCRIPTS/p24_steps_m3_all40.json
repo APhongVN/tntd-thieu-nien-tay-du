@@ -1,0 +1,3 @@
+[
+ {"type":"bot","script":"p24_m3_all40.js","out":"p24_m3_all40_out.txt","args":["25577"],"timeout":240,"wait":1.0}
+]

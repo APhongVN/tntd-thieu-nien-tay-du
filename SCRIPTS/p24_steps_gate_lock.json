@@ -1,0 +1,8 @@
+[
+ {"type":"cmd","cmd":"tp M2Bot01 0 150 0","wait":1.0},
+ {"type":"cmd","cmd":"tp M2Bot01 600 150 -600","wait":1.2},
+ {"type":"bot","script":"p24_m7_gate.js","out":"p24_m7_gate_out.txt","args":["25577","M2Bot01","TestPass123"],"timeout":60,"wait":1.0},
+ {"type":"cmd","cmd":"tntdguard lockdown on","wait":1.0},
+ {"type":"bot","script":"p24_m8_lockdown.js","out":"p24_m8_lockdown_out.txt","args":["25577","NewStranger99"],"timeout":40,"wait":1.0},
+ {"type":"cmd","cmd":"tntdguard lockdown off","wait":1.0}
+]

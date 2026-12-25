@@ -1,0 +1,9 @@
+[
+ {"type":"bot_bg","script":"p24_m2_bot.js","out":"p24_m2_succ_out.txt","args":["25577","M2Bot03","TestPass123","succ"],"wait":7.3},
+ {"type":"cmd","cmd":"phongadmin rpg set M2Bot03 8881","wait":0.5},
+ {"type":"cmd","cmd":"data get entity M2Bot03 Attributes","wait":3.5},
+ {"type":"cmd","cmd":"data get entity M2Bot03 Attributes","wait":9.0},
+ {"type":"cmd","cmd":"data get entity M2Bot03 Attributes","wait":0.5},
+ {"type":"join","timeout":90,"wait":1.0},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.0}
+]

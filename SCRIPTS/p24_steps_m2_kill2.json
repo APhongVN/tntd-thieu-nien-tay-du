@@ -1,0 +1,11 @@
+[
+ {"type":"cmd","cmd":"tp M2Bot01 120 150 120","wait":0.8},
+ {"type":"bot_bg","script":"p24_m2_kill.js","out":"p24_m2_kill2_out.txt","args":["25577","M2Bot01","TestPass123"],"wait":5.5},
+ {"type":"cmd","cmd":"give M2Bot01 minecraft:diamond_sword 1","wait":0.5},
+ {"type":"cmd","cmd":"effect give M2Bot01 minecraft:resistance 60 10","wait":0.5},
+ {"type":"cmd","cmd":"effect give M2Bot01 minecraft:regeneration 60 5","wait":0.5},
+ {"type":"cmd","cmd":"execute at M2Bot01 run summon minecraft:husk ~1 ~ ~","wait":0.5},
+ {"type":"cmd","cmd":"execute at M2Bot01 run summon minecraft:husk ~-1 ~ ~","wait":0.5},
+ {"type":"cmd","cmd":"execute at M2Bot01 run summon minecraft:husk ~ ~ ~1","wait":9.0},
+ {"type":"cmd","cmd":"phongadmin status","wait":1.0}
+]

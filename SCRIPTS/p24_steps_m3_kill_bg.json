@@ -1,0 +1,7 @@
+[
+ {"type":"bot_bg","script":"p24_m3_kill.js","out":"p24_m3_kill2_out.txt","args":["25577","M3KillBot","TestPass123"],"wait":6.5},
+ {"type":"cmd","cmd":"eco give M3KillBot 2000","wait":0.5},
+ {"type":"cmd","cmd":"give M3KillBot minecraft:bread 3","wait":5.5},
+ {"type":"join","timeout":12,"wait":0.5},
+ {"type":"killpaper","wait":3.0}
+]

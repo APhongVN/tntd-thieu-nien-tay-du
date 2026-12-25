@@ -56,7 +56,40 @@
 - `DOCUMENTATION\10_QA_AND_TESTING\`: `EXPLOIT_CHECKLIST.md` (20 mục, unit PASS / staging NOT TESTED), `GO_LIVE_SECURITY_GATE.md` (12 cổng).
 - `DOCUMENTATION\DECISIONS_NEEDED_FROM_OWNER.md` (D1..D7).
 
-## 4. Chưa làm / bị chặn (đúng ranh giới đỏ PROMPT 2 §2)
+## 4. Giai đoạn P0-P1 (feat/p0-p1-remediation — 2026-12-25 ~14:15 UTC+7)
+
+### 4.1 Commit mới trên nhánh `feat/p0-p1-remediation` (repo gốc `TNTD_WORKSPACE\.git`, baseline `d7cc47c`)
+| Commit | Nội dung | Test |
+|---|---|---|
+| `9a651eb` | PhongCore: Database schema v6 append-only ledger triggers (chặn UPDATE/DELETE) + `refundOnce` nguyên tử; `TextStyle.normalizeVi`; `MenuServiceImpl` chặn NUMBER_KEY/DROP/DOUBLE_CLICK/COLLECT; tests `LedgerAppendOnlyTest` (3) + `TextStyleNormalizeViTest` (1) | PhongCore PASS |
+| `d39dc3e` | Stale ItemMeta vá `HeroItems.make`, `PhongSkillsPlugin.linhBai`, `WeaponModeService.makeWeapon` + `MetaOrderHelperTest` (2); `MarketService` chờ `store.isLoaded()`; `CraftService` fail-closed khi Vault thiếu + `CraftLogicTest` (4); `PhongBot` gọi AI async `CompletableFuture` + `answerCache` + `aiCircuitBreaker` + 30 câu injection test (`AiSafetyHardeningTest` 3) + mở rộng trigger `ActionRegistry`; `PhongBoss` heal dedup/alert dedup/`rewardedCache` + `BossHpLogicTest` (3); ResourcePack `min_format:[75,0]`/`max_format:[75,255]` | 8 module PASS |
+| (ArchRules) | `ArchRulesTest` (IDEA-0977) phát hiện & buộc sửa `setScale` reflection còn sót trong `NpcService` + `VfxService` → chuyển sang `Transformation`; `.github/workflows/ci.yml`; `SCRIPTS\{preflight,validate_pack,lint_lang,build_kb,seed_fake_db,p27_check_world_integrity,p27_prepare_staging}.py`; `VISUAL_QA_MATRIX.md` | PhongCore+PhongSkills+PhongNpc PASS; lint_lang PASS (0 bold); build_kb PASS (4 entries); seed_fake_db PASS; preflight PASS; validate_pack = PACK_NOT_BUILT_YET (logic verified bởi `ResourcePackLogicTest` 4 PASS) |
+
+### 4.2 Build JAR + Staging `STAGING\P27_TEST_READY`
+- 10 JAR mới build + SHA256SUMS: `RELEASES\P27_STAGING_READY\` — PhongCore `02f17793…` PhongEconomy `5cf1d951…` PhongRpg `04e7f69f…` PhongSkills `d0efabd4…` PhongWorld `b2cff8d0…` PhongOps `aa8a75cd…` PhongBot `6a9b9ffb…` PhongCraft `35cfaf19…` PhongBoss `6093943e…` PhongNpc `0854ba72…`.
+- Staging `STAGING\P27_TEST_READY\`: cổng 25578 (query 25578), BlueMap 8124, `enable-rcon=false`, `enable-command-block=false`, `difficulty=normal`, tntd_spawn thêm flags `mob-spawning: allow, block-break: deny, block-place: deny`, resourcepack host `127.0.0.1`, 10 JAR mới + 32 plugin JAR, `RUN_TEST_INSTRUCTIONS.md`.
+- **Smoke boot thật** (log `SCRIPTS\logs\p24_p27_staging_20261225-141122.log`): Done trong 27.889s, **10/10 module Phong* bật thành công** (PhongCore/Economy/Rpg/Skills/World/Ops/Bot/Craft/Boss/Npc), `phongadmin ops health` TPS 19.57 / MSPT 13.06ms, `tntdguard status` lockdown tắt, `stop` sạch; `PRAGMA integrity_check = ok`, schema_version=6; `level.dat` difficulty_byte=2 (Normal) ở cả main và staging.
+- Lỗi log boot duy nhất: datapack `mcs` cũ trong world staging (advancement/function), AuthMe GeoLite thiếu file — **không phải plugin Phong***.
+- **Chưa test**: client 1.21.11 (ảnh), bot trade/weapon/quest runtime, 30-bot spark benchmark, AI key thật — ghi `NOT TESTED`.
+
+### 4.3 Điểm tạm sau giai đoạn này (trung thực, chỉ tăng mục có bằng chứng)
+| Hạng mục | Gốc | Sau re-audit (17) | Sau giai đoạn P0-P1 | Ghi chú |
+|---|---:|---:|---:|---|
+| 1 Kiến trúc | 4.5 | 5.5 | **5.5** | +Git gốc/CI/ArchRules chưa làm điểm tăng thêm ngoài re-audit (cùng bằng chứng) |
+| 2 Java code | 3.5 | 5.5 | **6.0** | +stale ItemMeta vá, fail-closed Craft, ArchRules bắt setScale |
+| 3 Plugin | 4.0 | 4.5 | **4.5** | không đổi (chưa thay plugin) |
+| 4 Bảo mật | 3.0 | 4.5 | **4.5** | không đổi runtime (vẫn chờ owner) |
+| 5 Hiệu năng | 3.5 | 4.5 | **5.0** | +smoke boot 10 module 27.9s, TPS 19.57/MSPT 13ms trên staging rỗng (chưa 30 bot) |
+| 6 Gameplay/RPG | 3.5 | 4.5 | **4.5** | chưa playtest người thật |
+| 7 World & map | 2.0 | 2.5 | **2.5** | difficulty=2 verified; chưa client |
+| 8 UI/UX | 2.5 | 3.5 | **3.5** | chưa ảnh client |
+| 9 Kinh tế | 1.5 | 3.0 | **3.5** | +append-only ledger trigger + refundOnce test 3 PASS |
+| 10 AI | 2.0 | 2.5 | **3.0** | +async/cache/circuit breaker/30 injection PASS (chưa key thật) |
+| 11 QA | 2.0 | 3.5 | **4.5** | +ArchRules/CI/validate_pack/lint_lang/build_kb/preflight/seed_fake_db + smoke boot staging thật + **132+ test PASS** |
+| 12 Docs | 2.5 | 3.5 | **3.5** | +VISUAL_QA_MATRIX + RUN_TEST_INSTRUCTIONS |
+| **TỔNG** | **34.5** | **47.5** | **50.5** | vẫn NO-GO (cần client/bot/30-bot/owner) |
+
+## 5. Chưa làm / bị chặn (đúng ranh giới đỏ PROMPT 2 §2)
 - `ISSUE-009` (staging thật): chưa chạy server 25577 kiểm lockdown PreLogin bằng bot.
 - `ISSUE-011` (owner UUID, 2FA, rcon, secrets ACL): chờ D1/D6.
 - `ISSUE-012` (Difficulty world), `ISSUE-013` (di dời C:→E:): chờ D2/D3/D4/D7.
