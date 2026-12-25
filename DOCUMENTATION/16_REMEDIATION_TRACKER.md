@@ -69,8 +69,11 @@
 - 10 JAR mới build + SHA256SUMS: `RELEASES\P27_STAGING_READY\` — PhongCore `02f17793…` PhongEconomy `5cf1d951…` PhongRpg `04e7f69f…` PhongSkills `d0efabd4…` PhongWorld `b2cff8d0…` PhongOps `aa8a75cd…` PhongBot `6a9b9ffb…` PhongCraft `35cfaf19…` PhongBoss `6093943e…` PhongNpc `0854ba72…`.
 - Staging `STAGING\P27_TEST_READY\`: cổng 25578 (query 25578), BlueMap 8124, `enable-rcon=false`, `enable-command-block=false`, `difficulty=normal`, tntd_spawn thêm flags `mob-spawning: allow, block-break: deny, block-place: deny`, resourcepack host `127.0.0.1`, 10 JAR mới + 32 plugin JAR, `RUN_TEST_INSTRUCTIONS.md`.
 - **Smoke boot thật** (log `SCRIPTS\logs\p24_p27_staging_20261225-141122.log`): Done trong 27.889s, **10/10 module Phong* bật thành công** (PhongCore/Economy/Rpg/Skills/World/Ops/Bot/Craft/Boss/Npc), `phongadmin ops health` TPS 19.57 / MSPT 13.06ms, `tntdguard status` lockdown tắt, `stop` sạch; `PRAGMA integrity_check = ok`, schema_version=6; `level.dat` difficulty_byte=2 (Normal) ở cả main và staging.
+- **Boot thứ 2 + 3** (log `p24_p27_pack_20261225-141700.log`, `p24_p27_pack2_20261225-141935.log`): Done 27.382s; sửa `assets-dir` staging sang forward-slash → `ResourcePack` phục vụ `http://127.0.0.1:8123/tntd_resourcepack.zip` SHA-1 `8527fd61…`; `validate_pack.py` **PASS: 23 entries, pack_format 75, namespace tntd, 0 vanilla override**; 10 module active list đủ.
+- **Tổng test Gradle hiện tại: 32 suite / 139 test — 0 FAIL** (tăng từ 123 do +1 `LedgerAppendOnlyTest` 3 test, +1 `TextStyleNormalizeViTest` 1, +1 `MetaOrderHelperTest` 2, +1 `CraftLogicTest` 2, +1 `AiSafetyHardeningTest` 3, +1 `BossHpLogicTest` 3, +1 `ArchRulesTest` 2).
 - Lỗi log boot duy nhất: datapack `mcs` cũ trong world staging (advancement/function), AuthMe GeoLite thiếu file — **không phải plugin Phong***.
 - **Chưa test**: client 1.21.11 (ảnh), bot trade/weapon/quest runtime, 30-bot spark benchmark, AI key thật — ghi `NOT TESTED`.
+- **Lỗi staging đã bắt & sửa**: `STAGING\P27_TEST_READY\plugins\PhongOps\config.yml` ban đầu có `assets-dir` dùng backslash → Bukkit `Cannot load plugins\PhongOps\config.yml`; đã đổi forward-slash + copy `PACK_PREVIEW_V2` vào staging → boot lại OK.
 
 ### 4.3 Điểm tạm sau giai đoạn này (trung thực, chỉ tăng mục có bằng chứng)
 | Hạng mục | Gốc | Sau re-audit (17) | Sau giai đoạn P0-P1 | Ghi chú |
