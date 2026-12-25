@@ -80,7 +80,7 @@
 | ISSUE-019 ResourcePack | `FIXED_TESTED_UNIT` | 4 test + validate_pack PASS + build Full/Lite |
 | ISSUE-020 UI/bold/GUI | `FIXED_TESTED_UNIT` (một phần) | UiText/UiComponents 7 test + lint 0 bold; 6 GUI chưa gom MenuServiceImpl |
 
-**Thống kê:** FIXED_TESTED_UNIT = 11; FIXED_TESTED_UNIT (một phần) = 4; PATCHED_NEEDS_CLIENT = 3; BLOCKED_OWNER = 2; OPEN = 1 (tổng 20) — chưa có ISSUE nào `FIXED_TESTED_STAGING` (vì chưa chạy 20 bước test trong game).
+**Thống kê:** FIXED_TESTED_UNIT = 10; FIXED_TESTED_UNIT (một phần) = 4; PATCHED_NEEDS_CLIENT = 3; BLOCKED_OWNER = 2; OPEN = 1 (tổng 20) — chưa có ISSUE nào `FIXED_TESTED_STAGING` (vì chưa chạy 20 bước test trong game).
 
 **IDEA đã chạm (có code/test thật): 60/1.000 (6.0%)** — P0: **36/101** (35.6%), P1: **15/288** (5.2%), P2: **6/363** (1.7%), P3: 0/248.
 
