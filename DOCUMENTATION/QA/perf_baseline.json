@@ -1,0 +1,12 @@
+{
+  "status": "SKIPPED_RESOURCE_GUARD",
+  "date": "2026-12-25",
+  "free_ram_gb": 1.23,
+  "c_free_gb": 7.64,
+  "boot_done_seconds_last_measured": 27.533,
+  "tps_empty_server": 19.57,
+  "mspt_p50_empty_server": 13.06,
+  "tps_30_bots": null,
+  "mspt_p95_30_bots": null,
+  "notes": "Không chạy spark/30-bot vì RAM trống 1.23 GB < 2.5 GB, C: 7.64 GB < 10 GB"
+}
