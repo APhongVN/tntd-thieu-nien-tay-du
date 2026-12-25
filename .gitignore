@@ -1,0 +1,34 @@
+# --- TNTD workspace root .gitignore ---
+SECRETS/
+SERVER_PAPER/
+BACKUPS/
+ARCHIVE*/
+STAGING/
+STAGING_OLD/
+RELEASES/
+WORLDS/
+RECOVERY/
+DATAPACKS/
+RESOURCEPACKS/
+TEST_RESULTS/
+LOGS/
+REPORTS/
+MOD_RESEARCH/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.hprof
+*.log
+*.zip
+*.jar
+.env
+**/build/
+**/.gradle/
+*~
+PROJECTS/ThieuNienTayDu/
+PROJECTS/TntdBackup/
+PROJECTS/.git/
+DOCUMENTATION/15_COMPREHENSIVE_AUDIT_READONLY/
+# allow docs & scripts & project sources
+!DOCUMENTATION/16_REMEDIATION_TRACKER.md

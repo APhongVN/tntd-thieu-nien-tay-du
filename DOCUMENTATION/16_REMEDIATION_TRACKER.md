@@ -1,0 +1,70 @@
+# 16. REMEDIATION TRACKER — TIẾN ĐỘ KHẮC PHỤC TNTD (A_PhongVN)
+
+> Baseline bất biến (KHÔNG sửa): `DOCUMENTATION\15_COMPREHENSIVE_AUDIT_READONLY\` — điểm hiện tại **34.5/100** (NO-GO), tiềm năng **86.0/100**.
+> Quy tắc: chỉ cập nhật DONE khi có bằng chứng test/log thật. Repo Git: `C:\Users\ASUS\Desktop\TNTD_WORKSPACE\PROJECTS\.git` (nhánh `main` + nhánh từng task `sprint-p0/S<n>-*`).
+> Branch baseline: `b80636a baseline: pre-sprint-p0 (ISSUE-001..020 audit 34.5/100)`.
+> Cập nhật: 2026-12-25 ~13:25 UTC+7 (thực hiện theo PROMPT 2 — chỉ task an toàn, cô lập, không deploy production, không đọc SECRETS).
+
+## 1. Bảng 12 hạng mục & trạng thái (không tăng điểm nếu chưa xác minh runtime/staging thật)
+
+| # | Hạng mục (trọng số) | Điểm audit gốc | Tiềm năng cũ | Trạng thái sau Sprint P0 | Bằng chứng chính |
+|---:|---|---:|---:|---|---|
+| 1 | Kiến trúc & thiết kế (10) | 4.5 | 8.5 | CẢI THIỆN MỘT PHẦN | Git repo `PROJECTS/.git` + nhánh từng task; chưa monorepo/ArchUnit |
+| 2 | Chất lượng Java code (10) | 3.5 | 8.5 | CẢI THIỆN | Đã vá ISSUE-001..010 (trừ 009 staging), 015, 016, 017, 019, 020 logic; còn 011..014, 018 |
+| 3 | Plugin & tích hợp (10) | 4.0 | 8.5 | MỘT PHẦN | `DOCUMENTATION\PLUGIN_LOCKFILE.csv` 32 JAR SHA-256; chưa thay plugin |
+| 4 | Bảo mật (12) | 3.0 | 10.0 | MỘT PHẦN | Lockdown PreLogin + ConfirmGui permission + softdepend; chờ D1 (owner/2FA/rcon) |
+| 5 | Hiệu năng & ổn định (10) | 3.5 | 8.5 | CẢI THIỆN | Database single-writer; PhongOps backup async; chưa benchmark spark; C: 18.02 GB |
+| 6 | Gameplay / RPG (10) | 3.5 | 8.5 | CẢI THIỆN | XP carry, WeaponMode 9 slot, HeroItems slot 0..3, Quest claim lock (unit PASS) |
+| 7 | World & map (10) | 2.0 | 8.5 | MỘT PHẦN | Node Interaction + Transformation; chờ D4 (schematic P25/Legacy) |
+| 8 | UI/UX & thẩm mỹ (8) | 2.5 | 7.0 | CẢI THIỆN | ResourcePack format 75/tntd namespace; bỏ 60 `§l`/`&l`; stripAccents đ |
+| 9 | Kinh tế & progression (5) | 1.5 | 4.5 | CẢI THIỆN | TradeEscrowLogic, rollback idempotent, MarketProtectLogic (unit PASS) |
+| 10 | AI & tự động hóa (5) | 2.0 | 4.5 | CẢI THIỆN | AiSafetyLogic (schema/budget/child-safe/redact/diff), GeminiProvider askAsync |
+| 11 | QA & kiểm thử (5) | 2.0 | 4.5 | CẢI THIỆN | +14 test class mới PASS; `EXPLOIT_CHECKLIST.md` 20 mục; chưa chạy staging/bot |
+| 12 | Documentation & vận hành (5) | 2.5 | 4.5 | CẢI THIỆN | INDEX_CURRENT_TRUTH, 5 Runbooks, MODERATION, CRISIS_COMMS, REBUILD, UPGRADE, TEMPLATE, DECISIONS |
+| **TỔNG** | | **34.5** | **86.0** | **CHƯA CHẤM LẠI** | Chỉ chấm lại khi chạy staging/bot/screenshot/benchmark thật — không chấm khống |
+
+## 2. Nhật ký task đã hoàn tất (có test PASS thật)
+
+| ID | Nhánh Git | Commit | ISSUE / IDEA | File sửa chính | Lệnh test đã chạy | Kết quả |
+|---|---|---|---|---|---|---|
+| S1 | `sprint-p0/S1-database-thread-safety` | `943ee3b` | ISSUE-010; IDEA-0281..0285, 0320 | `PhongCore/core/.../Database.java`, `build.gradle`, `DatabaseConcurrencyTest.java` | `gradle --offline :core:test --tests "*DatabaseConcurrencyTest*"` | PASS 5/5 |
+| S2 | `sprint-p0/S2-trade-escrow` | `56c6099` | ISSUE-001; IDEA-0681, 0686, 0720 | `TradeEscrowLogic.java`, `TradeService.java`, `EconomyStore.java`, `TradeEscrowTest.java` | `gradle --offline test --tests "*TradeEscrowTest*"` | PASS 6/6 |
+| S3 | `sprint-p0/S3-rollback-idempotent` | `3f7cb3c` | ISSUE-003; IDEA-0682 | `Database.java` (+ledgerReasonExistsSync), `PhongEconomyPlugin.java`, `RollbackIdempotentTest.java` | `:core:test --tests "*RollbackIdempotentTest*"` | PASS 2/2 |
+| S4 | `sprint-p0/S4-rpg-xp-carry` | `8ffba42` | ISSUE-004; IDEA-0041, 0050 | `XpCarryLogic.java`, `RpgService.java`, `XpEventHook.java`, `XpCarryLogicTest.java` | `gradle --offline test --tests "*XpCarryLogicTest*"` | PASS 6/6 |
+| S5 | `sprint-p0/S5-heroitems-rpggui` | `0835b08` | ISSUE-005, 020; IDEA-0043, 0044 | `HeroItemsLogic.java`, `HeroItems.java`, `RpgGui.java`, `HeroItemsLogicTest.java` | `gradle --offline test` (PhongRpg) | PASS 5/5 |
+| S6 | `sprint-p0/S6-weaponmode-hotbar` | `e9398d2` | ISSUE-002; IDEA-0186 | `WeaponModeService.java`, `WeaponModeLogicTest.java` | `gradle --offline test` (PhongSkills) | PASS 6/6 |
+| S7 | `sprint-p0/S7-quest-claim-lock` | `c35a065` | ISSUE-006; IDEA-0561 | `QuestClaimLogic.java`, `QuestService.java`, `QuestClaimLogicTest.java` | `gradle --offline test` (PhongWorld) | PASS 5/5 |
+| S8 | `sprint-p0/S8-resource-node-interaction` | `e0625ce` | ISSUE-007; IDEA-0322, 0045 | `NodeHitboxLogic.java`, `RealmWorldService.java`, `NodeHitboxLogicTest.java` | `gradle --offline test` (PhongWorld) | PASS 2/2 |
+| S9 | `sprint-p0/S9-phongops-backup` | `3cd0da4` | ISSUE-008; IDEA-0201, 0202, 0204 | `BackupLogic.java`, `PhongOpsPlugin.java`, `BackupLogicTest.java` | `gradle --offline test` (PhongOps) | PASS 4/4 |
+| S10 | `sprint-p0/S10-phongbot-softdepend-confirmgui` | `8470fcb` | ISSUE-015; IDEA-0046, 0135, 0064 | `plugin.yml`, `PhongBotPlugin.java`, `ConfirmGui.java`, `build.gradle`, `BotSecurityLogicTest.java` | `gradle --offline test` (PhongBot) | PASS 4/4 + 5/5 cũ |
+| S11 | `sprint-p0/S11-resourcepack-market-textstyle` | `511c445` | ISSUE-019; IDEA-0761..0763, 0783 | `ResourcePackLogic.java`, `ResourcePackService.java`, `ResourcePackLogicTest.java` | `gradle --offline test` (PhongOps) | PASS 4/4 |
+| S12 | `sprint-p0/S12-textstyle-bold` | `89eb53c` | ISSUE-020, 016; IDEA-0721, 0683, 0684 | `TextStyle.java`, `TextStyleS12Test.java`, `MarketProtectLogic.java`, `MarketService.java`, `MarketProtectLogicTest.java` + gỡ `§l/&l` 27 file | `:core-api:test` + toàn bộ 8 module | PASS 2/2 + 3/3 + 8/8 module PASS |
+| S13 | `sprint-p0/S13-phongbot-ai-safety` | `fd9f066` | ISSUE-015; IDEA-0064, 0841..0844 | `AiSafetyLogic.java`, `AiSafetyLogicTest.java`, `GeminiProvider.java` | `gradle --offline test` (PhongBot) | PASS 6/6 |
+| S14 | `sprint-p0/S14-phongcraft-plugincraft` | `d19a9f2` | ISSUE-017; IDEA-0057 | `CraftLogic.java`, `CraftService.java`, `MaterialService.java`, `CraftLogicTest.java` | `gradle --offline test` (PhongCraft) | PASS 2/2 |
+| S15 | `sprint-p0/S15-phongguard-lockdown-bom` | `c4b34cb` | ISSUE-009; IDEA-0161, 0162, 0047 | `SERVER_PAPER\src\main\java\vn\tntd\guard\{GuardLockdownLogic,GuardListener,PhongGuard}.java`, `SERVER_PAPER\build\guard_res\plugin.yml` (bỏ BOM, api 1.21), `SCRIPTS\RunGuardTests.java`, `PhongGuardTests/` | `javac jdk-25` exit 0; `java vn.tntd.guard.RunGuardTests` | PASS 2/2 (biên dịch PASS) |
+| S16 | `sprint-p0/S16-reaudit-fixes` | `7299c1c` | ISSUE-017, ISSUE-001 (re-audit) | `PhongCraft/.../CraftItems.java` (bỏ KEY_UUID khỏi makeMaterial); `PhongEconomy/.../TradeService.java` (luôn debit cả 2 bên kể cả money=0); `TradeEscrowTest.java` (+1 test) | `gradle --offline test --rerun-tasks` PhongEconomy + PhongCraft | PASS 6/6 + 2/2 (tổng 123 test Gradle 0 FAIL) |
+
+> **Re-audit 2026-12-25 ~13:35:** xem `DOCUMENTATION\17_REAUDIT_PROGRESS_REPORT.md` — điểm mới **47.5/100** (+13.0, vẫn NO-GO); tổng 26 suite / 123 test Gradle + 2 runner PASS, 0 FAIL; phát hiện & vá 2 lỗi trong lúc soi (F1, F2) và ghi trung thực 10 tồn đọng O1–O10 (ISSUE-005 stale meta, PhongBot async chưa nối, DiscordBridge, ISSUE-014/018, 9 GUI, NIL_UUID, api-version 1.16, catch ignored, S15 chạm source SERVER_PAPER).
+
+**Tổng test tự động đã chạy PASS trong sprint này:** 5+6+2+6+5+6+5+2+4+4+5(PhongBot cũ)+4+2+3+6+2+2 = **69 test** mới/cũ PASS, 0 FAIL.
+
+## 3. Công cụ & tài liệu đã tạo (ngoài repo PROJECTS)
+- `SCRIPTS\p27_preflight.py` — kiểm tra process/port/ổ đĩa/phong.db (chỉ metadata). Lần chạy 12:25: C: 18.02 GB, E: 18.85 GB, port 25565/25577/8123 = False, `phong.db` 40 KB, BACKUPS 21 bản, Git True, Audit intact True.
+- `SCRIPTS\p27_plugin_lockfile.py` → `DOCUMENTATION\PLUGIN_LOCKFILE.csv` (32 JAR SHA-256).
+- `SCRIPTS\p27_strip_bold.py`, `SCRIPTS\RunGuardTests.java`, `SCRIPTS\p27_guard_build\`.
+- `DOCUMENTATION\08_OPERATIONS\`: `INDEX_CURRENT_TRUTH.md`, `EMERGENCY_RUNBOOKS.md`, `MODERATION_GUIDE.md`, `CRISIS_COMMS.md`, `DISASTER_REBUILD_FROM_ZERO.md`, `MC_UPGRADE_PLAYBOOK.md`, `CLINE_TASK_TEMPLATE.md`.
+- `DOCUMENTATION\10_QA_AND_TESTING\`: `EXPLOIT_CHECKLIST.md` (20 mục, unit PASS / staging NOT TESTED), `GO_LIVE_SECURITY_GATE.md` (12 cổng).
+- `DOCUMENTATION\DECISIONS_NEEDED_FROM_OWNER.md` (D1..D7).
+
+## 4. Chưa làm / bị chặn (đúng ranh giới đỏ PROMPT 2 §2)
+- `ISSUE-009` (staging thật): chưa chạy server 25577 kiểm lockdown PreLogin bằng bot.
+- `ISSUE-011` (owner UUID, 2FA, rcon, secrets ACL): chờ D1/D6.
+- `ISSUE-012` (Difficulty world), `ISSUE-013` (di dời C:→E:): chờ D2/D3/D4/D7.
+- `ISSUE-014` (40 skills YAML), `ISSUE-018` (Boss HP), `Ghép nối 9 GUI vào MenuServiceImpl`: chưa làm.
+- `ISSUE-016` migration `NIL_UUID` JSON: mới làm logic chặn đồ custom + test, chưa chạy migration thật (đúng quy tắc chỉ dry-run DB temp).
+- Staging/benchmark spark/ảnh client/API key thật: chưa chạy (D7).
+
+## 5. Việc kế tiếp khi chủ quay lại
+1. Chủ trả lời D1..D7 trong `DECISIONS_NEEDED_FROM_OWNER.md`.
+2. Có xác nhận → chạy staging cổng 25577: deployment thử các JAR vừa build (`gradle build`), chạy 20 mục EXPLOIT_CHECKLIST trên server thật, `spark` benchmark.
+3. Làm tiếp ISSUE-014 (skills YAML), ISSUE-018 (Boss HP), GUI MenuServiceImpl, migration NIL_UUID dry-run.
