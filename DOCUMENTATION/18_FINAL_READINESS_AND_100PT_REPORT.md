@@ -1,7 +1,14 @@
 # 18. BÁO CÁO CHẶNG 6–7 — RED-TEAM, ĐÓNG NỢ RUNTIME P1 & CHẤM ĐIỂM THỰC TẾ
 
+> [!CAUTION]
+> **ĐÍNH CHÍNH V2 QUAN TRỌNG (2026-12-26 00:36 UTC+7) — ĐIỂM `72.0/100` BÊN DƯỚI ĐÃ BỊ HỦY BỎ LÀM ĐIỂM SẢN PHẨM:**
+> - Báo cáo Chặng 6–7 lập lúc `21:30` **trước khi chủ chơi thử trong game** (chính §3 dòng 8 vẫn ghi *"Chưa ảnh client 1.21.11 24/24; pack chưa test trong game"*). Mọi con số `72.0/100` chỉ phản ánh backend Java, 198 unit test và smoke boot rỗng.
+> - Ngay sau đó (`22:36–22:57` ngày 2026-12-25), chủ dự án đã tự vào server staging `127.0.0.1:25578` và đánh giá thực tế: **`1 / 100` — REJECTED** trên 8 thảm họa `T1–T8` (`NpcGui.java:47` crash AIOOBE `Index 5 out of bounds for length 5` ở mọi lần bấm NPC; 13 NPC Alex slim không tên; `TextStyle.java:32` `keepAccentedUnchanged=false` biến tiếng Việt thành IPA lỗi font; `server.properties` trống `resource-pack=`; `PhongOps/config.yml` trỏ `PACK_PREVIEW_V2` cũ; thiếu `TAB.jar`; `VfxService` chỉ 22 hạt `DUST`; datapack `mcs` lỗi 1.21.11).
+> - **Chỉ số kỹ thuật backend (§1–§6) vẫn dùng làm hồ sơ kiểm chứng lịch sử**, nhưng thước đo sản phẩm mới là **5 Cổng Sự Thật Gate A–E** tại [`19_MASTER_OVERHAUL_SPEC_V2.md`](file:///C:/Users/ASUS/Desktop/TNTD_WORKSPACE/DOCUMENTATION/19_MASTER_OVERHAUL_SPEC_V2.md) · [`20_PLUGIN_GUI_MAP_VFX_REFERENCE_PACK.md`](file:///C:/Users/ASUS/Desktop/TNTD_WORKSPACE/DOCUMENTATION/20_PLUGIN_GUI_MAP_VFX_REFERENCE_PACK.md) · [`21_HERO_40_SKILLS_COMBO_AND_VFX_SPEC.md`](file:///C:/Users/ASUS/Desktop/TNTD_WORKSPACE/DOCUMENTATION/21_HERO_40_SKILLS_COMBO_AND_VFX_SPEC.md) · [`22_ISLANDS_CRAFTING_ECONOMY_CATALOG.md`](file:///C:/Users/ASUS/Desktop/TNTD_WORKSPACE/DOCUMENTATION/22_ISLANDS_CRAFTING_ECONOMY_CATALOG.md) · [`23_OVERHAUL_V2_EXECUTION_ROADMAP.md`](file:///C:/Users/ASUS/Desktop/TNTD_WORKSPACE/DOCUMENTATION/23_OVERHAUL_V2_EXECUTION_ROADMAP.md).
+> - Các mục `TAB config sẵn sàng (chưa có TAB.jar)`, `"/tntd" MainMenu`, `ResourcePack validate_pack PASS` ở §2 không đồng nghĩa Pack đã hiển thị trên client hay TAB đã hoạt động thật.
+
 > Vai trò: External Hostile Security Auditor, Release Engineer & QA Director.
-> Ngày cập nhật: 2026-12-25 ~21:30 UTC+7. Baseline bất biến: `15_COMPREHENSIVE_AUDIT_READONLY\` (68 file, mtime 10:54:25 AM, **nguyên vẹn**, 34.5/100).
+> Ngày cập nhật (bản gốc Chặng 6–7): 2026-12-25 ~21:30 UTC+7 — **ĐÃ ĐÍNH CHÍNH V2 2026-12-26 00:36 UTC+7**. Baseline bất biến: `15_COMPREHENSIVE_AUDIT_READONLY\` (68 file, mtime 10:54:25 AM, **nguyên vẹn**, 34.5/100).
 > Nhánh code: `PROJECTS\` nhánh `feat/p4-close-runtime-debt` (HEAD `2209955`). Mọi số liệu dưới đây từ lệnh thật; mục chưa chạy ghi `NOT TESTED` / `SKIPPED_RESOURCE_GUARD` — **cấm chấm khống**.
 
 ---
@@ -55,9 +62,9 @@
 | 10 | AI & tự động hóa (5) | 2.0 | 3.5 | 3.5 | **4.5** | +2.5 | `BotRuntimeTest` 6 (HTTP treo không block, 429 xoay key, 10→1 coalesce, LRU/TTL, BM25, loop guard); `PhongBotEngine` async; KB 63 đoạn nạp live; NotificationSink (0 JDA reflection); ai_audit_log ghi thật; `ai_redteam.py` 50 câu 0 sót | **Chưa gọi API key thật** (D9); chưa golden eval LLM thật; DiscordSRV chưa có jar |
 | 11 | QA & kiểm thử (5) | 2.0 | 5.0 | 5.5 | **7.0** | +5.0 | **198 test Phong* PASS 0 fail (54 suite; tổng 56/210 gồm 11 legacy TntdBackup)**; ArchRules; fault injection + migrate dryrun + web validator + ai_redteam 50 + validate_pack + lint_lang + preflight + backup_verify + rollback rehearsal đều PASS; smoke boot 3 lần Chặng 7 (0 SEVERE); EXPLOIT_CHECKLIST 20 mục; spark `SKIPPED_RESOURCE_GUARD` trung thực | Chưa GitHub Actions chạy thật; chưa MockBukkit; chưa bot integration mineflayer 10 kịch bản (chờ D7); chưa ảnh client; EXPLOIT runtime NOT TESTED |
 | 12 | Documentation & vận hành (5) | 2.5 | 4.0 | 4.5 | **6.0** | +3.5 | 16/17/18 tracker+report; ADR 0001–0006; 08_OPERATIONS; `RUN_TEST_INSTRUCTIONS.md` 20 bước cập nhật; VISUAL_QA_MATRIX; GLOSSARY; DISCORD_BLUEPRINT; `P29_SPARK_BENCHMARK`; `perf_baseline.json`; tntd-web 9 trang + validator; backup verify + rollback rehearsal | Chưa offsite 3-2-1; chưa Restore Drill trên dữ liệu thật; chưa website deploy; chưa SBOM; README chính chưa cập nhật |
-| **TỔNG** | | **34.5** | **53.5** | **58.0** | **72.0** | **+37.5** | 198 test Phong* PASS, smoke boot 0 SEVERE, reconcile live OK, 10 GUI MenuService, AI async | **Vẫn KHÔNG ĐẠT (NO-GO mở công khai)** — thiếu client/30-bot/API key thật/quyết định chủ |
+| **TỔNG** | | **34.5** | **53.5** | **58.0** | **72.0 (HỦY — backend-only)** | *Sản phẩm thật: **1.0/100** sau playtest 22:36–22:57* | 198 test Phong* PASS, smoke boot 0 SEVERE, reconcile live OK, 10 GUI MenuService, AI async | **BỊ BÁC BỎ (REJECTED 1/100)** — xem đính chính V2 & Gate A–E |
 
-> Ghi chú trung thực: **không hạng mục nào được chấm 90+ hay 100**; điểm tăng từ 58.0 → 72.0 nhờ 6 nhóm runtime P1 thực sự được nối và kiểm bằng test + smoke boot thật. Các mục `NOT TESTED` (ảnh client 1.21.11, 30-bot spark, API key thật, 2-client friendly-fire/trade, 11 khu vực map) tiếp tục bị trừ tương ứng.
+> Ghi chú trung thực (cập nhật V2): Con số `72.0/100` ở trên **chỉ đúng với unit test backend**, bị bác bỏ hoàn toàn khi chủ test thực tế trong game (`22:36–22:57`): mọi NPC crash `AIOOBE` do `NpcGui.java:47` (`a[5]`), chữ Việt vỡ IPA small-caps, `resource-pack=` trống, thiếu `TAB.jar`, `VfxService` 22 hạt `DUST`, không click-combo, datapack `mcs` lỗi. Từ nay chỉ chấm lại theo **Gate A–E** với ảnh/clip client thật.
 
 ---
 
