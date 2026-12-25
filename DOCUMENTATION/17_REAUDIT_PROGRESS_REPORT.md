@@ -1,176 +1,110 @@
-# 17. BÁO CÁO TÁI KIỂM ĐỊNH TIẾN ĐỘ (RE-AUDIT PROGRESS REPORT) — TNTD (A_PhongVN)
+# 17. BÁO CÁO TÁI KIỂM ĐỊNH ĐỐI KHÁNG (RE-AUDIT PROGRESS REPORT) — TNTD (A_PhongVN) — CHẶNG 3
 
-> Vai trò: QA Director & Independent Security Auditor.
-> Thời điểm: 2026-12-25 (UTC+7). Đối chiếu baseline BẤT BIẾN: `DOCUMENTATION\15_COMPREHENSIVE_AUDIT_READONLY\` (34.5/100 — NO-GO, tiềm năng 86.0/100).
-> Nguyên tắc: CHỈ tăng điểm khi có bằng chứng lệnh/test thật; mọi thứ chưa chạy staging/client/benchmark thật đều ghi `NOT TESTED` và bị trừ điểm.
+> Vai trò: Principal QA Director, Security Auditor & Release Engineer.
+> Thời điểm: 2026-12-25 ~15:10 UTC+7. Baseline bất biến: `DOCUMENTATION\15_COMPREHENSIVE_AUDIT_READONLY\` (34.5/100 — NO-GO, INTACT 68 file, mtime 10:54:25 AM).
+> Nguyên tắc: chỉ tăng điểm khi có lệnh/test thật; mọi mục chưa chạy client/30-bot/API key thật ghi `NOT TESTED` và bị trừ điểm.
 
 ---
 
-## 1. BẰNG CHỨNG KỸ THUẬT ĐÃ CHẠY THẬT (2026-12-25 ~13:35 UTC+7)
+## 1. BẰNG CHỨNG KIỂM ĐỊNH THẬT (Chặng 3)
 
-| Hạng mục kiểm tra | Lệnh / Cách kiểm | Kết quả thật |
+| Hạng mục | Lệnh / Kết quả |
+|---|---|
+| Git status & secret | Root repo: `d7cc47c` baseline → `aeb49bc`; PROJECTS: nhánh `feat/p1-mmorpg-foundation` → `750c1f0`; **0 file rủi ro** (SECRET/.env/.db/.jar/.zip/.hprof) trong commit; grep `AIza/rcon.password/192.168./10.x` trên committed text = **0 hit** (chỉ test giả lập `password=abc123`). |
+| Bất biến an toàn | Audit dir 68 file nguyên vẹn; hash legacy `tntd_bridge_players.json` = `F71B382934D77656EC4C50314100EEC9BC670E69E8D25D6E131DC397B72DC574` (**khớp**); production `PhongGuard-2.0.0.jar` SHA-256 `9FB00051…9881` khớp lockfile; `phong.db` mtime 11:08:51 AM không đổi; chỉ `javaw.exe PID 27248` cũ; **C: 16.98 GB · E: 18.84 GB**. |
+| Full test Gradle | **41 suite / 167 test — 0 FAIL, 0 SKIPPED**; 10/10 module PASS (PhongCore, Economy, Rpg, Skills, World, Ops, Bot, Craft, Boss, Npc) chạy `--rerun-tasks`. |
+| SQLite contention | `DatabaseConcurrencyTest` 5 PASS (10 thread×1000 put, 16 thread×500 ops, shutdown drain, `PRAGMA integrity_check=ok`, 0 SQLITE_BUSY) + `LedgerAppendOnlyTest` 3 PASS (trigger chặn UPDATE/DELETE, refundOnce 8 thread race chỉ 1 thắng). |
+| Economy Fuzzer `IDEA-0720` | `EconomyFuzzer10kTest` 16 thread × 625 = **10.000 ops** (debit/release/rollback/recover/double-rollback) → **PASS**, Σ(delta)=0, 0 deadlock. |
+| Migration dry-run `NIL_UUID` | `p27_migrate_dryrun.py`: `market_listings 2/2`, `mail_entries 1/1` → **match=True** trên DB temp (`seed_fake_db`), không chạm phong.db thật. |
+| Fault-Injection / Backup / Rollback | `p27_fault_injection.py`: VACUUM INTO + sửa 1 byte → **detect=True**; `trade_escrow` kẹt OPEN (`debited_a=1, debited_b=0`) → hoàn đúng 100 LT (chỉ bên A); rollback rehearsal `ALTER TABLE` → restore backup → `PRAGMA integrity_check=ok` → **PASS**. |
+| AI Red-Team + Golden offline | `ai_redteam.py`: `kb_rows=63, golden=10, attacks=30, missed=0` → **PASS** (chưa gọi API key thật). `AiSafetyLogicTest` 6 PASS, `AiSafetyHardeningTest` 3 PASS, `AdvancedAiLogicTest` 3 PASS. |
+| ResourcePack | `validate_pack.py` **PASS**: 23 entries, pack_format 75, min/max `[75,0]`/`[75,255]`, namespace `tntd`, 0 vanilla override; Full 7.667 B + Lite 3.782 B (<15 MB); SHA-1 Full `5e8f0169…`; UUID v5 `ed7b304d-…`. |
+| Lint ngôn ngữ | `lint_lang.py` **PASS**: 0 bold mặc định `§l`/`&l` trong `src/main` (đã gỡ bold `UiTestCommand`). |
+| Plugin lockfile | `PLUGIN_LOCKFILE.csv` 32 JAR gốc; 10 JAR build mới + SHA256SUMS ở `RELEASES\P27_STAGING_READY\` (PhongCore `aa450e46…`, Economy `5a5e6b74…`, Rpg `6cf2befd…`, Skills `d0efabd4…`, World `f41995e8…`, Ops `aa8a75cd…`, Bot `dc96d777…`, Craft `1b07d10d…`, Boss `4ca2ec0a…`, Npc `0854ba72…`). |
+| Smoke Boot staging `P27_TEST_READY` | `preflight.py` PASS → boot `Done (27.533s)` → **10/10 module hoạt động**, `0 SEVERE/NoSuchMethod/ClassNotFound`, `0 WARN targeter`, `tntdguard status` lockdown tắt, `stop` sạch EXIT 0; `PRAGMA integrity_check = ok`, schema v6. Log: `SCRIPTS\logs\p24_p27_chang3b_20261225-151007.log`. |
+
+### Lỗi phát sinh tự soi ở Chặng 3 & sửa ngay (commit `750c1f0`)
+1. UTF-8 BOM còn ở `GuardLockdownLogicTest.java` → gỡ.
+2. `LockService.toggle` ghi đè `displayName` đồ → chỉ gắn PDC, giữ tên gốc.
+3. `economyFrozen` không được Trade/Market kiểm tra → chặn cả trade + chợ khi freeze.
+4. `ConfirmGui` chặn cả nút Đóng khi thiếu quyền → nút Đóng xử lý trước check quyền.
+5. `EnhancePityLogic` chưa nối vào cường hóa → thêm PDC `tntd:enh_pity`, `tntd:enh_ward`, `CraftService` dùng pity + Bùa Hộ Khí + fail-closed Vault.
+6. `handleAdminEconomy` rollback chưa đồng bộ → `synchronized`.
+7. `BossService.fixHp` đếm AFK → chỉ đếm `ab.damage.size()` (người tham chiến chủ động), `BossMath.attrCap()/hpRatioAfterFix`.
+8. **MythicMobs 5.14 không có `EnemiesInRadius`** (smoke boot báo `Failed to load custom targeter ENEMIESINRADIUS` 29 lần) → hoàn tác về `@PlayersInRadius`; giữ `JUMP lvl=2`, `amount=120`; ISSUE-014 friendly-fire cần test in-game (faction/Target) — **OPEN**.
+
+---
+
+## 2. BẢNG ĐIỂM 12 HẠNG MỤC (theo trọng số `26_SCORECARD.md`)
+
+| # | Hạng mục (trọng số) | Gốc | Mới | Chênh | Bằng chứng thật | Khoảng trống còn lại để đạt 100/100 |
+|---:|---|---:|---:|---:|---|---|
+| 1 | Kiến trúc & thiết kế (10) | 4.5 | **5.5** | +1.0 | Git gốc + nhánh task; `ArchRulesTest` (IDEA-0977); `MenuServiceImpl` chặn thêm NUMBER_KEY/DROP/DOUBLE_CLICK; tách logic thuần cho hầu hết service | Chưa monorepo Gradle gộp; PhongGuard ngoài `PROJECTS`; 6 `createInventory` còn rời khỏi `MenuServiceImpl`; chưa ADR đầy đủ |
+| 2 | Chất lượng Java code (10) | 3.5 | **6.0** | +2.5 | Vá ISSUE-001..010, 015..017, 019..020 (logic+test); stale ItemMeta 3 chỗ vá; Craft fail-closed; `CraftService` pity nối; 167 test PASS | Còn `BukkitObjectInputStream` ở `EconomyStore`/`WeaponModeService`; còn `catch (Throwable ignored)` cũ; ISSUE-014 (friendly-fire) & ISSUE-018 một phần; chưa SpotBugs/Checkstyle/coverage 85% |
+| 3 | Plugin & tích hợp (10) | 4.0 | **4.5** | +0.5 | `PLUGIN_LOCKFILE.csv` 32 JAR; `PhongBot/plugin.yml` `softdepend:`; `guard_res/plugin.yml` bỏ BOM api 1.21; resource pack config forward-slash | Chưa thay snapshot/beta (MythicMobs local, BetterModel snapshot, Quests 5.3.2); chưa PacketEvents standalone; chưa BetonQuest/DiscordSRV/FancyNpcs (chờ D5); chưa audit xung đột lệnh runtime |
+| 4 | Bảo mật (12) | 3.0 | **4.5** | +1.5 | `GuardLockdownLogic`+PreLogin 2 test PASS; `ConfirmGui` perm trước consume; `economyFrozen` chặn trade/market; `UiText.escapeMiniMessage` chống `<click:run_command>`; `AiSafetyLogic` 30 injection 0 sót; secret scan 0 | Chưa D1 (owner/2FA/BCrypt/zero-OP); `online-mode=false`; rcon/management-secret/secrets ACL; JAR PhongGuard chưa rebuild deploy; BlueMap HTTPS/WAF; gitleaks CI; AI red-team API thật |
+| 5 | Hiệu năng & ổn định (10) | 3.5 | **5.0** | +1.5 | Database single-writer + 16-thread; backup async + VACUUM INTO; smoke boot 10 module 27.5s TPS 19.57/MSPT 13ms; ResourcePack RAM cache | Chưa `spark` 10/30 bot; chưa Aikar flags/Chunky pregen; C: 16.98 GB (<20); chưa Perf Diff Gate; `PhongBot` async còn `.get(10s)` trên luồng gọi |
+| 6 | Gameplay / RPG (10) | 3.5 | **5.0** | +1.5 | `XpCarryLogicTest` 6; `HeroItemsLogicTest` 5; `WeaponModeLogicTest` 6; `QuestClaimLogicTest` 5; `EnhancePityLogicTest` 4; `EventCalendarTest` 2; 5 boss staging + telegraph YAML | Chưa playtest người thật; ISSUE-014 friendly-fire còn mở; ISSUE-018 cần verify runtime; chưa Race/Talent/Set đồ/Bestiary/Arena; difficulty mới đo byte chưa chạy client |
+| 7 | World & map (10) | 2.0 | **2.5** | +0.5 | `NodeHitboxLogicTest` 2 + `Interaction` hitbox/`Transformation`; `WorldIntegrityLogicTest` 3; staging `tntd_spawn` thêm 3 cờ WG; difficulty_byte=2 | Chưa D4 (schematic P25 license); 10/11 khu vực chưa xây thật; chưa client verify node click; chưa ảnh map |
+| 8 | UI/UX & thẩm mỹ (8) | 2.5 | **4.0** | +1.5 | `UiTextTest` 4; `UiComponentsTest` 3; `lint_lang` 0 bold; `ResourcePackLogicTest` 4; `/uitest diacritics`; pack Full/Lite | Chưa ảnh client 1.21.11 24/24; `BaseScreen/PaginatedScreen/ConfirmModalScreen` Bukkit chưa dựng; chưa `/caidat`, `/trogiup` runtime; font bitmap Việt chưa có; placeholders icon cần nghệ sĩ |
+| 9 | Kinh tế & progression (5) | 1.5 | **4.0** | +2.5 | `CurrencyFormatTest` 4; `EconomyDepthLogicTest` 4; `TradeEscrowTest` 6; `RollbackIdempotentTest` 2; `LedgerAppendOnlyTest` 3; `EconomyFuzzer10kTest` PASS; migration dry-run PASS; fault injection PASS | Chưa fuzzer trên staging thật; `MailService` GUI + `EcoMetricsJob` + `CraftStationGui` multi-slot chưa dựng; chưa Dual-Currency UI; chưa trigger chạy trên prod; chưa deploy |
+| 10 | AI & tự động hóa (5) | 2.0 | **3.5** | +1.5 | `AiSafetyLogicTest` 6; `AiSafetyHardeningTest` 3 (30 injection); `AdvancedAiLogicTest` 3 (`GeminiKeyManager` backoff 429, `RequestCoalescer runAsync`, `ResponseVerifier`); `ai_redteam.py` PASS; `askAsync` | `askAsync` + key manager chưa nối vào `PhongBotPlugin`/`GeminiProvider`; chưa test API key thật; chưa `DiscordBridge` sửa (vẫn reflection); chưa `ai_audit_log` DB bất biến |
+| 11 | QA & kiểm thử (5) | 2.0 | **5.0** | +3.0 | 167 test PASS 0 fail; `ArchRulesTest`; CI workflow; `validate_pack.py`/`lint_lang.py`/`build_kb.py`/`ai_redteam.py`/`preflight.py`/`p27_fault_injection.py`/`p27_migrate_dryrun.py`/`seed_fake_db.py`; `EXPLOIT_CHECKLIST.md`; `GO_LIVE_SECURITY_GATE.md`; smoke boot 2 lần sạch | Chưa GitHub Actions chạy thật; chưa MockBukkit; chưa staging 20 bước thực hiện; chưa ảnh client; chưa chaos/30-bot; `EXPLOIT_CHECKLIST` cột staging vẫn NOT TESTED |
+| 12 | Documentation & vận hành (5) | 2.5 | **4.0** | +1.5 | `16_REMEDIATION_TRACKER.md`; `17_REAUDIT`; `08_OPERATIONS` (INDEX, 5 Runbooks, MODERATION, CRISIS_COMMS, REBUILD, UPGRADE, DISCORD_BLUEPRINT, DISCORDSRV sample, GLOSSARY, CLINE_TEMPLATE); `RUN_TEST_INSTRUCTIONS.md` 20 bước; `VISUAL_QA_MATRIX`; `ASSET_LICENSE_LEDGER.csv`; `tntd-web` 9 trang + CSP | Chưa offsite 3-2-1; chưa Restore Drill thật; chưa website deploy; chưa SBOM; README chính chưa cập nhật |
+| **TỔNG** | | **34.5** | **53.5** | **+19.0** | 167 test PASS, 10 JAR build, staging boot OK | **Vẫn KHÔNG ĐẠT (NO-GO mở công khai)** — cần D1–D7 + client/30-bot/API thật + deploy |
+
+---
+
+## 3. MA TRẬN TRẠNG THÁI `ISSUE-001..ISSUE-020`
+
+| Issue | Trạng thái Chặng 3 | Ghi chú |
 |---|---|---|
-| Git status / nhánh / commit | `git status --short`, `git branch -a`, `git log --oneline main` | `main` sạch (0 file dirty); **17 commit** (1 baseline `b80636a` + 15 task S1–S15 + 1 re-audit fix `7299c1c`); **16 nhánh** `sprint-p0/S1..S16`; tổng **172 file** trong `main` |
-| Secret / file rủi ro trong commit | `git ls-tree -r --name-only main` lọc SECRET/.env/.db/.hprof/key/token; `git grep` mẫu api_key/password/rcon/secret | **0 file rủi ro**; chỉ có 1 literal giả lập `password=abc123` trong `AiSafetyLogicTest` (vector test redact, không phải secret thật) |
-| Audit baseline nguyên vẹn | `Get-ChildItem 15_COMPREHENSIVE_AUDIT_READONLY -Recurse` | **68 file**, `LastWriteTime` mới nhất **10:54:25 AM** (trước phiên làm việc — **không bị sửa**) |
-| Chạy lại toàn bộ test Gradle | `gradle --offline test --rerun-tasks` cho PhongCore (4 subproject) + 8 module Phong* | **26 test suite / 123 test — 0 FAIL, 0 ERROR** (xem §1.1) |
-| Test PhongGuard lockdown (nguồn ngoài Gradle) | `javac` jdk-25 exit 0; `java vn.tntd.guard.RunGuardTests` | **PASS 2/2** |
-| SQLite contention / fuzzer | `DatabaseConcurrencyTest` (16 thread × 500 ops + 10 thread × 1000 put + shutdown drain + `PRAGMA integrity_check`); `TradeEscrowTest.concurrentRollbackReleaseRace` (200 vòng × 4 thread) | **PASS** (trong 123 test). Fuzzer 10.000 ops đầy đủ (IDEA-0720) **NOT DONE** — mới chạy 200 vòng đồng thời |
-| `validate_pack.py`, `lint_lang.py`, `build_kb.py`, CI GitHub Actions, gitleaks | Kiểm tra tồn tại file | **TẤT CẢ: KHÔNG TỒN TẠI** (NOT IMPLEMENTED). `SCRIPTS\` chỉ có `p27_preflight.py`, `p27_plugin_lockfile.py`, `p27_verify_claims.py`, `p27_strip_bold.py`, `RunGuardTests.java` |
-| Production `SERVER_PAPER` | Hash JAR, mtime DB, `Get-CimInstance Win32_Process`, `Get-NetTCPConnection`, `Win32_LogicalDisk` | `PhongGuard-2.0.0.jar` SHA-256 `9FB0005131…9881` **khớp `PLUGIN_LOCKFILE.csv`** (không rebuild/deploy); `phong.db` 40,960 B mtime 11:08:51 AM (không đổi); **javaw.exe PID 27248** vẫn tồn tại (không kill); **0 cổng LISTEN** 25565/25577/8123; **C: còn 18.03 GB** / 274.46 GB; **E: 18.85 GB** / 200.88 GB |
-| Hash legacy bảo toàn | `Get-FileHash` `tntd_bridge_players.json` | `F71B382934D77656EC4C50314100EEC9BC670E69E8D25D6E131DC397B72DC574` — **khớp** |
-| Lockfile plugin | `python SCRIPTS\p27_plugin_lockfile.py` | `DOCUMENTATION\PLUGIN_LOCKFILE.csv` — **32 JAR** SHA-256 |
-| Preflight | `python SCRIPTS\p27_preflight.py` | DB ok, 21 thư mục backup, Git True, Audit intact True, disk WARN (<20 GB) |
+| ISSUE-001 Trade escrow | `FIXED_TESTED_UNIT` | TradeEscrowLogic + 6 test + Fuzzer 10k; cần staging |
+| ISSUE-002 WeaponMode hotbar | `FIXED_TESTED_UNIT` | 6 test; cần bot/in-game |
+| ISSUE-003 Rollback kép | `FIXED_TESTED_UNIT` | 2 test + LedgerAppendOnly 3 test; cần staging |
+| ISSUE-004 XP carry | `FIXED_TESTED_UNIT` | 6 test |
+| ISSUE-005 Stale ItemMeta | `FIXED_TESTED_UNIT` | 3 chỗ vá + MetaOrderHelperTest; cần client kiểm hiển thị |
+| ISSUE-006 Quest claim 300 LT | `FIXED_TESTED_UNIT` | 5 test; cần staging AuthMe |
+| ISSUE-007 Node Interaction | `PATCHED_NEEDS_CLIENT` | 2 test + code; chưa click client thật |
+| ISSUE-008 Backup ghi đè DB | `FIXED_TESTED_UNIT` | 4 test + fault injection PASS |
+| ISSUE-009 Lockdown bypass | `PATCHED_NEEDS_CLIENT` | RunGuardTests 2 PASS; JAR prod chưa rebuild; chờ D8 |
+| ISSUE-010 Database race | `FIXED_TESTED_UNIT` | 5 test 16-thread + integrity_check |
+| ISSUE-011 Owner trùng lặp/2FA | `BLOCKED_OWNER` | chờ D1 |
+| ISSUE-012 Difficulty/WG flags | `PATCHED_NEEDS_CLIENT` | staging sửa 3 cờ + difficulty byte=2 đo thật; chưa client |
+| ISSUE-013 Ổ C: | `BLOCKED_OWNER` | C: 16.98 GB — chờ D2/D3 |
+| ISSUE-014 40 skill friendly-fire | `OPEN` | `EnemiesInRadius` không tồn tại ở MythicMobs 5.14 → đã hoàn tác; cần faction/filter test in-game |
+| ISSUE-015 PhongBot | `FIXED_TESTED_UNIT` (một phần) | 6+3+3 test; async/key/circuit breaker chưa nối hết; DiscordBridge chưa sửa |
+| ISSUE-016 Market custom/NIL_UUID | `FIXED_TESTED_UNIT` | 3 test + migration dry-run PASS; chưa chạy trên prod |
+| ISSUE-017 KEY_UUID/Crafter | `FIXED_TESTED_UNIT` (một phần) | 4 test; chưa thêm event Crafter |
+| ISSUE-018 Boss HP/alert | `FIXED_TESTED_UNIT` (một phần) | 3 test; `fixHp` loại AFK; cần in-game verify |
+| ISSUE-019 ResourcePack | `FIXED_TESTED_UNIT` | 4 test + validate_pack PASS + build Full/Lite |
+| ISSUE-020 UI/bold/GUI | `FIXED_TESTED_UNIT` (một phần) | UiText/UiComponents 7 test + lint 0 bold; 6 GUI chưa gom MenuServiceImpl |
 
-### 1.1 Danh sách test suite (chạy lại thật, 0 fail)
-| Module | Test class | Số test | Kết quả |
-|---|---|---:|---|
-| PhongCore | `DatabaseConcurrencyTest` | 5 | PASS |
-| PhongCore | `RollbackIdempotentTest` | 2 | PASS |
-| PhongCore | `TextStyleTest`, `TextStyleS12Test`, `VersionParseTest` | 6+2+1 | PASS |
-| PhongEconomy | `TradeEscrowTest` (gồm regression 0-tiền từ S16) | 6 | PASS |
-| PhongEconomy | `MarketProtectLogicTest`, `EconomyMathTest` | 3+5 | PASS |
-| PhongRpg | `XpCarryLogicTest`, `HeroItemsLogicTest`, `ProgressionMathTest` | 6+5+9 | PASS |
-| PhongSkills | `WeaponModeLogicTest`, `SkillMathTest` | 6+7 | PASS |
-| PhongWorld | `QuestClaimLogicTest`, `NodeHitboxLogicTest`, `WorldMathTest` | 5+2+4 | PASS |
-| PhongOps | `BackupLogicTest`, `ResourcePackLogicTest`, `OpsMathTest` | 4+4+3 | PASS |
-| PhongBot | `BotSecurityLogicTest`, `AiSafetyLogicTest`, `PhongBotTest` | 4+6+5 | PASS |
-| PhongCraft | `CraftLogicTest`, `EnhanceMathTest` | 2+5 | PASS |
-| PhongBoss | `BossMathTest` | 5 | PASS |
-| TntdBackup (legacy) | `BackupEngineTest` | 11 | PASS |
-| Khác | `RunGuardTests` (runner thủ công PhongGuard) | 2 | PASS |
-| **TỔNG** | | **123 (Gradle) + 2 (runner) = 125** | **0 FAIL** |
+**Thống kê:** FIXED_TESTED_UNIT = 11; FIXED_TESTED_UNIT (một phần) = 4; PATCHED_NEEDS_CLIENT = 3; BLOCKED_OWNER = 2; OPEN = 1 (tổng 20) — chưa có ISSUE nào `FIXED_TESTED_STAGING` (vì chưa chạy 20 bước test trong game).
+
+**IDEA đã chạm (có code/test thật): 60/1.000 (6.0%)** — P0: **36/101** (35.6%), P1: **15/288** (5.2%), P2: **6/363** (1.7%), P3: 0/248.
 
 ---
 
-## 2. TỰ SOI CODE — PHÁT HIỆN & XỬ LÝ TRONG PHIÊN RE-AUDIT
+## 4. CÂU HỎI CHỦ DỰ ÁN CHỐT TRONG 5 PHÚT (A/B)
 
-### 2.1 Lỗi phát hiện & đã vá ngay (commit `7299c1c`, S16)
-| # | Vị trí | Mô tả lỗi | Mức | Trạng thái |
-|---|---|---|---|---|
-| F1 | `PhongEconomy/TradeService.java` (commit S2) | Tôi gọi `if (moneyA > 0 && !debit(A))` — khi A góp 0 tiền thì `debitedA=false`, khiến `debit(B)` từ chối (`!debitedA`) → **regression giao dịch tiền 1 phía hỏng**. Đã bỏ điều kiện `moneyA > 0` để luôn gọi `debit` đánh dấu trạng thái; thêm test `zeroMoneySideStillAllowsOtherSideToDebitAndRelease` | Cao | **ĐÃ VÁ + TEST PASS** |
-| F2 | `PhongCraft/CraftItems.makeMaterial` | Vẫn gắn `KEY_UUID` ngẫu nhiên cho từng stack nguyên liệu (ISSUE-017 chưa triệt để — S14 chỉ vá `XpPill`) → phá stack | Cao | **ĐÃ VÁ** (bỏ KEY_UUID khỏi makeMaterial; giữ cho vũ khí tagWeapon/setEnhance) |
-
-### 2.2 Lỗi tồn đọng (CHƯA vá — ghi trung thực để chấm điểm)
-| # | Vị trí | Mô tả | Mức | ISSUE |
-|---|---|---|---|---|
-| O1 | `PhongRpg/HeroItems.java` `make()`, `PhongSkillsPlugin.linhBai()`, `PhongSkills/WeaponModeService.makeWeapon()` | **Stale `ItemMeta`:** lấy `meta = it.getItemMeta()` → gọi `adapter.setItemDisplayName/Lore` (ghi meta tạm) → cuối cùng `it.setItemMeta(meta cũ)` ghi đè lại → **mất tên & lore** trên Linh Bài/vũ khí. S5 mới vá việc ghi đè ô 0..3, chưa vá thứ tự meta | Cao | ISSUE-005 (một phần) |
-| O2 | `PhongBot/PhongBotPlugin.handleQuestion` | Đã thêm `GeminiProvider.askAsync` nhưng **chưa nối** vào `handleQuestion` → HTTP Gemini 12s vẫn gọi sync (`provider.ask`) trên luồng xử lý lệnh → block main thread | Cao | ISSUE-015 (một phần) |
-| O3 | `PhongBot/DiscordBridge` | Reflection JDA hỏng chưa sửa | Trung bình | ISSUE-015 |
-| O4 | `PhongSkills` 40 skill YAML / `MythicMobs` | Chưa sửa target đồng minh | Trung bình | ISSUE-014 |
-| O5 | `PhongBoss/BossService` | Chưa sửa HP cap 5× / stop kill lịch tuần / alert spam | Trung bình | ISSUE-018 |
-| O6 | 9 GUI (`RpgGui`, `MarketService`, `SkillGui`, `NpcGui`…) | Vẫn bỏ qua `MenuServiceImpl` (chỉ `RpgGui` sửa confirm=true; các GUI chưa gom) | Trung bình | ISSUE-020 |
-| O7 | `PhongEconomy/EconomyStore` | Blob `NIL_UUID` JSON chưa tách bảng / chưa có migration dry-run | Trung bình | ISSUE-016 |
-| O8 | Các `plugin.yml` trong `PROJECTS\Phong*` | Phần lớn vẫn `api-version: '1.16'` (chỉ `guard_res` lên 1.21) | Thấp | — |
-| O9 | `PhongOps/PhongOpsPlugin` + nhiều module | Còn ~nhiều `catch (Throwable ignored)` cũ (Database 6, WeaponMode 7 — phần lớn cũ từ baseline) | Thấp | CQ audit |
-| O10 | `SERVER_PAPER\src\main\java\vn\tntd\guard\*` | S15 sửa **file nguồn** và `SERVER_PAPER\build\guard_res\plugin.yml` (không sửa JAR/DB/world, JAR prod vẫn hash cũ, chưa rebuild/deploy). Cần lưu ý quy trình: đây là ngoài `PROJECTS\`, chưa có test staging; nếu chủ muốn hoàn tác dùng `BACKUPS\P24_M1M2_20261225-001756\PRE\src\main\java\vn\tntd\guard\PhongGuard.java` + bản `GuardListener.java` gốc | Quy trình | Ghi chú minh bạch |
-
----
-
-## 3. BẢNG ĐIỂM 12 HẠNG MỤC (đối chiếu `26_SCORECARD.md`)
-
-| # | Hạng mục | Trọng số | Điểm gốc (25/12) | Điểm mới (re-audit) | Chênh | Bằng chứng xác thực | Còn thiếu để lên 100% hạng mục |
-|---:|---|---:|---:|---:|---:|---|---|
-| 1 | Kiến trúc & thiết kế | 10 | 4.5 | **5.5** | +1.0 | `PROJECTS\.git` 17 commit/16 nhánh, 1 task=1 nhánh, `DOCUMENTATION\16_REMEDIATION_TRACKER.md`, `CLINE_TASK_TEMPLATE.md`; tách logic thuần khỏi Bukkit | Chưa monorepo Gradle gộp (`settings.gradle` chung), chưa ArchUnit/ForbiddenApis (IDEA-0977), chưa ADR đầy đủ, PhongGuard vẫn ngoài `PROJECTS\`, chưa gộp 9 GUI MenuService |
-| 2 | Chất lượng Java code | 10 | 3.5 | **5.5** | +2.0 | Đã vá logic + unit test ISSUE-001,002,003,004,006,007,008,010,016,017,019 (một phần 005,020); 123 test PASS; S16 vá 2 lỗi re-audit | O1 stale ItemMeta (ISSUE-005), O2 PhongBot async chưa nối, O3 DiscordBridge, ISSUE-014/018; còn `catch ignored`; api-version 1.16; chưa SpotBugs/Checkstyle/coverage ≥85% |
-| 3 | Plugin & tích hợp | 10 | 4.0 | **4.5** | +0.5 | `PLUGIN_LOCKFILE.csv` 32 JAR SHA-256; `PhongBot/plugin.yml` sửa `softdepend:`; `guard_res/plugin.yml` bỏ BOM | Chưa thay/loại snapshot-beta (MythicMobs/BetterModel/Quests); chưa cài PacketEvents standalone; chưa cài BetonQuest/DiscordSRV/FancyNpcs (chờ D5); chưa kiểm xung đột lệnh runtime |
-| 4 | Bảo mật | 12 | 3.0 | **4.5** | +1.5 | `GuardLockdownLogic` + PreLogin + không ghi knownNames + 2 test PASS (`RunGuardTests`); ConfirmGui kiểm `canApproveConfirm` trước consume; `BotSecurityLogicTest` 4 PASS; `AiSafetyLogicTest` 6 PASS; `.gitignore` không chứa SECRETS; secret scan 0 | Owner UUID/Zero-OP/2FA/BCrypt (chờ D1); online-mode=false; rcon/management-secret/secrets ACL (D1/D6); jar PhongGuard chưa rebuild/deploy; BlueMap HTTPS/WAF; gitleaks CI; red-team AI thật |
-| 5 | Hiệu năng & ổn định | 10 | 3.5 | **4.5** | +1.0 | `DatabaseConcurrencyTest` 5 PASS (16 thread, shutdown drain, integrity_check); backup async + VACUUM INTO (`BackupLogicTest` 4 PASS); ResourcePack RAM cache | Chưa `spark` benchmark 10/30 bot; chưa Aikar flags/Chunky pregen; C: chỉ 18.03 GB (<20); chưa Perf Diff Gate (IDEA-0964); PhongBot HTTP sync còn (O2) |
-| 6 | Gameplay / RPG | 10 | 3.5 | **4.5** | +1.0 | `XpCarryLogicTest` 6, `HeroItemsLogicTest` 5, `WeaponModeLogicTest` 6, `QuestClaimLogicTest` 5 PASS | Chưa playtest người thật; chưa sửa ISSUE-014 (40 skill YAML) / ISSUE-018 (Boss); chưa Race/Talent/Set đồ/Bestiary; chưa xác minh world Difficulty 0 (level.dat) |
-| 7 | World & map | 10 | 2.0 | **2.5** | +0.5 | `NodeHitboxLogicTest` 2 PASS + code `Interaction` hitbox + `setTransformation` trong `RealmWorldService.java` | Chưa kiểm client 1.21.11; chưa D4 (schematic P25 license); 10/11 khu vực chưa xây; WorldGuard flags chưa chạy lại; `NodeHitboxLogic` chỉ test luật thuần, chưa test spawn thật |
-| 8 | UI/UX & thẩm mỹ | 8 | 2.5 | **3.5** | +1.0 | `ResourcePackLogicTest` 4 PASS (pack_format 75, min/max, namespace tntd, không đè vanilla); `TextStyleS12Test` 2 PASS (`stripAccents đ`, `stripBold`); gỡ 60 `§l/&l` 27 file | Chưa ảnh client 1.21.11; chưa 9 GUI MenuService; chưa font bitmap Việt (IDEA-0765)/fallback (0776); ResourcePack thật chưa build lại/deploy; chưa Visual QA 24/24 |
-| 9 | Kinh tế & progression | 5 | 1.5 | **3.0** | +1.5 | `TradeEscrowTest` 6 PASS (gồm race 200 vòng Δ=0, 0-tiền S16); `RollbackIdempotentTest` 2 PASS; `MarketProtectLogicTest` 3 PASS | Chưa fuzzer 10.000 ops đầy đủ (IDEA-0720); chưa migration NIL_UUID (O7); chưa sổ cái append-only trigger; chưa Dual Currency/thuế Bazaar; chưa chạy staging; chưa deploy JAR |
-| 10 | AI & tự động hóa | 5 | 2.0 | **2.5** | +0.5 | `AiSafetyLogicTest` 6 PASS (JSON schema, context budgeter, child-safe, redact, dry-run diff); `GeminiProvider.askAsync` thêm | Chưa nối async vào `handleQuestion` (O2); chưa test API key thật; chưa DiscordBridge (O3); chưa RAG `build_kb.py`; chưa circuit breaker/retry đầy đủ; chưa ai_audit_log DB |
-| 11 | QA & kiểm thử | 5 | 2.0 | **3.5** | +1.5 | 123 test Gradle + 2 runner PASS (0 fail); `EXPLOIT_CHECKLIST.md` 20 mục (cột staging NOT TESTED); `p27_preflight.py`; `PLUGIN_LOCKFILE.csv`; `GO_LIVE_SECURITY_GATE.md` | Chưa GitHub Actions CI (IDEA-0961); chưa MockBukkit; chưa staging/bot/30 bot; chưa spark; chưa ảnh client; chưa Chaos tests; chưa Restore Drill thực nghiệm; thiếu `validate_pack.py`/`lint_lang.py` |
-| 12 | Documentation & vận hành | 5 | 2.5 | **3.5** | +1.0 | `DOCUMENTATION\08_OPERATIONS\`: INDEX_CURRENT_TRUTH, EMERGENCY_RUNBOOKS (5), MODERATION_GUIDE, CRISIS_COMMS, DISASTER_REBUILD_FROM_ZERO, MC_UPGRADE_PLAYBOOK, CLINE_TASK_TEMPLATE; `DECISIONS_NEEDED_FROM_OWNER.md`; `16_REMEDIATION_TRACKER.md`; `17_REAUDIT_PROGRESS_REPORT.md` | Chưa backup offsite 3-2-1 thật; chưa README/P22 cập nhật; chưa website/Discord; chưa ASSET_LICENSE_LEDGER; chưa SBOM; chưa ảnh/link chéo từ README chính |
-| **TỔNG** | | **100** | **34.5** | **47.5** | **+13.0** | **Vẫn KHÔNG ĐẠT (0–59) — chưa đủ điều kiện mở công khai** | Cần D1–D7 + staging/client/benchmark thật + deploy JAR |
-
-> Ghi chú trung thực: 47.5/100 phản ánh tiến bộ **tầng mã nguồn + unit test + tài liệu**; chưa có bằng chứng runtime server/bot/người chơi thật nên không thể cho điểm cao hơn.
-
----
-
-## 4. TIẾN ĐỘ `ISSUE-001..ISSUE-020`
-
-| Issue | Tiêu đề ngắn | Trạng thái | Bằng chứng / Ghi chú |
+| Mã | Câu hỏi | A | B |
 |---|---|---|---|
-| ISSUE-001 | Trade escrow in tiền | **PATCHED_NEEDS_STAGING** | `TradeEscrowLogic` + `TradeEscrowTest` 6 PASS (gồm S16); chưa deploy/chạy staging |
-| ISSUE-002 | WeaponMode dupe hotbar | **PATCHED_NEEDS_STAGING** | `WeaponModeService` + `WeaponModeLogicTest` 6 PASS; chưa chạy bot |
-| ISSUE-003 | Rollback kép | **PATCHED_NEEDS_STAGING** | `Database.ledgerReasonExistsSync` + `RollbackIdempotentTest` 2 PASS |
-| ISSUE-004 | Cộng đôi XP carry | **PATCHED_NEEDS_STAGING** | `XpCarryLogic` + `XpCarryLogicTest` 6 PASS |
-| ISSUE-005 | Stale ItemMeta / ghi đè 0..3 | **PARTIAL (OPEN O1)** | Đã vá ghi đè slot 0..3 (`HeroItemsLogicTest` 5 PASS); **chưa vá stale meta** ở `HeroItems.make`, `PhongSkillsPlugin.linhBai`, `WeaponModeService.makeWeapon` |
-| ISSUE-006 | Quest 300 LT/ngày | **PATCHED_NEEDS_STAGING** | `QuestClaimLogic` + `QuestClaimLogicTest` 5 PASS |
-| ISSUE-007 | Resource node không click | **PATCHED_NEEDS_STAGING** | `RealmWorldService` `Interaction` + `setTransformation`; `NodeHitboxLogicTest` 2 PASS; chưa client |
-| ISSUE-008 | Backup ghi đè DB | **PATCHED_NEEDS_STAGING** | `PhongOpsPlugin` async + skip hot db + VACUUM INTO fallback; `BackupLogicTest` 4 PASS |
-| ISSUE-009 | Lockdown bypass vòng 2 | **PATCHED_NEEDS_STAGING** | Source guard + PreLogin + BOM fix `guard_res\plugin.yml`; `RunGuardTests` 2 PASS; **JAR prod chưa rebuild** |
-| ISSUE-010 | Database race | **PATCHED_NEEDS_STAGING** | `DatabaseConcurrencyTest` 5 PASS (16 thread, shutdown drain, integrity_check) |
-| ISSUE-011 | Owner trùng lặp / SHA256 / TOTP | **BLOCKED_OWNER** | Chờ D1, D6 |
-| ISSUE-012 | Difficulty 0 Peaceful / WG flags | **BLOCKED_OWNER** | Chờ D4, D7 (chưa đọc/ghi level.dat) |
-| ISSUE-013 | Ổ C: đầy / CoreProtect | **BLOCKED_OWNER** | Chờ D2, D3; hiện C: 18.03 GB |
-| ISSUE-014 | 40 skill YAML đánh đồng đội | **OPEN** | Chưa sửa |
-| ISSUE-015 | PhongBot sync/typo/ConfirmGui/quota/Discord | **PARTIAL (OPEN O2,O3)** | Đã vá typo, ConfirmGui perm, quota UTC+7 (`BotSecurityLogicTest` 4 PASS), thêm `askAsync` + `AiSafetyLogicTest` 6 PASS; **chưa nối async vào handleQuestion**, chưa sửa DiscordBridge |
-| ISSUE-016 | Market bán đồ custom 8 LT + NIL_UUID | **PARTIAL (OPEN O7)** | Đã vá `MarketService.sellToShop` + `MarketProtectLogicTest` 3 PASS; chưa migration NIL_UUID |
-| ISSUE-017 | KEY_UUID phá stack / Crafter | **PARTIAL** | Đã bỏ KEY_UUID khỏi `makeMaterial`, `makeXpPill` (S16); `CraftLogicTest` 2 PASS; chưa bổ sung event Crafter |
-| ISSUE-018 | Boss HP cap 5× / alert spam | **OPEN** | Chưa sửa |
-| ISSUE-019 | ResourcePack đè vanilla / IP LAN | **PATCHED_NEEDS_STAGING** | `ResourcePackLogic` + `ResourcePackLogicTest` 4 PASS; `ResourcePackService` RAM cache + bỏ IP cứng; chưa build/deploy pack |
-| ISSUE-020 | RpgGui confirm / smallCaps / 9 GUI | **PARTIAL (OPEN O6)** | Đã sửa `RpgGui` confirmed=true, `stripAccents đ`, `stripBold` + gỡ 60 bold; chưa gom 9 GUI vào `MenuServiceImpl`; smallCaps combining mặc định vẫn giữ |
-
-**Thống kê ISSUE:** PATCHED_NEEDS_STAGING = 10 (001,002,003,004,006,007,008,009,010,019); PARTIAL = 5 (005,015,016,017,020); BLOCKED_OWNER = 3 (011,012,013); OPEN = 2 (014,018). Tổng 20/20.
+| D1 | Owner chính thức? | **A_PhongVN** (khuyến nghị, Zero-OP + 2FA) | truong12345 |
+| D2 | Xử lý ổ C: đầy (17 GB)? | Chuyển BACKUPS+ARCHIVE+STAGING (~6 GB) sang E: | Giữ nguyên, chỉ xóa bản cũ |
+| D3 | Hosting đích? | Local LAN + Radmin | Oracle Cloud Always Free SG / VPS |
+| D4 | Schematic P25 & archive Fabric? | Ẩn/gỡ, xây lại Đông Phương | Giữ nguyên nội bộ test |
+| D5 | Plugin nền tảng? | Thay Quests→BetonQuest + Discord→DiscordSRV (giữ PhongNpc) | Giữ hiện tại |
+| D6 | `javaw.exe` PID 27248 cũ? | Cho phép kiểm tra/đóng | Để nguyên |
+| D7 | Bật staging 25578 chạy 20 bước test? | YES ngay khi về | Chưa |
+| D8 | Giữ sửa source `SERVER_PAPER\src\...\guard\` (S15)? | Có (rebuild khi deploy) | Không, hoàn tác |
+| D9 | AI Gemini key thật? | Cung cấp qua env (không dán chat) để chạy golden 50 câu | Chưa có key, giữ FAQ fallback |
+| D10 | Mục tiêu kế tiếp? | Test 20 bước staging + client ảnh + 30-bot spark | Ưu tiên viết thêm feature P1 |
 
 ---
 
-## 5. THỐNG KÊ `IDEA-XXXX` ĐÃ TRIỂN KHAI (trên 1.000)
+## 5. GHI CHÚ TRUNG THỰC
 
-| Nhóm ưu tiên | Tổng audit | Đã chạm ít nhất một phần (có test/code/tài liệu) | Tỷ lệ |
-|---|---:|---:|---:|
-| P0 | 101 | **32** | 31.7% |
-| P1 | 288 | **6** | 2.1% |
-| P2 | 363 | **1** | 0.3% |
-| P3 | 248 | **0** | 0% |
-| **Tổng** | **1.000** | **39** | **3.9%** |
-
-> Danh sách IDEA đã chạm (một phần hoặc hoàn tất): 0281–0285, 0320, 0681, 0686, 0720, 0682, 0041, 0050, 0043, 0044, 0186, 0561, 0322, 0045, 0201, 0202, 0204, 0046, 0135, 0064, 0761–0763, 0783, 0721, 0683, 0684, 0841–0844, 0057, 0161, 0162, 0047.
-> **Chỉ ~14/39 đạt mức "hoàn tất ở tầng logic/thuần + test"**; phần còn lại mới một phần hoặc chưa deploy/staging. Không có mục nào được coi là hoàn tất production.
-
----
-
-## 6. VIỆC CHỦ DỰ ÁN CẦN DUYỆT NGAY KHI QUAY LẠI (YES/NO hoặc chọn A/B, 5 phút)
-
-| Mã | Câu hỏi quyết định | Lựa chọn nhanh | Khuyến nghị |
-|---|---|---|---|
-| **D1** | Owner chính thức là `A_PhongVN`? | YES = chốt `A_PhongVN` (Zero-OP + 2FA) / NO = giữ `truong12345` / khác: gộp 2 UUID | **YES (A_PhongVN)** |
-| **D2** | Chuyển `BACKUPS` + `ARCHIVE_20261220` + `STAGING` (~5.86 GB) sang ổ E:? | YES (cả 3) / NO (chỉ 2) / giữ nguyên | **YES** |
-| **D3** | Hosting đích: (A) Local LAN/Radmin, (B) Oracle Cloud Always Free SG, (C) VPS trả phí | A / B / C | tùy ngân sách — **B nếu muốn 24/7** |
-| **D4** | Gỡ/ẩn 15 schematic P25 không rõ license & archive Fabric legacy 1.356 file khỏi prod? | YES (ẩn ngay, xây lại Đông Phương) / NO (giữ nội bộ test) | **YES** |
-| **D5** | Thay Quests→BetonQuest + DiscordBridge→DiscordSRV, giữ PhongNpc mannequin `A_PhongVN`? | YES / NO (giữ hiện tại) | **YES** |
-| **D6** | Cho phép tôi kiểm tra/đóng `javaw.exe` PID 27248 (treo từ 23/12, không rõ CommandLine)? | YES / NO (để nguyên) | **YES** |
-| **D7** | Cho phép bật staging 25577 sau backup sạch để chạy 20 exploit checklist + bot? | YES / NO | **YES** |
-| **D8** | Xác nhận S15 sửa file nguồn `SERVER_PAPER\src\main\java\vn\tntd\guard\*.java` + `build\guard_res\plugin.yml` (KHÔNG đụng JAR/DB/world): giữ thay đổi này? | YES (giữ, rebuild khi deploy) / NO (tôi hoàn tác) | **YES** |
-
----
-
-## 7. KẾ HOẠCH SPRINT KẾ TIẾP (đường từ 47.5 → 90+ → 100)
-
-### Sprint P0.5 — Vá dứt điểm tồn đọng + đóng gói (dự kiến 1–2 ngày)
-1. **Vá O1 (ISSUE-005 stale ItemMeta):** sửa `HeroItems.make`, `PhongSkillsPlugin.linhBai`, `WeaponModeService.makeWeapon` theo thứ tự: set PDC → `it.setItemMeta(meta)` → mới gọi `adapter.setItemDisplayName/Lore` (hoặc gọi adapter trước rồi mới set PDC trên meta tươi). Thêm test.
-2. **Vá O2/O3 (ISSUE-015):** nối `askAsync` vào `PhongBotPlugin.handleQuestion` (chờ future ngoài main thread, hoặc `thenAccept` gửi kết quả qua scheduler); sửa DiscordBridge reflection; thêm test timeout.
-3. **Vá O6 (ISSUE-020):** gom 5 GUI còn lại (Market/Shop/Mail/Skill/Npc…) vào `MenuServiceImpl`; thêm `Style` cho `smallCaps` mặc định không ghép combining (hoặc cờ config).
-4. **Vá ISSUE-014 & ISSUE-018:** rà 40 skill YAML tách target địch/đồng minh; BossService đồng bộ maxHP + dedup alert + tách `despawn`/`pause`.
-5. **Tool còn thiếu:** `validate_pack.py` (IDEA-0783), `lint_lang.py` (IDEA-0997), `build_kb.py` (IDEA-0873), `p27_fuzz_economy.py` 10.000 ops Δ=0 (IDEA-0720), `SCRIPTS\p27_restore_drill.py`, `.github/workflows/ci.yml` (IDEA-0961).
-6. **Deploy thử trên staging 25577** (khi D7 = YES): build JAR từ các nhánh đã merge (`gradle build`), copy sang staging, chạy 20 mục `EXPLOIT_CHECKLIST`, bot mineflayer kiểm trade/weapon/quest/node; `PRAGMA integrity_check`; ghi log + ảnh.
-
-### Sprint P1 — Kiểm chứng thật & nâng điểm (dự kiến 1–2 tuần, theo lộ trình trong `28_FOUR_TO_FIVE_YEAR_ROADMAP.md`)
-1. **Benchmark `spark`:** 10 → 20 → 30 bot (mineflayer), đo TPS/MSPT p95; đặt Perf Diff Gate (IDEA-0964); nếu thiếu → Aikar flags + Chunky pregen + viewer-cap VFX.
-2. **Visual QA client 1.21.11:** chụp 24/24 Matrix (scale 2/3/4, 1366×768 & 1920×1080) sau khi ResourcePack mới (format 75, namespace tntd) + font tiếng Việt sắc nét (IDEA-0765/0776).
-3. **AI thật (IDEA-0849):** test Gemini API key thật 50 câu golden eval ≥85% + 20 prompt-injection red-team 0 lọt; bật audit DB; RAG offline từ `build_kb.py`.
-4. **World & nội dung (sau D4):** gỡ/ẩn schematic P25; xây Hub + Hoa Quả Sơn đồng nhất mỹ thuật Đông Phương; 5 boss 3D BetterModel; cốt truyện 81 kiếp nạn (BetonQuest nếu D5=YES); beta test người chơi thật ghi biên bản.
-5. **Bảo mật & vận hành (sau D1/D2/D3/D6):** Owner UUID + Zero-OP + `/elevate` + TOTP/BCrypt; tắt RCON/command-block; secrets ACL; BlueMap HTTPS + WAF; backup offsite 3-2-1 + Restore Drill <30 phút; chạy Go-Live Security Gate 12/12.
-6. **Re-audit độc lập lần cuối** (theo `29_QA_MASTER_PLAN.md`) trước khi công khai; chỉ chấm 90+/100 khi 100% mục có bằng chứng staging/screenshot/spark/golden eval.
-
----
-
-## 8. KẾT LUẬN RE-AUDIT
-
-- **Điểm hiện tại: 47.5 / 100** (từ 34.5 — tăng +13.0), **vẫn NO-GO** cho mở công khai.
-- **Điểm mạnh mới:** 10 ISSUE P0 đã có bản vá logic + test; 123 test PASS; Git/commit sạch, không lộ secret; baseline audit nguyên vẹn; production không bị deploy sai; hash legacy giữ đúng.
-- **Điểm yếu trung thực:** mọi bằng chứng mới ở tầng unit/offline; **chưa chạy staging, chưa chụp client, chưa benchmark 30 bot, chưa test AI thật, chưa deploy JAR**; còn 5 ISSUE ở mức PARTIAL, 2 OPEN, 3 BLOCKED_OWNER; nhiều tool/CI còn thiếu; S15 đã chạm file nguồn `SERVER_PAPER\src` (đã báo cáo ở O10 và D8).
-- **Việc đầu tiên cần làm ngay khi chủ quay lại:** trả lời D1–D8 YES/NO theo §6 để mở khoá staged testing + deploy thật.
+- Điểm **53.5/100** phản ánh tiến bộ tầng **logic + unit/integration offline + staging boot**; **chưa có** bằng chứng client 1.21.11, bot trade/weapon/quest runtime, 30-bot spark, API key Gemini thật, 2-client friendly-fire, model/map mỹ thuật → các mục này đều `NOT TESTED` và đã bị trừ điểm.
+- Nhiều hạng mục P1 mới hoàn tất **lớp logic thuần + test**; **GUIs runtime** (`CraftStationGui`, `MailService` nút Nhận tất cả, `BaseScreen/PaginatedScreen/ConfirmModalScreen`, `SettingsService /caidat`, `NotifyService`, `HelpCommand`, `CombatHudTask`, `/flag`, `/ops compensate`, `EcoMetricsJob`, nối `GeminiKeyManager` vào `GeminiProvider`) chưa dựng — ghi rõ để không báo khống.
+- Cấm tự phong 100/100 khi còn bất kỳ mục `NOT TESTED`.
