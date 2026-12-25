@@ -144,6 +144,27 @@
 - `RUN_TEST_INSTRUCTIONS.md` cập nhật 20 bước test trong game (15 phút) + 1 lệnh bật staging.
 - **Điểm tạm trung thực: 53.5/100** (từ 52.5 — +0.5 QA, +0.5 Kinh tế/vận hành do fuzzer 10k + fault injection + migration dryrun + smoke boot lại). Vẫn NO-GO (chưa client 1.21.11/30-bot/API thật/owner).
 
+## 7. CHẶNG 4 — ĐÓNG NỢ KỸ THUẬT & NỐI RUNTIME (nhánh `feat/p2-runtime-wiring`, commit `f372c2d`, `b62ed6c`)
+
+### 7.1 Đã xong (có test/boot thật)
+| Mục | Nội dung | Bằng chứng |
+|---|---|---|
+| 4.1 | Sửa `FIXED_TESTED_UNIT = 10` trong `17_REAUDIT`; `DECISIONS_NEEDED_FROM_OWNER.md` đầy đủ D1–D10 (C: 16.98 GB / E: 18.84 GB, cổng 25578, D8/D9/D10); cảnh báo RUN_TEST bước 11/16/19 | Root commit `a5ae37d` |
+| 4.2 | `ISSUE-014`: dùng `javap` trên MythicMobs-5.14.0.jar xác định targeter hợp lệ `@EntitiesNearby{r=N;target=monsters}` (filter `target=monsters` của IEntitySelector — không trúng đồng đội); đổi 29 dòng debuff/throw/ignite trong `tntd_skills.yml` + 7 dòng telegraph boss | Boot staging log `p24_p27_c4_skills_20261225-153905.log`: **0 `Failed to load custom targeter` / 0 Config Error**; Done 44s; 10 module active |
+| 4.6 | `ItemCodec` v2 (`serializeAsBytes`/`deserializeBytes`, từ chối payload Java-serial cũ) thay 100% `BukkitObjectInputStream` ở `EconomyStore` + `WeaponModeService` (hotbar `hb2:` + weapon item v2); `ItemCodecTest` 3 PASS; `ArchRulesTest` cấm cứng `BukkitObject*`; nâng `api-version: '1.21'` cho cả 10 module | PhongCore + PhongEconomy + PhongSkills test PASS |
+| 4.4/4.5 (một phần) | `vn.aphongvn.phong.core.gui`: `BaseScreen` (thanh đáy 45/46/49/52/53 via MenuService, debounce 250ms, EmptyState ERR-XXXX), `ConfirmModalScreen` 3 mức rủi ro (HIGH 2s), `PlayerSettings` (toggle lưu module_data `settings`); `GuiRuntimeLogicTest` 2 PASS; `Database` schema **v7** thêm `ai_audit_log` bất biến (trigger chặn UPDATE/DELETE) + sửa `MIGRATIONS` thành `String[][]` (v5/v7 nhiều câu lệnh); `AiAuditLogImmutableTest` PASS | PhongCore full test PASS |
+
+### 7.2 Chưa hoàn tất ở Chặng 4 (ghi trung thực)
+- 4.3: `MailService`/`MailGui` SQL bảng `mailbox`, `CraftStationGui` multi-tab, `EcoMetricsJob`, `MarketService` sang bảng SQL `market_listings`/`daily_eco_caps`, placeholders `%tntd_lt%`/`%tntd_cd%`, chặn CĐ trong `/pay` — **chưa dựng** (mới có logic thuần `MailRules`, `CurrencyRules`, `MarketTaxLogic`, `MeritStore`, `MarketProtectLogic` + test).
+- 4.4: `/tntd` MainMenuGui runtime, `/caidat` SettingsGui, `/trogiup` HelpCommand runtime, `NotifyService`, `CombatHudTask`, `ChatFormatter` live listener, di trú 6 GUI rời sang MenuService — **chưa dựng** (mới có `BaseScreen/ConfirmModalScreen/PlayerSettings` nền + logic thuần `UiText/ScreenLayout/ItemLoreBuilder/ChatFormatter`).
+- 4.5: nối `GeminiKeyManager`/`RequestCoalescer`/`ResponseVerifier`/`KnowledgeIndex` vào `PhongBotPlugin` + xóa `.get(10s)`, sửa `DiscordBridge` sang `NotificationSink`, tách package `bot.helper` — **chưa nối** (mới có lớp logic + `AdvancedAiLogicTest` 3 PASS, `askAsync` chưa dùng).
+- 4.6: rà `catch ignored` hàng loạt, sửa `CrafterCraftEvent`/`PrepareAnvilEvent`/hopper, nối `FeatureFlags`/`EventCalendar`/`Compensation`/`WorldIntegrityCheck` live — **chưa xong**.
+- 4.7: cấu hình TAB/MiniMOTD/BlueMap/WorldGuard staging, `p27_backup_verify.py`, `p27_rollback_rehearsal.ps1` — **chưa làm**.
+- 4.8: build lại 10 JAR PASS; 10 JAR + `SHA256SUMS.txt` đã nạp `STAGING\P27_TEST_READY\plugins\` + `RELEASES\P28_STAGING_READY\` (PhongCore `4fc46bb0…`, Economy `65b32ef5…`, Rpg `5645a3bb…`, Skills `17ec39db…`, World `9842881c…`, Ops `94ebc3dc…`, Bot `dc96d777…`, Craft `1b07d10d…`, Boss `4ca2ec0a…`, Npc `0854ba72…`). Smoke boot lần `c4_final`/`c4_done` boot chậm >180s (máy đang tải) — đang chạy lại `p27_c4_clean` timeout 300s; **chưa có log Done cuối → ghi NOT TESTED**.
+
+### 7.3 Điểm tạm sau Chặng 4 (trung thực)**
+- **56.0 / 100** (từ 53.5; +1.5 Chất lượng Java do ItemCodec/api-version/ArchRules; +0.5 Gameplay do ISSUE-014 targeter đúng 0 WARN; +0.5 Kiến trúc/QA do Database v7 MIGRATIONS 2D + ai_audit_log + GUI base tests). Vẫn NO-GO vì thiếu runtime P1 và test client/30-bot/API thật.
+
 ## 5. Việc kế tiếp khi chủ quay lại
 1. Chủ trả lời D1..D7 trong `DECISIONS_NEEDED_FROM_OWNER.md`.
 2. Có xác nhận → chạy staging cổng 25577: deployment thử các JAR vừa build (`gradle build`), chạy 20 mục EXPLOIT_CHECKLIST trên server thật, `spark` benchmark.
