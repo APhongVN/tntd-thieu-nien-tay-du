@@ -103,6 +103,19 @@
 
 ---
 
+## 6. CẬP NHẬT CHẶNG 4 (2026-12-25 ~16:35 UTC+7)
+
+- **Test:** 44 suite / **173 test PASS, 0 FAIL** (`ItemCodecTest` 3, `GuiRuntimeLogicTest` 2, `AiAuditLogImmutableTest` 1 mới).
+- **ISSUE-014** đóng phần cú pháp: targeter `@EntitiesNearby{r=N;target=monsters}` đúng MythicMobs 5.14 (xác minh bằng `javap` trên jar + boot 0 WARN). Friendly-fire runtime vẫn `PATCHED_NEEDS_CLIENT` (chưa test 2 client).
+- **Chất lượng Java:** 100% `BukkitObjectInputStream` đã thay bằng `ItemCodec` v2 (`EconomyStore`, `WeaponModeService`), `api-version: '1.21'` cả 10 plugin.yml, `ArchRulesTest` cấm cứng.
+- **Kiến trúc/GUI base:** thêm gói `vn.aphongvn.phong.core.gui` (`BaseScreen`, `ConfirmModalScreen`, `PlayerSettings`), `Database` schema **v7** `ai_audit_log` bất biến, `MIGRATIONS` chuyển 2D sửa lỗi version lệch.
+- **Smoke boot cuối:** `p24_p27_c4_clean_20261225-162750.log` — Done 191.7s, 10/10 module, 0 SEVERE/0 targeter WARN, `PRAGMA integrity_check=ok` schema 7, stop sạch.
+- **Điểm tạm: 56.0/100** (từ 53.5). Vẫn **NO-GO**.
+- **Chưa làm trong Chặng 4:** 4.3 runtime (MailService/MailGui SQL, CraftStationGui, EcoMetricsJob, MarketService sang SQL, placeholders LT/CĐ, chặn CĐ /pay), 4.4 runtime (/tntd, /caidat, /trogiup, NotifyService, CombatHudTask, Chat listener, di trú 6 GUI), 4.5 nối PhongBot async + DiscordBridge/NotificationSink + bot.helper, 4.6 phần còn lại (Crafter/Anvil/hopper, catch ignored, nối FeatureFlags/EventCalendar/Compensation/WorldIntegrity), 4.7 TAB/MiniMOTD/BlueMap/backup scripts.
+- **Cảnh báo đĩa:** C: còn **8.13 GB** sau phiên (chờ D2).
+
+> File này được cập nhật bổ sung ở Chặng 4; các số liệu Chặng 3 phía trên giữ nguyên làm mốc đối chiếu lịch sử.
+
 ## 5. GHI CHÚ TRUNG THỰC
 
 - Điểm **53.5/100** phản ánh tiến bộ tầng **logic + unit/integration offline + staging boot**; **chưa có** bằng chứng client 1.21.11, bot trade/weapon/quest runtime, 30-bot spark, API key Gemini thật, 2-client friendly-fire, model/map mỹ thuật → các mục này đều `NOT TESTED` và đã bị trừ điểm.

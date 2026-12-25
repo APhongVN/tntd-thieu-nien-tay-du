@@ -160,7 +160,10 @@
 - 4.5: nối `GeminiKeyManager`/`RequestCoalescer`/`ResponseVerifier`/`KnowledgeIndex` vào `PhongBotPlugin` + xóa `.get(10s)`, sửa `DiscordBridge` sang `NotificationSink`, tách package `bot.helper` — **chưa nối** (mới có lớp logic + `AdvancedAiLogicTest` 3 PASS, `askAsync` chưa dùng).
 - 4.6: rà `catch ignored` hàng loạt, sửa `CrafterCraftEvent`/`PrepareAnvilEvent`/hopper, nối `FeatureFlags`/`EventCalendar`/`Compensation`/`WorldIntegrityCheck` live — **chưa xong**.
 - 4.7: cấu hình TAB/MiniMOTD/BlueMap/WorldGuard staging, `p27_backup_verify.py`, `p27_rollback_rehearsal.ps1` — **chưa làm**.
-- 4.8: build lại 10 JAR PASS; 10 JAR + `SHA256SUMS.txt` đã nạp `STAGING\P27_TEST_READY\plugins\` + `RELEASES\P28_STAGING_READY\` (PhongCore `4fc46bb0…`, Economy `65b32ef5…`, Rpg `5645a3bb…`, Skills `17ec39db…`, World `9842881c…`, Ops `94ebc3dc…`, Bot `dc96d777…`, Craft `1b07d10d…`, Boss `4ca2ec0a…`, Npc `0854ba72…`). Smoke boot lần `c4_final`/`c4_done` boot chậm >180s (máy đang tải) — đang chạy lại `p27_c4_clean` timeout 300s; **chưa có log Done cuối → ghi NOT TESTED**.
+- 4.8: build lại 10 JAR PASS; 10 JAR + `SHA256SUMS.txt` đã nạp `STAGING\P27_TEST_READY\plugins\` + `RELEASES\P28_STAGING_READY\` (PhongCore `4fc46bb0…`, Economy `65b32ef5…`, Rpg `5645a3bb…`, Skills `17ec39db…`, World `9842881c…`, Ops `94ebc3dc…`, Bot `dc96d777…`, Craft `1b07d10d…`, Boss `4ca2ec0a…`, Npc `0854ba72…`). Smoke boot cuối log `p24_p27_c4_clean_20261225-162750.log`: **BOOTED True, Done 191.7s** (máy tải), **10/10 module hoạt động**, **0 SEVERE / 0 NoSuchMethod / 0 ClassNotFound / 0 Failed to load custom targeter**, `PhongCore schema v7` + `PRAGMA integrity_check = ok`, `stop` sạch EXIT 0.
+- **Tổng test Gradle: 44 suite / 173 test — 0 FAIL** (tăng từ 167: +ItemCodecTest 3, +GuiRuntimeLogicTest 2, +AiAuditLogImmutableTest 1).
+- **Lưu ý đĩa:** C: giảm còn **8.13 GB** trong phiên (world staging/logs/boot nhiều lần tăng dung lượng) — không tự xóa/di chuyển (chờ D2).
+- **Chưa chạy:** 20 bước test trong game, ảnh client, 30-bot spark, API key thật.
 
 ### 7.3 Điểm tạm sau Chặng 4 (trung thực)**
 - **56.0 / 100** (từ 53.5; +1.5 Chất lượng Java do ItemCodec/api-version/ArchRules; +0.5 Gameplay do ISSUE-014 targeter đúng 0 WARN; +0.5 Kiến trúc/QA do Database v7 MIGRATIONS 2D + ai_audit_log + GUI base tests). Vẫn NO-GO vì thiếu runtime P1 và test client/30-bot/API thật.
