@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-12-26T08:32:52.576638+00:00",
+  "scope": "isolated staging copy (STAGING/P27_TEST_READY phong.db + world_hub + world)",
+  "backup_seconds": 0.66,
+  "restore_seconds": 0.69,
+  "total_seconds": 15.71,
+  "under_30_minutes": true,
+  "backup_file_count": 547,
+  "backup_size_mb": 110.51,
+  "backup_db": {
+    "integrity_check": "ok",
+    "schema_version": 10,
+    "row_counts": {
+      "players": 19,
+      "module_data": 52,
+      "ledger": 18,
+      "balances": 5,
+      "mailbox": 0,
+      "market_listings": 0,
+      "player_settings": 0,
+      "boss_first_kill": 0,
+      "boss_top_dps": 0,
+      "reports": 0
+    }
+  },
+  "restored_db": {
+    "integrity_check": "ok",
+    "schema_version": 10,
+    "row_counts": {
+      "players": 19,
+      "module_data": 52,
+      "ledger": 18,
+      "balances": 5,
+      "mailbox": 0,
+      "market_listings": 0,
+      "player_settings": 0,
+      "boss_first_kill": 0,
+      "boss_top_dps": 0,
+      "reports": 0
+    }
+  },
+  "simulated_corruption_detected_in_live": 3,
+  "simulated_removed_region": "world/region/r.-1.-1.mca",
+  "simulated_modified_files_sample": [
+    "phong.db",
+    "world/level.dat",
+    "world/region/r.-1.-1.mca"
+  ],
+  "restored_mismatch_count": 0,
+  "db_sha256_match": true,
+  "world_hub_sha256_match": true,
+  "world_sha256_match": true
+}

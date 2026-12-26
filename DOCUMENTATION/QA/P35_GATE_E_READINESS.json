@@ -1,0 +1,62 @@
+{
+  "gate": "E",
+  "status": "BLOCKED_OWNER_PREREQUISITES",
+  "date": "2026-12-26",
+  "product_score": 1,
+  "score_published": false,
+  "prerequisites": {
+    "gate_a_d_media_and_owner_confirmation": "NOT_TESTED",
+    "owner_benchmark_permission": false,
+    "beta_30_days": "NOT_TESTED (0/30 days, white-list=false)",
+    "security_gate_d1_d12": "BLOCKED_OWNER"
+  },
+  "capacity": {
+    "free_ram_mb": 2052,
+    "total_ram_mb": 15987,
+    "c_free_gb": 41.24,
+    "e_free_gb": 22.39,
+    "logical_cpus": 12,
+    "owner_processes_not_killed": ["javaw.exe PID 20848", "javaw.exe PID 22616"],
+    "spark_bundled_in_paper": true,
+    "bot_harness_20_30": false
+  },
+  "partial_evidence_passed": {
+    "restore_drill_isolated_staging": {
+      "status": "PASS",
+      "total_seconds": 15.71,
+      "backup_file_count": 547,
+      "backup_size_mb": 110.51,
+      "restored_mismatch_count": 0,
+      "integrity_check": "ok",
+      "schema_version": 10,
+      "json": "DOCUMENTATION/QA/P35_RESTORE_DRILL_RESULT.json"
+    },
+    "validate_pack": "PASS (265 entries, format 75)",
+    "lint_lang": "PASS (0 bold)",
+    "p27_fault_injection": "PASS",
+    "p27_migrate_dryrun": "PASS",
+    "p29_web_validator": "PASS",
+    "ai_redteam_offline": "PASS (50 attacks missed=0; API key not tested)",
+    "p27_rollback_rehearsal": "PASS",
+    "EconomyFuzzer10kTest": "PASS (1 test, 0 fail, 0.093s)"
+  },
+  "not_tested": [
+    "spark 20-30 bots: TPS >= 19.5, MSPT p95 <= 35ms, heap 4-8h",
+    "2-client trade/market/friendly-fire runtime",
+    "30-day whitelist beta (errors, tickets, economy Gini/inflation, island completion)",
+    "client 1.21.11 media evidence Gate A-D",
+    "live server restore drill on production/offsite",
+    "BlueMap HTTPS/WAF, offsite 3-2-1, D1 owner UUID/2FA/BCrypt, D8 guard deploy, D9 AI key"
+  ],
+  "staging_db_readonly_audit": {
+    "integrity_check": "ok",
+    "schema_version": 10,
+    "tables": 18,
+    "players": 19,
+    "ledger_rows": 18,
+    "ledger_sum_lt": -917.0,
+    "balances_lt_sum": 300,
+    "diff_lt": -1217.0,
+    "note": "Historical staging test data; 4 wallets clamped to 0 after old debits; run /ecoadmin reconcile sync when staging is opened for 2-client tests."
+  }
+}
