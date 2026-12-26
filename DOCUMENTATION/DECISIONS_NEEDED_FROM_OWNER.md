@@ -1,7 +1,9 @@
-# QUYẾT ĐỊNH CẦN CHỦ DỰ ÁN PHÊ DUYỆT (DECISIONS_NEEDED_FROM_OWNER) — D1..D10
+# QUYẾT ĐỊNH CẦN CHỦ DỰ ÁN PHÊ DUYỆT (DECISIONS_NEEDED_FROM_OWNER) — D1..D12
 
-> Cập nhật 2026-12-25 15:35 UTC+7. Dung lượng thật: **C: 16.98 GB trống** / 274.46 GB; **E: 18.84 GB trống** / 200.88 GB.
+> Cập nhật V2: 2026-12-26 00:36 UTC+7 (sau phiên test thực tế 22:36–22:57 ngày 2026-12-25 → điểm sản phẩm thật **`1/100` REJECTED**).
+> Dung lượng thật sau dọn dẹp PC: **C: ~27.80 GB trống** / 274.46 GB; **E: ~23.23 GB trống** / 200.88 GB.
 > Staging cô lập: `STAGING\P27_TEST_READY\` — cổng **25578** (query 25578), BlueMap **8124**, rcon off, command-block off, difficulty normal.
+> Hồ sơ Overhaul V2 liên quan: `19_MASTER_OVERHAUL_SPEC_V2.md` → `23_OVERHAUL_V2_EXECUTION_ROADMAP.md`.
 
 ## D1 — Chốt UUID Owner chính thức (`truong12345` vs `A_PhongVN`) — ISSUE-011 [A/B]
 - (A) **A_PhongVN** duy nhất (khuyến nghị: Zero-OP + `/elevate` + 2FA).
@@ -15,13 +17,15 @@
 ## D3 — Hosting đích [A/B/C]
 - (A) Local LAN + Radmin/WireGuard; (B) Oracle Cloud Always Free (SG); (C) VPS trả phí.
 
-## D4 — Gỡ/ẩn 15 schematic P25 không rõ license & archive Fabric legacy 1.356 file [A/B]
-- (A) Ẩn/gỡ khỏi prod, xây lại Đông Phương tự sáng tác (khuyến nghị, bản quyền 100%).
-- (B) Giữ nội bộ test. (IDEA-0988, 0096)
+## D4 — Thay map cũ + gỡ datapack `mcs` lỗi bằng Map Đông Phương miễn phí có license [A/B/C]
+- (A) **Khuyến nghị V2:** Gỡ datapack `mcs` vỡ trên 1.21.11, tải & import map Đông Phương miễn phí (Pohorek *Fantasy Chinese Lobby*, Modrinth *Chinese Flying Island Tower* / *Blue Orchid*, SasakaBone *Chinese Pagoda 1.21+*, *Asian Sanctum*) vào `world_hub` + 5 world/đảo riêng qua `Multiverse-Core` (ghi tác giả + license vào `ASSET_LICENSE_LEDGER.csv`).
+- (B) Chỉ tải tạm 1 map lobby `world_hub` trước, các đảo giữ world tạm.
+- (C) Tự xây mới hoàn toàn (tốn thời gian, rủi ro vẫn thẩm mỹ kém).
 
-## D5 — Thay thế plugin nền tảng [A/B]
-- (A) Thay Quests→BetonQuest, DiscordBridge→DiscordSRV, giữ PhongNpc mannequin `A_PhongVN` (khuyến nghị).
-- (B) Giữ hiện tại (Quests 5.3.2 + DiscordBridge). (IDEA-0096, 0081, 0974)
+## D5 — Thay thế plugin nền tảng bằng bộ plugin chuẩn MIỄN PHÍ (không crack) [A/B]
+- (A) **Khuyến nghị V2:** Gỡ `PhongNpc` lỗi (`NpcGui.java:47` crash + 13 Alex slim) → **`FancyNpcs` + `SkinsRestorer` + `FancyHolograms`**; cài đủ bộ miễn phí: **`TAB`** (NEZNAMY), **`EconomyShopGUI`** (shop/sell/worth, chặn `tntd:*`), **`Auction House`** (ElaineQheart, GPL-3.0), **`SuperEnchants`** hoặc **`Custom Enchants`** (TimCA MIT), **`PacketEvents`** (sửa cảnh báo AuthMe), **`BetonQuest`** (thay `Quests 5.3.2`), **`Multiverse-Core`**, **`DeluxeMenus`** + **`NegativeSpaceFont`**, **`MiniMOTD`**, **`Chunky`**, **`DiscordSRV`**; giữ & Việt hóa **`AuraSkills 2.4.2`** đã cài.
+- (B) Chỉ cài nhóm tối thiểu trước (`TAB`, `FancyNpcs`, `SkinsRestorer`, `EconomyShopGUI`, `Auction House`, `PacketEvents`).
+- (C) Giữ tự chế hiện tại (không khuyến nghị — đã bị chủ chấm `1/100`).
 
 ## D6 — Xử lý tiến trình `javaw.exe` PID 27248 (treo từ 23/12, CommandLine trống, không LISTEN port) [A/B]
 - (A) Cho phép kiểm tra/đóng nếu xác định là tiến trình cũ của TNTD; (B) Để nguyên. **Chưa đụng tới.**
@@ -40,6 +44,18 @@
 - (A) Test 20 bước staging + ảnh client 1.21.11 + benchmark 30 bot `spark` (khuyến nghị — đây là điều kiện mở khóa điểm).
 - (B) Tiếp tục viết thêm tính năng P1 (CraftStationGui runtime, SettingsService, AI runtime…).
 
+## D11 — Phê duyệt triển khai Overhaul V2 & Gate A ngay trong staging [A/B/C] *(ƯU TIÊN CAO NHẤT)*
+- (A) **Duyệt toàn bộ (khuyến nghị):** Cho phép sửa code Gate A (`NpcGui.java:47,49`, `TextStyle.keepAccentedUnchanged=true`, `NpcService` màu legacy / gỡ `PhongNpc`→`FancyNpcs`), sửa `server.properties` (`resource-pack` nạp thật `tntd_pack_full.zip`) + `PhongOps/config.yml`, gỡ datapack `mcs`, viết `ComboCastListener` + `VfxService` 5 tầng, đổi lệnh người chơi sang tiếng Anh (giữ `/tntd`) + GUI 54 ô + Craft 3 tầng, cài bộ plugin miễn phí chuẩn và tải map Đông Phương miễn phí vào staging.
+- (B) Chỉ làm Gate A (sửa lỗi crash/NPC/chữ/Pack + cài `TAB`/`FancyNpcs`/`SkinsRestorer`/`PacketEvents`) trước, chờ chủ kiểm tra rồi mới sang map/GUI/Skills.
+- (C) Chỉ sửa ngay 3 lỗi crash: `NpcGui.java:47,49` + `TextStyle.keepAccentedUnchanged=true` + bật `resource-pack` trong `server.properties`.
+
+## D12 — Tên miền website thật & bộ Rank chuẩn [A/B]
+- (A) **Khuyến nghị V2:** Bỏ hoàn toàn URL giả `Www.ThieuNienTayDu.vn` khỏi TAB/scoreboard tới khi có tên miền thật; chốt 6 rank `owner / admin / mod / builder / vip / default` (nhãn `[ᴏᴡɴᴇʀ]`... hoặc bitmap badge `[CHỦ]`, `[QUẢN TRỊ]`... khi có Resource Pack).
+- (B) Chủ cung cấp tên miền/Discord thật để điền Footer & MOTD.
+
 ## Các mục đã ghi nhận nhưng không cần chủ quyết (đã xử lý)
-- Lỗi `EnemiesInRadius` MythicMobs 5.14 → đã hoàn tác về `@PlayersInRadius`; ISSUE-014 friendly-fire đang phân tích targeter thật ở Chặng 4.
+- Lỗi `EnemiesInRadius` MythicMobs 5.14 → đã hoàn tác `@PlayersInRadius`; Chặng 4 xác nhận targeter hợp lệ `@EntitiesNearby{r=N;target=monsters}`.
 - Sửa `FIXED_TESTED_UNIT = 10` trong `17_REAUDIT_PROGRESS_REPORT.md`.
+- 2026-12-26: `TAB/config.yml` staging đã thay bản nháp cũ (có `&6&l`, `───────`, URL giả) bằng mẫu V2 sạch (vẫn chờ tải `TAB.jar`).
+- 2026-12-26: Điểm sản phẩm thực tế bị hạ từ `72.0/100` (backend) về **`1/100` REJECTED** sau phiên playtest `22:36–22:57`.
+- 2026-12-26 Gate B: `DiscordSRV 1.30.6` đã tải (Modrinth, GPL-3.0-or-later) nhưng **tắt tạm** `.disabled_no_token` vì thiếu `Discord bot token` (chờ chủ cung cấp qua biến môi trường/secret — không ghi vào file). Chủ cần quyết định giữ `PhongNpc` (đã vá 13 skin classic nhưng chưa xác nhận client) hay chuyển sang `FancyNpcs` 13 NPC (D11). Map Đông Phương dùng datapack structure MIT `mcs` + `panda_temple` + nền tự dựng (CC0) do không map nguyên khối nào có license mở rõ ràng; nếu chủ muốn tải `Pohorek Fantasy Chinese Lobby` cần chủ tự tải/duyệt giấy phép tại trang PlanetMinecraft (máy bị HTTP 403) rồi đặt file vào `STAGING\P27_TEST_READY\_downloads_v2\` để import Multiverse.
