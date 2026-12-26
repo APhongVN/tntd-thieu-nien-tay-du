@@ -1,6 +1,14 @@
 # 16. REMEDIATION TRACKER — TIẾN ĐỘ KHẮC PHỤC TNTD (A_PhongVN)
 
-> Baseline bất biến (KHÔNG sửa): `DOCUMENTATION\15_COMPREHENSIVE_AUDIT_READONLY\` — điểm hiện tại **34.5/100** (NO-GO), tiềm năng **86.0/100**.
+> [!CAUTION]
+> **V2 RESET — 2026-12-26 00:36 UTC+7 (sau phiên chủ test trong game 22:36–22:57 ngày 2026-12-25):**
+> - **ĐIỂM SẢN PHẨM THẬT HIỆN TẠI: `1 / 100` — REJECTED (KHÔNG ĐẠT)**, KHÔNG phải `72.0/100`.
+> - Con số `72.0/100` ở §10 bên dưới (và mọi điểm tăng Chặng 1–7) **chỉ đo backend Java/unit test/smoke boot rỗng**, chưa từng test client 1.21.11 thật → **BỊ HỦY BỎ LÀM ĐIỂM SẢN PHẨM**.
+> - Chủ dự án tự nhập game staging `127.0.0.1:25578` và chấm **`1/100`** trên 8 lỗi sống còn `T1–T8`: chữ Việt vỡ small-caps (`TextStyle.java:32`), mọi NPC bấm vào **CRASH `Index 5 out of bounds for length 5`** (`NpcGui.java:47`) + 13 con Alex slim không tên (`NpcService.java:138,154,424`), quá nhiều lệnh rối + `tellraw`, map cũ + datapack `mcs` vỡ, thiếu plugin chuẩn (`TAB.jar`, `EconomyShopGUI`, `Auction House`, `SuperEnchants`, `FancyNpcs`, `PacketEvents`), GUI 27 ô chật, Craft chưa tách 3 tầng / Drill-Down, 40 kỹ năng chỉ có 22 hạt `DUST` (`VfxService.java:143-160`), `server.properties` để trống `resource-pack=` nên **Resource Pack & model 3D hoàn toàn vắng mặt**.
+> - Bộ hồ sơ đại tu V2 bắt buộc đọc: [`19_MASTER_OVERHAUL_SPEC_V2.md`](file:///C:/Users/ASUS/Desktop/TNTD_WORKSPACE/DOCUMENTATION/19_MASTER_OVERHAUL_SPEC_V2.md) · [`20_PLUGIN_GUI_MAP_VFX_REFERENCE_PACK.md`](file:///C:/Users/ASUS/Desktop/TNTD_WORKSPACE/DOCUMENTATION/20_PLUGIN_GUI_MAP_VFX_REFERENCE_PACK.md) · [`21_HERO_40_SKILLS_COMBO_AND_VFX_SPEC.md`](file:///C:/Users/ASUS/Desktop/TNTD_WORKSPACE/DOCUMENTATION/21_HERO_40_SKILLS_COMBO_AND_VFX_SPEC.md) · [`22_ISLANDS_CRAFTING_ECONOMY_CATALOG.md`](file:///C:/Users/ASUS/Desktop/TNTD_WORKSPACE/DOCUMENTATION/22_ISLANDS_CRAFTING_ECONOMY_CATALOG.md) · [`23_OVERHAUL_V2_EXECUTION_ROADMAP.md`](file:///C:/Users/ASUS/Desktop/TNTD_WORKSPACE/DOCUMENTATION/23_OVERHAUL_V2_EXECUTION_ROADMAP.md).
+> - **Quy tắc chấm điểm mới:** Không cộng điểm vì biên dịch xanh hay `Done` trong log; bắt buộc ảnh/clip client MC 1.21.11 thật cho mọi hạng mục `T1–T8`.
+
+> Baseline kiểm định bất biến (KHÔNG sửa): `DOCUMENTATION\15_COMPREHENSIVE_AUDIT_READONLY\` — **34.5/100** (NO-GO), tiềm năng **86.0/100**. *(Toàn bộ §1–§10 bên dưới giữ làm nhật ký lịch sử Chặng 1–7.)*
 > Quy tắc: chỉ cập nhật DONE khi có bằng chứng test/log thật. Repo Git: `C:\Users\ASUS\Desktop\TNTD_WORKSPACE\PROJECTS\.git` (nhánh `main` + nhánh từng task `sprint-p0/S<n>-*`).
 > Branch baseline: `b80636a baseline: pre-sprint-p0 (ISSUE-001..020 audit 34.5/100)`.
 > Cập nhật: 2026-12-25 ~13:25 UTC+7 (thực hiện theo PROMPT 2 — chỉ task an toàn, cô lập, không deploy production, không đọc SECRETS).
@@ -213,7 +221,35 @@
 - Smoke boot `runtime4`: `PhongCore DB migrated to schema_version 8`; DB `integrity_check=ok`, 15 bảng, `balances=4`, `feature_flags` 6 cờ bật, `events=5`; `/ecoadmin reconcile sync` → `OK: đối soát 4 ví LT khớp 100% giữa balances và sổ cái ledger`; `/phongadmin world integrity` → `OK: difficulty=2 và tntd_spawn đủ cờ`; `/phongadmin bot keys health` → `key#0 ***ocal (len=14) [ready]`, `Circuit: ĐÓNG`, `KB: 63`; TPS 19.52 / MSPT 4.34ms (status cuối), 10/10 module active, `stop` sạch EXIT 0.
 - **Chưa chạy (ghi trung thực):** 20 bước in-game, 24 ảnh client 1.21.11, 2-client trade/friendly-fire, `spark`/30-bot (`SKIPPED_RESOURCE_GUARD`: RAM 0.59–2.41 GB < 2.5), API key Gemini thật, GitHub Actions thật, bot integration mineflayer (chờ D7).
 
-### 10.3 Điểm & tồn đọng
-- **Điểm Chặng 7 trung thực: 72.0/100** (từ 58.0; +14.0) — vẫn **NO-GO mở công khai** vì thiếu xác minh client/30-bot/API thật/D1–D10.
+### 10.3 Điểm & tồn đọng *(LỊCH SỬ — ĐÃ HỦY LÀM ĐIỂM SẢN PHẨM SAU PLAYTEST 22:36–22:57)*
+- **Điểm backend Chặng 7 tạm (ĐÃ HỦY LÀM ĐIỂM SẢN PHẨM — thực tế `1/100` REJECTED ở §11): 72.0/100** (từ 58.0; +14.0) — vẫn **NO-GO mở công khai** vì thiếu xác minh client/30-bot/API thật/D1–D10.
 - **10 JAR (12 ký tự SHA-256):** Core `4397d7ab47c0`, Economy `90a66aef5270`, Rpg `3a9ec63f0b8e`, Skills `3e37609fffc0`, Craft `6912c597521b`, World `61194715ade9`, Ops `41600e849895`, Bot `c54f0c350a88`, Npc `58c541c88643`, Boss `5f3662838b2d`.
-- **Việc kế tiếp cho chủ:** trả lời D1–D10 trong `DECISIONS_NEEDED_FROM_OWNER.md`; bật staging chạy 20 bước `RUN_TEST_INSTRUCTIONS.md` + chụp 24 ảnh; cấp GEMINI key thật thử `/hoi`; khi RAM ≥ 2.5 GB chạy spark/30-bot; D8 rebuild JAR PhongGuard prod.
+- **Việc kế tiếp cho chủ:** trả lời D1–D12 trong `DECISIONS_NEEDED_FROM_OWNER.md` (ưu tiên **D11 Overhaul V2**); duyệt Gate A–E để bắt tay sửa code/config/plugin/map.
+
+---
+
+## 11. V2 OVERHAUL — RESET `1/100` & TRACKER GATE A–E (2026-12-26 00:36 UTC+7)
+
+> Nguồn sự thật mới: `19_MASTER_OVERHAUL_SPEC_V2.md`, `20_PLUGIN_GUI_MAP_VFX_REFERENCE_PACK.md`, `21_HERO_40_SKILLS_COMBO_AND_VFX_SPEC.md`, `22_ISLANDS_CRAFTING_ECONOMY_CATALOG.md`, `23_OVERHAUL_V2_EXECUTION_ROADMAP.md`.
+> **Cập nhật Gate A (2026-12-26 08:30 UTC+7, nhánh `feat/overhaul-v2-gate-a`):** đã code + build 64 suite/228 test PASS + smoke boot staging `p24_v2_gateA_final2_20261226-082906.log` (BOOTED True, 0 SEVERE/ERROR, 0 lỗi mcs, TAB 6.3.0 + PacketEvents 2.15.1 bật, ResourcePack SHA-1 `82eac685d0782b270ace88bb3b2b8681081f87e8`). **Trạng thái trung thực: `GATE_A_PENDING_OWNER_PLAYTEST` — giữ điểm `1/100` vì chưa có ảnh client 1.21.11 của chủ.**
+
+### 11.1. Xác minh lỗi thực tế từ phiên chơi `22:36–22:57` (`STAGING\P27_TEST_READY\logs\latest.log`)
+| Mã | Lỗi chủ báo | Nguyên nhân gốc đã kiểm chứng trong file | Trạng thái V2 |
+|---|---|---|---|
+| **T1** | Chữ Việt lỗi tùm lum, small-caps sai yêu cầu | `TextStyle.java:32` `keepAccentedUnchanged = false`, dòng 85–91 chuyển nguyên âm có dấu sang IPA + combining mark → vỡ font | **CODE_FIXED — CHỜ CHỦ PLAYTEST** |
+| **T2** | NPC không tên, cả mớ Alex, không trade/tương tác | `latest.log` `22:38:11 / 22:39:52 / 22:57:42`: **`ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5` tại `NpcGui.java:47`** (`a[5]`/`a[4]` lệch chỉ số; mảng chỉ có `0..4`); `npc_profile.json:7` `"model":"slim"` dùng chung 13 NPC; `NpcService.java:138` `"NPC A_PhongVN"`, `:154` `setCustomNameVisible(false)`, `:424` nhét thô `§6✦ §f` vào `Component.text`; `NpcGui.java:70` cũng `Component.text(s)` mất màu | **CODE_FIXED — CHỜ CHỦ PLAYTEST** |
+| **T3** | Quá nhiều lệnh rối, `tellraw` thay GUI | `NpcService.java:554-561` `runAction("huongdan")` bắn 6 dòng `plugin.msg` lệnh tiếng Việt (`/menu`, `/chontuong`, `/tuvi`, `/dichchuyen`...); hàng chục lệnh rời rạc không thống nhất | **CODE_FIXED (A7) — CHỜ CHỦ PLAYTEST** |
+| **T4** | Map cũ xấu, không tải map mới | Log `22:36:16` datapack `mcs` lỗi `Couldn't load advancements: [mcs:grotto/root...]`, `Malformed 'minecraft:enchantments' component`; chưa import map Đông Phương miễn phí nào | **MCS_STRIPPED + MAP CHỜ LICENSE/NGUỒN** |
+| **T5** | Cần lệnh tiếng Anh (trừ `/tntd`), chữ bên trong Việt; dùng plugin chuẩn miễn phí | Thiếu `TAB.jar`, `EconomyShopGUI`, `Auction House` (ElaineQheart GPL-3.0), `SuperEnchants`/`Custom Enchants` (TimCA MIT), `FancyNpcs`/`SkinsRestorer`, `PacketEvents`; `AuraSkills-2.4.2.jar` có sẵn (chủ gõ `/auraskills` 22:39:36) nhưng chưa Việt hóa/tích hợp; `Quests 5.3.2` lỗi `CraftLegacy` | **A5 XONG (TAB+PacketEvents) — PLUGIN KHÁC CHỜ CẤU HÌNH** |
+| **T6** | GUI nhỏ chật 27 ô, nhồi từng dòng | 10 GUI đã chuyển `MenuService` nhưng vẫn kích thước 27 ô kín kính xám, chưa dùng 54 ô thoáng + NegativeSpaceFont texture | **MỘT PHẦN XONG (GUI 54 ô) — CHỜ CLIENT** |
+| **T7** | Trade/Craft/Scoreboard/TAB/Rank/Lore dưới chuẩn; Craft chưa tách General/Island/Event & Drill-Down 3 tầng | `TAB.jar` vắng mặt, draft `TAB/config.yml` chứa `&6&l`, `───────`, URL giả `Www.ThieuNienTayDu.vn` (đã thay mẫu V2 sạch); `CraftStationGui` chưa tách Đảo & thiếu `có/cần` trong lore từng ô nguyên liệu; chưa có catalog 5 đảo / sự kiện | **A5 XONG (TAB+PacketEvents) — CHỜ CLIENT** |
+| **T8** | 40 kỹ năng `0.0000001/100`, không biết cast, VFX mờ tịt, không thấy Pack/3D | Không có click-combo `R-R-R`/`R-L-R`/`R-L-L`/`R-R-L`; `VfxService.java:143-160` chỉ 22 hạt `DUST` phẳng; `server.properties` trống `resource-pack=`/`resource-pack-sha1=`; `PhongOps/config.yml` trỏ `STAGING/PACK_PREVIEW_V2` cũ thay `tntd_pack_full.zip`; `BetterModel/models` chỉ có 3 mẫu, 0 model TNTD | **A4 XONG (combo+VFX5+pack 3D) — CHỜ CLIENT** |
+
+### 11.2. Trạng thái các Cổng Overhaul V2 & Bằng chứng Cần Nộp
+| Cổng | Phạm vi | Trần điểm đạt | Trạng thái hiện tại | Bằng chứng bắt buộc để chuyển PASS |
+|---|---|---:|---|---|
+| **Gate A** | Cấp cứu UX/runtime (T1–T4, T8 pack/npc) | ≤ 25/100 | **GATE_A_PENDING_OWNER_PLAYTEST** | Ảnh chụp client: 13 NPC tên riêng+skin+GUI không crash; text Việt đủ dấu 4 chỗ; TAB hiện scoreboard sạch; client nhận Resource Pack; 0 lỗi `mcs`/AIOOBE trong `latest.log` |
+| **Gate B** | Plugin chuẩn miễn phí + map Đông Phương + lệnh tiếng Anh + GUI 54 ô + Craft 3 tầng | ≤ 48/100 | `OPEN` | Ảnh `/shop` (chặn `tntd:*`), `/ah`, 5 GUI 54 ô, chuỗi 3 màn `/craft` có `X/Y`, 4 ảnh map mới |
+| **Gate C** | 40 Skills Click-Combo + VFX 5 tầng + HUD + model 3D | ≤ 72/100 | `OPEN` | Clip 3s/chiêu hoặc 3 ảnh mỗi chiêu (`Wind-up`/`Peak`/`Impact`), 10 tướng cast 0 lệnh, model 3D trong game |
+| **Gate D** | Shop/AH/Enchant/AuraSkills Việt hóa/BetonQuest/Boss 3D/Ổn định | ≤ 88/100 | `OPEN` | Ảnh 12–24 phù chú tiếng Việt, GUI AuraSkills Việt hóa, 10–30 quest chạy thật, boss 3D trông thấy |
+| **Gate E** | 30 người chơi + `spark` + 30 ngày Beta + chủ chấm lại | 95–100/100 | `OPEN` | Báo cáo `spark` 30 bot TPS ≥ 19.5/MSPT p95 ≤ 35ms, restore drill < 30p, chủ duyệt trực tiếp |
