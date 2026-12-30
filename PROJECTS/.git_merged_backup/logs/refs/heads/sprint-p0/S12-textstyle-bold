@@ -1,2 +1,0 @@
-0000000000000000000000000000000000000000 511c4457d036a975c6c1c1960a36e88ce1e17c6e Thanh Phong <ASUS@ThanhPhong.(none)> 1798178619 +0700	branch: Created from HEAD
-511c4457d036a975c6c1c1960a36e88ce1e17c6e 89eb53c7854357e3a48cfe2fd3080ae1658e5110 TNTD-Agent <agent@local> 1798179092 +0700	commit: fix(ISSUE-020,ISSUE-016): TextStyle stripAccents đ + stripBold, remove legacy bold §l/§l in 27 files, MarketProtectLogic block custom items to NPC (IDEA-0721,0683,0684)

@@ -1,2 +1,0 @@
-0000000000000000000000000000000000000000 b80636a6adcbcf8e1ae6377a568ac77335a7b6c3 Thanh Phong <ASUS@ThanhPhong.(none)> 1798176458 +0700	branch: Created from HEAD
-b80636a6adcbcf8e1ae6377a568ac77335a7b6c3 943ee3b0089ae94d6683d871295b8e5dd9696a26 TNTD-Agent <agent@local> 1798176458 +0700	commit: fix(ISSUE-010): Database single-writer thread safety, dirty generation, saveBlocked, shutdown drain (IDEA-0281..0285,0320)

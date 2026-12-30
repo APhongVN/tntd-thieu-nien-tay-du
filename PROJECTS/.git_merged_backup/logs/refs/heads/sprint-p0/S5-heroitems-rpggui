@@ -1,2 +1,0 @@
-0000000000000000000000000000000000000000 8ffba424b4370618d79751832a490d8aba2956dc Thanh Phong <ASUS@ThanhPhong.(none)> 1798177509 +0700	branch: Created from HEAD
-8ffba424b4370618d79751832a490d8aba2956dc 0835b087cc0498527bec9abda96e02eef5d1aab8 TNTD-Agent <agent@local> 1798177766 +0700	commit: fix(ISSUE-005,ISSUE-020): HeroItemsLogic never overwrites slots 0..3, RpgGui confirm passes true (IDEA-0043,0044)

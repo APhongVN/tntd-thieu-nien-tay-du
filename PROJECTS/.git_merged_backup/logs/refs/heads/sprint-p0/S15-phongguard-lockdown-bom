@@ -1,2 +1,0 @@
-0000000000000000000000000000000000000000 d19a9f24d13027c696dfa5369f285344e4fcd183 Thanh Phong <ASUS@ThanhPhong.(none)> 1798179300 +0700	branch: Created from HEAD
-d19a9f24d13027c696dfa5369f285344e4fcd183 c4b34cbfc6ab5020d5e9c484e21754497b4aa0e6 TNTD-Agent <agent@local> 1798179811 +0700	commit: chore(S15): document PhongGuard lockdown source fix outside PROJECTS; bump guard_res plugin.yml api-version 1.21 + remove BOM

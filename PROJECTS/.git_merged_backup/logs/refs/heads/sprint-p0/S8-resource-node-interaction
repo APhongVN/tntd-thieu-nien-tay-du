@@ -1,2 +1,0 @@
-0000000000000000000000000000000000000000 c35a065279cd84045fd0fc2de58f6db9f17b3ed4 Thanh Phong <ASUS@ThanhPhong.(none)> 1798178041 +0700	branch: Created from HEAD
-c35a065279cd84045fd0fc2de58f6db9f17b3ed4 e0625ce7d1bd112eb3d9e9d3e4165a438ef2f532 TNTD-Agent <agent@local> 1798178145 +0700	commit: fix(ISSUE-007): resource node Interaction hitbox + Display setTransformation (IDEA-0322,0045)
