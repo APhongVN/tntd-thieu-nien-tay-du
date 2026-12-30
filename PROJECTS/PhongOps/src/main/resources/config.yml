@@ -11,7 +11,7 @@ backup:
   # Thư mục backup (tương đối với SERVER_PAPER)
   folder: "PHONGOPS_BACKUPS"
   # Các thư mục dữ liệu cần sao lưu (tương đối với SERVER_PAPER)
-  include-worlds: ["world", "world_hub", "world_nether", "world_the_end"]
+  include-worlds: ["world", "world_hub", "world_hoa_qua_son", "world_long_cung", "world_dia_phu", "world_thien_dinh", "world_tay_thien", "world_nether", "world_the_end"]
   include-dirs: ["plugins", "config"]
   # Bỏ qua file lớn trong plugins (jar) để giảm thời gian
   skip-plugin-jars: false

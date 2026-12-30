@@ -90,17 +90,20 @@ public final class RealmService implements Listener {
     public Map<String, Realm> realms() { return realms; }
 
     public boolean isAuthOk(Player p) {
-        if (!plugin.getConfig().getBoolean("travel.require-auth", true)) return true;
+        boolean required = plugin.getConfig().getBoolean("travel.require-auth", true);
+        Boolean apiResult = null;
+        boolean provider = false;
         try {
             var authMe = Bukkit.getPluginManager().getPlugin("AuthMe");
-            if (authMe == null) return true;
-            Class<?> api = Class.forName("fr.xephi.authme.api.v3.AuthMeApi");
-            Object inst = api.getMethod("getInstance").invoke(null);
-            Object ok = api.getMethod("isAuthenticated", Player.class).invoke(inst, p);
-            return Boolean.TRUE.equals(ok);
-        } catch (Throwable t) {
-            return true;
-        }
+            provider = authMe != null;
+            if (provider) {
+                Class<?> api = Class.forName("fr.xephi.authme.api.v3.AuthMeApi");
+                Object inst = api.getMethod("getInstance").invoke(null);
+                Object ok = api.getMethod("isAuthenticated", Player.class).invoke(inst, p);
+                apiResult = Boolean.TRUE.equals(ok);
+            }
+        } catch (Throwable ignored) { }
+        return AuthGateDecision.authenticated(required, provider, apiResult);
     }
 
     /** Cõi yêu cầu bậc hiện tại nếu vị trí nằm trong bán kính cõi nào đó (bỏ hub). */

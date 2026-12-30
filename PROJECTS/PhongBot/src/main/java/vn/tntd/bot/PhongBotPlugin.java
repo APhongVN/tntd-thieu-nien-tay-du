@@ -643,17 +643,19 @@ public final class PhongBotPlugin extends JavaPlugin {
     }
 
     private boolean isAuthMeAuthenticated(Player p) {
+        boolean provider = Bukkit.getPluginManager().getPlugin("AuthMe") != null;
+        Boolean apiResult = null;
         try {
-            var authMe = Bukkit.getPluginManager().getPlugin("AuthMe");
-            if (authMe == null) return true;
-            Class<?> api = Class.forName("fr.xephi.authme.api.v3.AuthMeApi");
-            Object inst = api.getMethod("getInstance").invoke(null);
-            Object ok = api.getMethod("isAuthenticated", Player.class).invoke(inst, p);
-            return Boolean.TRUE.equals(ok);
+            if (provider) {
+                Class<?> api = Class.forName("fr.xephi.authme.api.v3.AuthMeApi");
+                Object inst = api.getMethod("getInstance").invoke(null);
+                Object ok = api.getMethod("isAuthenticated", Player.class).invoke(inst, p);
+                apiResult = Boolean.TRUE.equals(ok);
+            }
         } catch (Throwable t) {
             vn.aphongvn.phong.api.Diag.debug("PhongBot.authme", t);
-            return true;
         }
+        return AuthGateDecision.authenticated(true, provider, apiResult);
     }
 
     /** Xác thực mã liên kết Discord (gọi từ lớp Discord/HTTP nếu có). */

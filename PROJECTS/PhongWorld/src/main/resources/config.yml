@@ -14,35 +14,35 @@ realms:
     x: -600
     z: -600
     min-rank: 1
-    world: "world"
+    world: "world_hoa_qua_son"
     arena-radius: 40
   longcung:
     display: "Long Cung"
     x: 600
     z: -600
     min-rank: 3
-    world: "world"
+    world: "world_long_cung"
     arena-radius: 40
   diaphu:
     display: "Địa Phủ"
     x: -600
     z: 600
     min-rank: 5
-    world: "world"
+    world: "world_dia_phu"
     arena-radius: 40
   thiendinh:
     display: "Thiên Đình"
     x: 600
     z: 600
     min-rank: 7
-    world: "world"
+    world: "world_thien_dinh"
     arena-radius: 40
   taythien:
     display: "Tây Thiên"
     x: 0
     z: -1400
     min-rank: 9
-    world: "world"
+    world: "world_tay_thien"
     arena-radius: 40
 
 travel:

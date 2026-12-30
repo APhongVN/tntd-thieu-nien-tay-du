@@ -18,7 +18,7 @@ bosses:
     realm: "Hoa Quả Sơn"
     day: "MON"
     base-hp: 4000
-    arena: "world,-600,142,-600"
+    arena: "world_hoa_qua_son,-600,142,-600"
     mob: "ZOMBIE"
     color: "RED"
   DaLong:
@@ -26,7 +26,7 @@ bosses:
     realm: "Long Cung"
     day: "WED"
     base-hp: 5000
-    arena: "world,600,142,-600"
+    arena: "world_long_cung,600,142,-600"
     mob: "DROWNED"
     color: "BLUE"
   HacBachVoThuong:
@@ -34,7 +34,7 @@ bosses:
     realm: "Địa Phủ"
     day: "FRI"
     base-hp: 4500
-    arena: "world,-600,142,600"
+    arena: "world_dia_phu,-600,142,600"
     mob: "WITHER_SKELETON"
     color: "PURPLE"
   CuLinhThan:
@@ -42,7 +42,7 @@ bosses:
     realm: "Thiên Đình"
     day: "SAT"
     base-hp: 6000
-    arena: "world,600,142,600"
+    arena: "world_thien_dinh,600,142,600"
     mob: "IRON_GOLEM"
     color: "YELLOW"
   DaiBangKimSiDieu:
@@ -50,7 +50,7 @@ bosses:
     realm: "Tây Thiên"
     day: "SUN"
     base-hp: 5500
-    arena: "world,0,142,-1400"
+    arena: "world_tay_thien,0,142,-1400"
     mob: "PHANTOM"
     color: "GREEN"
 

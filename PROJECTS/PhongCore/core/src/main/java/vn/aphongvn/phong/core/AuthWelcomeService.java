@@ -83,15 +83,17 @@ public final class AuthWelcomeService {
 
     public boolean isAuthMeAuthenticated(Player p) {
         if (p == null) return false;
-        if (Bukkit.getPluginManager().getPlugin("AuthMe") == null) return true;
+        boolean provider = Bukkit.getPluginManager().getPlugin("AuthMe") != null;
+        Boolean apiResult = null;
         try {
-            Class<?> api = Class.forName("fr.xephi.authme.api.v3.AuthMeApi");
-            Object inst = api.getMethod("getInstance").invoke(null);
-            Object ok = api.getMethod("isAuthenticated", Player.class).invoke(inst, p);
-            return Boolean.TRUE.equals(ok);
-        } catch (Throwable t) {
-            return true;
-        }
+            if (provider) {
+                Class<?> api = Class.forName("fr.xephi.authme.api.v3.AuthMeApi");
+                Object inst = api.getMethod("getInstance").invoke(null);
+                Object ok = api.getMethod("isAuthenticated", Player.class).invoke(inst, p);
+                apiResult = Boolean.TRUE.equals(ok);
+            }
+        } catch (Throwable ignored) { }
+        return AuthGateDecision.authenticated(true, provider, apiResult);
     }
 
     public void onAuthenticated(Player p) {
