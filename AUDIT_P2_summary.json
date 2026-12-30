@@ -1,0 +1,219 @@
+{
+  "repo": "APhongVN/tntd-thieu-nien-tay-du",
+  "branch": "main",
+  "commit": "dac1318a06e73878c2ac39ba2fc681c487388ff0",
+  "audit_time": "2026-12-30T20:29:00+07:00",
+  "scope": "P2 RPG progression, heroes, combat and VFX",
+  "score": 58,
+  "confidence": "MEDIUM-HIGH",
+  "repo_access_verified": true,
+  "inventory": {
+    "tree_entries": 2977,
+    "blob_files": 2670,
+    "p2_scope_blob_files": 64,
+    "deep_primary_artifacts": 16,
+    "method": "Full GitHub tree inventory with sampled source/config/tests/specs; no complete review of all skill assets."
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "name": "15-rank model/order/caps/UI/API",
+      "score": 8,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongRpg/src/main/java/vn/tntd/rpg/ProgressionMath.java#L10-L31"
+      ],
+      "risk": "Older docs and inline comments retain nine-rank statements."
+    },
+    {
+      "id": 2,
+      "name": "XP curve/pacing/overflow/anti-farm",
+      "score": 6,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongRpg/src/main/java/vn/tntd/rpg/ProgressionMath.java#L34-L59",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongRpg/src/test/java/vn/tntd/rpg/ProgressionMathTest.java#L12-L40"
+      ],
+      "risk": "No measured live-session pacing evidence."
+    },
+    {
+      "id": 3,
+      "name": "Breakthrough prerequisites/cost/chance/failure/pity/atomicity",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongRpg/src/main/java/vn/tntd/rpg/ProgressionMath.java#L61-L105"
+      ],
+      "risk": "Currency and progression persistence atomicity not established."
+    },
+    {
+      "id": 4,
+      "name": "World/map unlock thresholds integration",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/resources/config.yml#L15-L46"
+      ],
+      "risk": "Threshold values are static; world mapping has P4 issues."
+    },
+    {
+      "id": 5,
+      "name": "Hero catalog/acquisition/equip",
+      "score": 8,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongRpg/src/main/java/vn/tntd/rpg/HeroCatalog.java#L16-L53",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/test/java/vn/tntd/skills/SkillMathTest.java#L63-L83"
+      ],
+      "risk": "Count and unique IDs tested; all purchase/equip states not proven."
+    },
+    {
+      "id": 6,
+      "name": "Skill design/mana/cooldown",
+      "score": 7,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/main/java/vn/tntd/skills/SkillService.java#L133-L172"
+      ],
+      "risk": "Not all skill implementations individually reviewed."
+    },
+    {
+      "id": 7,
+      "name": "Damage/targeting/fairness",
+      "score": 6,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/main/java/vn/tntd/skills/SkillService.java#L319-L397",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/test/java/vn/tntd/skills/SkillMathTest.java#L31-L62"
+      ],
+      "risk": "Region/friendly-fire and full target integration tests missing."
+    },
+    {
+      "id": 8,
+      "name": "Input/bind/combo/HUD/recovery",
+      "score": 4,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/main/java/vn/tntd/skills/ComboCastListener.java#L133-L164"
+      ],
+      "risk": "Mouse combo path is no-op; hotbar event is current path."
+    },
+    {
+      "id": 9,
+      "name": "VFX safety/performance/visual proof",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/main/java/vn/tntd/skills/VfxService.java#L48-L145",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/21_HERO_40_SKILLS_COMBO_AND_VFX_SPEC.md#L45-L70"
+      ],
+      "risk": "Static cleanup exists; visual proof and performance benchmark unavailable."
+    },
+    {
+      "id": 10,
+      "name": "Test coverage and design/spec consistency",
+      "score": 4,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/03_GAME_DESIGN/PROGRESSION/CULTIVATION_RANKS.md#L1-L45",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/21_HERO_40_SKILLS_COMBO_AND_VFX_SPEC.md#L1-L55"
+      ],
+      "risk": "Docs stale; CI did not reach P2 module tests."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P2-F01",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "Progression and hero specs are stale versus code",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongRpg/src/main/java/vn/tntd/rpg/ProgressionMath.java#L10-L15",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongRpg/src/main/java/vn/tntd/rpg/HeroCatalog.java#L9-L28",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/03_GAME_DESIGN/PROGRESSION/CULTIVATION_RANKS.md#L1-L25",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/21_HERO_40_SKILLS_COMBO_AND_VFX_SPEC.md#L1-L14"
+      ],
+      "impact": "UI/tutorial/help and balance work can follow outdated system definitions.",
+      "reproduce": "Compare rank, hero and skill counts between source and design docs."
+    },
+    {
+      "id": "P2-F02",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "Click-combo spec conflicts with the active hotbar input implementation",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/main/java/vn/tntd/skills/ComboCastListener.java#L26-L36",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/main/java/vn/tntd/skills/ComboCastListener.java#L133-L164"
+      ],
+      "impact": "Player instructions can describe controls that no event handler processes.",
+      "reproduce": "Client test mouse inputs against hotbar selection."
+    },
+    {
+      "id": "P2-F03",
+      "severity": "MEDIUM",
+      "confidence": "HIGH_STATIC_LOW_VISUAL",
+      "title": "VFX budget exceeds old spec and has no current client performance proof",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/main/java/vn/tntd/skills/VfxService.java#L48-L52",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/21_HERO_40_SKILLS_COMBO_AND_VFX_SPEC.md#L45-L70"
+      ],
+      "impact": "Potential visual/TPS load under concurrent casts, severity unmeasured.",
+      "reproduce": "Concurrent cast staging benchmark and entity cleanup count."
+    },
+    {
+      "id": "P2-F04",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "title": "Pure math tests do not verify complete skill lifecycle",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/test/java/vn/tntd/skills/SkillMathTest.java#L11-L93",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongSkills/src/main/java/vn/tntd/skills/SkillService.java#L133-L172"
+      ],
+      "impact": "Correct formulas do not prove cancel/reconnect/death/region behavior.",
+      "reproduce": "Paper integration tests for no-target, failed mana, cancel, death and protected region."
+    }
+  ],
+  "top_actions": [
+    {
+      "priority": "P0",
+      "action": "Choose hotbar or mouse combo as the one canonical input model",
+      "owner_role": "RPG product owner",
+      "acceptance_test": "Client behavior, help, HUD and design docs agree",
+      "estimate": "M"
+    },
+    {
+      "priority": "P1",
+      "action": "Generate rank/hero/skill single-source manifest",
+      "owner_role": "RPG maintainer",
+      "acceptance_test": "CI verifies 15/30/120 counts and ID uniqueness across docs/UI/pack references",
+      "estimate": "M"
+    },
+    {
+      "priority": "P1",
+      "action": "Make breakthrough settlement atomic",
+      "owner_role": "RPG + Core DB owners",
+      "acceptance_test": "Fault injection cannot charge without updating rank/failure outcome",
+      "estimate": "L"
+    },
+    {
+      "priority": "P1",
+      "action": "Add full skill lifecycle integration suite",
+      "owner_role": "Combat engineer",
+      "acceptance_test": "Mana/cooldown/target/cancel/death/reconnect/protected-region scenarios pass",
+      "estimate": "L"
+    },
+    {
+      "priority": "P1",
+      "action": "Benchmark client VFX and adjust caps",
+      "owner_role": "VFX engineer",
+      "acceptance_test": "10–15 player test meets TPS target and no display leaks",
+      "estimate": "L"
+    }
+  ],
+  "unknowns": [
+    "No client screenshots/videos tied to audit SHA for the full skill roster.",
+    "No CI evidence for PhongRpg/PhongSkills module tests on this SHA because core tests fail earlier.",
+    "All 30 hero acquisition prices/rarities/equip paths were not deeply reviewed.",
+    "Owner has not selected one authoritative input model."
+  ]
+}
