@@ -2369,3 +2369,22 @@ WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 [m> 
   
 [33;1m[17:01:35 WARN]: [PhongBot] [PhongOps] [BotAdmin][WARN][2026-12-30 17:01:35] Discord bot: Chưa bật (discord.enabled: false; thiếu token/đang chờ chủ dự án cấp) — Xử lý: Cấp DISCORD_BOT_TOKEN + bật discord.enabled: true sau khi chủ dự án duyệt.
+[m> 
+  
+[33;1m[17:17:35 WARN]: [PhongBot] [PhongOps] [BotAdmin][WARN][2026-12-30 17:17:35] ClearLag: chưa cài — Xử lý: Cài plugin ClearLAGGG (MIT/compatible) hoặc tự cấu hình dọn entity; nếu không thì BotAdmin tiếp tục cảnh báo.
+[m> 
+  
+[33;1m[17:17:35 WARN]: [PhongBot] [PhongOps] [BotAdmin][WARN][2026-12-30 17:17:35] Backup: bản gần nhất đã 15h tuổi (> 12h) — Xử lý: Kiểm tra tác vụ sao lưu định kỳ hoặc chạy tay `/phongadmin ops backup`.
+[m> 
+  
+[33;1m[17:17:35 WARN]: [PhongBot] [PhongOps] [BotAdmin][WARN][2026-12-30 17:17:35] Discord bot: Chưa bật (discord.enabled: false; thiếu token/đang chờ chủ dự án cấp) — Xử lý: Cấp DISCORD_BOT_TOKEN + bật discord.enabled: true sau khi chủ dự án duyệt.
+[m> 
+  
+[33;1m[17:32:35 WARN]: [PhongBot] [PhongOps] [BotAdmin][WARN][2026-12-30 17:32:35] ClearLag: chưa cài — Xử lý: Cài plugin ClearLAGGG (MIT/compatible) hoặc tự cấu hình dọn entity; nếu không thì BotAdmin tiếp tục cảnh báo.
+[m> 
+  
+[33;1m[17:32:35 WARN]: [PhongBot] [PhongOps] [BotAdmin][WARN][2026-12-30 17:32:35] Backup: bản gần nhất đã 15h tuổi (> 12h) — Xử lý: Kiểm tra tác vụ sao lưu định kỳ hoặc chạy tay `/phongadmin ops backup`.
+[m> 
+  
+[33;1m[17:32:35 WARN]: [PhongBot] [PhongOps] [BotAdmin][WARN][2026-12-30 17:32:35] Discord bot: Chưa bật (discord.enabled: false; thiếu token/đang chờ chủ dự án cấp) — Xử lý: Cấp DISCORD_BOT_TOKEN + bật discord.enabled: true sau khi chủ dự án duyệt.
+[m> 
