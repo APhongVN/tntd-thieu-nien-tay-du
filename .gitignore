@@ -28,3 +28,11 @@ PROJECTS/TntdBackup/
 *~
 DOCUMENTATION/15_COMPREHENSIVE_AUDIT_READONLY/
 !DOCUMENTATION/16_REMEDIATION_TRACKER.md
+PROJECTS/.git_merged_backup/
+config.yml
+plugin.yml
+/kotlin/
+/com/
+/org/
+/enchants/
+/META-INF/
