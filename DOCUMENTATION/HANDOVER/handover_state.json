@@ -1,0 +1,66 @@
+{
+  "project": "Thiếu Niên Tây Du",
+  "repository": "APhongVN/tntd-thieu-nien-tay-du",
+  "updated_at": "2026-12-30",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "default_branch": "main",
+  "main_head_observed": "5e9d2b64fc50cdcee4c09c6f69d43417a692d29e",
+  "work_branch": "work/p0-backup-realm-integrity-20261230",
+  "work_head": "0e3b497d3ee1cc1863c84806b8147e3c5aa88ca6",
+  "pull_request": {
+    "number": 1,
+    "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/pull/1",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "ci_run_id": 52782858454,
+    "ci_status": "failure",
+    "ci_failure_stage": "Test PhongCore",
+    "core_tests_completed": 42,
+    "core_tests_failed": 12,
+    "downstream_steps": {
+      "test_modules": "skipped",
+      "lint_lang": "skipped",
+      "validate_pack": "skipped",
+      "secret_scan": "skipped"
+    }
+  },
+  "audit_source_commit": "dac1318a06e73878c2ac39ba2fc681c487388ff0",
+  "historical_scores": {
+    "P1": 48,
+    "P2": 58,
+    "P3": 52,
+    "P4": 34,
+    "P5": 43
+  },
+  "changed_files": [
+    "PROJECTS/PhongOps/src/main/resources/config.yml",
+    "PROJECTS/PhongOps/src/main/java/vn/tntd/ops/BackupLogic.java",
+    "PROJECTS/PhongOps/src/test/java/vn/tntd/ops/BackupLogicTest.java"
+  ],
+  "verification": {
+    "yaml_parse_and_five_realm_coverage": "PASS",
+    "isolated_java16_backup_integrity_harness": "PASS",
+    "phongops_gradle_junit": "NOT_VERIFIED",
+    "five_realm_restore_drill": "NOT_RUN",
+    "client_visual_qa": "NOT_RUN",
+    "live_server_and_local_workspace": "NOT_INSPECTED"
+  },
+  "safety": {
+    "main_modified": false,
+    "production_server_touched": false,
+    "player_data_touched": false,
+    "world_data_touched": false,
+    "credentials_inspected": false,
+    "processes_launched_or_killed": false
+  },
+  "open_priorities": [
+    "P1 core CI failures and database writer shutdown/migration atomicity",
+    "P3 durable trade escrow/refund state machine",
+    "P4 canonical realm registry and boss arena world mapping",
+    "P5 AuthMe fail-closed, owner UUID confirmation, backup restore proof",
+    "P5 portable fail-closed resource-pack CI validation and full-history secret scan",
+    "P2 authoritative skill input model and current client QA"
+  ],
+  "next_action": "Resolve the 12 core test failures; then run PhongOps Gradle/JUnit and a five-realm staging backup/restore drill."
+}
