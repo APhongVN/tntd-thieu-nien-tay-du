@@ -1,0 +1,391 @@
+{
+  "repo": "APhongVN/tntd-thieu-nien-tay-du",
+  "branch": "main",
+  "commit": "dac1318a06e73878c2ac39ba2fc681c487388ff0",
+  "audit_time": "2026-12-30T20:29:00+07:00",
+  "scope": "P4 Worlds, NPC, Boss integration and visual QA",
+  "score": 34,
+  "confidence": "MEDIUM",
+  "repo_access_verified": true,
+  "inventory": {
+    "tree_entries": 2977,
+    "blob_files": 2670,
+    "p4_scope_blob_files": 505,
+    "test_results_tree_entries": 486,
+    "test_results_blob_files": 448,
+    "deep_primary_artifacts": 14,
+    "method": "Full tree manifest plus sampled world/NPC/boss code/config and dated evidence; no destructive runtime test."
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "name": "Five realm identity/independent world configuration",
+      "score": 3,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/java/vn/tntd/world/RealmWorldBootstrap.java#L38-L80",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/resources/config.yml#L15-L46"
+      ],
+      "risk": "Bootstrap creates five worlds but realm config uses world."
+    },
+    {
+      "id": 2,
+      "name": "Rank gate/navigation/warps/spawn/RTP consistency",
+      "score": 3,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/resources/config.yml#L1-L53",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/java/vn/tntd/world/RealmService.java#L71-L107"
+      ],
+      "risk": "Ranks exist, target worlds are mismapped."
+    },
+    {
+      "id": 3,
+      "name": "Teleport warmup/cancel/destination safety",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/java/vn/tntd/world/RealmService.java#L218-L290"
+      ],
+      "risk": "Static path is present, integrated safe-destination proof absent."
+    },
+    {
+      "id": 4,
+      "name": "Teleport visual/audio feedback",
+      "score": 2,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/java/vn/tntd/world/RealmService.java#L239-L290"
+      ],
+      "risk": "Code-only visual evidence; no current client clip."
+    },
+    {
+      "id": 5,
+      "name": "NPC config/source/stable IDs/skin/location",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongNpc/src/main/resources/config.yml#L20-L149",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongNpc/src/main/java/vn/tntd/npc/NpcService.java#L86-L156"
+      ],
+      "risk": "Static mapping only, no in-game skin validation."
+    },
+    {
+      "id": 6,
+      "name": "NPC text/display UX/Vietnamese readability",
+      "score": 3,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongNpc/src/main/java/vn/tntd/npc/NpcService.java#L599-L667"
+      ],
+      "risk": "No current screenshot for collisions/line length/visibility."
+    },
+    {
+      "id": 7,
+      "name": "NPC interaction/protection/dedup/restart recovery",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongNpc/src/main/java/vn/tntd/npc/NpcService.java#L368-L570",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongNpc/src/main/java/vn/tntd/npc/NpcService.java#L689-L701"
+      ],
+      "risk": "Code exists; runtime restart/chunk behavior not verified."
+    },
+    {
+      "id": 8,
+      "name": "Five boss arenas/schedule/phase/leash/cleanup",
+      "score": 4,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBoss/src/main/resources/config.yml#L1-L58",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBoss/src/main/java/vn/tntd/boss/BossService.java#L277-L425"
+      ],
+      "risk": "All arena config world names point to legacy world."
+    },
+    {
+      "id": 9,
+      "name": "Boss model references and direct client visual proof",
+      "score": 2,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBoss/src/main/java/vn/tntd/boss/BossService.java#L399-L425"
+      ],
+      "risk": "BetterModel lookup path does not prove rendering."
+    },
+    {
+      "id": 10,
+      "name": "QA evidence currentness/reproducibility",
+      "score": 2,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/TEST_RESULTS/VISUAL_HUB_A3_QA_20261218/VISUAL_HUB_A3_REPORT.md#L1-L80"
+      ],
+      "risk": "Old hub screenshots/probes do not prove current five-realm/boss client behavior."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P4-F01",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "Realm bootstrap creates five worlds but travel config points all realms to world",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/java/vn/tntd/world/RealmWorldBootstrap.java#L38-L80",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/resources/config.yml#L15-L46",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/java/vn/tntd/world/RealmService.java#L71-L107"
+      ],
+      "impact": "Independent worlds are not the destinations selected by realm travel.",
+      "reproduce": "On disposable server inspect Realm.world values, Bukkit.getWorld resolution and actual teleport world."
+    },
+    {
+      "id": "P4-F02",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "All five boss arena definitions use the same legacy world",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBoss/src/main/resources/config.yml#L18-L53"
+      ],
+      "impact": "Boss arenas are not mapped to their corresponding separate realm worlds.",
+      "reproduce": "Parse every arena string and compare world ID against canonical realm registry; spawn only on staging."
+    },
+    {
+      "id": "P4-F03",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "NPC definitions use five new world names but have no current runtime/client proof",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongNpc/src/main/resources/config.yml#L20-L149",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongNpc/src/main/java/vn/tntd/npc/NpcService.java#L599-L701"
+      ],
+      "impact": "NPC placement, skin, text and restart behavior remain unverified.",
+      "reproduce": "On disposable copy inspect stable IDs, world coordinates, skin/text and post-restart duplication."
+    },
+    {
+      "id": "P4-F04",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "Current client QA does not prove all five realms/NPCs/bosses on audit SHA",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/TEST_RESULTS/VISUAL_HUB_A3_QA_20261218/VISUAL_HUB_A3_REPORT.md#L1-L80"
+      ],
+      "impact": "Visual quality and realm usability cannot be accepted as verified.",
+      "reproduce": "Capture dated client screenshots/clips tied to build SHA and pack hash for all areas."
+    },
+    {
+      "id": "P4-F05",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "Full five-realm terrain/template completeness is not proven",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/java/vn/tntd/world/RealmWorldBootstrap.java#L49-L85",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/00_PROJECT_CONTROL/MASTER_PROJECT_STATUS.md#L1-L30"
+      ],
+      "impact": "Generated world folders/safe platforms are not evidence of complete custom map builds.",
+      "reproduce": "On client inspect each realm and attach terrain overview plus build manifest."
+    }
+  ],
+  "top_actions": [
+    {
+      "priority": "P0",
+      "action": "Create a single realm registry shared by bootstrap, travel, NPC and Boss",
+      "owner_role": "World platform owner",
+      "dependency": "Owner confirms world IDs",
+      "acceptance_test": "Automated assertion all five realm definitions resolve to expected world IDs",
+      "estimate": "M"
+    },
+    {
+      "priority": "P0",
+      "action": "Remap every boss arena to correct realm world",
+      "owner_role": "Boss maintainer",
+      "dependency": "P4-F01/F02",
+      "acceptance_test": "All boss definitions parse to the intended world and staging spawn succeeds",
+      "estimate": "M"
+    },
+    {
+      "priority": "P1",
+      "action": "Test each realm spawn/teleport/cancel path",
+      "owner_role": "World QA owner",
+      "dependency": "Correct world mapping",
+      "acceptance_test": "No unsafe destination; all gate/warmup cancellation cases pass",
+      "estimate": "M"
+    },
+    {
+      "priority": "P1",
+      "action": "Capture client evidence for all NPCs and bosses",
+      "owner_role": "Visual QA owner",
+      "dependency": "Client build + resource pack",
+      "acceptance_test": "Dated screenshots/clips include commit and pack hash",
+      "estimate": "L"
+    },
+    {
+      "priority": "P2",
+      "action": "Audit full terrain/template content per realm",
+      "owner_role": "World builder",
+      "dependency": "Owner-approved content specification",
+      "acceptance_test": "Five world manifests plus client overview accepted",
+      "estimate": "L"
+    }
+  ],
+  "unknowns": [
+    "No current client screenshot/video tied to the audit SHA for all five realms.",
+    "Whether all five worlds are fully built with custom terrain/templates is not established by tree inventory.",
+    "NPC skin provenance/render and duplicate cleanup were static-only in this audit.",
+    "BetterModel lookup code was read but model rendering was not directly tested.",
+    "World environment choice for Địa Phủ and Thiên Đình requires owner confirmation if product design differs from code."
+  ],
+  "world_matrix": [
+    {
+      "realm": "Hoa Quả Sơn",
+      "world_bootstrap": "world_hoa_qua_son",
+      "environment": "NORMAL",
+      "config_world": "world",
+      "gate_rank": 1,
+      "status": "STATIC_ONLY_MISMAPPED"
+    },
+    {
+      "realm": "Long Cung",
+      "world_bootstrap": "world_long_cung",
+      "environment": "NORMAL",
+      "config_world": "world",
+      "gate_rank": 3,
+      "status": "STATIC_ONLY_MISMAPPED"
+    },
+    {
+      "realm": "Địa Phủ",
+      "world_bootstrap": "world_dia_phu",
+      "environment": "NETHER",
+      "config_world": "world",
+      "gate_rank": 5,
+      "status": "STATIC_ONLY_MISMAPPED"
+    },
+    {
+      "realm": "Thiên Đình",
+      "world_bootstrap": "world_thien_dinh",
+      "environment": "THE_END",
+      "config_world": "world",
+      "gate_rank": 7,
+      "status": "STATIC_ONLY_MISMAPPED"
+    },
+    {
+      "realm": "Tây Thiên",
+      "world_bootstrap": "world_tay_thien",
+      "environment": "NORMAL",
+      "config_world": "world",
+      "gate_rank": 9,
+      "status": "STATIC_ONLY_MISMAPPED"
+    }
+  ],
+  "npc_matrix": [
+    {
+      "group": "Hub NPCs",
+      "world": "world_hub",
+      "status": "STATIC_ONLY_OLD_CLIENT_EVIDENCE"
+    },
+    {
+      "group": "Hoa Quả Sơn emissary",
+      "world": "world_hoa_qua_son",
+      "status": "STATIC_ONLY"
+    },
+    {
+      "group": "Long Cung emissary",
+      "world": "world_long_cung",
+      "status": "STATIC_ONLY"
+    },
+    {
+      "group": "Địa Phủ emissary",
+      "world": "world_dia_phu",
+      "status": "STATIC_ONLY"
+    },
+    {
+      "group": "Thiên Đình emissary",
+      "world": "world_thien_dinh",
+      "status": "STATIC_ONLY"
+    },
+    {
+      "group": "Tây Thiên emissary",
+      "world": "world_tay_thien",
+      "status": "STATIC_ONLY"
+    }
+  ],
+  "boss_matrix": [
+    {
+      "boss": "Hỗn Thế Ma Vương",
+      "realm": "Hoa Quả Sơn",
+      "day": "MON",
+      "configured_world": "world",
+      "status": "STATIC_ONLY_MISMAPPED"
+    },
+    {
+      "boss": "Đà Long",
+      "realm": "Long Cung",
+      "day": "WED",
+      "configured_world": "world",
+      "status": "STATIC_ONLY_MISMAPPED"
+    },
+    {
+      "boss": "Hắc Bạch Vô Thường",
+      "realm": "Địa Phủ",
+      "day": "FRI",
+      "configured_world": "world",
+      "status": "STATIC_ONLY_MISMAPPED"
+    },
+    {
+      "boss": "Cự Linh Thần",
+      "realm": "Thiên Đình",
+      "day": "SAT",
+      "configured_world": "world",
+      "status": "STATIC_ONLY_MISMAPPED"
+    },
+    {
+      "boss": "Đại Bằng Kim Sí Điểu",
+      "realm": "Tây Thiên",
+      "day": "SUN",
+      "configured_world": "world",
+      "status": "STATIC_ONLY_MISMAPPED"
+    }
+  ],
+  "client_checklist": [
+    {
+      "test": "World existence",
+      "action": "Inspect loaded world list on disposable staging",
+      "expected": "Five named realm worlds load separately",
+      "evidence": "Console screenshot + world overview"
+    },
+    {
+      "test": "Realm routing",
+      "action": "Use /warps and /dichchuyen on staging",
+      "expected": "Selected realm resolves to correct world and rank gate applies",
+      "evidence": "Before/after client F3 screenshot"
+    },
+    {
+      "test": "Warmup cancellation",
+      "action": "Begin travel then move or take damage",
+      "expected": "Pending travel cancels once and player remains safe",
+      "evidence": "Client clip + server log"
+    },
+    {
+      "test": "NPC appearance",
+      "action": "Visit hub and each realm emissary",
+      "expected": "One NPC per stable ID, correct skin/title/text",
+      "evidence": "Close-up and wide screenshot per area"
+    },
+    {
+      "test": "NPC recovery",
+      "action": "Restart disposable server and revisit loaded chunks",
+      "expected": "No duplicate NPC/decor entities",
+      "evidence": "Before/after entity count and screenshot"
+    },
+    {
+      "test": "Boss arena",
+      "action": "Use approved staging spawn or scheduled event",
+      "expected": "Boss appears in corresponding realm with visible telegraph and cleanup",
+      "evidence": "Arena clip and model close-up"
+    },
+    {
+      "test": "Model cleanup",
+      "action": "Defeat/despawn boss and wait cleanup interval",
+      "expected": "No persistent display/model entities",
+      "evidence": "Entity count diff and log"
+    }
+  ]
+}
