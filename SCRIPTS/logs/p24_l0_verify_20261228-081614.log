@@ -1,0 +1,51 @@
+Starting org.bukkit.craftbukkit.Main
+2026-12-28T01:16:15.511724200Z ServerMain ERROR Unable to delete file C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P38_SMOKE_TEST\logs\latest.log: java.nio.file.FileSystemException C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P38_SMOKE_TEST\logs\latest.log: The process cannot access the file because it is being used by another process
+[08:16:15 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.4+7-LTS-189; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[08:16:15 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[08:16:16 INFO]: [PluginInitializerManager] Initializing plugins...
+[31;1m[08:16:16 ERROR]: [EntrypointUtil] Failed to delete no longer needed file 'plugins\.paper-remapped\PhongCore-2.0.0.jar'
+java.io.UncheckedIOException: Failed to delete no longer needed file 'plugins\.paper-remapped\PhongCore-2.0.0.jar'
+	at io.papermc.paper.pluginremap.RemappedPluginIndex.getAllIfPresent(RemappedPluginIndex.java:122) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.pluginremap.PluginRemapper.rewritePluginDirectory(PluginRemapper.java:189) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.plugin.provider.source.DirectoryProviderSource.prepareContext(DirectoryProviderSource.java:53) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.plugin.provider.source.DirectoryProviderSource.prepareContext(DirectoryProviderSource.java:17) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.plugin.util.EntrypointUtil.registerProvidersFromSource(EntrypointUtil.java:14) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.plugin.PluginInitializerManager.load(PluginInitializerManager.java:113) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.Main.main(Main.java:108) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:21) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at org.bukkit.craftbukkit.Main.main(Main.java:204) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: java.nio.file.FileSystemException: plugins\.paper-remapped\PhongCore-2.0.0.jar: The process cannot access the file because it is being used by another process
+	at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92) ~[?:?]
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103) ~[?:?]
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108) ~[?:?]
+	at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:269) ~[?:?]
+	at java.base/sun.nio.fs.AbstractFileSystemProvider.deleteIfExists(AbstractFileSystemProvider.java:110) ~[?:?]
+	at java.base/java.nio.file.Files.deleteIfExists(Files.java:1087) ~[?:?]
+	at io.papermc.paper.pluginremap.RemappedPluginIndex.getAllIfPresent(RemappedPluginIndex.java:120) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	... 10 more
+[m[08:16:16 INFO]: [PluginInitializerManager] Initialized 0 plugins
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/C:/Users/ASUS/Desktop/TNTD_WORKSPACE/STAGING/P38_SMOKE_TEST/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[08:16:20 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[31;1m[08:16:20 ERROR]: Failed to start the minecraft server
+java.io.IOException: The process cannot access the file because another process has locked a portion of the file
+	at java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method) ~[?:?]
+	at java.base/sun.nio.ch.FileDispatcherImpl.write(FileDispatcherImpl.java:74) ~[?:?]
+	at java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(IOUtil.java:137) ~[?:?]
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:81) ~[?:?]
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:72) ~[?:?]
+	at java.base/sun.nio.ch.FileChannelImpl.implWrite(FileChannelImpl.java:355) ~[?:?]
+	at java.base/sun.nio.ch.FileChannelImpl.write(FileChannelImpl.java:335) ~[?:?]
+	at net.minecraft.util.DirectoryLock.create(DirectoryLock.java:25) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess.<init>(LevelStorageSource.java:431) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.world.level.storage.LevelStorageSource.validateAndCreateAccess(LevelStorageSource.java:346) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.Main.main(Main.java:181) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:21) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at org.bukkit.craftbukkit.Main.main(Main.java:204) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[m

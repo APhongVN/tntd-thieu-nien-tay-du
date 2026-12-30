@@ -1,7 +1,7 @@
 ﻿<#
-  p23_4e_build_guard.ps1 — P23.4-E: build PhongGuard 1.0.0 bang Java 25.
+  p23_4e_build_guard.ps1 — P23.4-E: build PhongGuard 2.0.0 bang Java 25.
 #>
-param([string]$Version = '1.0.0')
+param([string]$Version = '2.0.0')
 
 $ErrorActionPreference = 'Stop'
 $root = 'C:\Users\ASUS\Desktop\TNTD_WORKSPACE'
@@ -11,12 +11,17 @@ $src  = Join-Path $srv 'src\main\java\vn\tntd\guard'
 $res  = Join-Path $srv 'build\guard_res'
 $out  = Join-Path $srv 'build\classes_guard'
 $jarDir = Join-Path $srv 'build\jar_guard'
-$jarOut = Join-Path $srv 'build\PhongGuard-1.1.0.jar'
+$jarOut = Join-Path $srv 'build\PhongGuard-2.0.0.jar'
 
 $cp = @()
 $cp += (Join-Path $srv 'phong\libs\paper-api.jar')
 $cp += (Get-ChildItem -LiteralPath (Join-Path $srv 'libraries') -Recurse -Filter *.jar | ForEach-Object { $_.FullName })
 $cp += (Get-ChildItem -LiteralPath (Join-Path $srv 'plugins') -Filter 'PlaceholderAPI-*.jar' | ForEach-Object { $_.FullName })
+$stagingPlugins = Join-Path $root 'STAGING\P27_TEST_READY\plugins'
+if (Test-Path -LiteralPath $stagingPlugins) {
+    $cp += (Get-ChildItem -LiteralPath $stagingPlugins -Filter 'grimac-*.jar' | ForEach-Object { $_.FullName })
+    $cp += (Get-ChildItem -LiteralPath $stagingPlugins -Filter 'PhongCore-*.jar' | ForEach-Object { $_.FullName })
+}
 $cp += (Get-ChildItem -LiteralPath (Join-Path $srv 'versions') -Recurse -Filter *.jar | ForEach-Object { $_.FullName })
 $cpStr = ($cp -join ';')
 

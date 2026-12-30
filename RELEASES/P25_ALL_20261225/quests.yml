@@ -1,0 +1,602 @@
+# Nhiệm vụ Thiếu Niên Tây Du — 25 nhiệm vụ chuỗi chính (5 cõi × 5) + 3 nhiệm vụ ngày
+# Định dạng Quests 5.3.2; phần thưởng trao qua lệnh PhongCore: /tntd reward <player> <linh thạch> <xp> <lý do>
+# Tiếng Việt có dấu đầy đủ — giữ nguyên mã hóa UTF-8
+quests:
+  TNTD_HoaQuaSon_1:
+    name: 'TNTD_HoaQuaSon_1 · Chuỗi Hoa Quả Sơn — Cổng vào Hoa Quả Sơn'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Cổng vào Hoa Quả Sơn</gold> tại cõi <aqua>Hoa Quả Sơn</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Cổng vào Hoa Quả Sơn</gold> của cõi <aqua>Hoa Quả Sơn</aqua>.'
+    redo-delay: 0
+    requirements:
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -600 142 -600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Cổng vào Hoa Quả Sơn'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_HoaQuaSon_1'
+  TNTD_HoaQuaSon_2:
+    name: 'TNTD_HoaQuaSon_2 · Chuỗi Hoa Quả Sơn — Điện Tiền Hoa Quả Sơn'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Điện Tiền Hoa Quả Sơn</gold> tại cõi <aqua>Hoa Quả Sơn</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Điện Tiền Hoa Quả Sơn</gold> của cõi <aqua>Hoa Quả Sơn</aqua>.'
+    requirements:
+      quests:
+        - TNTD_HoaQuaSon_1
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Hoa Quả Sơn trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -586 142 -600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Điện Tiền Hoa Quả Sơn'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_HoaQuaSon_2'
+  TNTD_HoaQuaSon_3:
+    name: 'TNTD_HoaQuaSon_3 · Chuỗi Hoa Quả Sơn — Hậu Sơn Hoa Quả Sơn'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Hậu Sơn Hoa Quả Sơn</gold> tại cõi <aqua>Hoa Quả Sơn</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Hậu Sơn Hoa Quả Sơn</gold> của cõi <aqua>Hoa Quả Sơn</aqua>.'
+    requirements:
+      quests:
+        - TNTD_HoaQuaSon_2
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Hoa Quả Sơn trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -600 142 -586'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Hậu Sơn Hoa Quả Sơn'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_HoaQuaSon_3'
+  TNTD_HoaQuaSon_4:
+    name: 'TNTD_HoaQuaSon_4 · Chuỗi Hoa Quả Sơn — Tây Uyển Hoa Quả Sơn'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Tây Uyển Hoa Quả Sơn</gold> tại cõi <aqua>Hoa Quả Sơn</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Tây Uyển Hoa Quả Sơn</gold> của cõi <aqua>Hoa Quả Sơn</aqua>.'
+    requirements:
+      quests:
+        - TNTD_HoaQuaSon_3
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Hoa Quả Sơn trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -614 142 -600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Tây Uyển Hoa Quả Sơn'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_HoaQuaSon_4'
+  TNTD_HoaQuaSon_5:
+    name: 'TNTD_HoaQuaSon_5 · Chuỗi Hoa Quả Sơn — Đông Lĩnh Hoa Quả Sơn'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Đông Lĩnh Hoa Quả Sơn</gold> tại cõi <aqua>Hoa Quả Sơn</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Đông Lĩnh Hoa Quả Sơn</gold> của cõi <aqua>Hoa Quả Sơn</aqua>.'
+    requirements:
+      quests:
+        - TNTD_HoaQuaSon_4
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Hoa Quả Sơn trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -600 142 -614'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Đông Lĩnh Hoa Quả Sơn'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_HoaQuaSon_5'
+  TNTD_LongCung_1:
+    name: 'TNTD_LongCung_1 · Chuỗi Long Cung — Cổng vào Long Cung'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Cổng vào Long Cung</gold> tại cõi <aqua>Long Cung</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Cổng vào Long Cung</gold> của cõi <aqua>Long Cung</aqua>.'
+    redo-delay: 0
+    requirements:
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 600 142 -600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Cổng vào Long Cung'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_LongCung_1'
+  TNTD_LongCung_2:
+    name: 'TNTD_LongCung_2 · Chuỗi Long Cung — Điện Tiền Long Cung'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Điện Tiền Long Cung</gold> tại cõi <aqua>Long Cung</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Điện Tiền Long Cung</gold> của cõi <aqua>Long Cung</aqua>.'
+    requirements:
+      quests:
+        - TNTD_LongCung_1
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Long Cung trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 614 142 -600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Điện Tiền Long Cung'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_LongCung_2'
+  TNTD_LongCung_3:
+    name: 'TNTD_LongCung_3 · Chuỗi Long Cung — Hậu Sơn Long Cung'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Hậu Sơn Long Cung</gold> tại cõi <aqua>Long Cung</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Hậu Sơn Long Cung</gold> của cõi <aqua>Long Cung</aqua>.'
+    requirements:
+      quests:
+        - TNTD_LongCung_2
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Long Cung trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 600 142 -586'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Hậu Sơn Long Cung'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_LongCung_3'
+  TNTD_LongCung_4:
+    name: 'TNTD_LongCung_4 · Chuỗi Long Cung — Tây Uyển Long Cung'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Tây Uyển Long Cung</gold> tại cõi <aqua>Long Cung</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Tây Uyển Long Cung</gold> của cõi <aqua>Long Cung</aqua>.'
+    requirements:
+      quests:
+        - TNTD_LongCung_3
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Long Cung trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 586 142 -600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Tây Uyển Long Cung'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_LongCung_4'
+  TNTD_LongCung_5:
+    name: 'TNTD_LongCung_5 · Chuỗi Long Cung — Đông Lĩnh Long Cung'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Đông Lĩnh Long Cung</gold> tại cõi <aqua>Long Cung</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Đông Lĩnh Long Cung</gold> của cõi <aqua>Long Cung</aqua>.'
+    requirements:
+      quests:
+        - TNTD_LongCung_4
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Long Cung trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 600 142 -614'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Đông Lĩnh Long Cung'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_LongCung_5'
+  TNTD_DiaPhu_1:
+    name: 'TNTD_DiaPhu_1 · Chuỗi Địa Phủ — Cổng vào Địa Phủ'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Cổng vào Địa Phủ</gold> tại cõi <aqua>Địa Phủ</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Cổng vào Địa Phủ</gold> của cõi <aqua>Địa Phủ</aqua>.'
+    redo-delay: 0
+    requirements:
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -600 142 600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Cổng vào Địa Phủ'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_DiaPhu_1'
+  TNTD_DiaPhu_2:
+    name: 'TNTD_DiaPhu_2 · Chuỗi Địa Phủ — Điện Tiền Địa Phủ'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Điện Tiền Địa Phủ</gold> tại cõi <aqua>Địa Phủ</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Điện Tiền Địa Phủ</gold> của cõi <aqua>Địa Phủ</aqua>.'
+    requirements:
+      quests:
+        - TNTD_DiaPhu_1
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Địa Phủ trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -586 142 600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Điện Tiền Địa Phủ'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_DiaPhu_2'
+  TNTD_DiaPhu_3:
+    name: 'TNTD_DiaPhu_3 · Chuỗi Địa Phủ — Hậu Sơn Địa Phủ'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Hậu Sơn Địa Phủ</gold> tại cõi <aqua>Địa Phủ</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Hậu Sơn Địa Phủ</gold> của cõi <aqua>Địa Phủ</aqua>.'
+    requirements:
+      quests:
+        - TNTD_DiaPhu_2
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Địa Phủ trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -600 142 614'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Hậu Sơn Địa Phủ'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_DiaPhu_3'
+  TNTD_DiaPhu_4:
+    name: 'TNTD_DiaPhu_4 · Chuỗi Địa Phủ — Tây Uyển Địa Phủ'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Tây Uyển Địa Phủ</gold> tại cõi <aqua>Địa Phủ</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Tây Uyển Địa Phủ</gold> của cõi <aqua>Địa Phủ</aqua>.'
+    requirements:
+      quests:
+        - TNTD_DiaPhu_3
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Địa Phủ trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -614 142 600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Tây Uyển Địa Phủ'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_DiaPhu_4'
+  TNTD_DiaPhu_5:
+    name: 'TNTD_DiaPhu_5 · Chuỗi Địa Phủ — Đông Lĩnh Địa Phủ'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Đông Lĩnh Địa Phủ</gold> tại cõi <aqua>Địa Phủ</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Đông Lĩnh Địa Phủ</gold> của cõi <aqua>Địa Phủ</aqua>.'
+    requirements:
+      quests:
+        - TNTD_DiaPhu_4
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Địa Phủ trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -600 142 586'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Đông Lĩnh Địa Phủ'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_DiaPhu_5'
+  TNTD_ThienDinh_1:
+    name: 'TNTD_ThienDinh_1 · Chuỗi Thiên Đình — Cổng vào Thiên Đình'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Cổng vào Thiên Đình</gold> tại cõi <aqua>Thiên Đình</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Cổng vào Thiên Đình</gold> của cõi <aqua>Thiên Đình</aqua>.'
+    redo-delay: 0
+    requirements:
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 600 142 600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Cổng vào Thiên Đình'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_ThienDinh_1'
+  TNTD_ThienDinh_2:
+    name: 'TNTD_ThienDinh_2 · Chuỗi Thiên Đình — Điện Tiền Thiên Đình'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Điện Tiền Thiên Đình</gold> tại cõi <aqua>Thiên Đình</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Điện Tiền Thiên Đình</gold> của cõi <aqua>Thiên Đình</aqua>.'
+    requirements:
+      quests:
+        - TNTD_ThienDinh_1
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Thiên Đình trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 614 142 600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Điện Tiền Thiên Đình'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_ThienDinh_2'
+  TNTD_ThienDinh_3:
+    name: 'TNTD_ThienDinh_3 · Chuỗi Thiên Đình — Hậu Sơn Thiên Đình'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Hậu Sơn Thiên Đình</gold> tại cõi <aqua>Thiên Đình</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Hậu Sơn Thiên Đình</gold> của cõi <aqua>Thiên Đình</aqua>.'
+    requirements:
+      quests:
+        - TNTD_ThienDinh_2
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Thiên Đình trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 600 142 614'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Hậu Sơn Thiên Đình'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_ThienDinh_3'
+  TNTD_ThienDinh_4:
+    name: 'TNTD_ThienDinh_4 · Chuỗi Thiên Đình — Tây Uyển Thiên Đình'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Tây Uyển Thiên Đình</gold> tại cõi <aqua>Thiên Đình</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Tây Uyển Thiên Đình</gold> của cõi <aqua>Thiên Đình</aqua>.'
+    requirements:
+      quests:
+        - TNTD_ThienDinh_3
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Thiên Đình trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 586 142 600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Tây Uyển Thiên Đình'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_ThienDinh_4'
+  TNTD_ThienDinh_5:
+    name: 'TNTD_ThienDinh_5 · Chuỗi Thiên Đình — Đông Lĩnh Thiên Đình'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Đông Lĩnh Thiên Đình</gold> tại cõi <aqua>Thiên Đình</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Đông Lĩnh Thiên Đình</gold> của cõi <aqua>Thiên Đình</aqua>.'
+    requirements:
+      quests:
+        - TNTD_ThienDinh_4
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Thiên Đình trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 600 142 586'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Đông Lĩnh Thiên Đình'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_ThienDinh_5'
+  TNTD_TayThien_1:
+    name: 'TNTD_TayThien_1 · Chuỗi Tây Thiên — Cổng vào Tây Thiên'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Cổng vào Tây Thiên</gold> tại cõi <aqua>Tây Thiên</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Cổng vào Tây Thiên</gold> của cõi <aqua>Tây Thiên</aqua>.'
+    redo-delay: 0
+    requirements:
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 0 142 -1400'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Cổng vào Tây Thiên'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_TayThien_1'
+  TNTD_TayThien_2:
+    name: 'TNTD_TayThien_2 · Chuỗi Tây Thiên — Điện Tiền Tây Thiên'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Điện Tiền Tây Thiên</gold> tại cõi <aqua>Tây Thiên</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Điện Tiền Tây Thiên</gold> của cõi <aqua>Tây Thiên</aqua>.'
+    requirements:
+      quests:
+        - TNTD_TayThien_1
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Tây Thiên trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 14 142 -1400'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Điện Tiền Tây Thiên'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_TayThien_2'
+  TNTD_TayThien_3:
+    name: 'TNTD_TayThien_3 · Chuỗi Tây Thiên — Hậu Sơn Tây Thiên'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Hậu Sơn Tây Thiên</gold> tại cõi <aqua>Tây Thiên</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Hậu Sơn Tây Thiên</gold> của cõi <aqua>Tây Thiên</aqua>.'
+    requirements:
+      quests:
+        - TNTD_TayThien_2
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Tây Thiên trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 0 142 -1386'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Hậu Sơn Tây Thiên'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_TayThien_3'
+  TNTD_TayThien_4:
+    name: 'TNTD_TayThien_4 · Chuỗi Tây Thiên — Tây Uyển Tây Thiên'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Tây Uyển Tây Thiên</gold> tại cõi <aqua>Tây Thiên</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Tây Uyển Tây Thiên</gold> của cõi <aqua>Tây Thiên</aqua>.'
+    requirements:
+      quests:
+        - TNTD_TayThien_3
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Tây Thiên trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -14 142 -1400'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Tây Uyển Tây Thiên'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_TayThien_4'
+  TNTD_TayThien_5:
+    name: 'TNTD_TayThien_5 · Chuỗi Tây Thiên — Đông Lĩnh Tây Thiên'
+    ask-message: 'Hãy thám hiểm và đặt chân đến <gold>Đông Lĩnh Tây Thiên</gold> tại cõi <aqua>Tây Thiên</aqua>.'
+    finish-message: 'Tuyệt vời! Bạn đã hoàn thành nhiệm vụ <gold>Đông Lĩnh Tây Thiên</gold> của cõi <aqua>Tây Thiên</aqua>.'
+    requirements:
+      quests:
+        - TNTD_TayThien_4
+      fail-requirement-message: 'Hãy hoàn thành nhiệm vụ trước đó trong chuỗi Tây Thiên trước.'
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 0 142 -1414'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Đông Lĩnh Tây Thiên'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 100 50 nhiemvu_TNTD_TayThien_5'
+  # ===== 3 nhiệm vụ ngày xoay vòng =====
+  TNTD_Daily_1:
+    name: 'TNTD_Daily_1 · Nhiệm vụ ngày 1 — Tuần hành Trung Tâm'
+    ask-message: 'Hãy ghé qua Quảng trường Trung Tâm (khu vực xuất phát) để nhận thưởng tu luyện hằng ngày.'
+    finish-message: 'Hoàn thành nhiệm vụ ngày — hãy quay lại vào ngày mai để nhận tiếp!'
+    redo-delay: 86400
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 0 143 0'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Quảng trường Trung Tâm'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 200 0 TNTD_Daily_1'
+  TNTD_Daily_2:
+    name: 'TNTD_Daily_2 · Nhiệm vụ ngày 2 — Thăm Hoa Quả Sơn'
+    ask-message: 'Hãy đến cổng Hoa Quả Sơn thăm thú và nhận Linh Thạch hằng ngày.'
+    finish-message: 'Hoàn thành nhiệm vụ ngày — hãy quay lại vào ngày mai để nhận tiếp!'
+    redo-delay: 86400
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world -600 44 -600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Cổng Hoa Quả Sơn'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 200 0 TNTD_Daily_2'
+  TNTD_Daily_3:
+    name: 'TNTD_Daily_3 · Nhiệm vụ ngày 3 — Dạo chơi Long Cung'
+    ask-message: 'Bậc 3 trở lên có thể đến Long Cung nhận thưởng nhiệm vụ ngày.'
+    finish-message: 'Hoàn thành nhiệm vụ ngày — hãy quay lại vào ngày mai để nhận tiếp!'
+    redo-delay: 86400
+    stages:
+      ordered:
+        1:
+          locations-to-reach:
+            - 'world 600 66 -600'
+          reach-location-radii:
+            - 15
+          reach-location-names:
+            - 'Cổng Long Cung'
+    rewards:
+      money: 0
+      quest-points: 1
+      commands:
+        - 'tntd reward <player> 200 0 TNTD_Daily_3'

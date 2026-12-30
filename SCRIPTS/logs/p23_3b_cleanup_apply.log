@@ -1,0 +1,13 @@
+DELETE PROJECTS\ThieuNienTayDu\build                     7971 files     355.0 MB
+DELETE PROJECTS\ThieuNienTayDu\.gradle                    170 files     160.7 MB
+DELETE PROJECTS\ThieuNienTayDu\wrapper\dists              958 files     233.7 MB
+DELETE SERVER_PAPER\plugins\.paper-remapped                19 files      74.8 MB
+MANIFEST: C:\Users\ASUS\Desktop\TNTD_WORKSPACE\BACKUPS\P23_3B_WORKSPACE_MOVE_20261223\CLEANUP\MANIFEST_DELETED_20261223-232758.csv rows=9122
+MOVED 220 root .log -> LOGS\legacy_mod_root_logs
+REMOVED: PROJECTS\ThieuNienTayDu\build
+REMOVED: PROJECTS\ThieuNienTayDu\.gradle
+REMOVED: PROJECTS\ThieuNienTayDu\wrapper\dists
+REMOVED: SERVER_PAPER\plugins\.paper-remapped
+REMOVED: __pycache__ dirs
+SUMMARY: C:\Users\ASUS\Desktop\TNTD_WORKSPACE\BACKUPS\P23_3B_WORKSPACE_MOVE_20261223\CLEANUP\CLEANUP_SUMMARY_20261223-232758.txt
+TOTAL: 9122 files, 824.23 MB

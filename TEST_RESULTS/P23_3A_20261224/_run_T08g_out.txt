@@ -1,0 +1,64 @@
+[07:12:40] === SCENARIO T08 start (server copy PID console=10016) ===
+[07:12:42] STORE xp BEFORE = 17
+[07:12:42] bot started pid=11324
+[07:12:56] bot chat (last 3 non-actionbar):
+[07:12:56]    [2026-12-24T00:12:48.289Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[07:12:56]    [2026-12-24T00:12:48.290Z] CHAT < 
+[07:12:56]    [2026-12-24T00:12:48.291Z] CHAT < This server uses AuthMeReloaded protection!
+[07:12:56] tp bot -> 39.5 142 0.5 (lan 1, ngoai tntd_spawn)
+[07:13:01] tp OK (log): [07:12:57] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /tp XpBot01 39.5 142 0.5
+[07:13:03] summon husk tai 41.5 142 0.5 ten T08_ZONEBOUNDARY
+[07:14:40] STORE xp AFTER = 24
+[07:14:40] --- chat evidence (loc bo action bar) ---
+[07:14:40]    [2026-12-24T00:12:42.795Z] BOOT bot starting host=127.0.0.1 port=25577 user=XpBot01 version=1.21.11
+[07:14:40]    [2026-12-24T00:12:43.168Z] LOGIN ok as XpBot01
+[07:14:40]    [2026-12-24T00:12:43.183Z] CHAT < Tu vi: Phàm (Bậc 1) — chọn tướng: /chontuong
+[07:14:40]    [2026-12-24T00:12:43.186Z] CHAT < [TNTD] Chao XpBot01! Dung /hoso de xem ho so, /tntd status de kiem tra he thong.
+[07:14:40]    [2026-12-24T00:12:43.190Z] SPAWN pos=38.50,142.00,0.50
+[07:14:40]    [2026-12-24T00:12:43.193Z] CHAT < [TNTD] XpBot01 da tham gia.
+[07:14:40]    [2026-12-24T00:12:45.187Z] CHAT < Please, login with the command: /login <password>
+[07:14:40]    [2026-12-24T00:12:45.694Z] ACTION sending /register
+[07:14:40]    [2026-12-24T00:12:45.775Z] CHAT < You already have registered this username!
+[07:14:40]    [2026-12-24T00:12:48.199Z] ACTION sending /login
+[07:14:40]    [2026-12-24T00:12:48.288Z] CHAT < Successful login!
+[07:14:40]    [2026-12-24T00:12:48.289Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[07:14:40]    [2026-12-24T00:12:48.290Z] CHAT < 
+[07:14:41]    [2026-12-24T00:12:48.291Z] CHAT < This server uses AuthMeReloaded protection!
+[07:14:41]    [2026-12-24T00:12:57.459Z] CHAT < Teleporting...
+[07:14:41]    [2026-12-24T00:12:58.578Z] STATUS pos=39.50,142.00,0.50 hp=20 food=20 entities=54
+[07:14:41]    [2026-12-24T00:13:12.883Z] ALIVE uptime=30s
+[07:14:41]    [2026-12-24T00:13:24.880Z] LIST [{"name":"husk","cn":"","d":2},{"name":"husk","cn":"","d":3}]
+[07:14:41]    [2026-12-24T00:13:27.408Z] ATTACK engage target=husk at 41.5,142.0,0.5 dist=2.00
+[07:14:41]    [2026-12-24T00:13:38.057Z] CHAT < ✦ Tu vi: 21 / 100 · kill HUSK +3
+[07:14:41]    [2026-12-24T00:13:42.884Z] ALIVE uptime=60s
+[07:14:41]    [2026-12-24T00:13:49.730Z] CHAT < ✦ Tu vi: 24 / 100 · kill HUSK +3
+[07:14:41]    [2026-12-24T00:14:07.392Z] ATTACK window closed
+[07:14:41]    [2026-12-24T00:14:08.905Z] STATUS pos=39.50,142.00,0.50 hp=20 food=20 entities=63
+[07:14:41]    [2026-12-24T00:14:12.888Z] ALIVE uptime=90s
+[07:14:41] --- latest.log (XP / summon / TP lines) ---
+[07:14:41]    [07:11:34] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x66) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:35] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x67) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:35] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x68) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:36] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x69) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:36] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x70) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:37] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x71) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:37] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x72) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:38] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x73) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:38] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x74) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:39] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x75) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:39] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x76) 3.71967 blocks, type=husk
+[07:14:41]    [07:11:40] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Reach (x77) 3.71967 blocks, type=husk
+[07:14:41]    [07:12:16] [Server thread/INFO]: XpBot01 lost connection: Disconnected
+[07:14:41]    [07:12:16] [Server thread/INFO]: [TNTD] XpBot01 da roi di.
+[07:14:41]    [07:12:26] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /kill @e[type=husk]
+[07:14:41]    [07:12:42] [User Authenticator #8/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[07:14:41]    [07:12:43] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[07:14:41]    [07:12:43] [Server thread/INFO]: XpBot01[/127.0.0.1:62348] logged in with entity id 889 at ([world]38.5, 142.0, 0.5)
+[07:14:41]    [07:12:48] [Craft Scheduler Thread - 83 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[07:14:41]    [07:12:57] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /tp XpBot01 39.5 142 0.5
+[07:14:42]    [07:13:04] [Server thread/INFO]: Summoned new T08_ZONEBOUNDARY
+[07:14:42]    [07:13:37] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Post (x20) interact entity v1.21.11
+[07:14:42]    [07:13:38] [Server thread/INFO]: Named entity Husk['T08_ZONEBOUNDARY'/907, uuid='5200d091-ec2c-4b98-81ea-4d4c22d54dcc', l='ServerLevel[world]', x=41.50, y=142.00, z=0.50, cpos=[2, 0], tl=672, v=true] died: T08_ZONEBOUNDARY was slain by XpBot01
+[07:14:42]    [07:13:47] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Post (x40) interact entity v1.21.11
+[07:14:42]    [07:13:49] [Server thread/INFO]: Named entity Husk['T08_ZONEBOUNDARY'/783, uuid='bc8b69b6-12d2-4103-b2d7-12c0e1ce9f97', l='ServerLevel[world]', x=42.50, y=142.00, z=0.50, cpos=[2, 0], tl=3827, v=true] died: T08_ZONEBOUNDARY was slain by XpBot01
+[07:14:42] === SCENARIO T08 end ===

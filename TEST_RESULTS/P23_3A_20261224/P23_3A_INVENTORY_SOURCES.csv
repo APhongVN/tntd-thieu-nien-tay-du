@@ -1,0 +1,22 @@
+path,owner_plugin,storage,scope,records_found,fields_candidate
+plugins/TntdRpgBridge/tntd_bridge_players.json,TntdRpgBridge 1.2.0,JSON (tu viet),nguoi choi (1 file chung),22,"xp, hero"
+world/playerdata,Vanilla/Paper 1.21.11,NBT .dat,nguoi choi (1 file/UUID),34,"inventory, ender chest, vi tri, XP vanilla, health, stats"
+world/stats,Vanilla/Paper,JSON,nguoi choi (1 file/UUID),22,thong ke (minecraft:killed ...)
+world/advancements,Vanilla/Paper,JSON,nguoi choi (1 file/UUID),22,tien trinh advancement
+plugins/Essentials/userdata,EssentialsX 2.22.1,YAML,nguoi choi,22,"vi tri, homes, balance (Vault), last-logout"
+plugins/AuraSkills/userdata,AuraSkills 2.4.2,YAML,nguoi choi,21,"skills level/xp, mana"
+plugins/Quests/data,Quests 5.3.2,YAML,nguoi choi,21,tien trinh quest
+plugins/MythicMobs/data/players,MythicMobs 5.14.0,JSON,nguoi choi,22,du lieu player cua MythicMobs
+plugins/GriefPreventionData/PlayerData,GriefPrevention 16.18.7,binary 8B,nguoi choi,21,claim blocks / accrued
+plugins/AuthMe/authme.db,AuthMe 6.1.0-b2795,SQLite,nguoi choi (1 bang),19,TAI KHOAN dang nhap - NGOAI PHAM VI
+plugins/WorldGuard/worlds/*/regions.yml,WorldGuard 7.0.17,YAML,dung chung (cong trinh),0,region tntd_spawn
+plugins/LuckPerms/luckperms-h2-v2.mv.db,LuckPerms 5.5.95,H2,dung chung,0,nhom/quyen - NGOAI PHAM VI
+plugins/CoreProtect/database.duckdb,CoreProtect 25.0,DuckDB,dung chung (lich su block),0,log thao tac block
+plugins/GravesX/data/graves.data.mv.db,GravesX 2026.4.9.3,H2,dung chung,0,mo (grave) cua nguoi choi
+world/tntd_data/data_overworld.json,mod Fabric (legacy),JSON,"dung chung, key theo UUID",1,"heroes, xp, mana, rage, balances (UUID mod-era)"
+world/tntd_data/tntd_aura_stats.json,mod Fabric (legacy),JSON,"dung chung, key theo UUID",0,aura stats
+world/modplayerdata,mod Fabric (legacy),NBT .dat,nguoi choi,1,legacy mod playerdata
+world/ec_player_profiles,EssentialCommands (legacy),binary .dat,nguoi choi,1,profile cu
+plugins/BetterModel/players,BetterModel 3.9.0-SNAPSHOT-564,binary,nguoi choi,1,skin/model override
+plugins/ItemEdit/database,ItemEdit 4.0.2,binary,nguoi choi,2,item da sua
+plugins/Veinminer,Veinminer 2.14.1,-,cau hinh,6,khong co du lieu nguoi choi

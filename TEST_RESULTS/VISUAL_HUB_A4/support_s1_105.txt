@@ -1,0 +1,8 @@
+world=C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\run\world_a4_s1 cy=105
+arena slab         cells=  625 maxGap=  0 floating=0
+market street      cells=  533 maxGap=  0 floating=0
+east road          cells=  162 maxGap=  0 floating=0
+west road          cells=  141 maxGap=  0 floating=0
+auction pavilion   cells=   81 maxGap=  0 floating=0
+bank vault         cells=   42 maxGap=  0 floating=0
+corner posts       cells=    4 maxGap=  0 floating=0

@@ -1,0 +1,10 @@
+{
+  "bakeCount": 2,
+  "recipe": "tam_gioi_slice",
+  "hubAnchor": "0,63,0",
+  "campAnchor": "0,63,-74",
+  "spawnAnchor": "0,63,0",
+  "startedAt": "2026-12-18T13:55:42.819460900Z",
+  "structures": "[cong_tam_gioi:2979, road_hub_to_hoa_qua_son:186, hoa_qua_son_camp:599, spawn_relocation:1, region_portals:244, hub_service_stands:20, hub_npcs:4]",
+  "finishedAt": "2026-12-18T13:55:42.819460900Z"
+}

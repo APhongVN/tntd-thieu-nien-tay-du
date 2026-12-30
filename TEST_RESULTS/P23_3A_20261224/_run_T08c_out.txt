@@ -1,0 +1,51 @@
+[07:02:23] === SCENARIO T08 start (server copy PID console=10016) ===
+[07:02:25] STORE xp BEFORE = 14
+[07:02:25] bot started pid=27244
+[07:02:39] bot chat (last 3 non-actionbar):
+[07:02:39]    [2026-12-24T00:02:31.546Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[07:02:39]    [2026-12-24T00:02:31.546Z] CHAT < 
+[07:02:39]    [2026-12-24T00:02:31.547Z] CHAT < This server uses AuthMeReloaded protection!
+[07:02:39] summon husk tai 5.5 142 3.5 ten T08_INZONE
+[07:04:16] STORE xp AFTER = 15
+[07:04:16] --- chat evidence (loc bo action bar) ---
+[07:04:16]    [2026-12-24T00:04:03.681Z] BOOT bot starting host=127.0.0.1 port=25577 user=XpBot01 version=1.21.11
+[07:04:16]    [2026-12-24T00:04:04.075Z] LOGIN ok as XpBot01
+[07:04:16]    [2026-12-24T00:04:04.082Z] CHAT < Tu vi: Phàm (Bậc 1) — chọn tướng: /chontuong
+[07:04:16]    [2026-12-24T00:04:04.083Z] CHAT < [TNTD] Chao XpBot01! Dung /hoso de xem ho so, /tntd status de kiem tra he thong.
+[07:04:16]    [2026-12-24T00:04:04.084Z] SPAWN pos=100.50,144.00,100.50
+[07:04:17]    [2026-12-24T00:04:04.085Z] CHAT < [TNTD] XpBot01 da tham gia.
+[07:04:17]    [2026-12-24T00:04:06.038Z] CHAT < Please, login with the command: /login <password>
+[07:04:17]    [2026-12-24T00:04:06.591Z] ACTION sending /register
+[07:04:17]    [2026-12-24T00:04:06.715Z] CHAT < You already have registered this username!
+[07:04:17]    [2026-12-24T00:04:09.090Z] ACTION sending /login
+[07:04:17]    [2026-12-24T00:04:09.196Z] CHAT < Successful login!
+[07:04:17]    [2026-12-24T00:04:09.198Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[07:04:17]    [2026-12-24T00:04:09.199Z] CHAT < 
+[07:04:17]    [2026-12-24T00:04:09.200Z] CHAT < This server uses AuthMeReloaded protection!
+[07:04:17] --- latest.log (XP / summon / TP lines) ---
+[07:04:17]    [06:57:21] [Server thread/INFO]: Summoned new T07_OUTZONE
+[07:04:17]    [06:58:18] [Server thread/INFO]: XpBot01 lost connection: Disconnected
+[07:04:17]    [06:58:18] [Server thread/INFO]: [TNTD] XpBot01 da roi di.
+[07:04:17]    [07:00:06] [User Authenticator #3/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[07:04:17]    [07:00:06] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[07:04:17]    [07:00:06] [Server thread/INFO]: XpBot01[/127.0.0.1:55296] logged in with entity id 644 at ([world]100.5, 144.0, 100.5)
+[07:04:17]    [07:00:11] [Craft Scheduler Thread - 40 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[07:04:17]    [07:00:20] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /tp XpBot01 100.5 146 100.5
+[07:04:17]    [07:00:28] [Server thread/INFO]: Summoned new T07_OUTZONE
+[07:04:17]    [07:01:02] [Server thread/INFO]: XpBot01 has made the advancement [Monster Hunter]
+[07:04:17]    [07:01:02] [Server thread/INFO]: Named entity Husk['T07_OUTZONE'/651, uuid='ba0f7e82-7cb3-48f4-81c9-a390f82c163c', l='ServerLevel[world]', x=101.50, y=146.00, z=100.50, cpos=[6, 6], tl=680, v=true] died: T07_OUTZONE was slain by XpBot01
+[07:04:17]    [07:01:02] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Post (x20) interact entity v1.21.11
+[07:04:17]    [07:02:05] [Server thread/INFO]: XpBot01 lost connection: Disconnected
+[07:04:17]    [07:02:05] [Server thread/INFO]: [TNTD] XpBot01 da roi di.
+[07:04:17]    [07:02:26] [User Authenticator #4/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[07:04:17]    [07:02:26] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[07:04:17]    [07:02:26] [Server thread/INFO]: XpBot01[/127.0.0.1:50056] logged in with entity id 693 at ([world]100.5, 144.0, 100.5)
+[07:04:17]    [07:02:31] [Craft Scheduler Thread - 48 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[07:04:17]    [07:02:40] [Server thread/INFO]: Summoned new T08_INZONE
+[07:04:17]    [07:03:33] [Server thread/INFO]: XpBot01 lost connection: Disconnected
+[07:04:17]    [07:03:33] [Server thread/INFO]: [TNTD] XpBot01 da roi di.
+[07:04:17]    [07:04:03] [User Authenticator #5/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[07:04:17]    [07:04:04] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[07:04:17]    [07:04:04] [Server thread/INFO]: XpBot01[/127.0.0.1:50124] logged in with entity id 715 at ([world]100.5, 144.0, 100.5)
+[07:04:17]    [07:04:09] [Craft Scheduler Thread - 54 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[07:04:18] === SCENARIO T08 end ===

@@ -1,0 +1,8 @@
+[
+  {"type": "cmd", "cmd": "phongadmin bot keys health", "wait": 1.5},
+  {"type": "cmd", "cmd": "tntdguard status", "wait": 1.2},
+  {"type": "cmd", "cmd": "phongadmin world status", "wait": 1.5},
+  {"type": "cmd", "cmd": "phongadmin boss spawn HonTheMaVuong", "wait": 3.0},
+  {"type": "cmd", "cmd": "phongadmin npc list", "wait": 1.2},
+  {"type": "bot", "script": "p46_verify_bot.js", "out": "p46_verify_out.txt", "args": ["25579", "P46VerifyBot", "TestPass123"], "timeout": 150, "wait": 1.0}
+]

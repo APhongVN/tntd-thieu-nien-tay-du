@@ -1,0 +1,77 @@
+{"source": "GLOSSARY_VN.md", "line": 3, "text": "| Thuật ngữ | Nghĩa / Giải thích |"}
+{"source": "GLOSSARY_VN.md", "line": 4, "text": "|---|---|"}
+{"source": "GLOSSARY_VN.md", "line": 5, "text": "| **Linh Thạch (LT)** | Tiền tệ chính, giao dịch được (trade, chợ, shop). |"}
+{"source": "GLOSSARY_VN.md", "line": 6, "text": "| **Công Đức (CĐ)** | Tiền tệ soulbound, KHÔNG chuyển/trade/pay/bán được; chỉ cộng khi hoàn thành nội dung / tiêu vào nội dung đặc biệt. |"}
+{"source": "GLOSSARY_VN.md", "line": 7, "text": "| **Tu Vi (XP)** | Điểm kinh nghiệm RPG; 9 bậc × 9 tầng = 81 bước. |"}
+{"source": "GLOSSARY_VN.md", "line": 8, "text": "| **Đột phá** | Vượt bậc (tầng 9 → bậc kế), cần tiền + tỉ lệ, thất bại có thể tụt XP. |"}
+{"source": "GLOSSARY_VN.md", "line": 9, "text": "| **Linh Bài** | 4 vật phẩm kỹ năng (ô 1-4) gắn theo tướng. |"}
+{"source": "GLOSSARY_VN.md", "line": 10, "text": "| **Chế độ chiến đấu** | Shift+F bật vũ khí + Linh Bài; khóa hotbar 0-8. |"}
+{"source": "GLOSSARY_VN.md", "line": 11, "text": "| **Cường hóa** | Nâng vũ khí +0..+12, mỗi cấp +2% sát thương; từ +7 có thể tụt cấp. |"}
+{"source": "GLOSSARY_VN.md", "line": 12, "text": "| **Bùa Hộ Khí** | Vật phẩm giữ cấp khi cường hóa thất bại từ +7. |"}
+{"source": "GLOSSARY_VN.md", "line": 13, "text": "| **Pity** | Bộ đếm may mắn: thất bại liên tiếp tới ngưỡng thì lần sau chắc chắn thành công. |"}
+{"source": "GLOSSARY_VN.md", "line": 14, "text": "| **Khóa đồ (/khoa)** | Gắn cờ không ném/bán/trade vật phẩm. |"}
+{"source": "GLOSSARY_VN.md", "line": 15, "text": "| **Soulbound** | Đồ gắn chặt tài khoản, không chuyển nhượng. |"}
+{"source": "GLOSSARY_VN.md", "line": 16, "text": "| **ESCROW** | Tiền/đồ giữ trung gian khi giao dịch, hoàn 1 lần nếu hủy. |"}
+{"source": "GLOSSARY_VN.md", "line": 17, "text": "| **Faucet / Sink** | Nguồn tạo tiền / nơi tiêu hủy tiền trong kinh tế. |"}
+{"source": "GLOSSARY_VN.md", "line": 18, "text": "| **M1** | Tổng cung tiền (tổng số dư LT của toàn bộ ví). |"}
+{"source": "GLOSSARY_VN.md", "line": 19, "text": "| **Gini** | Chỉ số bất bình đẳng 0..1 (0 = bình đẳng). |"}
+{"source": "GLOSSARY_VN.md", "line": 20, "text": "| **Node nguyên liệu** | Điểm hái nguyên liệu trong cõi (Interaction hitbox, hồi sinh). |"}
+{"source": "GLOSSARY_VN.md", "line": 21, "text": "| **Cõi** | Vùng thế giới riêng (Hoa Quả Sơn, Long Cung, Địa Phủ, Thiên Đình, Tây Thiên). |"}
+{"source": "GLOSSARY_VN.md", "line": 22, "text": "| **81 Kiếp Nạn** | Cốt truyện chính theo lộ trình năm 1-5. |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 3, "text": "> **Cập nhật V2 Gate C/D:** `2026-12-26 15:15 UTC+7` — đã triển khai 40 kỹ năng click-combo + VFX 5 tầng + Mana/HUD, 10 vũ khí 3D + 5 boss 3D BetterModel + 6 âm thanh CC0, boss MythicMobs/telegraph/First-Kill SQL v10 + GUI `/boss`, BetonQuest gói `tntd_hoi1` (10 chính + 10 hằng ngày + hội thoại), hoàn thiện Việt hóa AuraSkills/SuperEnchants/BQ, phí `/ah sell` 1%; **67 suite/229 test PASS**, smoke `p24_gateCD_smoke3_20261226-151124.log` `BOOTED True EXIT 0` 0 ERROR/SEVERE. **Vẫn giữ điểm thật `1/"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 4, "text": "> **Cập nhật V2:** `2026-12-26 00:36 UTC+7` (sau phiên chủ test trực tiếp trong game `2026-12-25 22:36–22:57` trên staging `127.0.0.1:25578`)."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 5, "text": "> **Trạng thái sản phẩm thật:** **`1 / 100` — REJECTED (`NO-GO`)**. Toàn bộ điểm trung gian `72.0/100` (backend Chặng 6–7) **đã bị hủy bỏ làm điểm sản phẩm** vì chưa từng có ảnh/clip client thật và thực tế lỗi 8/8 hạng mục `T1–T8`."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 6, "text": "> **Baseline kiểm định bất biến (KHÔNG sửa):** `DOCUMENTATION\\15_COMPREHENSIVE_AUDIT_READONLY\\` — `34.5/100` (NO-GO), 68 file nguyên vẹn."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 9, "text": "| Mục | Đường dẫn |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 10, "text": "|---|---|"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 11, "text": "| Workspace | `C:\\Users\\ASUS\\Desktop\\TNTD_WORKSPACE` |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 12, "text": "| Server production (KHÔNG sửa khi chưa duyệt) | `SERVER_PAPER\\` — chưa đụng; JAR `PhongGuard-2.0.0.jar` SHA-256 `9FB00051…9881` |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 13, "text": "| Staging cô lập đang thử | `STAGING\\P27_TEST_READY\\` — cổng **25578** (query 25578), BlueMap `8124` |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 14, "text": "| Mã nguồn module | `PROJECTS\\Phong*` (10 module Gradle) — Git `PROJECTS\\.git`, nhánh hiện tại `feat/p4-close-runtime-debt` |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 15, "text": "| Audit baseline (READ-ONLY) | `DOCUMENTATION\\15_COMPREHENSIVE_AUDIT_READONLY\\` |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 16, "text": "| Hồ sơ Overhaul V2 (đọc trước khi sửa) | `DOCUMENTATION\\19_MASTER_OVERHAUL_SPEC_V2.md` · `20_PLUGIN_GUI_MAP_VFX_REFERENCE_PACK.md` · `21_HERO_40_SKILLS_COMBO_AND_VFX_SPEC.md` · `22_ISLANDS_CRAFTING_ECONOMY_CATALOG.md` · `23_OVERHAUL_V2_EXECUTION_ROADMAP.md` |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 17, "text": "| Tracker (nhật ký Chặng 1–7 + §11 V2 Gate A–E) | `DOCUMENTATION\\16_REMEDIATION_TRACKER.md` |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 18, "text": "| Báo cáo Chặng 6–7 (đã đính chính V2) | `DOCUMENTATION\\18_FINAL_READINESS_AND_100PT_REPORT.md` |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 19, "text": "| Quyết định chờ chủ (D1–D12, ưu tiên D11) | `DOCUMENTATION\\DECISIONS_NEEDED_FROM_OWNER.md` |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 20, "text": "| Chỉ mục cơ sở dữ liệu/plugin hash | `DOCUMENTATION\\PLUGIN_LOCKFILE.csv` |"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 23, "text": "- **Backend Java/unit test:** 10 module Phong* build OK; 198 test Phong* PASS / 0 FAIL (54 suite; +11 legacy `TntdBackup` = 210 test); smoke boot staging `p24_p28_c7_runtime4` `BOOTED True`, DB `schema_version 8`, `integrity_check=ok`."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 24, "text": "- **Thực tế trong game (quan trọng nhất):** chủ test `22:36–22:57` → **`1/100` REJECTED**:"}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 25, "text": "- `NpcGui.java:47` crash `ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5` mọi lần bấm NPC (`22:38:11`, `22:39:52`, `22:57:42`)."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 26, "text": "- 13 NPC dùng chung `npc_profile.json` `\"slim\"` (Alex), ẩn tên (`NpcService.java:138,154,424`)."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 27, "text": "- `TextStyle.java:32` `keepAccentedUnchanged=false` làm chữ Việt có dấu vỡ IPA small-caps."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 28, "text": "- `server.properties` để trống `resource-pack=`/`resource-pack-sha1=`; `PhongOps/config.yml` trỏ `STAGING/PACK_PREVIEW_V2` cũ → client không nhận Pack/3D/icon."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 29, "text": "- `TAB.jar` chưa cài (đã thay draft `TAB/config.yml` sạch V2, có `&l`/URL giả cũ đã xóa); datapack `mcs` lỗi trên 1.21.11; `VfxService.java:143-160` chỉ 22 hạt `DUST`; thiếu click-combo `R-R-R`/`R-L-R`/`R-L-L`/`R-R-L`; thiếu `EconomyShopGUI`, `Auction House`, `SuperEnchants`/`Custom Enchants`, `FancyNpcs`, `SkinsRestorer`, `FancyHolograms`, `PacketEvents`, `BetonQuest`, `Multiverse-Core`."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 30, "text": "- **Đã có sẵn đáng tận dụng:** `AuraSkills-2.4.2.jar` (chưa Việt hóa), `BetterModel` (3 mẫu), `MythicMobs 5.14`, `LuckPerms`, `VaultUnlocked`, `PlaceholderAPI`, `EssentialsX`, `WorldEdit/WorldGuard`, `AuthMe`, `BlueMap`."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 31, "text": "- **Build tool:** Gradle wrapper `C:\\Users\\ASUS\\.gradle\\wrapper\\dists\\gradle-9.4.1-bin\\arn2x92ynaizyzdaamcbpbhtj\\gradle-9.4.1\\bin\\gradle.bat` (KHÔNG dùng `C:\\Gradle` 9.5.1); Java `jdk-25.0.4`."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 32, "text": "- **Ổ đĩa sau dọn dẹp PC (2026-12-25):** `C:` còn **~27.80 GB** trống / 274.46 GB; `E:` còn **~23.23 GB** trống / 200.88 GB (giải phóng tổng ~25.62 GB; đã gom đồ mod `Minecraft-Mods`, học tập `C:\\Users\\ASUS\\HocTap\\`)."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 35, "text": "- Không đọc/in/commit `SECRETS\\`, mật khẩu, API key, IP cá nhân."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 36, "text": "- Không sửa `SERVER_PAPER\\` khi chưa có backup + xác nhận chủ dự án."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 37, "text": "- Không sửa/ghi đè `15_COMPREHENSIVE_AUDIT_READONLY\\`."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 38, "text": "- Không bật console server ẩn hoặc tự động; khi chủ yêu cầu mở phải mở **cửa sổ console trực tiếp**."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 39, "text": "- Chỉ dùng plugin/map miễn phí, giấy phép mở, ghi rõ tác giả; không crack plugin trả phí (`ExcellentEnchants`, `EcoEnchants`, `zAuctionHouse`, `AxAuctions`, `ItemsAdder`, `Nexo`, `ModelEngine`)."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 40, "text": "- Mọi thay đổi code/config phải có ảnh/clip client thật mới được cộng điểm theo **Gate A–E** (`23_OVERHAUL_V2_EXECUTION_ROADMAP.md`)."}
+{"source": "INDEX_CURRENT_TRUTH.md", "line": 41, "text": "- Lệnh người chơi chuẩn **tiếng Anh** (giữ `/tntd` làm thương hiệu), văn bản hiển thị bên trong **tiếng Việt có dấu chuẩn, 0 bold `&l`/`§l`**, không small-caps IPA lên chữ Việt có dấu."}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 3, "text": "> Chạy sau MỖI bản minor. Trạng thái cột Kết quả phải ghi bằng chứng thật (test/log)."}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 5, "text": "| # | Kịch bản khai thác | ISSUE/IDEA | Test tự động | Trạng thái (unit) | Trạng thái (staging) |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 6, "text": "|---|---|---|---|---|---|"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 7, "text": "| 1 | Trade escrow: B không đủ tiền → A không bị mất tiền | ISSUE-001 / IDEA-0681 | `TradeEscrowTest.debitBInsufficientRefundsOnlyDebitedA` | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 8, "text": "| 2 | Rollback gọi 3 lần chỉ hoàn 1 lần | ISSUE-001 / IDEA-0681 | `TradeEscrowTest.rollbackIsIdempotentAndNeverRefundsUnDebitedSide` | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 9, "text": "| 3 | Release chỉ 1 lần, không rollback sau COMMITTED | IDEA-0681 | `TradeEscrowTest.releaseOnlyOnceAndNotFromOpenState` | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 10, "text": "| 4 | 200 lần rollback/release đồng thời → Δ tổng cung = 0 | IDEA-0720 | `TradeEscrowTest.concurrentRollbackReleaseRacePreservesTotalSupply` | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 11, "text": "| 5 | Rollback kinh tế 2 lần cùng tx → chặn | ISSUE-003 / IDEA-0682 | `RollbackIdempotentTest` | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 12, "text": "| 6 | WeaponMode: shift/number-key 5..8/drag/container/drop | ISSUE-002 / IDEA-0186 | `WeaponModeLogicTest` (6 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 13, "text": "| 7 | XP carry 3 tầng không nhân đôi | ISSUE-004 / IDEA-0041 | `XpCarryLogicTest` (6 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 14, "text": "| 8 | HeroItems không ghi đè ô 0..3 | ISSUE-005 / IDEA-0043 | `HeroItemsLogicTest` (5 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 15, "text": "| 9 | RpgGui confirm truyền `confirmed=true` | ISSUE-020 / IDEA-0044 | code review + test | PASS (code) | NOT TESTED (GUI thật) |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 16, "text": "| 10 | Quest claim 300 LT/ngày miễn phí bị chặn | ISSUE-006 / IDEA-0561 | `QuestClaimLogicTest` (5 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 17, "text": "| 11 | Resource node clickable (Interaction + Transformation) | ISSUE-007 / IDEA-0322 | `NodeHitboxLogicTest` (2 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 18, "text": "| 12 | Backup không ghi đè phong.db sạch | ISSUE-008 / IDEA-0201 | `BackupLogicTest` (4 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 19, "text": "| 13 | Lockdown chặn người lạ ở PreLogin + không ghi knownNames | ISSUE-009 / IDEA-0161 | `RunGuardTests` (2 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 20, "text": "| 14 | Database 16 thread 50k ops 0 BUSY / integrity_check ok | ISSUE-010 / IDEA-0281..0285 | `DatabaseConcurrencyTest` (5 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 21, "text": "| 15 | PhongBot ConfirmGui kiểm quyền trước khi consume | IDEA-0135 | `BotSecurityLogicTest` (4 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 22, "text": "| 16 | PhongBot softdepend typo + no BOM | IDEA-0046, 0047 | `BotSecurityLogicTest` | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 23, "text": "| 17 | AI JSON schema/child-safe/redact/diff | IDEA-0841..0844 | `AiSafetyLogicTest` (6 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 24, "text": "| 18 | Market chặn đồ custom cho NPC | ISSUE-016 / IDEA-0683 | `MarketProtectLogicTest` (3 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 25, "text": "| 19 | Craft khóa cường hóa theo từng người chơi | ISSUE-017 / IDEA-0057 | `CraftLogicTest` (2 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 26, "text": "| 20 | ResourcePack namespace tntd, format 75, không đè vanilla | ISSUE-019 / IDEA-0761..0763 | `ResourcePackLogicTest` (4 test) | PASS | NOT TESTED |"}
+{"source": "EXPLOIT_CHECKLIST.md", "line": 28, "text": "> Ghi chú: cột **staging** hiện đều NOT TESTED do chủ dự án vắng mặt — cần xác nhận D7 để bật staging cổng 25577 chạy bot thật."}

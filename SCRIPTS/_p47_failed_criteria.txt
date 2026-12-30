@@ -1,0 +1,249 @@
+===== M0-05 fail
+TEXT: Pack có đủ icon mới: 4 model kỹ năng `skill_slot_1..4`, 6 model Cờ `flag_weapon_default|hoaquason|longcung|diaphu|thiendinh|taythien`, 5 icon Boss `boss_*`.
+DETAIL: Kiểm tra trong client: ô hotbar 1–4 hiện 4 vòng pháp trận Hỏa/Băng/Lôi/Thánh; vũ khí cờ hiện đúng texture từng cõi; không bị ô tím/đen (missing texture).
+CMDS: []
+NOTE: chx có model chỉ là 4 tờ giấy chx đạt
+===== M0-09 fail
+TEXT: `/ask cách đột phá tu vi` trả lời tiếng Việt có dấu đầy đủ, không bị cắt giữa chừng (đã nâng `maxOutputTokens=1024`, `max-output-chars=1200`).
+DETAIL: Câu trả lời giải thích đủ: làm nhiệm vụ/đánh quái lấy XP, mở `/stats`, `/dotpha` ở tầng 9, đủ 9 bậc (Hóa Thần trước Huyết Cảnh); không dừng ở 256 token.
+CMDS: ['/ask cách đột phá tu vi']
+NOTE: 1. Dài dòng
+2. Ngăn cách khoảng không, tự thêm dấu ngang vô 0đ
+1 bot helper chat thôi. 
+===== M0-11 fail
+TEXT: `/ask` đã gỡ sạch markdown (`**`, `*`, `__`, `#`, ```), chữ trắng sạch, có dòng kẻ + khoảng trắng trên/dưới.
+DETAIL: Thử nhiều câu `/ask` xem không thấy ký hiệu markdown thô, không bị mã màu rò `§`/`&`; đầu [TNTD] + đường kẻ trắng rõ ràng.
+CMDS: ['/ask công dụng của /ce', '/ask tướng nào mạnh nhất']
+NOTE: chx có mã màu, chx biết xuống dòng, chx biết viết theo ý viết đoạn khó đọc
+===== M0-12 fail
+TEXT: PhongBot có lời nhắc tự động định kỳ 10 phút kèm khoảng trắng trên & dưới; tôn trọng cài đặt tắt/bật.
+DETAIL: Chờ 10 phút hoặc kiểm tra `PlayerSupportService`; nhưng xem cảnh báo tĩnh bên dưới: `SettingsGui` hiện chưa có nút `reminder`.
+CMDS: ['/settings']
+NOTE: gán phím là tự nhấn phím mình thích để gán kh phải gán kiểu vậy, bấm vô mở khung chat chat ký tự mình thích gán.  còn ô skill thì auto là ô 1 2 3 4 hiểu chx
+gui đẹp nhưng mà màu trong item lore vẫn kh có gì đặc biệt khó đọc 0đ
+===== M0-13 fail
+TEXT: FAQ offline & câu trả lời AI không còn câu cũ mâu thuẫn P46 (Tôn Ngộ Không miễn phí, combo Chuột Phải, tộc đổi miễn phí, /nickname chọn màu).
+DETAIL: Xem cảnh báo tĩnh: `PhongBot/config.yml` còn câu FAQ cũ ở dòng ~51,53,55,67,71. Test khi thiếu key hoặc gõ câu khớp FAQ.
+CMDS: ['/ask Tôn Ngộ Không bao nhiêu tiền', '/ask đổi tộc có mất tiền không']
+===== M0-15 fail
+TEXT: Đăng ký/đăng nhập AuthMe mượt: `/register`, `/login`; trước đăng nhập bị khóa lệnh/chat; chào mừng đúng tên; không hiển thị tên chủ `A_PhongVN` ở bất kỳ UI công khai nào.
+DETAIL: Kiểm tra TAB, sidebar, chat, `/hoso`, `/help`, MOTD: ẩn `A_PhongVN`, chỉ lộ UUID bảo vệ `8c43efd2-3a09-39bc-877e-2293485f9c3f`.
+CMDS: ['/register Test1234 Test1234', '/login Test1234']
+NOTE: login sai mật khẩu 3 lần mới được kick, tăng thời gian đăng nhập và đăng ký lên 120s
+
+===== M0-16 fail
+TEXT: MOTD & server-icon hiển thị đẹp trong Multiplayer list: dấu tiếng Việt chuẩn, icon 64×64 nét.
+DETAIL: Kiểm tra tab Multiplayer; `MiniMOTD` không lỗi `<gradient>` dấu tiếng Việt.
+CMDS: []
+NOTE: còn một số chỗ chx biết là như nào t, xem bản t viết 
+§6✦ §e§lᴛʜɪᴇ̂́ᴜ ɴɪᴇ̂ɴ ᴛᴀ̂ʏ ᴅᴜ §6✦ §8[§f1.x.x - 1.x.x §8] - §a{onlinePlayers}§7/§a{maxPlayers}
+§aʀᴘɢ §8• §bꜱᴜʀᴠɪᴠᴀʟ §8• §dᴇxᴘʟᴏʀᴇ §8┃ §fᴀᴅᴍɪɴ: §eᴀ_ᴘʜᴏɴɢᴠɴ
+
+smallcap + chữ thường nếu có dấu hiểu chx
+===== M1-03 fail
+TEXT: TAB & Chat không còn trùng lặp chữ `[Phàm Nhân]` / tên cảnh giới bên cạnh ký hiệu pixel `\uE110`.
+DETAIL: `TAB\groups.yml` đã bỏ `%tntd_bac_ten%`; chỉ còn 1 huy hiệu pixel chuẩn theo cảnh giới trước tên người chơi.
+CMDS: []
+NOTE: tên cảnh giới pixel phải đầy đủ là phàm nhân tiếng việt có dấu đàng hoàng, kh làm dc thì phải viết đủ pham nhan ra rank nào cx thế làm tương tự. 
+===== M1-04 fail
+TEXT: TAB chỉ `ADMIN` / `HELPER` có huy hiệu riêng; người chơi thường từ Phàm Nhân tới Thần Cảnh; không còn `OWNER`, `MOD`, `MEMBER`, `NEWBIE`, `Chủ máy chủ`, `Tân Thủ`.
+DETAIL: Dùng `/lp user <bạn> parent set ...` thử các nhóm; tên server chủ không lộ `A_PhongVN`.
+CMDS: ['/lp user P46Verify parent info']
+NOTE: thần cảnh rank vàng gold, tiên cảnh aqua, vật phẩm mua về sử dụng trên tay cầm hoặc bán đc trên ah, đổi rank cấp cao hơn có thể xuống đc rank thấp hơn nhưng kh đc lên cao hơn.  Huyết cảnh thần cảnh kh hiện chỉ số. 
+===== M1-06 fail
+TEXT: Sidebar đủ 7 dòng `▸ ᴘʟᴀʏᴇʀ` + 2 dòng `▸ ꜱᴇʀᴠᴇʀ`; dòng tiền ghi đủ chữ `Linh Thạch`; `giờ thực` có giây `HH:mm:ss dd/MM`.
+DETAIL: Thấy đúng: `ᴛêɴ`, `ᴛướɴɢ`, `ᴄảɴʜ ɢɪớɪ`, `ʟɪɴʜ ᴛʜạᴄʜ`, `ᴛộᴄ`, `ᴛʜẻ ʙàɪ`, `ɢɪᴀ ᴛộᴄ`, `ɢɪờ ᴛʜựᴄ`, `ᴏɴʟɪɴᴇ`; vế trước smallcap, vế sau chữ thường tiếng Việt.
+CMDS: []
+NOTE: dòng player vs server in đậm, dòng tướng sau 2 chấm màu trắng hơi xấu, dòng giờ thực cũng thế, thẻ bài kh phải 1/30, sửa lại thẻ bài phải xịn dần tùy phẩm chất, item lore thẻ bài còn tệ quá tệ nhìn cơ bản kh đặc biệt, làm hiệu ứng giống như name của mấy tướng làm khoảng 20 thẻ bài. name cũng kh cần quá dài, bỏ mấy con số 1 -11. 
+===== M1-07 fail
+TEXT: Sidebar cập nhật thời gian thực: số dư Linh Thạch, thẻ bài, gia tộc, tướng, cảnh giới, giờ giây đổi đều không cần relog; không giật/nháy.
+DETAIL: Thử `/ecoadmin` hoặc nhận tiền/mua thẻ, đổi tướng → Sidebar cập nhật trong ≤ 1–2 giây.
+CMDS: []
+NOTE: tên của tướng nháy như lúc mua mới đẹp
+===== M1-08 skip
+TEXT: Tắt/bật Sidebar trong `/settings` hoạt động và lưu sau relog; số điểm sidebar không hiện lệch (blankScoreNumber).
+DETAIL: Tắt ô `Bảng điểm (sidebar)` → sidebar biến mất; bật lại hiện ngay; gõ lại sau relog vẫn giữ.
+CMDS: ['/settings']
+===== M1-11 fail
+TEXT: Chat chống spam & khử mã màu: gõ `&l&cTest`, `&aHello` không sinh ký tự rác; spam cùng câu > 3 lần bị chặn kèm cảnh báo, không ban oan.
+DETAIL: Thử spam 4–5 lần nhanh; `GriefPrevention` BanOffenders đã tắt; chat giãn cách tối thiểu 800ms theo PhongGuard.
+CMDS: []
+NOTE: chx chat đc kí tự màu cần xem lại
+===== M1-12 fail
+TEXT: ActionBar hiển thị `HP ❤ · Mana` (và CD khi đang hồi), không còn `R/L/P/T`; thông báo tung chiêu nằm ở chat/tellraw, không trôi vào ActionBar.
+DETAIL: Đứng yên, dùng chiêu; ActionBar có HP, Mana, cooldown `[1:3s]`; overlay cooldown hiển thị trên chính ô kỹ năng.
+CMDS: ['/skills', '/cast 1']
+NOTE: chx ẩn thanh máu thay thanh máu bằng thanh hình chữ nhật mới đẹp, actionbar kh cần hiện máu, vs mana, thay chỗ  tin thành 2 thanh máu và mana
+===== M1-13 fail
+TEXT: NPC Đại Sảnh: TẤT CẢ 21 NPC hiện RÕ tên + danh hiệu `TextDisplay` phía trên đầu, không bị đè/ẩn/trắng (đã sửa `TextDisplay.setText` → `text` trên Paper 1.21.11).
+DETAIL: Bot Mineflayer không liệt kê `text_display` riêng (`TEXT_DISPLAYS=0`), nên BẮT BUỘC quan sát trực tiếp trong client 1.21.11 tại `world_hub` và 5 cõi. Kiểm tra không bị xóa chéo bởi `purgeDuplicatesNear` ở hub cách nhau 4 khối.
+CMDS: ['/phongadmin npc list']
+NOTE: chx có tên npc, nhân vật đỡ hơn lần trước nhưng cx chx đạt, vẫn chx khớp với thế giới. 
+===== M1-14 fail
+TEXT: NPC: 21 skin Tây Du Ký riêng biệt (0 `MHF_*`, không còn 21 bản sao giống `A_PhongVN`), không glowing, quay mặt theo người chơi (~15 khối), miễn nhiễm đánh/thương.
+DETAIL: `npc_skins.json` có 21 mục, 0 MHF; kiểm tra trực tiếp màu sắc/trang phục từng NPC không trùng nhau, không có viền sáng.
+CMDS: ['/npc list']
+NOTE: list là mở gui nhé
+===== M1-19 fail
+TEXT: Tên/danh hiệu NPC không bị cắt, không mất dấu tiếng Việt, không đè lên đầu NPC khác khi đứng khoảng cách 4 khối.
+DETAIL: Quan sát toàn cảnh Đại Sảnh: 16 NPC hub, các cụm cách 4 khối; dòng tên và danh hiệu tách rõ, dễ đọc.
+CMDS: []
+NOTE: chx có tên
+===== M2-01 fail
+TEXT: `/ce` mở giao diện `✦ Phù Chú Tây Du ✦` hoàn toàn tiếng Việt, có viền kính đen gọn, không bị tường kính trắng rối.
+DETAIL: Kiểm tra các nút Hắc Thư Gỡ Phù, Bàn Tái Chế Phù Chú, Cẩm Nang Phù Chú, Lò Rèn Phù Chú, Linh Phấn Tăng/Giảm Tỉ Lệ, Bạch Thư Hộ Bảo; bấm thử 1 nút.
+CMDS: ['/ce']
+NOTE: các mục nhỏ trong đó chx có nút quay lại
+===== M2-02 fail
+TEXT: `/enchants` mở Thư viện Phù Chú 54 ô CÓ viền kính đen (`BLACK_STAINED_GLASS_PANE`) cân đối, phân trang 6+ trang, lọc theo bậc & loại trang bị hoạt động.
+DETAIL: Kiểm tra trang 1–6, nút lọc bậc (Phàm/Bảo/Thần…) và loại (Kiếm, Giáp, Cày, Cung…); 2 nút mở nhanh `/ce` và `/segui` chạy được.
+CMDS: ['/enchants', '/segui']
+NOTE: có làm đẹp mắt hơn nhma mỗi sách phải mỗi thiết kế khác nhau và kh phải sách nào cũng làm hết, sách xịn cơ khoảng tầm 10 cuốn th. chỉ số phải mạnh hơn bình thường, kỹ năng đặc biệt đồ nx hiểu chx và kỹ năng đặc biệt đó mạnh hơn các sách có kỹ năng đặc biệt giống, ví dụ hồi máu sẽ thua hạnh phúc kiểu kiểu vậy. ví dụ thanh tẩy sẽ yếu hơn tái sinh, kỹ năng na ná nhưng cái mạnh nhất ms đc
+===== M2-06 fail
+TEXT: 5 phù chú bậc cao mới đã nạp và hiển thị đúng: `Hạnh Phúc`, `Chớp Nhoáng`, `Trâu Thánh X` (max 10), `Túy Quyền · Cuồng Long`, `Túy Quyền · Phá Thiên`.
+DETAIL: Kiểm tra trong `/enchants` và `/ce book`; file `Enchantments.yml` hiện có 109 mục gốc (có 5 key mới `TrauThanh`, `HanhPhuc`, `ChopNhoang`, `TuyQuyenCuong`, `TuyQuyenThan`).
+CMDS: ['/enchants', '/ce book TrauThanh 5 1 P46Verify']
+NOTE: chx có cuốn nào hết
+===== M3-01 fail
+TEXT: `/hero` (Xem Tướng) CÓ viền kính đen, CHỈ XEM chi tiết (không mua/chọn tại đây), 2 trang (21+9 = 30 tướng), lọc 5 vai trò hoạt động.
+DETAIL: Tiêu đề `Xem Tướng · Tất cả (1/2)`; bấm vào tướng chỉ xem mô tả chi tiết, không trừ tiền/kích hoạt.
+CMDS: ['/hero']
+NOTE: kh có giá tham khảo ở đây, chx có skin đầu nhân vật, toàn màu vàng với trắng nhìn kh đẹp mắt, chx xuống dòng rõ ràng, thanh ngăn cách ở trên và dưới phải có độ dài bằng nhau, kh được dài hơn dòng ký tự quá nhiều, chỉ được dài hơn khoảng 1 ký tự th. 
+name mỗi tướng mỗi màu khác nhau mỗi kiểu mỗi phong cách khác nhau, bỏ cái bấm để chọn, bị dư mấy dấu ... ở cuối mỗi mô tả, chx sắp xếp từ rẻ nhất đến đắt nhất, nên để 10 con bth, 10 con tầm trung, 10 con bá nhé
+nếu kh có giá thì cx xếp theo giá xếp y nhưu hero shop
+
+===== M3-07 fail
+TEXT: Vũ khí Cờ độc lập với tướng: người chơi mới nhận Cờ mặc định model `flag_weapon_default`, KHÔNG khóa ô 5 (có thể kéo sang ô khác, cất rương, bán `/ah`).
+DETAIL: Kiểm tra trong túi; thử kéo vũ khí cờ ra rương rồi cầm lại.
+CMDS: ['/kho 1']
+NOTE: cờ ở đây là item banner m có hiểu kh vậy mắc j đặt tên là cơ, tên tùy ý cho hay hợp, kh được màu trắng full, không biết thiết kế đẹp mắt ký tự thụt lùi vô à, xem và làm lại tất cả item trang bị vũ khí theo ảnh lore item, thư mục 12 ấy, đọc lại thư mục 12 sẽ có tên ảnh bám theo đó, gui tntd cx làm y vậy nhưng bên trong kh chỉ có 4 cái mà là nhiều hơn.
+===== M3-08 fail
+TEXT: Lore vũ khí Cờ chỉ ghi thông tin chuẩn: Sát Thương chính xác, Dọn Quái +dame, khối Phù Chú, nguồn `/chetao` (không còn Thủ/HP/Độ khó/Tên chiêu tướng).
+DETAIL: Quan sát lore Cờ Tân Hành và 1 Cờ chế tạo; chữ trắng, số nổi màu, dải ngăn cách đều.
+CMDS: []
+NOTE: lỗi lore xấu đã nói trên
+===== M3-09 fail
+TEXT: 4 vật phẩm kỹ năng dùng model riêng `skill_slot_1..4` (không dùng cuốc/kiếm/la bàn đào mỏ), có `use_cooldown` group riêng nên không ảnh hưởng tốc độ đào mỏ; 4 ô 1–4 khóa bảo vệ.
+DETAIL: Kiểm tra 4 ô đầu hotbar hiện icon pháp trận Hỏa/Băng/Lôi/Thánh; thử đào block với cuốc ở ô khác không bị cooldown chéo; ném/làm rơi ô kỹ năng không mất.
+CMDS: ['/skills']
+NOTE: chx có model riêng 
+===== M3-10 fail
+TEXT: Lore 4 vật phẩm kỹ năng sạch: KHÔNG còn `Chuột Phải → ...`, KHÔNG `R/L/P/T`, KHÔNG dòng `Chiêu:` trùng; đủ `Sát Thương` / `Mana` / `Hồi Chiêu` / `Mô Tả` (chữ trắng) / `Phím` tùy chỉnh.
+DETAIL: Xem lore cả 4 ô hotbar sau khi chọn tướng.
+CMDS: ['/skills']
+NOTE: lore kh đẹp nhìn rất xáu, làm theo ảnh mẫu vũ khí sự kiện trong thư mục 12
+===== M3-11 fail
+TEXT: `/settings` cho gán phím chiêu tùy chỉnh từng kỹ năng trong 1..9 (không trùng nhau); đổi xong áp dụng ngay vào 4 ô hotbar và lore hiển thị.
+DETAIL: Bấm nút `Phím Chiêu 1..4` vài lần; kiểm tra nhảy ô đúng 1..9 vòng tròn, không đè ô của chiêu khác; đóng mở lại và relog vẫn nhớ.
+CMDS: ['/settings']
+NOTE: đã nói trên rồi
+===== M3-13 fail
+TEXT: `/chetao` (và `/craft`) mở Xưởng Rèn 54 ô 3 tầng (chọn đảo/nhóm → danh sách → công thức); lore trắng, số nổi màu, dải ngăn cách cân đều, tab-complete chạy.
+DETAIL: Điều hướng được quay lại, hiển thị nguyên liệu cần có / thiếu rõ ràng; nhấn Tab sau `/chetao` có gợi ý nếu hỗ trợ.
+CMDS: ['/chetao']
+NOTE: sửa lore, sửa gui làm sao để bx sau còn mở được thêm các ải khác nx
+item lore khó đọc xấu tệ
+===== M3-15 fail
+TEXT: `/enhance` cường hóa vũ khí Cờ `+0..+12` hoạt động, có pity / Búa Hộ Khí; chữ số tăng sát thương nổi màu, không phá vỡ model Cờ.
+DETAIL: Thử cường hóa +1..+3; kiểm tra cấp độ hiển thị trên tên item/lore và hiệu ứng VFX.
+CMDS: ['/enhance']
+NOTE: sẽ có item ô để add ô ép ngọc, xem ảnh lore item sẽ thấy họ có ép ô trống chx ép ngọc,  cái đó ép vô ms hiện còn mặc định chx có tong vũ khí à không mặc định có sẵn 4 ô nhé
+
+===== M4-03 fail
+TEXT: Đổi ít nhất 1 tộc khác (VD Tiên 1.500 hoặc Yêu 1.200) bằng Linh Thạch → trừ tiền đúng, tên tộc đổi trên Sidebar/chat/stats, lore trạng thái cập nhật `Đã sở hữu`.
+DETAIL: Dùng `/eco give <tên> 5000` nếu cần thử.
+CMDS: ['/toc']
+NOTE: tộc sẽ mua giống như hero nhé, vẫn bán trên ah được trade đc
+===== M4-04 fail
+TEXT: `/nickname` mở GUI cho MỌI người chơi (không bị chặn), KHÔNG còn bảng chọn màu tên.
+DETAIL: Kiểm tra `hasColor=false`; không còn nút đổi màu/đổi màu RGB lạ.
+CMDS: ['/nickname']
+NOTE: thay nick name thành biệt danh, nick chỉ admin dùng đc, bietdanh là mua, thêm 2 biệt danh nx
+===== M4-08 fail
+TEXT: Kiểm tra đường vòng `/nick <tên>` (EssentialsX) và `/nickname` trùng alias: người chơi thường KHÔNG thể đổi tên ngoài luồng PhongCore.
+DETAIL: Cảnh báo tĩnh: `EssentialsX-2.22.1.jar` vẫn đăng ký lệnh `nick` (alias `enick, nickname, enickname`). Thử `/nick Test123` bằng tài khoản thường; nếu EssentialsX cho đổi thì cần vô hiệu hóa lệnh này.
+CMDS: ['/nick Test123']
+===== M5-01 fail
+TEXT: `/skills` mở GUI Kỹ Năng Tướng 54 ô có viền kính đen; hiển thị đúng phím tùy chỉnh đọc từ `/settings` và lore 4 chiêu sạch (không còn chữ `Chuột Phải` hay `Chiêu:` trùng).
+DETAIL: Chưa chọn tướng → thông báo mở `/hero` hoặc `/heroshop`; đã chọn tướng → hiện 4 chiêu chi tiết.
+CMDS: ['/skills']
+NOTE: màu chx đa dạng chx rõ ràng xáu khó nhìn khó đọc, bỏ 2 cuốn sách ghi chú ra ngoài 
+===== M5-03 fail
+TEXT: `/cast 1`..`/cast 4` hoạt động như fallback; chiêu tiêu đúng Mana & vào cooldown, báo thiếu Mana/đang hồi chiêu rõ ràng.
+DETAIL: Thử cast liên tiếp 2 lần xem thông báo hồi chiêu; xem ActionBar CD `[1:3s]` và cooldown overlay trên ô kỹ năng.
+CMDS: ['/cast 1', '/cast 2', '/cast 3', '/cast 4']
+NOTE: bỏ lệnh này
+===== M5-04 fail
+TEXT: VFX nâng cấp rõ rệt: cột xoắn ốc thăng thiên (`risingSpiralPillar`), sóng 3 lớp, tia lửa theo hệ (Hỏa/Băng/Lôi/Thánh), tia sét visual (`strikeLightningEffect`) khi Ult/chiêu 3.
+DETAIL: Test với ít nhất 2 tướng hệ khác nhau; quan sát màu hạt đúng hệ và hiệu ứng sét không gây sát thương nhầm đồng đội.
+CMDS: ['/cast 1', '/cast 3', '/cast 4']
+NOTE: nâng cáp xnj hơn lần trước 10 lần, so với kỳ vọng kém 1000 lần,  kỹ năng là kỹ năng kh có hệ trong đó, hiệu ứng bỏ cái item đi nhé, bỏ dòng chữ hiện, auto dồn hết vô hiệu ứng hạt, kéo dài thời gian xuất hiện hiệu ứng thêm 2s nữa. Một số tướng mạnh xịn có khả năng bay được 
+===== M5-06 fail
+TEXT: `/stats` mở bảng tu vi 54 ô viền kính đen: cảnh giới hiện tại, tầng/9, thanh tiến độ, tỷ lệ đột phá, nút đột phá; `/stats top` xem bảng xếp hạng.
+DETAIL: Kiểm tra phân trang/top nếu có; không hiển thị `A_PhongVN` bừa bãi.
+CMDS: ['/stats', '/stats top']
+NOTE: lệnh ,/top .... phải có gơi ý
+===== M6-01 fail
+TEXT: `/rank` hiển thị đúng thứ tự 9 cảnh giới: Phàm Nhân → Luyện Khí → Trúc Cơ → Kim Đan → Nguyên Anh → Hóa Thần (bậc 6) → Huyết Cảnh (bậc 7) → Tiên Cảnh → Thần Cảnh.
+DETAIL: Đặc biệt kiểm tra Hóa Thần đứng TRƯỚC Huyết Cảnh (sửa P46), không còn Thủy/Hỏa/Địa/Kim; Thần Cảnh là cao nhất.
+CMDS: ['/rank']
+NOTE: sửa lại rank  phàm nhân, luyện khí, khai nguyên, ly hợp, chân nguyên, thần du, siêu phàm, nhập thánh, thánh vương, hư vương, đạo nguyên, đế tôn, khai thiên, tạo vật, sáng thế. Mạnh nhất là sáng thế gần như đấng sáng tạo. Ở khai thiên 9 bậc đều chênh lệch rất nhiều tu luyện rất khó không dễ như 9 bậc trước. 
+
+map 1: tới thần du, map 2 đạt được thần du mới qua đc map 2, muốn tới map 3 thì phải đạt đạo nguyên. 
+bắt đầu từ thần du có thể bay được và ưu đãi tăng dần tăng các lệnh các độc quyền khác kh chỉ tăng số lượng 1 độc quyền hiểu chx. 
+
+
+===== M6-08 fail
+TEXT: `/thebai` mở giao diện `Thẻ Bài Phúc Lợi Ngày` 54 ô, có 1 lượt MIỄN PHÍ/ngày (reset 00:00 giờ Việt Nam), rút thêm tốn `250 Linh Thạch`.
+DETAIL: Test lần đầu rút miễn phí → nhận 1 trong 5 thẻ ngẫu nhiên (Linh Thạch / Táo Vàng / Bánh Mì+LT / Kim Cương+Ngọc / XP+Bình KN); rút lần 2 bị trừ 250 LT; nếu thiếu tiền báo rõ; relog vẫn nhớ đã dùng lượt free.
+CMDS: ['/thebai', '/thebai draw']
+NOTE: the bai mở rộng như đã nói ở trên
+===== M6-13 fail
+TEXT: `/help` (alias `/guide`) có 12 thẻ màu riêng dễ đọc, nội dung tách nhiều item (không dồn 1 sách dài); ẩn lệnh admin với người thường.
+DETAIL: Bấm từng thẻ 12 mục; kiểm tra không lỗi khi nhấn mục admin.
+CMDS: ['/help']
+NOTE: lệnh là mình phải làm màu khác so vs các màu còn lại cho dễ nhìn chứ đk
+===== M7-01 fail
+TEXT: `/shop` (EconomyShopGUI) mở rộng đủ 6 danh mục: Thực Phẩm, Nông Sản, Khoáng Sản, Dược Phẩm, Khối Xây Dựng, Trang Trí & Nội Thất; tổng 140 món (30+25+25+20+20+20), giá ghi đầy đủ `Linh Thạch`.
+DETAIL: Kiểm tra mua/bán thử vài món (Thực Phẩm, Trang Trí), số dư trừ đúng; `/sellall` hoạt động; viền kính đen cân đối.
+CMDS: ['/shop', '/sellall']
+NOTE: gui shop kém lên mạng học hỏi
+===== M7-04 fail
+TEXT: `/nhiemvu` (alias `/quests`) mở Sổ Nhiệm Vụ 54 ô viền kính đen: đủ 15 chặng cốt truyện + 3 nhiệm vụ ngày, 18 icon riêng biệt, ghi đầy đủ `Linh Thạch`.
+DETAIL: Lore chuẩn mẫu `maulorequest.jpg`: `NHIỆM VỤ`, `PHẦN THƯỞNG`, `Chuột-trái để bắt đầu nhiệm vụ này.`; bấm nhận nhiệm vụ → dẫn hướng tới cõi; làm xong và claim (`/quests claim 1-3`) nhận thưởng; nút Hồi 1 BetonQuest & làm mới ngày hoạt động.
+CMDS: ['/nhiemvu', '/quests claim 1']
+NOTE: trong ảnh lỗi nên m làm theo lỗi là đúng, thật ra phần nhiễm vụ trong lore chỗ mô tả ấy thì dòng 2 của mô tả kh có dấu mũi tên vì mình viết giống như 1 đoạn mà hiểu đúng kh
+===== M7-05 fail
+TEXT: `/warps` hiển thị đủ 5 cõi (Hoa Quả Sơn, Long Cung, Địa Phủ, Thiên Đình, Tây Thiên) + Khu Sinh Tồn `/rtp` + Về Đại Sảnh (chỉ 1 nút duy nhất) + Đóng; lore ngắn gọn ghi `Điểm đến` + `Cảnh giới`.
+DETAIL: Kiểm tra không còn nút `Về Đại Sảnh` trùng lặp; các cõi khóa theo bậc (1–3, 3–5, 5–7, 7–9, 9) hiển thị đúng trạng thái xám/mở.
+CMDS: ['/warps']
+NOTE: chx có chỗ về sảnh chính, phải tp 5 world nhé kh đc ở cũng 1 map
+===== M7-06 fail
+TEXT: Teleport VFX mới: đứng yên 3 giây khóa di chuyển (di chuyển/bị đánh sẽ hủy), bay lên trời + luồng sáng `END_ROD` + tia sét visual (`strikeLightningEffect`) tại CẢ nơi đi VÀ nơi đến, kèm âm thanh.
+DETAIL: Test teleport thử 1 cõi đã mở khóa (dùng admin mở khóa/mvtp về world_hub); quan sát cả hai đầu; kiểm tra không bị sát thương do sét visual.
+CMDS: ['/warps']
+NOTE: bay lên còn bị giật giật chx mượt mà , sét đánh còn ít. rtp cx bay nx nhé kh phải chỉ có tp, hiệu ứng chx đủ ngầu
+===== M7-07 fail
+TEXT: 5 Cõi là 5 thư mục world độc lập thực sự: `world_hoa_qua_son` (NORMAL), `world_long_cung` (NORMAL), `world_dia_phu` (NETHER), `world_thien_dinh` (THE_END), `world_tay_thien` (NORMAL) — không phải 1 world chia tọa độ; `mv list` hiện đủ 9 world.
+DETAIL: Cảnh báo tĩnh: `Multiverse-Core/worlds.yml` hiện `alias: ''` (trống) với 5 world cõi — kiểm tra `/mv list` và `/warps` xem tên có hiển thị đúng hay bị mất alias. Thử `/rtp` về thế giới sinh tồn an toàn (không kẹt tường/lava/void).
+CMDS: ['mv list', '/phongadmin world status', '/rtp']
+===== M7-08 fail
+TEXT: Cả 5 world cõi đã nhận đủ 4 datapack kiến trúc: `mcs_static` (143 file `.nbt`), `aios_extra_structures`, `panda_temple`, `celestial_horizons` — kiểm tra bằng `/datapack list` trong từng world và quan sát công trình Trung Hoa sinh ra khi khám phá.
+DETAIL: File đã xác nhận có đủ `pack.mcmeta` và 143 `.nbt`/world; cần kiểm tra trong client không báo lỗi datapack khi vào cõi.
+CMDS: ['/datapack list']
+===== M7-10 fail
+TEXT: `/events` hiển thị lịch sự kiện giờ Việt Nam đẹp mắt, báo `tellraw` tự động trước 10 phút & 3 phút khi sự kiện sắp diễn ra.
+DETAIL: Kiểm tra lịch hôm nay, thứ, giờ, phần thưởng, trạng thái; thử đổi giờ sự kiện hoặc dùng lệnh admin để xác nhận thông báo tellraw hoạt động.
+CMDS: ['/events']
+NOTE: lore đọc kh ra màu sắc kém
+===== M7-11 fail
+TEXT: `/boss` làm mới hoàn toàn: tên Boss chữ thường in đậm (không smallcap), ghi `Linh Thạch` đầy đủ, lore rõ Khu vực / Lịch / HP / Giai đoạn 70%–35% / First-Kill / Top DPS.
+DETAIL: Kiểm tra 5 Boss: Hỗn Thế Ma Vương (Hoa Quả Sơn), Đà Long (Long Cung), Hắc Bạch Vô Thường (Địa Phủ), Cự Linh Thần (Thiên Đình), Đại Bằng Kim Sí Điểu (Tây Thiên).
+CMDS: ['/boss']
+NOTE: mỗi boss 1 tên riêng, hiệu ứng riêng giống hero, và càng mạnh càng nhiều hiệu ứng chứ kh phải ai cx như nhau, xếp lại gọn gàng chừa chỗ để bx sau còn update thêm boss sự kiện ...
+
+
+===== M7-12 None
+TEXT: 5 đấu trường Boss trong `PhongBoss/config.yml` nằm đúng 5 world cõi độc lập; 5 model BetterModel `tntd_boss_*.bbmodel` + 11 `tntd_wpn_*.bbmodel` hiển thị đúng trên client khi spawn.
+DETAIL: Chạy `/phongadmin boss spawn HonTheMaVuong` (và kiểm tra các boss khác) → xác nhận model 3D hiện trên client 1.21.11, không ô tím/không lỗi console; cơ chế phase 70%/35%, telegraph 12s, reward hoạt động.
+CMDS: ['/phongadmin boss spawn HonTheMaVuong']

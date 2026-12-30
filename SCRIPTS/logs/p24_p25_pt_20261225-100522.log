@@ -1,0 +1,920 @@
+Starting org.bukkit.craftbukkit.Main
+[10:05:25 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.4+7-LTS-189; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[10:05:25 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[10:05:25 INFO]: [PluginInitializerManager] Initializing plugins...
+[10:05:26 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongSkills-1.0.0.jar'...
+[10:05:27 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongSkills-1.0.0.jar' in 503ms.
+[10:05:29 INFO]: [PluginInitializerManager] Initialized 32 plugins
+[10:05:29 INFO]: [PluginInitializerManager] Paper plugins (3):
+ - BetterModel (3.9.0-SNAPSHOT-564), LANBroadcaster (2.4.0), Veinminer (2.14.1)
+[10:05:29 INFO]: [PluginInitializerManager] Bukkit plugins (29):
+ - AuraSkills (2.4.2), AuthMe (6.1.0-b2795), BlueMap (5.16), CoreProtect (25.0), Essentials (2.22.1), EssentialsChat (2.22.1), GravesX (2026.4.9.3), GriefPrevention (16.18.7), GrimAC (2.3.75-71a1e59), ItemEdit (4.0.2), LuckPerms (5.5.95), MythicMobs (5.14.0-SNAPSHOT-local), PhongBoss (1.0.0), PhongBot (1.0.0), PhongCore (2.0.0), PhongCraft (1.0.0), PhongEconomy (1.0.0), PhongGuard (2.0.0), PhongNpc (1.0.0), PhongOps (1.0.0), PhongRpg (2.0.0), PhongSkills (1.0.0), PhongWorld (1.0.0), PlaceholderAPI (2.12.3), Quests (5.3.2-b570), TimberReplant (1.2), Vault (2.21.1), WorldEdit (7.4.7-beta-01+113916974), WorldGuard (7.0.17+2370-e42d8bc)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/C:/Users/ASUS/Desktop/TNTD_WORKSPACE/STAGING/P23_3A_TESTCOPY_20261224/SERVER_PAPER_TEST/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[10:05:36 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[10:05:36 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[10:05:37 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 687.3ms
+[31;1m[10:05:40 ERROR]: Couldn't parse data file 'mcs:temples/root' from 'mcs:advancement/temples/root.json': DataResult.Error['Failed to parse either. First: Not a tag id; Second: Failed to parse either. First: Not a json array: "mcs:temple_megaplains"; Second: Failed to get element mcs:temple_megaplains missed input: {"megaplains":{"conditions":{"player":[{"condition":"minecraft:entity_properties","entity":"this","predicate":{"location":{"structures":"mcs:temple_megaplains"}}}]},"trigger":"minecraft:location"}}; Advancement completion requirements did not exactly match specified criteria. Missing: [shrine]. Unknown: []']
+[m[10:05:40 INFO]: Loaded 1470 recipes
+[31;1m[10:05:40 ERROR]: Failed to load function mcs:intended_features/azalea
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 1: Malformed 'minecraft:enchantments' component: 'Not a number; Failed to get element minecraft:levels missed input: {levels:{aqua_affinity:1,binding_curse:1,protection:4,respiration:3}}' at position 66: ...hantments=<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1791) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$0(SimpleReloadInstance.java:68) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187) ~[?:?]
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 1: Malformed 'minecraft:enchantments' component: 'Not a number; Failed to get element minecraft:levels missed input: {levels:{aqua_affinity:1,binding_curse:1,protection:4,respiration:3}}' at position 66: ...hantments=<--[HERE]
+	at net.minecraft.commands.functions.CommandFunction.fromLines(CommandFunction.java:84) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.ServerFunctionLibrary.lambda$reload$3(ServerFunctionLibrary.java:88) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) ~[?:?]
+	... 8 more
+[m[31;1m[10:05:40 ERROR]: Couldn't load advancements: [mcs:grotto/root, mcs:buddha/root, mcs:castle/root, mcs:village_yurt/root, mcs:sky_palace/root, mcs:fleet/root, mcs:buddha/defuse_explode, mcs:village_ganlan/root, mcs:village_hui/root, mcs:village_yurt/kill_genghis_khan, mcs:tower/root]
+[m[10:05:40 INFO]: Loaded 1584 advancements
+[10:05:40 INFO]: Starting minecraft server version 1.21.11
+[10:05:40 INFO]: Loading properties
+[10:05:40 INFO]: This server is running Paper version 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[10:05:40 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[10:05:40 INFO]: Server Ping Player Sample Count: 12
+[10:05:40 INFO]: Using 4 threads for Netty based IO
+[10:05:40 INFO]: [MoonriseCommon] Paper is using 3 worker threads, 1 I/O threads
+[10:05:41 INFO]: Default game type: SURVIVAL
+[10:05:41 INFO]: Generating keypair
+> 
+  
+[10:05:41 INFO]: Starting Minecraft server on *:25577
+> 
+  
+[10:05:41 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[10:05:41 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[10:05:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loading 15 libraries... please wait
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\ch\jalu\injector\1.0\injector-1.0.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\javax\inject\javax.inject\1\javax.inject-1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\javax\annotation\javax.annotation-api\1.3.1\javax.annotation-api-1.3.1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\ricecode\string-similarity\1.0.0\string-similarity-1.0.0.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\maxmind\geoip2\geoip2\5.2.0\geoip2-5.2.0.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\maxmind\db\maxmind-db\4.1.0\maxmind-db-4.1.0.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\fasterxml\jackson\core\jackson-databind\2.22.1\jackson-databind-2.22.1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.22.1\jackson-datatype-jsr310-2.22.1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\fasterxml\jackson\core\jackson-core\2.22.1\jackson-core-2.22.1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\fasterxml\jackson\core\jackson-annotations\2.22\jackson-annotations-2.22.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\javatar\javatar\2.5\javatar-2.5.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\apache\commons\commons-email\1.6.0\commons-email-1.6.0.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\sun\mail\jakarta.mail\1.6.7\jakarta.mail-1.6.7.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\sun\activation\jakarta.activation\1.2.1\jakarta.activation-1.2.1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\zaxxer\HikariCP\7.1.0\HikariCP-7.1.0.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\slf4j\slf4j-simple\2.0.20\slf4j-simple-2.0.20.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\ch\jalu\datasourcecolumns\0.1.2\datasourcecolumns-0.1.2.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\google\protobuf\protobuf-java\4.31.1\protobuf-java-4.31.1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\mariadb\jdbc\mariadb-java-client\3.5.10\mariadb-java-client-3.5.10.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\postgresql\postgresql\42.7.14\postgresql-42.7.14.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\checkerframework\checker-qual\3.55.1\checker-qual-3.55.1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\bouncycastle\bcprov-jdk18on\1.86\bcprov-jdk18on-1.86.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\warrenstrange\googleauth\1.5.0\googleauth-1.5.0.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\commons-codec\commons-codec\1.14\commons-codec-1.14.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\apache\httpcomponents\httpclient\4.5.12\httpclient-4.5.12.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\apache\httpcomponents\httpcore\4.4.13\httpcore-4.4.13.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\commons-logging\commons-logging\1.2\commons-logging-1.2.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\ch\jalu\configme\1.3.1\configme-1.3.1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\yaml\snakeyaml\2.0\snakeyaml-2.0.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\bstats\bstats-bukkit\3.2.1\bstats-bukkit-3.2.1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\bstats\bstats-base\3.2.1\bstats-base-3.2.1.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [PhongCore] Loading 1 libraries... please wait
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [PhongCore] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\xerial\sqlite-jdbc\3.49.1.0\sqlite-jdbc-3.49.1.0.jar
+> 
+  
+[10:05:42 INFO]: [SpigotLibraryLoader] [MythicMobs] Loading 4 libraries... please wait
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-api\4.16.0\adventure-api-4.16.0.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-key\4.16.0\adventure-key-4.16.0.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\examination-api\1.3.0\examination-api-1.3.0.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\examination-string\1.3.0\examination-string-1.3.0.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\jetbrains\annotations\24.1.0\annotations-24.1.0.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-platform-bukkit\4.3.2\adventure-platform-bukkit-4.3.2.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-platform-api\4.3.2\adventure-platform-api-4.3.2.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-bungeecord\4.3.2\adventure-text-serializer-bungeecord-4.3.2.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-legacy\4.13.1\adventure-text-serializer-legacy-4.13.1.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-nbt\4.13.1\adventure-nbt-4.13.1.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-gson-legacy-impl\4.13.1\adventure-text-serializer-gson-legacy-impl-4.13.1.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-platform-facet\4.3.2\adventure-platform-facet-4.3.2.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-platform-viaversion\4.3.2\adventure-platform-viaversion-4.3.2.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-minimessage\4.16.0\adventure-text-minimessage-4.16.0.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-gson\4.16.0\adventure-text-serializer-gson-4.16.0.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-json\4.16.0\adventure-text-serializer-json-4.16.0.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\option\1.0.0\option-1.0.0.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\google\code\gson\gson\2.8.0\gson-2.8.0.jar
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [CoreProtect] Loading 1 libraries... please wait
+> 
+  
+[10:05:43 INFO]: [SpigotLibraryLoader] [CoreProtect] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\duckdb\duckdb_jdbc\1.4.5.0\duckdb_jdbc-1.4.5.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loading 3 libraries... please wait
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-api\4.25.0\adventure-api-4.25.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-key\4.25.0\adventure-key-4.25.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\examination-api\1.3.0\examination-api-1.3.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\examination-string\1.3.0\examination-string-1.3.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\jetbrains\annotations\26.0.2-1\annotations-26.0.2-1.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-minimessage\4.25.0\adventure-text-minimessage-4.25.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-platform-bukkit\4.4.1\adventure-platform-bukkit-4.4.1.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-platform-api\4.4.1\adventure-platform-api-4.4.1.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-bungeecord\4.4.1\adventure-text-serializer-bungeecord-4.4.1.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-legacy\4.21.0\adventure-text-serializer-legacy-4.21.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-nbt\4.21.0\adventure-nbt-4.21.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-gson\4.21.0\adventure-text-serializer-gson-4.21.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-json\4.21.0\adventure-text-serializer-json-4.21.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\option\1.1.0\option-1.1.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\com\google\auto\service\auto-service-annotations\1.1.1\auto-service-annotations-1.1.1.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-commons\4.21.0\adventure-text-serializer-commons-4.21.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-gson-legacy-impl\4.21.0\adventure-text-serializer-gson-legacy-impl-4.21.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-text-serializer-json-legacy-impl\4.21.0\adventure-text-serializer-json-legacy-impl-4.21.0.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-platform-facet\4.4.1\adventure-platform-facet-4.4.1.jar
+> 
+  
+[10:05:44 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\libraries\net\kyori\adventure-platform-viaversion\4.4.1\adventure-platform-viaversion-4.4.1.jar
+> 
+  
+[10:05:44 INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+> 
+  
+[10:05:44 INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.95
+> 
+  
+[10:05:45 INFO]: [LuckPerms] Loading configuration...
+> 
+  
+[10:05:45 INFO]: [Vault] Loading server plugin Vault v2.21.1
+> 
+  
+[10:05:45 INFO]: [Essentials] Loading server plugin Essentials v2.22.1
+> 
+  
+[10:05:45 INFO]: [WorldEdit] Loading server plugin WorldEdit v7.4.7-beta-01+113916974
+> 
+  
+[10:05:46 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@22fef222]
+> 
+  
+[10:05:46 INFO]: [AuthMe] Loading server plugin AuthMe v6.1.0-b2795
+> 
+  
+[10:05:46 INFO]: [WorldGuard] Loading server plugin WorldGuard v7.0.17+2370-e42d8bc
+> 
+  
+[10:05:46 INFO]: [PhongCore] Loading server plugin PhongCore v2.0.0
+> 
+  
+[10:05:46 INFO]: [MythicMobs] Loading server plugin MythicMobs v5.14.0-SNAPSHOT-local
+> 
+  
+[10:05:46 INFO]: [LumineUtils] (io.lumine.mythic.bukkit.utils.) is bound to plugin MythicMobs - io.lumine.mythic.bukkit.MythicBukkit
+> 
+  
+[10:05:46 INFO]: [MythicMobs] §x§f§f§0§0§0§0M§x§f§f§6§d§0§0y§x§f§f§d§a§0§0t§x§b§6§f§f§0§0h§x§4§8§f§f§0§0i§x§0§0§f§f§2§4c§x§0§0§f§f§9§1 §x§0§0§f§f§f§fL§x§0§0§9§1§f§fo§x§0§0§2§4§f§fa§x§4§8§0§0§f§fd§x§b§6§0§0§f§fe§x§f§f§0§0§d§ad§x§f§f§0§0§6§d![0m
+> 
+  
+[10:05:46 INFO]: [PhongRpg] Loading server plugin PhongRpg v2.0.0
+> 
+  
+[10:05:46 INFO]: [PhongSkills] Loading server plugin PhongSkills v1.0.0
+> 
+  
+[10:05:46 INFO]: [PhongEconomy] Loading server plugin PhongEconomy v1.0.0
+> 
+  
+[10:05:46 INFO]: [Quests] Loading server plugin Quests v5.3.2-b570
+> 
+  
+[10:05:46 INFO]: [PhongCraft] Loading server plugin PhongCraft v1.0.0
+> 
+  
+[10:05:46 INFO]: [PhongBot] Loading server plugin PhongBot v1.0.0
+> 
+  
+[10:05:46 INFO]: [BetterModel] Loading server plugin BetterModel v3.9.0-SNAPSHOT-564
+> 
+  
+[10:05:47 INFO]: [GrimAC] Loading server plugin GrimAC v2.3.75-71a1e59
+> 
+  
+[10:05:47 INFO]: [GrimAC] Loading PacketEvents...
+> 
+  
+[10:05:48 INFO]: [96m[packetevents] [0mLoading packetevents...
+> 
+  
+[10:05:49 INFO]: [96m[packetevents] [0mLoading block mappings for V_26_4/24...
+> 
+  
+[10:05:50 INFO]: [96m[packetevents] [0mFinished loading block mappings for V_26_4/24 in 536.3838ms
+> 
+  
+[10:05:51 INFO]: [96m[packetevents] [0mLoaded packetevents v2.15.2+15c3cc2-SNAPSHOT for GrimAC
+> 
+  
+[10:05:51 INFO]: [96m[packetevents] [0mLoading block mappings for V_1_21_9/20...
+> 
+  
+[10:05:51 INFO]: [CoreProtect] Loading server plugin CoreProtect v25.0
+> 
+  
+[10:05:51 INFO]: [Veinminer] Loading server plugin Veinminer v2.14.1
+> 
+  
+[10:05:51 INFO]: [Veinminer] Detected platform: Paper
+> 
+  
+[10:05:51 INFO]: [96m[packetevents] [0mFinished loading block mappings for V_1_21_9/20 in 363.702ms
+> 
+  
+[10:05:52 INFO]: [TimberReplant] Loading server plugin TimberReplant v1.2
+> 
+  
+[10:05:52 INFO]: [PhongWorld] Loading server plugin PhongWorld v1.0.0
+> 
+  
+[10:05:52 INFO]: [PhongOps] Loading server plugin PhongOps v1.0.0
+> 
+  
+[10:05:52 INFO]: [PhongNpc] Loading server plugin PhongNpc v1.0.0
+> 
+  
+[10:05:52 INFO]: [PhongGuard] Loading server plugin PhongGuard v2.0.0
+> 
+  
+[10:05:52 INFO]: [PhongBoss] Loading server plugin PhongBoss v1.0.0
+> 
+  
+[10:05:52 INFO]: [LANBroadcaster] Loading server plugin LANBroadcaster v2.4.0
+> 
+  
+[10:05:52 INFO]: [ItemEdit] Loading server plugin ItemEdit v4.0.2
+> 
+  
+[10:05:52 INFO]: [GriefPrevention] Loading server plugin GriefPrevention v16.18.7
+> 
+  
+[10:05:52 INFO]: [GravesX] Loading server plugin GravesX v2026.4.9.3
+> 
+  
+[10:05:52 INFO]: [GravesX] [Modules] No module jars found in plugins\GravesX\modules
+> 
+  
+[10:05:52 INFO]: [EssentialsChat] Loading server plugin EssentialsChat v2.22.1
+> 
+  
+[10:05:52 INFO]: [BlueMap] Loading server plugin BlueMap v5.16
+> 
+  
+[10:05:52 INFO]: [AuraSkills] Loading server plugin AuraSkills v2.4.2
+> 
+  
+[10:05:52 INFO]: Server permissions file permissions.yml is empty, ignoring it
+> 
+  
+[10:05:52 INFO]: [LuckPerms] Enabling LuckPerms v5.5.95
+> 
+  
+[10:05:52 INFO]: [96m       [36m __    [0m
+> 
+  
+[10:05:52 INFO]: [96m  |    [36m|__)   [32mLuckPerms[0m [96mv5.5.95[0m
+> 
+  
+[10:05:52 INFO]: [96m  |___ [36m|      [90mRunning on Bukkit - Paper[0m
+> 
+  
+[10:05:52 INFO]: 
+> 
+  
+[10:05:52 INFO]: [LuckPerms] Loading storage provider... [H2]
+> 
+  
+[10:05:53 INFO]: [LuckPerms] Loading internal permission managers...
+> 
+  
+[10:05:53 INFO]: [LuckPerms] Performing initial data load...
+> 
+  
+[10:05:53 INFO]: [LuckPerms] Successfully enabled. (took 1713ms)
+> 
+  
+[10:05:53 INFO]: [Vault] Enabling Vault v2.21.1
+> 
+  
+[10:05:53 INFO]: [Vault] Enabled Version 2.21.1
+> 
+  
+[10:05:53 INFO]: [LuckPerms] Registered Vault permission & chat hook.
+> 
+  
+[10:05:53 INFO]: [WorldEdit] Enabling WorldEdit v7.4.7-beta-01+113916974
+> 
+  
+[10:05:54 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+> 
+  
+[10:05:54 INFO]: WEPIF: Vault detected! Using Vault for permissions
+> 
+  
+[10:05:54 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.v1_21_11.PaperweightAdapter as the Bukkit adapter
+> 
+  
+[10:05:54 INFO]: [Veinminer] Enabling Veinminer v2.14.1
+> 
+  
+[33;1m[10:05:55 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[10:05:55 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[10:05:55 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[10:05:55 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[10:05:55 INFO]: Preparing level "world"
+> 
+  
+[10:05:55 INFO]: [de.miraculixx.veinminer.Veinminer] veinminer is up to date
+> 
+  
+[10:05:56 INFO]: Loading 1523 persistent chunks for world 'minecraft:overworld'...
+> 
+  
+[10:05:56 INFO]: Preparing spawn area: 0%
+> 
+  
+[10:05:56 INFO]: Preparing spawn area: 0%
+> 
+  
+[10:05:57 INFO]: Preparing spawn area: 0%
+> 
+  
+[10:05:57 INFO]: Preparing spawn area: 0%
+> 
+  
+[10:05:58 INFO]: Preparing spawn area: 0%
+> 
+  
+[10:05:59 INFO]: Prepared spawn area in 3454 ms
+> 
+  
+[10:05:59 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+> 
+  
+[10:05:59 INFO]: Prepared spawn area in 7 ms
+> 
+  
+[10:05:59 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+> 
+  
+[10:05:59 INFO]: Prepared spawn area in 13 ms
+> 
+  
+[10:05:59 INFO]: Done preparing level "world" (4.763s)
+> 
+  
+[10:05:59 INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+> 
+  
+[10:06:00 INFO]: [PlaceholderAPI] Fetching available expansion information...
+> 
+  
+[10:06:00 INFO]: [PlaceholderAPI] Successfully registered internal expansion: vaultunlocked [2.13.1]
+> 
+  
+[10:06:00 INFO]: [Essentials] Enabling Essentials v2.22.1
+> 
+  
+[10:06:00 INFO]: [Essentials] Attempting to convert old kits in config.yml to new kits.yml
+> 
+  
+[10:06:00 INFO]: [Essentials] No kits found to migrate.
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Paper 1.13+ Tile Entity Provider as the provider for TileEntityProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.21.4+ Sync Commands Provider as the provider for SyncCommandsProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.20.4+ Damage Event Provider as the provider for DamageEventProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Paper Tick Count Provider as the provider for TickCountProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Reflection Formatted Command Alias Provider as the provider for FormattedCommandAliasProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.8.3+ Spawner Item Provider as the provider for SpawnerItemProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Modern (Registry-based) PatternType Provider as the provider for PatternTypeProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Paper Container Provider as the provider for ContainerProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.13+ Spawn Egg Provider as the provider for SpawnEggProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Paper Server State Provider as the provider for ServerStateProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Legacy Biome Name Provider as the provider for BiomeNameProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.11+ Item Unbreakable Provider as the provider for ItemUnbreakableProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.17.1+ World Info Provider as the provider for WorldInfoProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Reflection Online Mode Provider as the provider for OnlineModeProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.20.6+ Potion Meta Provider as the provider for PotionMetaProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Paper Biome Key Provider as the provider for BiomeKeyProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Paper Known Commands Provider as the provider for KnownCommandsProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Paper Serialization Provider as the provider for SerializationProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.12+ Spawner Block Provider as the provider for SpawnerBlockProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.21+ InventoryView Interface ABI Provider as the provider for InventoryViewProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected Paper Material Tag Provider as the provider for MaterialTagProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.14.4+ Persistent Data Container Provider as the provider for PersistentDataProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.12.2+ Player Locale Provider as the provider for PlayerLocaleProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.14+ Sign Data Provider as the provider for SignDataProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Selected 1.20.5+ Banner Data Provider as the provider for BannerDataProvider
+> 
+  
+[10:06:00 INFO]: [Essentials] Loaded 49768 items from items.json.
+> 
+  
+[10:06:00 INFO]: [Essentials] Using locale vi
+> 
+  
+[10:06:00 INFO]: [Essentials] ServerListPingEvent: Spigot iterator API
+> 
+  
+[10:06:00 INFO]: [Essentials] Starting Metrics. Opt-out using the global bStats config.
+> 
+  
+[10:06:00 INFO]: [Essentials] Using Vault based permissions (LuckPerms)
+> 
+  
+[10:06:00 INFO]: [AuthMe] Enabling AuthMe v6.1.0-b2795
+> 
+  
+[10:06:01 INFO]: [AuthMe] SQLite Setup finished
+> 
+  
+[10:06:01 INFO]: [AuthMe] Hooked into LuckPerms!
+> 
+  
+[10:06:01 INFO]: [AuthMe] Hooked successfully into Essentials
+> 
+  
+[10:06:01 INFO]: [AuthMe] Essentials spawn file not found: 'C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P23_3A_TESTCOPY_20261224\SERVER_PAPER_TEST\plugins\Essentials\spawn.yml'
+> 
+  
+[33;1m[10:06:01 WARN]: [AuthMe] WARNING! The protectInventory feature requires PacketEvents! Disabling it...
+[m> 
+  
+[33;1m[10:06:01 WARN]: [AuthMe] "AuthMe v6.1.0-b2795" has registered a listener for org.spigotmc.event.player.PlayerSpawnLocationEvent on method "public void fr.xephi.authme.listener.LegacyPlayerSpawnLocationListener.onPlayerSpawn(org.spigotmc.event.player.PlayerSpawnLocationEvent)", but the event is Deprecated. "Listening to this event causes the player to be created early. Using the player from this event will result in undefined behavior. Prefer AsyncPlayerSpawnLocationEvent."; please notify the authors [sgdc3, games647, Hex3l, krusic22].
+[m> 
+  
+[10:06:01 INFO]: [AuthMe] AuthMe 6.1.0 build n.2795 successfully enabled!
+> 
+  
+[10:06:01 INFO]: [WorldGuard] Enabling WorldGuard v7.0.17+2370-e42d8bc
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world) TNT ignition is PERMITTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world) Lighters are PERMITTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world) Lava fire is PERMITTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world) Fire spread is UNRESTRICTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] Loaded configuration for world 'world'
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world_nether) TNT ignition is PERMITTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world_nether) Lighters are PERMITTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world_nether) Lava fire is PERMITTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world_nether) Fire spread is UNRESTRICTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] Loaded configuration for world 'world_nether'
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world_the_end) TNT ignition is PERMITTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world_the_end) Lighters are PERMITTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world_the_end) Lava fire is PERMITTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] (world_the_end) Fire spread is UNRESTRICTED.
+> 
+  
+[10:06:01 INFO]: [WorldGuard] Loaded configuration for world 'world_the_end'
+> 
+  
+[10:06:01 INFO]: [WorldGuard] Loading region data...
+> 
+  
+[10:06:01 INFO]: [PhongCore] Enabling PhongCore v2.0.0
+> 
+  
+[10:06:01 INFO]: [PhongCore] PlatformAdapter: modern-1.21 | server=1.21.11-R0.1-SNAPSHOT | ItemDisplay=true
+> 
+  
+[10:06:01 INFO]: [PhongCore] EconomyService đã nối Vault/EssentialsX.
+> 
+  
+[10:06:01 INFO]: [PhongCore] PhongCore 2.0.0 enabled — tác giả A_PhongVN | Vault=true LuckPerms=true PAPI=true
+> 
+  
+[10:06:01 INFO]: [MythicMobs] Enabling MythicMobs v5.14.0-SNAPSHOT-local
+> 
+  
+[10:06:02 INFO]: [MythicMobs] Loading MythicMobs for Paper (MC: 1.21.11)...[0m
+> 
+  
+[10:06:02 INFO]: [MythicMobs] The server is running Paper; enabled Paper exclusive functionality[0m
+> 
+  
+[10:06:02 INFO]: [MythicMobs] Mythic GriefPrevention Support has been enabled![0m
+> 
+  
+[10:06:02 INFO]: [PlaceholderAPI] Successfully registered internal expansion: mythic [5.0.0]
+> 
+  
+[10:06:02 INFO]: [MythicMobs] Mythic PlaceholderAPI Support has been enabled![0m
+> 
+  
+[10:06:02 INFO]: [MythicMobs] Mythic Vault Support has been enabled![0m
+> 
+  
+[10:06:02 INFO]: [MythicMobs] Mythic WorldGuard Support has been enabled![0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] Loading Packs...[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] Loading Items...[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] Loading Item Groups...[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] All items loaded after 60ms![0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] Loading Skills...[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] Loading Drop Tables...[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] Loading Random Spawns...[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] Loading Spawn Blocks...[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] Second passes loaded after 12ms![0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] [32m✓[37m Loaded 8 mobs.[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] [32m✓[37m Loaded 3 vanilla mob overrides.[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] [32m✓[37m Loaded 0 mob stacks.[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] [32m✓[37m Loaded 43 skills.[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] [32m✓[37m Loaded 0 random spawns.[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] [32m✓[37m Loaded 3 mythic items.[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] [32m✓[37m Loaded 2 drop tables.[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] [32m✓[37m Loaded 0 mob spawners.[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] MythicMobs configuration file loaded successfully.[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] Loaded 0 camera path(s).[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] Started up bStats Metrics[0m
+> 
+  
+[10:06:03 INFO]: [MythicMobs] [32m✓ MythicMobs v5.14.0 ( build local ) has been successfully loaded![0m[0m
+> 
+  
+[10:06:03 INFO]: [PhongRpg] Enabling PhongRpg v2.0.0
+> 
+  
+[10:06:04 INFO]: [PlaceholderAPI] Successfully registered internal expansion: tntd [2.0.0]
+> 
+  
+[10:06:04 INFO]: [PhongRpg] Đã đăng ký PlaceholderAPI %tntd_*% từ PhongRpg: true
+> 
+  
+[10:06:04 INFO]: [PhongRpg] PhongRpg 2.0.0 bật — 10 tướng, 9 bậc x 9 tầng.
+> 
+  
+[10:06:04 INFO]: [PhongSkills] Enabling PhongSkills v1.0.0
+> 
+  
+[10:06:04 INFO]: [PhongSkills] PhongSkills 1.0.0 bật — 40 chiêu, 10 nội tại, ItemDisplay=true
+> 
+  
+[10:06:04 INFO]: [PhongEconomy] Enabling PhongEconomy v1.0.0
+> 
+  
+[10:06:04 INFO]: [PhongEconomy] PhongEconomy 1.0.0 bật — tiền tệ Linh Thạch | Vault=true
+> 
+  
+[10:06:04 INFO]: [Quests] Enabling Quests v5.3.2-b570
+> 
+  
+[10:06:04 INFO]: [Quests] Attempting to initialize Legacy Material Support. Ignore any warning(s) that follow.
+> 
+  
+[33;1m[10:06:04 WARN]: [org.bukkit.craftbukkit.legacy.CraftLegacy] Initializing Legacy Material Support. Unless you have legacy plugins and/or data this is a bug!
+[m> 
+  
+[10:06:15 INFO]: [Quests] Loaded language vi-VN. Translations via Crowdin
+> 
+  
+[10:06:15 INFO]: [Quests] Loading storage implementation: YAML
+> 
+  
+[10:06:15 INFO]: [PhongCraft] Enabling PhongCraft v1.0.0
+> 
+  
+[10:06:15 INFO]: [PhongCraft] PhongCraft 1.0.0 bật — 27 nguyên liệu, 8 công thức, cường hóa +0..+12.
+> 
+  
+[10:06:15 INFO]: [PhongBot] Enabling PhongBot v1.0.0
+> 
+  
+[10:06:15 INFO]: [PhongBot] PhongBot 1.0.0 bật — AI=gemini, action=10, hành động bị cấm không bao giờ thực thi, Discord=tắt trong cấu hình.
+> 
+  
+[10:06:15 INFO]: [BetterModel] Enabling BetterModel v3.9.0-SNAPSHOT-564
+> 
+  
+[10:06:15 INFO]: [BetterModel] [96mPlugin hooks MythicMobs[0m
+> 
+  
+[33;1m[10:06:15 WARN]: [BetterModel] This build is dev version: be careful to use it!
+[m> 
+  
+[33;1m[10:06:15 WARN]: [BetterModel] [95mBuild number: 564[0m
+[m> 
+  
+[10:06:16 INFO]: [GrimAC] Enabling GrimAC v2.3.75-71a1e59
+> 
+  
+[10:06:16 INFO]: [GrimAC] Registering packets...
+> 
+  
+[10:06:16 INFO]: [GrimAC] Registering tick schedulers...
+> 
+  
+[10:06:16 INFO]: [grim-datastore] [grim-datastore] SQLite engine 3.49.1 — using modern dialect
+> 
+  
+[10:06:16 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_sessions (sessions): 0 migration(s)
+> 
+  
+[10:06:16 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_settings (settings): 0 migration(s)
+> 
+  
+[10:06:16 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_players (players): 0 migration(s)
+> 
+  
+[10:06:16 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_violations (violations): 0 migration(s)
+> 
+  
+[10:06:16 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_checks (checks): 0 migration(s)
+> 
+  
+[10:06:16 INFO]: [grim-datastore] [v2-bootstrap] grim:verbose_schemas (verbose_schemas): 0 migration(s)
+> 
+  
+[10:06:16 INFO]: [grim-datastore] [v2-bootstrap] grim:server_startups (server_startups): 0 migration(s)
+> 
+  
+[10:06:16 INFO]: [grim-datastore] [grim-datastore] storage initialized: 1 backend(s), 7 route(s) installed

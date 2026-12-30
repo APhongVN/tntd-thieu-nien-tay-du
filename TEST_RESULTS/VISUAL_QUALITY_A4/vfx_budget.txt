@@ -1,0 +1,34 @@
+=== shared NOVA cascade (always runs) ===
+  Fx.sphere(26)                             26
+  Fx.waves(main, pts=44, ticks=9)          288
+  Fx.waves(trail, pts=30, ticks=9)         198
+  Fx.waves(accent, pts=22, ticks=8)        127
+  Fx.shoot(48)                              48
+  Fx.column(18)                             18
+  Fx.p(EXPLOSION, 1)                         1
+  Fx.dome(60)                               60
+  Fx.shatter(18)                            18
+  Fx.implode(pts=18, ticks=5)               45
+  Fx.residualAura(30)                       30
+  TOTAL                                    859
+
+=== generic ultimate extras (SKIPPED for the signature pilot) ===
+  Fx.star3D(r=21.6, layers=3)             1305
+  Fx.p(EXPLOSION_EMITTER, 1)                 1
+  Fx.helix(pts=60)                          60
+  TOTAL                                   1366
+
+=== signature pilot (cast + impact) ===
+  cast Fx.ring(2.0, 24)                     24
+  cast Fx.helix(0.9, 2.3, 2.0, 20)          20
+  impact Fx.ring(8.0, 28)                   28
+  impact Fx.crossBurst(len=4.5, pts=8)      48
+  TOTAL                                    120
+
+particle calls per cast WITH the signature:    979
+particle calls per cast WITHOUT it (generic):  2225
+reduction: 44.0% of the generic total
+signature share of the remaining calls: 12.26%
+
+cosmetic lightning entities per cast (s.lightning, pre-existing): 28
+NOTE: source call counts only — NOT a TPS/FPS measurement.

@@ -1,0 +1,33 @@
+
+> Configure project :
+Fabric Loom: 1.16.3
+
+> Task :compileJava FAILED
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\AdminPanelGui.java:81: error: cannot find symbol
+        MinecraftServer server = player.getServer();
+                                       ^
+  symbol:   method getServer()
+  location: variable player of type ServerPlayerEntity
+1 error
+
+[Incubating] Problems report is available at: file:///C:/Users/ASUS/AppData/Roaming/PrismLauncher/instances/1.21.11(1)/minecraft/TNTD_WORKSPACE/PROJECTS/ThieuNienTayDu/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\AdminPanelGui.java:81: error: cannot find symbol
+          MinecraftServer server = player.getServer();
+                                         ^
+    symbol:   method getServer()
+    location: variable player of type ServerPlayerEntity
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 3s
+1 actionable task: 1 executed
+EXITCODE=

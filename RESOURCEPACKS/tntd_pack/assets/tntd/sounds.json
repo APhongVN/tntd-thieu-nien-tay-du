@@ -1,0 +1,92 @@
+{
+  "tntd.ui.click": {
+    "sounds": [
+      "minecraft:ui.button.click"
+    ],
+    "subtitle": "Tiếng bấm giao diện"
+  },
+  "tntd.ui.open": {
+    "sounds": [
+      "minecraft:block.chest.open"
+    ],
+    "subtitle": "Mở giao diện"
+  },
+  "tntd.ui.confirm": {
+    "sounds": [
+      "minecraft:ui.toast.challenge_complete"
+    ],
+    "subtitle": "Xác nhận"
+  },
+  "tntd.ui.error": {
+    "sounds": [
+      "minecraft:entity.villager.no"
+    ],
+    "subtitle": "Lỗi thao tác"
+  },
+  "tntd.skill.cast": {
+    "sounds": [
+      {
+        "name": "tntd:skill/cast",
+        "attenuation_distance": 24,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "Tụ lực kỹ năng"
+  },
+  "tntd.skill.impact": {
+    "sounds": [
+      {
+        "name": "tntd:skill/impact",
+        "attenuation_distance": 24,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "Va chạm kỹ năng"
+  },
+  "tntd.skill.dash": {
+    "sounds": [
+      {
+        "name": "tntd:skill/dash",
+        "attenuation_distance": 24,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "Lướt gió"
+  },
+  "tntd.skill.heal": {
+    "sounds": [
+      {
+        "name": "tntd:skill/heal",
+        "attenuation_distance": 24,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "Hồi phục"
+  },
+  "tntd.skill.ult": {
+    "sounds": [
+      {
+        "name": "tntd:skill/ult",
+        "attenuation_distance": 36,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "Tuyệt kỹ bùng nổ"
+  },
+  "tntd.skill.boss": {
+    "sounds": [
+      {
+        "name": "tntd:skill/boss",
+        "attenuation_distance": 36,
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "Boss cảnh báo"
+  }
+}

@@ -1,0 +1,510 @@
+Starting org.bukkit.craftbukkit.Main
+[15:40:37 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.4+7-LTS-189; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[15:40:37 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[15:40:38 INFO]: [PluginInitializerManager] Initializing plugins...
+[15:40:38 INFO]: [PluginRemapper] Remapping plugin 'plugins\AuthMe-6.1.0-Spigot-1.21.jar'...
+[15:40:38 INFO]: [PluginRemapper] Remapping plugin 'plugins\ItemEdit-4.0.2.jar'...
+[15:40:38 INFO]: [PluginRemapper] Done remapping plugin 'plugins\ItemEdit-4.0.2.jar' in 335ms.
+[15:40:39 INFO]: [PluginRemapper] Done remapping plugin 'plugins\AuthMe-6.1.0-Spigot-1.21.jar' in 455ms.
+[15:40:41 INFO]: [PluginInitializerManager] Initialized 20 plugins
+[15:40:41 INFO]: [PluginInitializerManager] Paper plugins (2):
+ - LANBroadcaster (2.4.0), Veinminer (2.14.1)
+[15:40:41 INFO]: [PluginInitializerManager] Bukkit plugins (18):
+ - AuraSkills (2.4.2), AuthMe (6.1.0-b2795), BlueMap (5.16), CoreProtect (25.0), Essentials (2.22.1), EssentialsChat (2.22.1), GravesX (2026.4.9.3), GriefPrevention (16.18.7), GrimAC (2.3.75-71a1e59), ItemEdit (4.0.2), LuckPerms (5.5.95), MythicMobs (5.14.0-SNAPSHOT-local), PlaceholderAPI (2.12.3), Quests (5.3.2-b570), TimberReplant (1.2), Vault (2.21.1), WorldEdit (7.4.7-beta-01+113916974), WorldGuard (7.0.17+2370-e42d8bc)
+[15:40:51 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[15:40:51 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[15:40:52 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 1,555.5ms
+[15:40:57 INFO]: Loaded 1470 recipes
+[15:40:57 INFO]: Loaded 1584 advancements
+[15:40:57 INFO]: Starting minecraft server version 1.21.11
+[15:40:57 INFO]: Loading properties
+[15:40:58 INFO]: This server is running Paper version 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[15:40:58 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[15:40:58 INFO]: Using 4 threads for Netty based IO
+[15:40:58 INFO]: Server Ping Player Sample Count: 12
+[15:40:58 INFO]: [MoonriseCommon] Paper is using 3 worker threads, 1 I/O threads
+[15:40:59 INFO]: Default game type: SURVIVAL
+[15:40:59 INFO]: Generating keypair
+[15:40:59 INFO]: Starting Minecraft server on *:25565
+[15:40:59 INFO]: Paper: Using Java compression from Velocity.
+[15:40:59 INFO]: Paper: Using Java cipher from Velocity.
+[15:40:59 INFO]: [SpigotLibraryLoader] [MythicMobs] Loading 4 libraries... please wait
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-api\4.16.0\adventure-api-4.16.0.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-key\4.16.0\adventure-key-4.16.0.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\examination-api\1.3.0\examination-api-1.3.0.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\examination-string\1.3.0\examination-string-1.3.0.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\jetbrains\annotations\24.1.0\annotations-24.1.0.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-platform-bukkit\4.3.2\adventure-platform-bukkit-4.3.2.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-platform-api\4.3.2\adventure-platform-api-4.3.2.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-bungeecord\4.3.2\adventure-text-serializer-bungeecord-4.3.2.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-legacy\4.13.1\adventure-text-serializer-legacy-4.13.1.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-nbt\4.13.1\adventure-nbt-4.13.1.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-gson-legacy-impl\4.13.1\adventure-text-serializer-gson-legacy-impl-4.13.1.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-platform-facet\4.3.2\adventure-platform-facet-4.3.2.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-platform-viaversion\4.3.2\adventure-platform-viaversion-4.3.2.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-minimessage\4.16.0\adventure-text-minimessage-4.16.0.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-gson\4.16.0\adventure-text-serializer-gson-4.16.0.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-json\4.16.0\adventure-text-serializer-json-4.16.0.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\option\1.0.0\option-1.0.0.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\google\code\gson\gson\2.8.0\gson-2.8.0.jar
+[15:41:00 INFO]: [SpigotLibraryLoader] [CoreProtect] Loading 1 libraries... please wait
+[15:41:00 INFO]: [SpigotLibraryLoader] [CoreProtect] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\duckdb\duckdb_jdbc\1.4.5.0\duckdb_jdbc-1.4.5.0.jar
+[15:41:02 INFO]: [SpigotLibraryLoader] [AuthMe] Loading 15 libraries... please wait
+[15:41:03 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/ch/jalu/injector/1.0/injector-1.0.pom
+[15:41:04 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/ch/jalu/injector-parent/1.0/injector-parent-1.0.pom
+[15:41:04 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/javax/inject/javax.inject/1/javax.inject-1.pom
+[15:41:05 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/javax/annotation/javax.annotation-api/1.3.1/javax.annotation-api-1.3.1.pom
+[15:41:06 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/net/java/jvnet-parent/3/jvnet-parent-3.pom
+[15:41:07 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/net/ricecode/string-similarity/1.0.0/string-similarity-1.0.0.pom
+[15:41:08 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/maxmind/geoip2/geoip2/5.2.0/geoip2-5.2.0.pom
+[15:41:08 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/maxmind/db/maxmind-db/4.1.0/maxmind-db-4.1.0.pom
+[15:41:09 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.1/jackson-databind-2.22.1.pom
+[15:41:09 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/jackson-base/2.22.1/jackson-base-2.22.1.pom
+[15:41:10 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/jackson-bom/2.22.1/jackson-bom-2.22.1.pom
+[15:41:10 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/jackson-parent/2.22/jackson-parent-2.22.pom
+[15:41:10 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/oss-parent/79/oss-parent-79.pom
+[15:41:10 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/junit/junit-bom/5.14.3/junit-bom-5.14.3.pom
+[15:41:11 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.pom
+[15:41:11 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/core/jackson-core/2.22.1/jackson-core-2.22.1.pom
+[15:41:12 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.22.1/jackson-datatype-jsr310-2.22.1.pom
+[15:41:12 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/module/jackson-modules-java8/2.22.1/jackson-modules-java8-2.22.1.pom
+[15:41:13 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/javatar/javatar/2.5/javatar-2.5.pom
+[15:41:14 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/commons/commons-email/1.6.0/commons-email-1.6.0.pom
+[15:41:14 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/commons/commons-parent/65/commons-parent-65.pom
+[15:41:14 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/apache/31/apache-31.pom
+[15:41:15 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/junit/junit-bom/5.10.1/junit-bom-5.10.1.pom
+[15:41:15 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/sun/mail/jakarta.mail/1.6.7/jakarta.mail-1.6.7.pom
+[15:41:15 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/sun/mail/all/1.6.7/all-1.6.7.pom
+[15:41:16 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/eclipse/ee4j/project/1.0.6/project-1.0.6.pom
+[15:41:16 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/sun/activation/jakarta.activation/1.2.1/jakarta.activation-1.2.1.pom
+[15:41:16 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/sun/activation/all/1.2.1/all-1.2.1.pom
+[15:41:18 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/eclipse/ee4j/project/1.0.2/project-1.0.2.pom
+[15:41:19 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/zaxxer/HikariCP/7.1.0/HikariCP-7.1.0.pom
+[15:41:19 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.pom
+[15:41:20 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-parent/2.0.17/slf4j-parent-2.0.17.pom
+[15:41:20 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-bom/2.0.17/slf4j-bom-2.0.17.pom
+[15:41:20 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-simple/2.0.20/slf4j-simple-2.0.20.pom
+[15:41:20 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-parent/2.0.20/slf4j-parent-2.0.20.pom
+[15:41:21 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-bom/2.0.20/slf4j-bom-2.0.20.pom
+[15:41:21 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.pom
+[15:41:21 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/ch/jalu/datasourcecolumns/0.1.2/datasourcecolumns-0.1.2.pom
+[15:41:22 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/mysql/mysql-connector-j/9.7.0/mysql-connector-j-9.7.0.pom
+[15:41:22 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/google/protobuf/protobuf-java/4.31.1/protobuf-java-4.31.1.pom
+[15:41:23 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/google/protobuf/protobuf-parent/4.31.1/protobuf-parent-4.31.1.pom
+[15:41:23 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/google/protobuf/protobuf-bom/4.31.1/protobuf-bom-4.31.1.pom
+[15:41:23 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/mariadb/jdbc/mariadb-java-client/3.5.10/mariadb-java-client-3.5.10.pom
+[15:41:24 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/junit/junit-bom/5.7.0/junit-bom-5.7.0.pom
+[15:41:24 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/software/amazon/awssdk/bom/2.21.1/bom-2.21.1.pom
+[15:41:25 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/software/amazon/awssdk/aws-sdk-java-pom/2.21.1/aws-sdk-java-pom-2.21.1.pom
+[15:41:25 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/postgresql/postgresql/42.7.14/postgresql-42.7.14.pom
+[15:41:26 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.pom
+[15:41:26 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86.pom
+[15:41:27 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/warrenstrange/googleauth/1.5.0/googleauth-1.5.0.pom
+[15:41:27 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/commons-codec/commons-codec/1.14/commons-codec-1.14.pom
+[15:41:28 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/commons/commons-parent/50/commons-parent-50.pom
+[15:41:29 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/apache/21/apache-21.pom
+[15:41:30 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/httpcomponents/httpclient/4.5.12/httpclient-4.5.12.pom
+[15:41:30 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/httpcomponents/httpcomponents-client/4.5.12/httpcomponents-client-4.5.12.pom
+[15:41:30 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/httpcomponents/httpcomponents-parent/11/httpcomponents-parent-11.pom
+[15:41:31 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.pom
+[15:41:31 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/httpcomponents/httpcomponents-core/4.4.13/httpcomponents-core-4.4.13.pom
+[15:41:32 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.pom
+[15:41:32 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/commons/commons-parent/34/commons-parent-34.pom
+[15:41:32 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/apache/13/apache-13.pom
+[15:41:33 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/commons-codec/commons-codec/1.11/commons-codec-1.11.pom
+[15:41:33 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/commons/commons-parent/42/commons-parent-42.pom
+[15:41:34 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/apache/18/apache-18.pom
+[15:41:34 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/ch/jalu/configme/1.3.1/configme-1.3.1.pom
+[15:41:35 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/yaml/snakeyaml/2.0/snakeyaml-2.0.pom
+[15:41:35 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/bstats/bstats-bukkit/3.2.1/bstats-bukkit-3.2.1.pom
+[15:41:35 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/bstats/bstats-base/3.2.1/bstats-base-3.2.1.pom
+[15:41:36 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/ch/jalu/injector/1.0/injector-1.0.jar
+[15:41:37 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/javax/annotation/javax.annotation-api/1.3.1/javax.annotation-api-1.3.1.jar
+[15:41:37 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/net/ricecode/string-similarity/1.0.0/string-similarity-1.0.0.jar
+[15:41:37 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.1/jackson-databind-2.22.1.jar
+[15:41:37 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/maxmind/db/maxmind-db/4.1.0/maxmind-db-4.1.0.jar
+[15:41:37 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/maxmind/geoip2/geoip2/5.2.0/geoip2-5.2.0.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/core/jackson-core/2.22.1/jackson-core-2.22.1.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/commons/commons-email/1.6.0/commons-email-1.6.0.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.22.1/jackson-datatype-jsr310-2.22.1.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/javatar/javatar/2.5/javatar-2.5.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/sun/mail/jakarta.mail/1.6.7/jakarta.mail-1.6.7.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-simple/2.0.20/slf4j-simple-2.0.20.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/sun/activation/jakarta.activation/1.2.1/jakarta.activation-1.2.1.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/zaxxer/HikariCP/7.1.0/HikariCP-7.1.0.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/google/protobuf/protobuf-java/4.31.1/protobuf-java-4.31.1.jar
+[15:41:38 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/mysql/mysql-connector-j/9.7.0/mysql-connector-j-9.7.0.jar
+[15:41:39 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/postgresql/postgresql/42.7.14/postgresql-42.7.14.jar
+[15:41:39 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/ch/jalu/datasourcecolumns/0.1.2/datasourcecolumns-0.1.2.jar
+[15:41:39 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar
+[15:41:39 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/commons-codec/commons-codec/1.14/commons-codec-1.14.jar
+[15:41:39 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/httpcomponents/httpclient/4.5.12/httpclient-4.5.12.jar
+[15:41:39 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar
+[15:41:39 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/com/warrenstrange/googleauth/1.5.0/googleauth-1.5.0.jar
+[15:41:39 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar
+[15:41:39 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/mariadb/jdbc/mariadb-java-client/3.5.10/mariadb-java-client-3.5.10.jar
+[15:41:39 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/yaml/snakeyaml/2.0/snakeyaml-2.0.jar
+[15:41:40 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/ch/jalu/configme/1.3.1/configme-1.3.1.jar
+[15:41:40 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/bstats/bstats-bukkit/3.2.1/bstats-bukkit-3.2.1.jar
+[15:41:40 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86.jar
+[15:41:40 INFO]: [SpigotLibraryLoader] Downloading https://maven-central.storage-download.googleapis.com/maven2/org/bstats/bstats-base/3.2.1/bstats-base-3.2.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\ch\jalu\injector\1.0\injector-1.0.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\javax\inject\javax.inject\1\javax.inject-1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\javax\annotation\javax.annotation-api\1.3.1\javax.annotation-api-1.3.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\ricecode\string-similarity\1.0.0\string-similarity-1.0.0.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\maxmind\geoip2\geoip2\5.2.0\geoip2-5.2.0.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\maxmind\db\maxmind-db\4.1.0\maxmind-db-4.1.0.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\fasterxml\jackson\core\jackson-databind\2.22.1\jackson-databind-2.22.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.22.1\jackson-datatype-jsr310-2.22.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\fasterxml\jackson\core\jackson-core\2.22.1\jackson-core-2.22.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\fasterxml\jackson\core\jackson-annotations\2.22\jackson-annotations-2.22.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\javatar\javatar\2.5\javatar-2.5.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\apache\commons\commons-email\1.6.0\commons-email-1.6.0.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\sun\mail\jakarta.mail\1.6.7\jakarta.mail-1.6.7.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\sun\activation\jakarta.activation\1.2.1\jakarta.activation-1.2.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\zaxxer\HikariCP\7.1.0\HikariCP-7.1.0.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\slf4j\slf4j-simple\2.0.20\slf4j-simple-2.0.20.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\ch\jalu\datasourcecolumns\0.1.2\datasourcecolumns-0.1.2.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\google\protobuf\protobuf-java\4.31.1\protobuf-java-4.31.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\mariadb\jdbc\mariadb-java-client\3.5.10\mariadb-java-client-3.5.10.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\postgresql\postgresql\42.7.14\postgresql-42.7.14.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\checkerframework\checker-qual\3.55.1\checker-qual-3.55.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\bouncycastle\bcprov-jdk18on\1.86\bcprov-jdk18on-1.86.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\warrenstrange\googleauth\1.5.0\googleauth-1.5.0.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\commons-codec\commons-codec\1.14\commons-codec-1.14.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\apache\httpcomponents\httpclient\4.5.12\httpclient-4.5.12.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\apache\httpcomponents\httpcore\4.4.13\httpcore-4.4.13.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\commons-logging\commons-logging\1.2\commons-logging-1.2.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\ch\jalu\configme\1.3.1\configme-1.3.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\yaml\snakeyaml\2.0\snakeyaml-2.0.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\bstats\bstats-bukkit\3.2.1\bstats-bukkit-3.2.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\bstats\bstats-base\3.2.1\bstats-base-3.2.1.jar
+[15:41:41 INFO]: [SpigotLibraryLoader] [AuraSkills] Loading 3 libraries... please wait
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-api\4.25.0\adventure-api-4.25.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-key\4.25.0\adventure-key-4.25.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\examination-api\1.3.0\examination-api-1.3.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\examination-string\1.3.0\examination-string-1.3.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\jetbrains\annotations\26.0.2-1\annotations-26.0.2-1.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-minimessage\4.25.0\adventure-text-minimessage-4.25.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-platform-bukkit\4.4.1\adventure-platform-bukkit-4.4.1.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-platform-api\4.4.1\adventure-platform-api-4.4.1.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-bungeecord\4.4.1\adventure-text-serializer-bungeecord-4.4.1.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-legacy\4.21.0\adventure-text-serializer-legacy-4.21.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-nbt\4.21.0\adventure-nbt-4.21.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-gson\4.21.0\adventure-text-serializer-gson-4.21.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-json\4.21.0\adventure-text-serializer-json-4.21.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\option\1.1.0\option-1.1.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\com\google\auto\service\auto-service-annotations\1.1.1\auto-service-annotations-1.1.1.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-commons\4.21.0\adventure-text-serializer-commons-4.21.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-gson-legacy-impl\4.21.0\adventure-text-serializer-gson-legacy-impl-4.21.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-text-serializer-json-legacy-impl\4.21.0\adventure-text-serializer-json-legacy-impl-4.21.0.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-platform-facet\4.4.1\adventure-platform-facet-4.4.1.jar
+[15:41:42 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\libraries\net\kyori\adventure-platform-viaversion\4.4.1\adventure-platform-viaversion-4.4.1.jar
+[15:41:42 INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+[15:41:42 INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.95
+[15:41:42 INFO]: [LuckPerms] Loading configuration...
+[15:41:42 INFO]: [Vault] Loading server plugin Vault v2.21.1
+[15:41:42 INFO]: [WorldEdit] Loading server plugin WorldEdit v7.4.7-beta-01+113916974
+[15:41:44 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@77efa5ff]
+[15:41:44 INFO]: [WorldGuard] Loading server plugin WorldGuard v7.0.17+2370-e42d8bc
+[15:41:44 INFO]: [MythicMobs] Loading server plugin MythicMobs v5.14.0-SNAPSHOT-local
+[15:41:44 INFO]: [LumineUtils] (io.lumine.mythic.bukkit.utils.) is bound to plugin MythicMobs - io.lumine.mythic.bukkit.MythicBukkit
+[15:41:44 INFO]: [MythicMobs] §x§f§f§0§0§0§0M§x§f§f§6§d§0§0y§x§f§f§d§a§0§0t§x§b§6§f§f§0§0h§x§4§8§f§f§0§0i§x§0§0§f§f§2§4c§x§0§0§f§f§9§1 §x§0§0§f§f§f§fL§x§0§0§9§1§f§fo§x§0§0§2§4§f§fa§x§4§8§0§0§f§fd§x§b§6§0§0§f§fe§x§f§f§0§0§d§ad§x§f§f§0§0§6§d![0m
+[15:41:44 INFO]: [Essentials] Loading server plugin Essentials v2.22.1
+[15:41:44 INFO]: [CoreProtect] Loading server plugin CoreProtect v25.0
+[15:41:44 INFO]: [Veinminer] Loading server plugin Veinminer v2.14.1
+[15:41:44 INFO]: [Veinminer] Detected platform: Paper
+[15:41:45 INFO]: [TimberReplant] Loading server plugin TimberReplant v1.2
+[15:41:45 INFO]: [Quests] Loading server plugin Quests v5.3.2-b570
+[15:41:45 INFO]: [LANBroadcaster] Loading server plugin LANBroadcaster v2.4.0
+[15:41:45 INFO]: [ItemEdit] Loading server plugin ItemEdit v4.0.2
+[15:41:45 INFO]: [GrimAC] Loading server plugin GrimAC v2.3.75-71a1e59
+[15:41:45 INFO]: [GrimAC] Loading PacketEvents...
+[15:41:45 INFO]: [packetevents] Loading packetevents...
+[15:41:47 INFO]: [packetevents] Loading block mappings for V_26_4/24...
+[15:41:48 INFO]: [packetevents] Finished loading block mappings for V_26_4/24 in 825.8091ms
+[15:41:49 INFO]: [packetevents] Loaded packetevents v2.15.2+15c3cc2-SNAPSHOT for GrimAC
+[15:41:49 INFO]: [packetevents] Loading block mappings for V_1_21_9/20...
+[15:41:50 INFO]: [GriefPrevention] Loading server plugin GriefPrevention v16.18.7
+[15:41:50 INFO]: [GravesX] Loading server plugin GravesX v2026.4.9.3
+[15:41:50 INFO]: [GravesX] [Modules] No module jars found in plugins\GravesX\modules
+[15:41:50 INFO]: [EssentialsChat] Loading server plugin EssentialsChat v2.22.1
+[15:41:50 INFO]: [BlueMap] Loading server plugin BlueMap v5.16
+[15:41:50 INFO]: [AuthMe] Loading server plugin AuthMe v6.1.0-b2795
+[15:41:50 INFO]: [AuraSkills] Loading server plugin AuraSkills v2.4.2
+[15:41:50 INFO]: Server permissions file permissions.yml is empty, ignoring it
+[15:41:50 INFO]: [LuckPerms] Enabling LuckPerms v5.5.95
+[15:41:50 INFO]:         __    
+[15:41:50 INFO]:   |    |__)   LuckPerms v5.5.95
+[15:41:50 INFO]:   |___ |      Running on Bukkit - Paper
+[15:41:50 INFO]: 
+[15:41:50 INFO]: [packetevents] Finished loading block mappings for V_1_21_9/20 in 1002.687ms
+[15:41:51 INFO]: [LuckPerms] Loading storage provider... [H2]
+[15:41:51 INFO]: [LuckPerms] Loading internal permission managers...
+[15:41:52 INFO]: [LuckPerms] Performing initial data load...
+[15:41:52 INFO]: [LuckPerms] Successfully enabled. (took 2334ms)
+[15:41:52 INFO]: [Vault] Enabling Vault v2.21.1
+[15:41:52 INFO]: [Vault] Enabled Version 2.21.1
+[15:41:52 INFO]: [LuckPerms] Registered Vault permission & chat hook.
+[15:41:52 INFO]: [WorldEdit] Enabling WorldEdit v7.4.7-beta-01+113916974
+[15:41:53 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+[15:41:53 INFO]: WEPIF: Vault detected! Using Vault for permissions
+[15:41:54 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.v1_21_11.PaperweightAdapter as the Bukkit adapter
+[15:41:54 INFO]: [Veinminer] Enabling Veinminer v2.14.1
+[15:41:54 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[15:41:54 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[15:41:54 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[15:41:54 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[15:41:54 INFO]: Preparing level "world"
+[15:41:55 INFO]: [de.miraculixx.veinminer.Veinminer] veinminer is up to date
+[15:41:56 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
+[15:41:56 INFO]: Prepared spawn area in 15 ms
+[15:41:56 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+[15:41:56 INFO]: Prepared spawn area in 2 ms
+[15:41:56 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+[15:41:56 INFO]: Prepared spawn area in 16 ms
+[15:41:56 INFO]: Done preparing level "world" (1.548s)
+[15:41:56 INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+[15:41:56 INFO]: [PlaceholderAPI] Fetching available expansion information...
+[15:41:56 INFO]: [PlaceholderAPI] Successfully registered internal expansion: vaultunlocked [2.13.1]
+[15:41:56 INFO]: [WorldGuard] Enabling WorldGuard v7.0.17+2370-e42d8bc
+[15:41:56 INFO]: [WorldGuard] (world) TNT ignition is PERMITTED.
+[15:41:56 INFO]: [WorldGuard] (world) Lighters are PERMITTED.
+[15:41:56 INFO]: [WorldGuard] (world) Lava fire is PERMITTED.
+[15:41:56 INFO]: [WorldGuard] (world) Fire spread is UNRESTRICTED.
+[15:41:56 INFO]: [WorldGuard] Loaded configuration for world 'world'
+[15:41:56 INFO]: [WorldGuard] (world_nether) TNT ignition is PERMITTED.
+[15:41:56 INFO]: [WorldGuard] (world_nether) Lighters are PERMITTED.
+[15:41:56 INFO]: [WorldGuard] (world_nether) Lava fire is PERMITTED.
+[15:41:56 INFO]: [WorldGuard] (world_nether) Fire spread is UNRESTRICTED.
+[15:41:56 INFO]: [WorldGuard] Loaded configuration for world 'world_nether'
+[15:41:56 INFO]: [WorldGuard] (world_the_end) TNT ignition is PERMITTED.
+[15:41:56 INFO]: [WorldGuard] (world_the_end) Lighters are PERMITTED.
+[15:41:56 INFO]: [WorldGuard] (world_the_end) Lava fire is PERMITTED.
+[15:41:56 INFO]: [WorldGuard] (world_the_end) Fire spread is UNRESTRICTED.
+[15:41:56 INFO]: [WorldGuard] Loaded configuration for world 'world_the_end'
+[15:41:56 INFO]: [WorldGuard] Loading region data...
+[15:41:57 INFO]: [MythicMobs] Enabling MythicMobs v5.14.0-SNAPSHOT-local
+[15:41:57 INFO]: [MythicMobs] Loading MythicMobs for Paper (MC: 1.21.11)...[0m
+[15:41:57 INFO]: [MythicMobs] The server is running Paper; enabled Paper exclusive functionality[0m
+[15:41:57 INFO]: [MythicMobs] Mythic GriefPrevention Support has been enabled![0m
+[15:41:57 INFO]: [PlaceholderAPI] Successfully registered internal expansion: mythic [5.0.0]
+[15:41:57 INFO]: [MythicMobs] Mythic PlaceholderAPI Support has been enabled![0m
+[15:41:57 INFO]: [MythicMobs] Mythic Vault Support has been enabled![0m
+[15:41:57 INFO]: [MythicMobs] Mythic WorldGuard Support has been enabled![0m
+[15:41:59 INFO]: [MythicMobs] Loading Packs...[0m
+[15:42:00 INFO]: [MythicMobs] Loading Items...[0m
+[15:42:00 INFO]: [MythicMobs] Loading Item Groups...[0m
+[15:42:00 INFO]: [MythicMobs] All items loaded after 76ms![0m
+[15:42:00 INFO]: [MythicMobs] Loading Skills...[0m
+[15:42:00 INFO]: [MythicMobs] Loading Drop Tables...[0m
+[15:42:00 INFO]: [MythicMobs] Loading Random Spawns...[0m
+[15:42:00 INFO]: [MythicMobs] Loading Spawn Blocks...[0m
+[15:42:00 INFO]: [MythicMobs] Second passes loaded after 26ms![0m
+[15:42:00 INFO]: [MythicMobs] [32m✓[37m Loaded 8 mobs.[0m
+[15:42:00 INFO]: [MythicMobs] [32m✓[37m Loaded 3 vanilla mob overrides.[0m
+[15:42:00 INFO]: [MythicMobs] [32m✓[37m Loaded 0 mob stacks.[0m
+[15:42:00 INFO]: [MythicMobs] [32m✓[37m Loaded 3 skills.[0m
+[15:42:00 INFO]: [MythicMobs] [32m✓[37m Loaded 0 random spawns.[0m
+[15:42:00 INFO]: [MythicMobs] [32m✓[37m Loaded 3 mythic items.[0m
+[15:42:00 INFO]: [MythicMobs] [32m✓[37m Loaded 2 drop tables.[0m
+[15:42:00 INFO]: [MythicMobs] [32m✓[37m Loaded 0 mob spawners.[0m
+[15:42:00 INFO]: [MythicMobs] MythicMobs configuration file loaded successfully.[0m
+[15:42:00 INFO]: [MythicMobs] Loaded 0 camera path(s).[0m
+[15:42:01 INFO]: [MythicMobs] Started up bStats Metrics[0m
+[15:42:01 INFO]: [MythicMobs] [32m✓ MythicMobs v5.14.0 ( build local ) has been successfully loaded![0m[0m
+[15:42:01 INFO]: [Essentials] Enabling Essentials v2.22.1
+[15:42:01 INFO]: [Essentials] Attempting to convert old kits in config.yml to new kits.yml
+[15:42:01 INFO]: [Essentials] No kits found to migrate.
+[15:42:01 INFO]: [Essentials] Starting Essentials ban format conversion
+[15:42:01 INFO]: [Essentials] Attempting to migrate ignore list to UUIDs
+[15:42:01 INFO]: [Essentials] Attempting to migrate legacy userdata keys to Configurate
+[15:42:01 INFO]: [Essentials] Selected 1.11+ Item Unbreakable Provider as the provider for ItemUnbreakableProvider
+[15:42:01 INFO]: [Essentials] Selected 1.20.5+ Banner Data Provider as the provider for BannerDataProvider
+[15:42:01 INFO]: [Essentials] Selected Paper Biome Key Provider as the provider for BiomeKeyProvider
+[15:42:01 INFO]: [Essentials] Selected Paper Material Tag Provider as the provider for MaterialTagProvider
+[15:42:01 INFO]: [Essentials] Selected Legacy Biome Name Provider as the provider for BiomeNameProvider
+[15:42:01 INFO]: [Essentials] Selected Paper Container Provider as the provider for ContainerProvider
+[15:42:01 INFO]: [Essentials] Selected 1.21.4+ Sync Commands Provider as the provider for SyncCommandsProvider
+[15:42:01 INFO]: [Essentials] Selected 1.17.1+ World Info Provider as the provider for WorldInfoProvider
+[15:42:01 INFO]: [Essentials] Selected 1.21+ InventoryView Interface ABI Provider as the provider for InventoryViewProvider
+[15:42:01 INFO]: [Essentials] Selected 1.14+ Sign Data Provider as the provider for SignDataProvider
+[15:42:01 INFO]: [Essentials] Selected 1.20.6+ Potion Meta Provider as the provider for PotionMetaProvider
+[15:42:01 INFO]: [Essentials] Selected 1.8.3+ Spawner Item Provider as the provider for SpawnerItemProvider
+[15:42:01 INFO]: [Essentials] Selected Paper Server State Provider as the provider for ServerStateProvider
+[15:42:01 INFO]: [Essentials] Selected 1.20.4+ Damage Event Provider as the provider for DamageEventProvider
+[15:42:01 INFO]: [Essentials] Selected 1.13+ Spawn Egg Provider as the provider for SpawnEggProvider
+[15:42:01 INFO]: [Essentials] Selected Reflection Formatted Command Alias Provider as the provider for FormattedCommandAliasProvider
+[15:42:01 INFO]: [Essentials] Selected Reflection Online Mode Provider as the provider for OnlineModeProvider
+[15:42:01 INFO]: [Essentials] Selected Paper 1.13+ Tile Entity Provider as the provider for TileEntityProvider
+[15:42:01 INFO]: [Essentials] Selected Paper Known Commands Provider as the provider for KnownCommandsProvider
+[15:42:01 INFO]: [Essentials] Selected Paper Serialization Provider as the provider for SerializationProvider
+[15:42:01 INFO]: [Essentials] Selected 1.12.2+ Player Locale Provider as the provider for PlayerLocaleProvider
+[15:42:01 INFO]: [Essentials] Selected Paper Tick Count Provider as the provider for TickCountProvider
+[15:42:01 INFO]: [Essentials] Selected 1.12+ Spawner Block Provider as the provider for SpawnerBlockProvider
+[15:42:01 INFO]: [Essentials] Selected Modern (Registry-based) PatternType Provider as the provider for PatternTypeProvider
+[15:42:01 INFO]: [Essentials] Selected 1.14.4+ Persistent Data Container Provider as the provider for PersistentDataProvider
+[15:42:02 INFO]: [Essentials] Loaded 49768 items from items.json.
+[15:42:02 INFO]: [Essentials] Using locale en_US
+[15:42:02 INFO]: [Essentials] ServerListPingEvent: Spigot iterator API
+[15:42:02 INFO]: [Essentials] Starting Metrics. Opt-out using the global bStats config.
+[15:42:02 INFO]: [Essentials] Using Vault based permissions (LuckPerms)
+[15:42:02 INFO]: [CoreProtect] Enabling CoreProtect v25.0
+[15:42:03 INFO]: [CoreProtect] CoreProtect Community Edition has been successfully enabled! 
+[15:42:03 INFO]: [CoreProtect] Using DuckDB for data storage.
+[15:42:03 INFO]: --------------------
+[15:42:03 INFO]: [CoreProtect] Enjoy CoreProtect? Join our Discord!
+[15:42:03 INFO]: [CoreProtect] Discord: www.coreprotect.net/discord/
+[15:42:03 INFO]: --------------------
+[15:42:03 INFO]: [TimberReplant] Enabling TimberReplant v1.2
+[15:42:03 INFO]: [TimberReplant] TimberReplant enabled. Natural trees will fell and replant automatically.
+[15:42:03 INFO]: [Quests] Enabling Quests v5.3.2-b570
+[15:42:04 INFO]: [Quests] Attempting to initialize Legacy Material Support. Ignore any warning(s) that follow.
+[15:42:04 WARN]: [org.bukkit.craftbukkit.legacy.CraftLegacy] Initializing Legacy Material Support. Unless you have legacy plugins and/or data this is a bug!
+[15:42:22 INFO]: [Quests] Loaded language en-US. Translations via Crowdin
+[15:42:22 INFO]: [Quests] Loading storage implementation: YAML
+[15:42:22 INFO]: [LANBroadcaster] Enabling LANBroadcaster v2.4.0
+[15:42:22 INFO]: [LANBroadcaster] Broadcasting server with port 25565 over LAN.
+[15:42:22 INFO]: [ItemEdit] Enabling ItemEdit v4.0.2
+[15:42:22 INFO]: [ItemEdit] Hooking into MiniMessageAPI see https://webui.advntr.dev/
+[15:42:47 INFO]: [ItemEdit] Selected Storage Type: YAML
+[15:42:47 INFO]: [ItemEdit] Hooking into Vault
+[15:42:47 INFO]: [ItemEdit] Hooking into PlaceHolderAPI
+[15:42:47 INFO]: [ItemEdit] placeholders:
+[15:42:47 INFO]: [ItemEdit]   %itemedit_amount_<{itemid}>_[{slot}]_[{player}]%
+[15:42:47 INFO]: [ItemEdit]     shows how many itemid player has on slot
+[15:42:47 INFO]: [ItemEdit]     <{itemid}> for item id on serveritem
+[15:42:47 INFO]: [ItemEdit]     [{slot}] for the slot where the item should be counted, by default inventory
+[15:42:47 INFO]: [ItemEdit]       Values: inventory (include offhand), equip (include offhand), inventoryandequip (include offhand), hand, offhand, head, chest, legs, feet
+[15:42:47 INFO]: [ItemEdit]     [{player}] for the player, by default self
+[15:42:47 INFO]: [ItemEdit]     example: %itemedit_amount_{my_item_id}_{hand}%
+[15:42:47 INFO]: [PlaceholderAPI] Successfully registered internal expansion: itemedit [1.0]
+[15:42:47 INFO]: [ItemEdit] Hooking into MythicMobs
+[15:42:47 INFO]: [ItemEdit] # Enabled (took 24735 ms)
+[15:42:47 INFO]: [GrimAC] Enabling GrimAC v2.3.75-71a1e59
+[15:42:47 INFO]: [GrimAC] Registering packets...
+[15:42:47 INFO]: [GrimAC] Registering tick schedulers...
+[15:42:48 INFO]: [grim-datastore] [grim-datastore] SQLite engine 3.49.1 — using modern dialect
+[15:42:48 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_violations (violations): 0 migration(s)
+[15:42:48 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_checks (checks): 0 migration(s)
+[15:42:48 INFO]: [grim-datastore] [v2-bootstrap] grim:verbose_schemas (verbose_schemas): 0 migration(s)
+[15:42:48 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_sessions (sessions): 0 migration(s)
+[15:42:48 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_settings (settings): 0 migration(s)
+[15:42:48 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_players (players): 0 migration(s)
+[15:42:48 INFO]: [grim-datastore] [v2-bootstrap] grim:server_startups (server_startups): 0 migration(s)
+[15:42:48 INFO]: [grim-datastore] [grim-datastore] storage initialized: 1 backend(s), 7 route(s) installed
+[15:42:48 INFO]: [grim-datastore] [grim-datastore] storage startup claimed: serverName='ChangeMe' instanceId=d3b3be11-096d-4d38-a761-d2390e70ee8a startupId=9783fa4f-4ffd-4466-bfc4-cb330f1a1fc6 fence=588e5ff4-10d9-45ad-8810-06cc24c1a7aa.
+[15:42:48 INFO]: [grim-datastore] [grim-datastore] History retention is configured but disabled; set database.retention.enabled: true to delete sessions older than 90 days and violations older than 365 days
+[15:42:48 INFO]: [GrimAC] LuckPerms detected
+[15:42:48 INFO]: [PlaceholderAPI] Successfully registered internal expansion: grim [2.3.75-71a1e59]
+[15:42:48 INFO]: [GriefPrevention] Enabling GriefPrevention v16.18.7
+[15:42:48 INFO]: [GriefPrevention] Finished loading configuration.
+[15:42:48 INFO]: [GriefPrevention] 0 total claims loaded.
+[15:42:49 INFO]: [GriefPrevention] Customizable messages loaded.
+[15:42:49 INFO]: [GriefPrevention] Successfully hooked into WorldGuard.
+[15:42:49 INFO]: [GriefPrevention] Finished loading data (File Mode).
+[15:42:49 INFO]: [GriefPrevention] Boot finished.
+[15:42:49 INFO]: [GravesX] Enabling GravesX v2026.4.9.3
+[15:42:49 INFO]: [GravesX] Loaded 1 language file(s): en-us
+[15:42:49 INFO]: [GravesX] Loading Libraries for GravesX
+[15:42:49 WARN]: [GravesX] Paper v.1.21.11-133-55000b1 (MC: 1.21.11) detected. Using BukkitLibraryManager to download and load libraries.
+[15:42:51 INFO]: [GravesX] Finished Loading Libraries for GravesX.
+[15:42:51 INFO]: [GravesX] Integration: Hooked into Vault 2.21.1's permissions provider.
+[15:42:51 INFO]: [GravesX] Integration: Hooked into MiniMessage.
+[15:42:51 INFO]: [PlaceholderAPI] Successfully registered internal expansion: gravesx [2026.4.9.3]
+[15:42:51 INFO]: [GravesX] Integration: Hooked into PlaceholderAPI 2.12.3.
+[15:42:51 WARN]: [GravesX] Compatibility: Essentials Detected, make sure you don't have the essentials.keepinv or essentials.keepxp permissions. This is not a bug.
+[15:42:51 WARN]: [GravesX] Compatibility: Paper or a Paper fork detected. To ensure holograms disappear correctly when looting graves, make sure 'armor-stands-tick' or 'armor-stands.tick' is set to true. This is not a bug.
+[15:42:51 INFO]: [GravesX] Integration: Hooked into LuckPerms 5.5.95.
+[15:42:51 INFO]: [GravesX] Integration: Hooked into CoreProtect 25.0.
+[15:42:51 INFO]: [com.ranull.graves.libraries.hikari.HikariDataSource] GravesX h2 - Starting...
+[15:42:51 INFO]: [com.ranull.graves.libraries.hikari.pool.HikariPool] GravesX h2 - Added connection conn0: url=jdbc:h2:file:C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\plugins\GravesX\data\graves.data user=SA
+[15:42:51 INFO]: [com.ranull.graves.libraries.hikari.HikariDataSource] GravesX h2 - Start completed.
+[15:42:51 INFO]: [GravesX] Cache backend: NORMAL
+[15:42:52 INFO]: [GravesX] [Modules] Loading GravesX Modules...
+[15:42:52 INFO]: [GravesX] [Modules] Detected 0 module(s).
+[15:42:52 INFO]: [GravesX] Loading grave maps...
+[15:42:52 INFO]: [GravesX] Found 0 grave maps to load into cache.
+[15:42:52 INFO]: [GravesX] Loading Block Map cache...
+[15:42:52 INFO]: [GravesX] Queued 0 Blocks into the Block Map Cache (batched by chunk).
+[15:42:52 INFO]: [GravesX] Loading Entity Map Cache for armorstand...
+[15:42:52 INFO]: [GravesX] Loading Entity Map Cache for itemframe...
+[15:42:52 INFO]: [GravesX] Loaded 0 entities into Entity Map Cache for armorstand.
+[15:42:52 INFO]: [GravesX] Loaded 0 entities into Entity Map Cache for itemframe.
+[15:42:52 INFO]: [GravesX] Loading Holograms into Hologram Map Cache...
+[15:42:52 INFO]: [GravesX] Loaded 0 Holograms into Hologram Map Cache.
+[15:42:52 INFO]: [GravesX] Loading bStats Metrics Manager...
+[15:42:52 INFO]: [GravesX] bStats metrics loaded: https://bstats.org/plugin/bukkit/GravesX/23069
+[15:42:52 INFO]: [GravesX] bStats legacy metrics loaded: https://bstats.org/plugin/bukkit/Graves/12849
+[15:42:52 INFO]: [EssentialsChat] Enabling EssentialsChat v2.22.1
+[15:42:52 INFO]: [EssentialsChat] Starting Metrics. Opt-out using the global bStats config.
+[15:42:52 INFO]: [BlueMap] Enabling BlueMap v5.16
+[15:42:52 INFO]: [BlueMap] Saving all worlds once, to make sure the level.dat is present...
+[15:42:52 WARN]: A manual (plugin-induced) save has been detected while server is configured to auto-save. This may affect performance.
+[15:42:52 INFO]: [AuthMe] Enabling AuthMe v6.1.0-b2795
+[15:42:52 INFO]: [AuthMe] Created column 'regdate' and set the current timestamp, 1798015372931, to all 0 rows
+[15:42:53 INFO]: [AuthMe] SQLite Setup finished
+[15:42:53 INFO]: [AuthMe] Hooked into LuckPerms!
+[15:42:53 INFO]: [AuthMe] Hooked successfully into Essentials
+[15:42:53 INFO]: [AuthMe] Essentials spawn file not found: 'C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\plugins\Essentials\spawn.yml'
+[15:42:53 WARN]: [AuthMe] WARNING! The protectInventory feature requires PacketEvents! Disabling it...
+[15:42:53 WARN]: [AuthMe] "AuthMe v6.1.0-b2795" has registered a listener for org.spigotmc.event.player.PlayerSpawnLocationEvent on method "public void fr.xephi.authme.listener.LegacyPlayerSpawnLocationListener.onPlayerSpawn(org.spigotmc.event.player.PlayerSpawnLocationEvent)", but the event is Deprecated. "Listening to this event causes the player to be created early. Using the player from this event will result in undefined behavior. Prefer AsyncPlayerSpawnLocationEvent."; please notify the authors [sgdc3, games647, Hex3l, krusic22].
+[15:42:53 INFO]: [AuthMe] AuthMe 6.1.0 build n.2795 successfully enabled!
+[15:42:53 INFO]: [AuraSkills] Enabling AuraSkills v2.4.2
+[15:42:54 INFO]: [AuraSkills] Loaded 21 message files
+[15:42:55 INFO]: [AuraSkills] Successfully registered hook LuckPerms
+[15:42:55 INFO]: [PlaceholderAPI] Successfully registered internal expansion: auraskills [2.4.2]
+[15:42:55 INFO]: [PlaceholderAPI] Successfully registered internal expansion: aureliumskills [2.4.2]
+[15:42:55 INFO]: [AuraSkills] Successfully registered hook PlaceholderAPI
+[15:42:55 INFO]: [AuraSkills] Successfully registered hook Vault
+[15:42:55 INFO]: [AuraSkills] Successfully registered hook WorldGuard
+[15:42:55 INFO]: [AuraSkills] Successfully registered hook MythicMobs
+[15:42:55 INFO]: [AuraSkills] Loaded 173 config options in 91 ms
+[15:42:55 INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
+[15:42:55 INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
+[15:42:55 INFO]: [NBTAPI] [NBTAPI] Using the plugin 'AuraSkills' to create a bStats instance!
+[15:42:55 INFO]: [AuraSkills] Loaded 3 blocked/disabled worlds
+[15:42:56 INFO]: [AuraSkills] [ACF] Enabled Asynchronous Tab Completion Support!
+[15:42:56 INFO]: [spark] Starting background profiler...
+[15:42:56 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+[15:42:57 INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[15:42:57 INFO]: Running delayed init tasks
+[15:42:57 INFO]: [Essentials] Essentials found a compatible payment resolution method: Vault Compatibility Layer (v2.21.1)!
+[15:42:57 INFO]: [Essentials] Fetching version information...
+[15:42:57 INFO]: [BlueMap] Loading...
+[15:42:57 INFO]: [AuthMe] Downloading GEO IP database, because the old database is older than 30 days or doesn't exist
+[15:42:57 WARN]: [AuthMe] No MaxMind credentials found in the configuration file! GeoIp protections will be disabled.
+[15:42:57 INFO]: [AuthMe] There is no newer GEO IP database uploaded to MaxMind. Using the old one for now.
+[15:42:57 WARN]: [AuthMe] Could not download GeoLiteAPI database [FileNotFoundException]: plugins\AuthMe\GeoLite2-Country.mmdb (The system cannot find the file specified)
+[15:42:57 INFO]: [CoreProtect] WorldEdit logging successfully initialized.
+[15:42:57 INFO]: Grim Version: 2.3.75-71a1e59
+[15:42:57 INFO]: [de.miraculixx.veinminer.Veinminer] All events enabled!
+[15:42:57 INFO]: [de.miraculixx.veinminer.Veinminer] Veinminer sends anonymous usage statistics once a day (versions, settings, amounts). Opt out with "metrics": false in plugins\Veinminer\settings.json
+[15:42:58 INFO]: [AuraSkills] Loaded 11 skills with 328 total sources
+[15:42:59 INFO]: [AuraSkills] Loaded 9 stats and 17 traits
+[15:42:59 INFO]: [AuraSkills] Loaded 22 pattern rewards and 0 level rewards
+[15:42:59 INFO]: [AuraSkills] Loaded 53 loot entries in 4 pools and 2 tables
+[15:42:59 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[15:42:59 INFO]: [AuraSkills] Loaded 7 menus
+[15:42:59 INFO]: Done (142.490s)! For help, type "help"
+[15:42:59 INFO]: [GravesX] Registering Soft Crash Handler...
+[15:42:59 INFO]: [GravesX] Registered Soft Crash Handler. Server will handle crashes in a separate thread. This does not work on hard crashes.
+[15:42:59 INFO]: 0 placeholder hook(s) registered!
+[15:42:59 INFO]: [MythicMobs] Loaded 5 dialog definition(s)[0m
+[15:42:59 INFO]: [MythicMobs] Loaded 5 dialog definition(s)[0m
+[15:42:59 INFO]: [Quests] Loaded 4 Quest(s), 7 Action(s), 1 Condition(s) and 804 Phrase(s)
+[15:42:59 WARN]: [BlueMap] BlueMap is missing important resources!
+[15:42:59 WARN]: [BlueMap] You must accept the required file download in order for BlueMap to work!
+[15:42:59 WARN]: [BlueMap] Please check: C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\SERVER_PAPER\plugins\BlueMap\core.conf
+[15:42:59 INFO]: [BlueMap] If you have changed the config you can simply reload the plugin using: /bluemap reload
+[15:43:00 INFO]: You are using the latest version of GrimAC
+[15:43:00 WARN]: *************************************************************************************
+[15:43:00 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[15:43:00 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[15:43:00 WARN]: It is recommended that you update as soon as possible
+[15:43:00 WARN]: https://papermc.io/downloads/paper
+[15:43:00 WARN]: *************************************************************************************

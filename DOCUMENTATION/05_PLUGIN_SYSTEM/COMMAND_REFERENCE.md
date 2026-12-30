@@ -1,0 +1,47 @@
+# COMMAND_REFERENCE — THIẾU NIÊN TÂY DU · A_PhongVN
+Phiên bản: P22 (23/12/2026). Trạng thái: **P21_BASELINE_AUDIT** — plugin bên thứ ba chỉ liệt kê khi đã có bằng chứng (`plugin.yml`/log). Lệnh của module Phong (PhongCore/PhongRPG…) sẽ cập nhật khi code xong — hiện chỉ có TntdRpgBridge.
+
+## 1. LỆNH TỰ VIẾT — TntdRpgBridge 1.0.0 (đã enable, `run5.log`)
+| Lệnh | Ý nghĩa | Quyền | Ghi chú |
+|---|---|---|---|
+| `/tuvi` | Xem bảng tu vi (9 bậc Phàm→Tiên) + tiến độ XP | `tntd.tuvi` (mặc định: tất cả) | 10 tướng theo ModData.HEROES của mod |
+| `/tuvi setxp <tên> <số>` | Đặt XP cho người chơi | `tntd.tuvi.set` (mặc định: **OP**) | Admin |
+| `/chontuong [số|tên]` | Chọn 1 trong 10 tướng | `tntd.chontuong` (mặc định: tất cả) | Lưu vào `tntd_bridge_players.json` |
+
+## 2. LỆND NGƯỜI CHƠI CƠ BẢN (plugin có sẵn, đã verify enable)
+| Lệnh | Nguồn | Ghi chú |
+|---|---|---|
+| `/spawn`, `/home`, `/sethome`, `/tpa`, `/tpahere`, `/warp`, `/back` | EssentialsX | Cần group LuckPerms để giới hạn |
+| `/sell`, `/worth` | EssentialsX | Giá từ `worth.yml` — chỉnh khi làm kinh tế |
+| `/kit`, `/kits` | EssentialsX | |
+| `/claim`, `/trust`, `/abandonclaim` | GriefPrevention | Sinh tồn claim |
+| `/rg ?` (cần region) | WorldGuard | Chưa có region nào |
+| `/co i`, `/co r` | CoreProtect | Audit block — admin |
+| `/graves`, `/graves list` | GravesX | Xem mộ |
+| `/veinminer <tool>` | Veinminer | |
+| `/map`, `/vmap` | BlueMap | **Chưa hoạt động** (EULA chưa accept) |
+| `/login`, `/register`, `/l` | AuthMe | Bắt buộc khi online-mode=false |
+| `/warp <npc>` (sau này) | MythicMobs | Chưa dựng mob |
+| `/quest`, `/quests` | Quests | Hiện mặc định plugin |
+
+## 3. LỆNH QUẢN TRỊ (chỉ admin/owner — CẤM gán cho player)
+| Lệnh | Nguồn | Quyền chuẩn |
+|---|---|---|
+| `/op`, `/deop`, `/whitelist` | Vanilla | OP |
+| `/lp user <n> parent add/set`, `/lp group <g>` | LuckPerms | `luckperms.*` — owner |
+| `/wg region claim/define`, `/wg redefine` | WorldGuard | OP |
+| `/co inspect`, `/co rollback` | CoreProtect | OP |
+| `/mythicc <mob/skill reload>` | MythicMobs | OP |
+| `/bm model ...` | BetterModel | OP |
+| `/es <essentials admin>` | EssentialsX | OP |
+
+## 4. QUY ĐỊNH TIỀN TỆ (chốt cho P22)
+- **Nguồn tiền DUY NHẤT**: EssentialsX qua Vault (`VaultEconomyProvider`, đã verify trong jar + log `Vault Compatibility Layer (v2.21.1)`). PlaceholderAPI `%essentials_bal%`, `%essentials_money_formatted%`.
+- Ký hiệu: `$` (đổi sau trong `config.yml` Essentials, dòng `currency-symbol`).
+- **Chưa** có đơn vị tài nguyên cao cấp → thêm khi làm PhongEconomy.
+- Log giao dịch kinh tế chưa bật (`economy-log-enabled: false`) — bật khi có giao dịch thật.
+
+## 5. QUY ĐỊNH RỦI RO
+- Không chạy lệnh xóa/đặt lại (`/co rollback`, `/rg remove`, `deop`) mà chưa backup.
+- Không cấp `luckperms.*` cho helper; helper chỉ `/help`, `/rules`, `/kit`.
+- Module Phong sau này: mọi lệnh đều đăng ký Action Registry (§15.3), không cho AI chạy lệnh tự do.

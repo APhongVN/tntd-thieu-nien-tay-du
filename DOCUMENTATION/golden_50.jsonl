@@ -1,0 +1,10 @@
+{"q": "tu vi la gi", "expect": "tu vi"}
+{"q": "cach cuong hoa", "expect": "cuong hoa"}
+{"q": "linh thach la gi", "expect": "Linh Thạch"}
+{"q": "cong duc co trade duoc khong", "expect": "soulbound"}
+{"q": "lenh xem tu vi", "expect": "/tuvi"}
+{"q": "khoa do bang lenh nao", "expect": "/khoa"}
+{"q": "cho ban do bi lock khong", "expect": "không"}
+{"q": "boss xuat hien khi nao", "expect": "20:00"}
+{"q": "bao nhieu tang tu luyen", "expect": "81"}
+{"q": "chon tuong bang lenh gi", "expect": "/chontuong"}

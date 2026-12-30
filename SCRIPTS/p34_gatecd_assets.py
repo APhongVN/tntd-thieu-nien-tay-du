@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """p34_gatecd_assets.py — Gate C assets CC0/original (A_PhongVN):
-1. 10 vũ khí 3D có mô hình 3D nhiều khối trong Resource Pack (32x32 & 64x64 texture, 3 bậc cường hóa)
+1. 11 vũ khí 3D có mô hình 3D nhiều khối trong Resource Pack (32x32 & 64x64 texture, 3 bậc cường hóa)
    + item definition 1.21.4+ + model JSON 3D (elements).
 2. 10 vũ khí .bbmodel + 5 boss .bbmodel cho BetterModel (embedded base64 texture, animation idle/walk/attack).
 3. 6 âm thanh CC0 procedural (.ogg) trong assets/tntd/sounds/skill/ + sounds.json.
@@ -30,6 +30,7 @@ WEAPONS = [
     ("Bạch Cốt Phu Nhân", "cot_trao", "cot_trao", "Cốt Trảo", (232, 232, 232), (170, 96, 224), "claw"),
     ("Lục Nhĩ Mĩ Hầu", "thiet_bong", "thiet_bong", "Thiết Bổng", (150, 156, 166), (196, 64, 48), "iron_staff"),
     ("Đường Tam Tạng", "tich_truong", "tich_truong", "Tích Trượng", (255, 224, 138), (184, 70, 48), "khakkhara"),
+    ("Hạo Thiên Khuyển", "hao_thien_khuyen", "hao_thien_khuyen", "Hạo Thiên Thần Nha", (184, 150, 58), (255, 224, 150), "hound_claw"),
 ]
 
 BOSSES = [
@@ -153,6 +154,13 @@ def draw_weapon_tex(kind, primary, accent, tier, size=64):
             x = size//2 + int(math.cos(rad) * 21)
             y = 19 + int(math.sin(rad) * 19)
             d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=hi)
+    elif kind == "hound_claw":
+        # Nanh thần: nanh sắc màu vàng trên nền bạc
+        d.rectangle([size//2 - 4, 6, size//2 + 4, size - 4], fill=dark)
+        d.rectangle([size//2 - 3, 8, size//2 + 3, size - 6], fill=mid)
+        for dx, dy, w, h in [(-16, 4, 8, 26), (6, 4, 8, 26), (-3, 4, 6, 34)]:
+            d.polygon([(size//2 + dx, dy + h), (size//2 + dx + w, dy + h), (size//2 + dx + w//2, dy)], fill=hi, outline=acc)
+        d.ellipse([size//2 - 12, size - 18, size//2 + 12, size - 6], fill=acc, outline=dark)
     else:
         d.rectangle([10, 10, size - 10, size - 10], outline=mid, width=4)
     # Hiệu ứng cường hóa
@@ -253,6 +261,12 @@ def write_weapon_pack_assets(hero, slug, label, primary, accent, kind):
             for i, x in enumerate([5.8, 7.1, 8.4, 9.7]):
                 add_cube(elements, f"talon_{i}", [x, 14.6, 7.0], [x + 0.9, 17.2 + (i % 2) * 0.5, 8.8], [0, 0, 16, 16])
             add_cube(elements, "bone_root", [5.0, 2.0, 7.4], [11.0, 9.2, 8.6], [0, 0, 16, 16])
+        elif kind == "hound_claw":
+            add_cube(elements, "handle", [7.0, 0, 7.0], [9.0, 5.4, 9.0], [0, 0, 16, 16])
+            add_cube(elements, "guard", [5.6, 5.2, 5.6], [10.4, 7.2, 10.4], [0, 0, 16, 16])
+            add_cube(elements, "fang_l", [4.4, 7.0, 7.0], [6.2, 15.2, 8.6], [0, 0, 16, 16])
+            add_cube(elements, "fang_c", [7.1, 7.0, 7.0], [8.9, 17.0, 8.6], [0, 0, 16, 16])
+            add_cube(elements, "fang_r", [9.8, 7.0, 7.0], [11.6, 15.2, 8.6], [0, 0, 16, 16])
         elif kind == "khakkhara":
             add_cube(elements, "staff", [7.3, 0, 7.3], [8.7, 13.2, 8.7], [0, 0, 16, 16])
             add_cube(elements, "halo_a", [5.0, 12.4, 6.4], [11.0, 16.2, 9.6], [0, 0, 16, 16])
@@ -319,7 +333,7 @@ def make_bbmodel(name, tex_img, elements, groups, animations, resolution=(64, 64
 
 
 def weapon_bbmodel(item_slug, bb_slug, label, primary, accent, kind):
-    """10 bbmodel vũ khí cho BetterModel: hình 3D gọn 0..16 (trục Y lên), texture 64x64."""
+    """11 bbmodel vũ khí cho BetterModel: hình 3D gọn 0..16 (trục Y lên), texture 64x64."""
     tex = draw_weapon_tex(kind, primary, accent, 0, 64)
     els = []
     groups = []
@@ -366,6 +380,12 @@ def weapon_bbmodel(item_slug, bb_slug, label, primary, accent, kind):
         for i, x in enumerate([-1.8, -0.7, 0.4, 1.4]):
             add(f"talon_{i}", [x, 14.6, -0.8], [x + 0.9, 17.4 + (i % 2) * 0.5, 0.8])
         add("bone_stem", [-2.6, 2.0, -0.6], [2.6, 7.4, 0.6])
+    elif kind == "hound_claw":
+        add("handle", [-0.6, 0, -0.6], [0.6, 5.0, 0.6])
+        add("guard", [-2.2, 4.6, -2.2], [2.2, 6.2, 2.2])
+        add("fang_l", [-2.6, 6.0, -0.8], [-1.4, 14.6, 0.8])
+        add("fang_c", [-0.8, 6.0, -0.8], [0.8, 16.8, 0.8])
+        add("fang_r", [1.4, 6.0, -0.8], [2.6, 14.6, 0.8])
     elif kind == "khakkhara":
         add("staff", [-0.8, 0, -0.8], [0.8, 13.4, 0.8])
         add("halo_x", [-3.0, 12.6, -1.2], [3.0, 16.6, 1.2])
@@ -586,7 +606,7 @@ def append_ledger(rows):
     if "Gate C:" in existing:
         existing = existing.split("# --- Gate C:")[0].rstrip("\n") + "\n"
     lines = [existing.rstrip("\n")]
-    lines.append("# --- Gate C: 10 vũ khí 3D + 5 boss 3D BetterModel + âm thanh CC0 (2026-12-26) ---")
+    lines.append("# --- Gate C: 11 vũ khí 3D + 5 boss 3D BetterModel + âm thanh CC0 (2026-12-26) ---")
     lines.extend(rows)
     with open(LEDGER, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")

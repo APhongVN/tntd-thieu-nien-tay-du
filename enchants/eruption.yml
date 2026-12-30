@@ -1,0 +1,32 @@
+disabled: false
+display_name: "<gold>Eruption"
+description:
+  - "<gray>Your kills trigger a small explosion at the kill site."
+max_level: 3
+applicable_items:
+  - SWORDS
+  - AXES
+  - MACE
+  - TRIDENT
+trigger: KILL_ENTITY
+target: ALL_ENTITIES
+cooldown: 3
+enchanting_table:
+  enabled: true
+  weight: 2
+  min_cost: 20
+  max_cost: 35
+
+villager_trades:
+  enabled: true
+  weight: 2
+  base_emerald_cost: 18
+  max_emerald_cost: 32
+actions:
+  blast:
+    type: explosion
+    power:
+      base: 0.5
+      per_level: 0.3
+    fire: false
+    break_blocks: false

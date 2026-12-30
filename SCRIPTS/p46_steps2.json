@@ -1,0 +1,6 @@
+[
+  {"type": "cmd", "cmd": "phongadmin bot keys health", "wait": 1.5},
+  {"type": "cmd", "cmd": "sreload", "wait": 3.0},
+  {"type": "cmd", "cmd": "op P46Check2", "wait": 1.0},
+  {"type": "bot", "script": "p46_verify2_bot.js", "out": "p46_verify2_out.txt", "args": ["25579", "P46Check2", "TestPass123"], "timeout": 120, "wait": 1.0}
+]

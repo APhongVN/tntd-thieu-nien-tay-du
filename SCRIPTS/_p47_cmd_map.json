@@ -1,0 +1,483 @@
+{
+ "M0-01": [
+  "(console) xem log: Done (...)! For help"
+ ],
+ "M0-02": [
+  "(PowerShell) netstat -ano | findstr \"25579 8126\""
+ ],
+ "M0-03": [
+  "(client) Multiplayer → tab LAN xem \"Thiếu Niên Tây Du\""
+ ],
+ "M0-04": [
+  "(client) F3 → Resource Packs xem SHA-1"
+ ],
+ "M0-05": [
+  "(client) /skills → xem 4 ô kỹ năng có icon pháp trận",
+  "(client) /chetao → xem vũ khí cờ có texture riêng từng cõi"
+ ],
+ "M0-06": [
+  "python SCRIPTS\\validate_pack.py"
+ ],
+ "M0-07": [
+  "(máy khác) vào IP 26.246.145.51:25579"
+ ],
+ "M0-08": [
+  "/phongadmin bot keys health"
+ ],
+ "M0-09": [
+  "/ask cách đột phá tu vi"
+ ],
+ "M0-10": [
+  "/ask ai là tổng thống mỹ"
+ ],
+ "M0-11": [
+  "/ask công dụng của /ce",
+  "/ask tướng nào mạnh nhất"
+ ],
+ "M0-12": [
+  "/settings",
+  "(chờ 10 phút chơi) xem BotHelper nhắn tự động"
+ ],
+ "M0-13": [
+  "/ask Tôn Ngộ Không bao nhiêu tiền",
+  "/ask đổi tộc có mất tiền không"
+ ],
+ "M0-14": [
+  "/link",
+  "/report test bao loi"
+ ],
+ "M0-15": [
+  "/register Test1234 Test1234",
+  "/login Test1234",
+  "(sai pass 3 lần) → bị kick"
+ ],
+ "M0-16": [
+  "(client) Multiplayer → xem MOTD 2 dòng + icon tntd"
+ ],
+ "M0-17": [
+  "(console) đọc log khởi động: không có ERROR từ CrazyEnchantments/BetterModel/Multiverse"
+ ],
+ "M0-18": [
+  "(file) mở STAGING\\P38_SMOKE_TEST\\server.properties đối chiếu"
+ ],
+ "M1-01": [
+  "/tab reload"
+ ],
+ "M1-02": [
+  "(client) mở TAB → xem footer Người chơi/Ping/TPS/Giờ"
+ ],
+ "M1-03": [
+  "(client) mở TAB → nhìn tên bạn: chỉ huy hiệu pixel, không chữ [Phàm Nhân] trùng",
+  "(client) chat 1 câu → nhìn trước tên"
+ ],
+ "M1-04": [
+  "/lp user P46Verify parent info"
+ ],
+ "M1-05": [
+  "(client) nhìn sidebar → tiêu đề đậm gradient xanh→trắng, không ✦"
+ ],
+ "M1-06": [
+  "(client) nhìn sidebar đủ 9 dòng: Tên/Tướng/Cảnh giới/Linh Thạch/Tộc/Thẻ bài/Gia tộc/Giờ thực/Online"
+ ],
+ "M1-07": [
+  "(client) /eco give <tên bạn> 100 → sidebar đổi tiền trong ≤2s",
+  "(client) đổi giờ → dòng Giờ thực nhảy giây"
+ ],
+ "M1-08": [
+  "/settings"
+ ],
+ "M1-09": [
+  "(client) chat thường → tên không smallcap, 1 huy hiệu, không trùng cảnh giới"
+ ],
+ "M1-10": [
+  "/hoso"
+ ],
+ "M1-11": [
+  "(client) chat: &l&cTest → không ký tự rác (bold bị strip, màu giữ)",
+  "(client) spam cùng câu 4–5 lần → bị chặn cảnh báo"
+ ],
+ "M1-12": [
+  "/skills",
+  "/cast 1",
+  "(client) đứng yên dùng chiêu → ActionBar 2 thanh chữ nhật máu+mana, KHÔNG có số HP/Mana"
+ ],
+ "M1-13": [
+  "/phongadmin npc list",
+  "(client) nhìn 21 NPC: tên + danh hiệu nổi trên đầu"
+ ],
+ "M1-14": [
+  "/npc list",
+  "/npc list → MỞ GUI (không phải chat text)"
+ ],
+ "M1-15": [
+  "/phongadmin npc list"
+ ],
+ "M1-16": [
+  "/phongadmin npc list"
+ ],
+ "M1-17": [
+  "/phongadmin npc list"
+ ],
+ "M1-18": [
+  "/phongadmin npc list"
+ ],
+ "M1-19": [
+  "(client) đứng giữa Đại Sảnh → 16 NPC tên tách rõ, không đè nhau"
+ ],
+ "M1-20": [
+  "/phongadmin npc list",
+  "(client) kill 1 NPC → respawn đúng vị trí + skin"
+ ],
+ "M2-01": [
+  "/ce",
+  "(client) bấm 1 mục con → phải có NÚT QUAY LẠI"
+ ],
+ "M2-02": [
+  "/enchants",
+  "/segui",
+  "(client) lọc bậc + loại trang bị"
+ ],
+ "M2-03": [
+  "/enchants"
+ ],
+ "M2-04": [
+  "/gkitz",
+  "(client) 3 slot 12/14/16 màu cam/xanh/đỏ, lore tiếng Việt 100%"
+ ],
+ "M2-05": [
+  "/gkitz"
+ ],
+ "M2-06": [
+  "/enchants",
+  "/ce book TrauThanh 5 1 P46Verify",
+  "/enchants → tìm 5 cuốn Hạnh Phúc/Chớp Nhoáng/Trâu Thánh/Túy Quyền Cuồng Long/Phá Thiên",
+  "/ce book TrauThanh 5 1 P47Verify"
+ ],
+ "M2-07": [
+  "/ce book overloaD 5 1 P46Verify",
+  "/segui"
+ ],
+ "M2-08": [
+  "/ce"
+ ],
+ "M2-09": [
+  "/tinker"
+ ],
+ "M2-10": [
+  "/segui",
+  "/sebooks"
+ ],
+ "M2-11": [
+  "/enhance"
+ ],
+ "M2-12": [
+  "/tntd"
+ ],
+ "M3-01": [
+  "/hero",
+  "(client) kiểm: mỗi tướng 1 màu riêng, có giá, có đầu skin, không \"...\" cuối lore, thanh kẻ trên/dưới dài bằng nhau, xếp giá tăng dần"
+ ],
+ "M3-02": [
+  "/hero"
+ ],
+ "M3-03": [
+  "/heroshop"
+ ],
+ "M3-04": [
+  "/heroshop"
+ ],
+ "M3-05": [
+  "/heroshop"
+ ],
+ "M3-06": [
+  "/skills"
+ ],
+ "M3-07": [
+  "/kho 1",
+  "(client) kéo cờ ra rương rồi cầm lại — cờ là item BANNER, không trắng toàn bộ"
+ ],
+ "M3-08": [
+  "(client) kiểm tra trực tiếp: Lore vũ khí Cờ chỉ ghi thông tin chuẩn: Sát Thương chính xác, Dọn Quái +dame, kh"
+ ],
+ "M3-09": [
+  "/skills",
+  "(client) 4 ô hotbar icon pháp trận skill_slot_1..4 KHÁC NHAU, không phải tờ giấy"
+ ],
+ "M3-10": [
+  "/skills",
+  "(client) hover 4 ô → lore theo mẫu thư mục 12: header trang trí + stats + Cẩm Thuật + 4 ô ngọc"
+ ],
+ "M3-11": [
+  "/settings",
+  "(client) bấm Phím Chiêu 1 → GUI đóng, mở khung chat, GÕ SỐ 1..9 mình muốn (không xoay vòng)"
+ ],
+ "M3-12": [
+  "/settings"
+ ],
+ "M3-13": [
+  "/chetao",
+  "(client) lore nguyên liệu rõ cần có/thiếu; bố cục còn chỗ mở ải mới"
+ ],
+ "M3-14": [
+  "/chetao"
+ ],
+ "M3-15": [
+  "/enhance",
+  "(client) hover vũ khí → có 4 Ô NGỌC TRỐNG sẵn, ép ngọc vào mới hiện hiệu ứng"
+ ],
+ "M4-01": [
+  "/toc"
+ ],
+ "M4-02": [
+  "/toc"
+ ],
+ "M4-03": [
+  "/toc",
+  "/eco give <tên> 5000",
+  "(client) mua tộc → nhận Tộc Lệnh tradable, bán được /ah"
+ ],
+ "M4-04": [
+  "/nickname",
+  "(client) tiêu đề \"Biệt Danh\", 14 thẻ, tất cả phải MUA"
+ ],
+ "M4-05": [
+  "/nickname"
+ ],
+ "M4-06": [
+  "/nickname"
+ ],
+ "M4-07": [
+  "/nickname set Test",
+  "/nickname"
+ ],
+ "M4-08": [
+  "/nick Test123"
+ ],
+ "M5-01": [
+  "/skills",
+  "(client) màu lore đa dạng, rõ ràng, KHÔNG có 2 cuốn sách ghi chú"
+ ],
+ "M5-02": [
+  "/settings",
+  "/skills"
+ ],
+ "M5-03": [
+  "/cast 1",
+  "/cast 2",
+  "/cast 3",
+  "/cast 4",
+  "/cast 1 → PHẢI BÁO LỆNH ĐÃ BỎ (không chạy)"
+ ],
+ "M5-04": [
+  "/cast 1",
+  "/cast 3",
+  "/cast 4",
+  "/skills",
+  "(client) cast 3-4 chiêu khác nhau: chỉ particle KHÔNG item display, không dòng chữ, dài hơn cũ +2s, tướng mạnh bay được"
+ ],
+ "M5-05": [
+  "spark tps",
+  "/settings"
+ ],
+ "M5-06": [
+  "/stats",
+  "/stats top",
+  "/top (tab-complete phải gợi ý)"
+ ],
+ "M5-07": [
+  "/dotpha"
+ ],
+ "M5-08": [
+  "/dotpha",
+  "/fly"
+ ],
+ "M5-09": [
+  "/hero",
+  "/skills"
+ ],
+ "M5-10": [
+  "/tntdguard status"
+ ],
+ "M6-01": [
+  "/rank",
+  "(client) 15 bậc: Phàm Nhân → Luyện Khí → Khai Nguyên → Ly Hợp → Chân Nguyên → Thần Du → Siêu Phàm → Nhập Thánh → Thánh Vương → Hư Vương → Đạo Nguyên → Đế Tôn → Khai Thiên → Tạo Vật → Sáng Thế"
+ ],
+ "M6-02": [
+  "/rank"
+ ],
+ "M6-03": [
+  "/rank"
+ ],
+ "M6-04": [
+  "/kho",
+  "/kho 1"
+ ],
+ "M6-05": [
+  "/kit"
+ ],
+ "M6-06": [
+  "/fly"
+ ],
+ "M6-07": [
+  "/heal",
+  "/feed"
+ ],
+ "M6-08": [
+  "/thebai",
+  "/thebai draw",
+  "(client) ~20 thẻ phẩm chất xịn dần, tên nháy như tướng, lore đẹp, không số 1-11"
+ ],
+ "M6-09": [
+  "/giatoc list",
+  "/giatoc create TestClan",
+  "/giatoc info"
+ ],
+ "M6-10": [
+  "/thongbao Xin chào Thế Giới!"
+ ],
+ "M6-11": [
+  "/hoso"
+ ],
+ "M6-12": [
+  "/tntd"
+ ],
+ "M6-13": [
+  "/help",
+  "(client) 12 thẻ: LỆNH phải màu khác hẳn các dòng khác"
+ ],
+ "M6-14": [
+  "/settings"
+ ],
+ "M7-01": [
+  "/shop",
+  "/sellall",
+  "(client) so sánh với shop server lớn: 6 mục, 140 món, giá LT đầy đủ"
+ ],
+ "M7-02": [
+  "/market",
+  "/cho",
+  "/ah"
+ ],
+ "M7-03": [
+  "/mail",
+  "/trade P46Verify",
+  "/lock",
+  "/worth"
+ ],
+ "M7-04": [
+  "/nhiemvu",
+  "/quests claim 1",
+  "(client) lore nhiệm vụ: dòng 2 mô tả KHÔNG có mũi tên (viết như đoạn văn)"
+ ],
+ "M7-05": [
+  "/warps",
+  "(client) đủ 5 cõi + nút Về Đại Sảnh (1 nút duy nhất) + RTP sinh tồn"
+ ],
+ "M7-06": [
+  "/warps",
+  "(client) TP 1 cõi: đứng yên 3s khóa chân, bay lên MƯỢT không giật, sét 2 đầu, /rtp cũng bay"
+ ],
+ "M7-07": [
+  "mv list",
+  "/phongadmin world status",
+  "/rtp",
+  "(file) Multiverse worlds.yml: 5 alias không trống"
+ ],
+ "M7-08": [
+  "/datapack list"
+ ],
+ "M7-09": [
+  "//schem list"
+ ],
+ "M7-10": [
+  "/events",
+  "(client) lore lịch sự kiện có màu rõ ràng"
+ ],
+ "M7-11": [
+  "/boss",
+  "(client) 5 boss tên riêng, hiệu ứng riêng, mạnh thì nhiều hiệu ứng hơn, GUI chừa slot trống cho boss sự kiện"
+ ],
+ "M7-12": [
+  "/phongadmin boss spawn HonTheMaVuong",
+  "(client) model 3D hiện, không ô tím, phase 70/35 hoạt động"
+ ],
+ "M8-01": [
+  "/gamemode creative",
+  "/tntdguard status"
+ ],
+ "M8-02": [
+  "/tntdguard status"
+ ],
+ "M8-03": [
+  "/tntdguard flag P46Verify 5"
+ ],
+ "M8-04": [
+  "/tntdguard status",
+  "/tntdguard alerts"
+ ],
+ "M8-05": [
+  "/tntdguard status",
+  "/phongadmin status",
+  "/phongadmin world status",
+  "/phongadmin ops backup"
+ ],
+ "M8-06": [
+  "/market",
+  "/cho",
+  "/pv",
+  "/ranks",
+  "/caidat",
+  "/vault",
+  "/cards",
+  "/clan",
+  "/menu",
+  "/trogiup"
+ ],
+ "M8-07": [
+  "/giatoc ",
+  "/kho ",
+  "/ecoadmin "
+ ],
+ "M8-08": [
+  "(client) /hoso → không lộ A_PhongVN",
+  "(console) /lp user A_PhongVN info → UUID bảo vệ đúng"
+ ],
+ "M8-09": [
+  "/phongadmin bot keys health",
+  "/ecoadmin report"
+ ],
+ "M8-10": [
+  "(console) cuối phiên đọc log: không lỗi lặp từ Phong*/GrimAC"
+ ],
+ "M9-01": [
+  "spark tps",
+  "/phongadmin status"
+ ],
+ "M9-02": [
+  "(chờ 30–45 phút chơi) → RAM không tăng vô hạn, không crash"
+ ],
+ "M9-03": [
+  "spark tps"
+ ],
+ "M9-04": [
+  "/phongadmin ops backup"
+ ],
+ "M9-05": [
+  "(PowerShell) so sánh SHA256SUMS.txt P38 vs P27 vs P28"
+ ],
+ "M9-06": [
+  "(chơi thật 15–30 phút) chặt cây → đào mỏ → đánh quái → mua bán"
+ ],
+ "M9-07": [
+  "(Windows) Firewall → New Rule TCP/UDP 25579 + TCP 8126"
+ ],
+ "M9-08": [
+  "/bluemap reload"
+ ],
+ "M9-09": [
+  "(file) server.properties: require-resource-pack=true + URL LAN"
+ ],
+ "M9-10": [
+  "(file) PhongBot/config.yml: discord.enabled=true + token env"
+ ]
+}

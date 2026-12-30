@@ -1,0 +1,8 @@
+WOULD-DELETE PROJECTS\ThieuNienTayDu\build                     7971 files     355.0 MB
+WOULD-DELETE PROJECTS\ThieuNienTayDu\.gradle                    170 files     160.7 MB
+WOULD-DELETE PROJECTS\ThieuNienTayDu\wrapper\dists              958 files     233.7 MB
+WOULD-DELETE SERVER_PAPER\plugins\.paper-remapped                19 files      74.8 MB
+MANIFEST: C:\Users\ASUS\Desktop\TNTD_WORKSPACE\BACKUPS\P23_3B_WORKSPACE_MOVE_20261223\CLEANUP\MANIFEST_DELETED_20261223-232419.csv rows=9122
+WOULD-MOVE 220 root .log -> LOGS\legacy_mod_root_logs
+SUMMARY: C:\Users\ASUS\Desktop\TNTD_WORKSPACE\BACKUPS\P23_3B_WORKSPACE_MOVE_20261223\CLEANUP\CLEANUP_SUMMARY_20261223-232419.txt
+TOTAL: 9122 files, 824.23 MB

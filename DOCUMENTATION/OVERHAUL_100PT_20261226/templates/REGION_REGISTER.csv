@@ -1,0 +1,14 @@
+region_id,display_name,world,center,purpose,template_source,status
+quang_truong,Quảng trường Trung Tâm,world_hub,"0,111,0",spawn/social/giao dịch,build_hub_v2 fill+vòng vàng,BUILT_SMOKE
+thuong_mai,Thương mại & Cửa hàng Tướng,world_hub,"-28,111,0",mua Lệnh Bài Tướng / chợ,mcs:village/hui/plains_town_center_1 + blacksmith,BUILT_SMOKE
+huan_luyen,Huấn luyện & Đấu trường,world_hub,"36,111,-10",thử chiêu/PvP,build_hub_v2 polished_blackstone,BUILT_SMOKE
+nhiem_vu,Nhiệm vụ & Thư viện,world_hub,"10,111,-50",nhận quest,mcs:temple/temple_cherry + plains_library_1,BUILT_SMOKE
+su_kien,Sự kiện & Cổng Boss,world_hub,"0,111,38",sự kiện/boss,purpur + mcs:temple/shrine,BUILT_SMOKE
+bi_canh,Bí cảnh Khám phá,world_hub,"45,111,-148",Panda Temple MIT,panda_temple:panda_temple,BUILT_SMOKE
+mo_rong,Mở rộng tương lai,world_hub,"48,111,-110",đất trống + shrine,mcs:temple/shrine,BUILT_SMOKE
+kenh_nuoc,Kênh nước Đông Phương,world_hub,"-50,111,-50",cảnh quan,build_hub_v2 water,BUILT_SMOKE
+daohoaquason,Hoa Quả Sơn,world,"-600,151,-600",cõi bậc 1,build_realms,BUILT_SMOKE
+daolongcung,Long Cung,world,"600,151,-600",cõi bậc 3,build_realms,BUILT_SMOKE
+daodiaphu,Địa Phủ,world,"-600,151,600",cõi bậc 5,build_realms,BUILT_SMOKE
+daothiendinh,Thiên Đình,world,"600,151,600",cõi bậc 7,build_realms,BUILT_SMOKE
+daotaythien,Tây Thiên,world,"0,151,-1400",cõi bậc 9,build_realms,BUILT_SMOKE

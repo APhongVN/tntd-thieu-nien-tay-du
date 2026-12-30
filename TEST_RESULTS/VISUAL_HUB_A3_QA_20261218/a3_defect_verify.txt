@@ -1,0 +1,56 @@
+--- H1: spawn point block (0, cy+1, 0) ---
+    ('minecraft:air', {})
+--- H1b: open cells around gate threshold on plaza ---
+    (0,2) cy+1=air cy+2=air
+    (0,3) cy+1=air cy+2=air
+    (0,4) cy+1=air cy+2=air
+    (0,5) cy+1=air cy+2=air
+    (0,6) cy+1=air cy+2=air
+    (0,-2) cy+1=air cy+2=air
+    (0,-3) cy+1=air cy+2=air
+--- H2: eave stair facings (cy+12, z=-2 and z=+2) ---
+    z=-2: ['air:-', 'air:-', 'quartz_stairs:south', 'quartz_stairs:south', 'quartz_stairs:south', 'quartz_stairs:south', 'quartz_stairs:south', 'quartz_stairs:south', 'quartz_stairs:south', 'quartz_stairs:south', 'quartz_stairs:south', 'air:-', 'air:-']
+    z=2: ['air:-', 'air:-', 'quartz_stairs:north', 'quartz_stairs:north', 'quartz_stairs:north', 'quartz_stairs:north', 'quartz_stairs:north', 'quartz_stairs:north', 'quartz_stairs:north', 'quartz_stairs:north', 'quartz_stairs:north', 'air:-', 'air:-']
+--- H3: tower cap ring at dy=13 (x=+9, z=-2..2) ---
+    z=-2: ['quartz_st:e', 'quartz_st:s', 'quartz_st:s', 'quartz_st:s', 'quartz_st:w']
+    z=-1: ['quartz_st:e', 'quartz_br:-', 'quartz_br:-', 'quartz_br:-', 'quartz_st:w']
+    z= 0: ['quartz_st:e', 'quartz_br:-', 'quartz_br:-', 'quartz_br:-', 'quartz_st:w']
+    z= 1: ['quartz_st:e', 'quartz_br:-', 'quartz_br:-', 'quartz_br:-', 'quartz_st:w']
+    z= 2: ['quartz_st:e', 'quartz_st:n', 'quartz_st:n', 'quartz_st:n', 'quartz_st:w']
+--- H4: north lane tint vs road overwrite (x=-1..1, z=-13..-2) ---
+    z= -2: ['polished_and', 'polished_and', 'polished_and']
+    z= -3: ['polished_and', 'polished_and', 'polished_and']
+    z= -4: ['polished_and', 'polished_and', 'polished_and']
+    z= -5: ['polished_and', 'polished_and', 'polished_and']
+    z= -6: ['polished_and', 'polished_and', 'polished_and']
+    z= -7: ['polished_and', 'polished_and', 'polished_and']
+    z= -8: ['polished_and', 'polished_and', 'polished_and']
+    z= -9: ['polished_and', 'polished_and', 'polished_and']
+    z=-10: ['polished_and', 'polished_and', 'polished_and']
+    z=-11: ['polished_and', 'polished_and', 'polished_and']
+    z=-12: ['quartz_brick', 'quartz_brick', 'quartz_brick']
+    z=-13: ['quartz_brick', 'quartz_brick', 'quartz_brick']
+    z=-14: ['quartz_brick', 'quartz_brick', 'quartz_brick']
+    z=-15: ['polished_and', 'polished_and', 'polished_and']
+--- H4b: north cairn at (0, cy+1..2, cz-15) ---
+    y=142: air
+    y=143: air
+--- H5: portal frame tops / light blocks (cy+1..cy+8) ---
+    thienDinh: col=[(6, 'gold_block')] sides=[(2, 0, 'quartz_brick'), (-2, 0, 'quartz_brick'), (0, 2, 'air'), (0, -2, 'air')]
+      linhSon: col=[(6, 'amethyst_block')] sides=[(2, 0, 'air'), (-2, 0, 'air'), (0, 2, 'stone_bricks'), (0, -2, 'stone_bricks')]
+     longCung: col=[(6, 'sea_lantern')] sides=[(2, 0, 'prismarine_b'), (-2, 0, 'prismarine_b'), (0, 2, 'air'), (0, -2, 'air')]
+       diaPhu: col=[(6, 'redstone_block')] sides=[(2, 0, 'air'), (-2, 0, 'air'), (0, 2, 'blackstone'), (0, -2, 'blackstone')]
+       yeuVuc: col=[(1, 'nether_bricks'), (2, 'nether_bricks'), (3, 'nether_bricks'), (4, 'nether_bricks'), (5, 'magma_block')] sides=[(2, 0, 'air'), (-2, 0, 'air'), (0, 2, 'air'), (0, -2, 'air')]
+--- H6: diagonal YeuVuc corridor obstruction at cy+1 ---
+    t=10 (t,t)=air            (t-1,t)=air            (t,t-1)=air           
+    t=11 (t,t)=air            (t-1,t)=air            (t,t-1)=air           
+    t=12 (t,t)=air            (t-1,t)=air            (t,t-1)=air           
+    t=13 (t,t)=air            (t-1,t)=air            (t,t-1)=air           
+    t=14 (t,t)=quartz_pillar  (t-1,t)=sea_lantern    (t,t-1)=air           
+    t=15 (t,t)=air            (t-1,t)=air            (t,t-1)=air           
+    t=16 (t,t)=air            (t-1,t)=air            (t,t-1)=air           
+--- H7: lane mouths readable (cy) ---
+    north x=0 z=-14..-11: ['quartz_bric', 'quartz_bric', 'quartz_bric', 'polished_an']
+    east  z=0 x=11..14: ['polished_an', 'amethyst_bl', 'amethyst_bl', 'amethyst_bl']
+    south x=0 z=11..14: ['polished_an', 'prismarine_', 'prismarine_', 'prismarine_']
+    west  z=0 x=-14..-11: ['blackstone', 'blackstone', 'blackstone', 'polished_an']

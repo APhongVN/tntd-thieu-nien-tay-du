@@ -1,0 +1,357 @@
+
+> Configure project :
+Fabric Loom: 1.16.3
+
+> Task :compileJava
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\RaceOtherGameTests.java:14: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+        ServerPlayerEntity p = ctx.createMockCreativeServerPlayerInWorld();
+                                  ^
+1 warning
+
+> Task :processResources UP-TO-DATE
+> Task :classes
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch UP-TO-DATE
+
+> Task :runGameTest
+[12:47:08] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.19.5
+[12:47:08] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-api 0.141.6+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.14+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.48+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.0+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.27+4fc5413f3e
+	- fabric-item-api-v1 11.6.0+67f17bb43e
+	- fabric-item-group-api-v1 4.2.36+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.73+3f89f5a53e
+	- fabric-loot-api-v3 2.0.20+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.40+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.4+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.10+78c8b4663e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-tag-api-v1 1.3.0+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.19.5
+	- java 21
+	- minecraft 1.21.11
+	- mixinextras 0.5.5
+	- sgui 1.6.0+1.21
+	- thieunientaydu 1.0.0
+[12:47:08] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/E:/ASUS/Development/Caches/gradle-user-home/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/5f66cc9f59b8efaa942155a3d5a30599bf6640dd/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[12:47:08] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[12:47:09] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[12:47:14] [main/INFO] (thieunientaydu) Initializing Thieu Nien Tay Du RPG Mod...
+[12:47:15] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[12:47:15] [main/INFO] (FabricGameTestRunner) Starting test server
+[12:47:16] [main/INFO] (Minecraft) Loaded 1470 recipes
+[12:47:16] [main/INFO] (Minecraft) Loaded 1584 advancements
+[12:47:16] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.136 ms
+[12:47:16] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[12:47:16] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[12:47:16] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[12:47:16] [Server thread/INFO] (Minecraft) Time elapsed: 219 ms
+[12:47:16] [Server thread/INFO] (Minecraft) Started game test server
+[12:47:17] [Server thread/INFO] (TNTD-Cleanup) [TNTD] Auto-cleanup: VFX maps cleared
+[12:47:17] [Server thread/INFO] (thieunientaydu) [KiepNan] progress loaded: 12 player-trial entries
+[12:47:18] [Server thread/INFO] (Minecraft) 
+[12:47:18] [Server thread/INFO] (Minecraft) §6§l╔══════════════════════════════╗
+[12:47:18] [Server thread/INFO] (Minecraft) §6§l  ✦ SỰ KIỆN DROP CHEST BẮT ĐẦU ✦
+[12:47:18] [Server thread/INFO] (Minecraft) §e  §l50 §erương §7rải trong bán kính §e300 §7block
+[12:47:18] [Server thread/INFO] (Minecraft) §7  Thời gian: §f10 phút §8| §7Chuột phải/trái rương để nhận
+[12:47:18] [Server thread/INFO] (Minecraft) §6§l╚══════════════════════════════╝
+[12:47:18] [Server thread/INFO] (Minecraft) 10 tests are now running at position -6558318, -59, 13235198!
+[12:47:18] [Server thread/INFO] (Minecraft) Running test environment 'minecraft:default' batch 0 (10 tests)...
+[12:47:18] [Server thread/INFO] (Minecraft) §6§l[BOSS] §eBoss §cYêu Tướng bậc 2 §eđã xuất hiện tại §eOverworld!
+[12:47:18] [Server thread/INFO] (TNTD-BossManager) [TNTD] Auto-spawned boss tier 2 at BlockPos{x=-109, y=64, z=-449}
+[12:47:19] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2035ms or 40 ticks behind
+[12:47:19] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 16 at (0.0, 0.0, 0.0)
+[12:47:19] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:19] [Server thread/INFO] (TNTD-RaceGametest) RACE_VERIFY: C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\build\run\gameTest\world\tntd_data\races.json
+[12:47:19] [Server thread/INFO] (TNTD-RaceGametest) RACE_VERIFY: {
+  "schemaVersion": 1,
+  "players": {
+    "1f5136bb-f2da-4d22-b9f5-56d193dc97f1": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000
+    },
+    "59ee74e7-33a7-4abe-9fad-1945aa3bfe2e": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150
+    },
+    "569b2e17-974a-489d-bb6c-165a69f85421": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150
+    },
+    "b518cc08-b151-485b-b057-f209b31cf134": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150
+    },
+    "19107474-4663-485e-9ac4-1416b3205d75": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150
+    },
+    "a256de2a-72d7-48ad-a5e7-58b1c6a74701": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150
+    },
+    "15efaf38-3888-41de-907e-be183fdbb685": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150
+    },
+    "0f4cb2f9-5abf-45a1-80d9-f02ac548ee32": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150
+    },
+    "ac82830a-a2ba-43fa-869c-806c19596fb8": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150
+    },
+    "6852d806-fdc9-4666-a28f-5dda26a82500": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000
+    },
+    "7951eabb-67c7-4330-be92-fcb0035b7f8e": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150
+    },
+    "3f215834-d2f5-4512-8bf8-213d99d045bf": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150
+    },
+    "f33b4cea-57f7-42be-9ce2-e8fad47a5c2e": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150
+    },
+    "011ae1cb-0a1d-4867-b8fe-de44ab8e3e9a": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150
+    },
+    "94c4167f-cf97-4617-a363-dd19d39cd3ea": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150
+    },
+    "ea6fac11-3a8d-496a-9b8d-9b497a40bef9": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150
+    },
+    "e2e9b770-378d-412f-8df0-4304da9ba742": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150
+    },
+    "674643f5-5642-4963-860a-6205376898aa": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150
+    },
+    "611db792-75ab-42f8-8d56-cbc23673e5e1": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000
+    },
+    "f18c2fd7-32b9-417a-a100-26923640a48d": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150
+    },
+    "7f79d1b6-7c8e-47e9-9821-2f1d91008b24": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150
+    },
+    "08095954-d19b-4861-86e5-335ff1be764c": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150
+    },
+    "fb0508fd-ed90-46c6-b44d-3b3a18e81083": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150
+    },
+    "231497c9-4982-4246-a490-413ad14acb19": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150
+    },
+    "edf07d69-defd-4da2-9c07-12a3db16f64c": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150
+    },
+    "a06c3b67-538b-4cbb-aada-c54da9c985d1": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150
+    },
+    "28b1246c-13b6-4b99-bb7e-0a1ccd5b4a22": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150
+    },
+    "671a06ea-b181-4a7e-983b-0334f0e29825": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000
+    },
+    "13e07a20-f4c4-48a4-8804-e9710c0ad68f": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150
+    },
+    "9c16ec2e-6bb6-4a6a-803e-8fd154ef801f": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150
+    },
+    "0a4453b5-28cd-4b55-97bb-d42ce52da9a8": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150
+    },
+    "b048dfe7-9a6d-4fdf-9349-9a8a1e40e83d": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150
+    },
+    "c5ea5c99-20b7-4c73-95c8-d575a5f2987a": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150
+    },
+    "93b1e824-0c69-4ed2-b2bb-8d957cf9c506": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150
+    },
+    "73c86a7b-05ce-43bc-ba1d-1c7777d2187a": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150
+    },
+    "cc7b9815-26c6-4929-b15f-49477e25f483": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150
+    },
+    "4db32201-675d-4c26-a4a8-6893b1adee66": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000
+    }
+  }
+}
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 19 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 21 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 23 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 25 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 27 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 29 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 31 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 33 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (TNTD-Natiame) HUB_LAYOUT 505 block edits
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 36 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (thieunientaydu) [KiepNan] test-mock-player completed W01-T02
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 38 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 40 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 42 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 44 at (0.0, 0.0, 0.0)
+[12:47:20] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[12:47:20] [Server thread/INFO] (thieunientaydu) [KiepNan] test-mock-player completed W01-T03
+[12:47:21] [Server thread/INFO] (Minecraft) [+++_++++++]
+[12:47:21] [Server thread/INFO] (Minecraft) [+++_++++++]
+[12:47:21] [Server thread/INFO] (Minecraft) Named entity WolfEntity['§dSmang (Wolf) §7[Cấp 1] §8(test-mock-player)'/46, l='ServerLevel[Test Level]', x=1.00, y=-60.00, z=1.00] died: §dSmang (Wolf) §7[Cấp 1] §8(test-mock-player) fell from a high place
+[12:47:21] [Server thread/INFO] (Minecraft) Named entity WolfEntity['§dSmang (Wolf) §7[Cấp 1] §8(test-mock-player)'/47, l='ServerLevel[Test Level]', x=1.00, y=-60.00, z=1.00] died: §dSmang (Wolf) §7[Cấp 1] §8(test-mock-player) fell from a high place
+[12:47:21] [Server thread/INFO] (Minecraft) Named entity WolfEntity['§dSmang (Wolf) §7[Cấp 1] §8(test-mock-player)'/48, l='ServerLevel[Test Level]', x=1.00, y=-60.00, z=1.00] died: §dSmang (Wolf) §7[Cấp 1] §8(test-mock-player) fell from a high place
+[12:47:21] [Server thread/INFO] (Minecraft) Named entity WolfEntity['§dSmang (Wolf) §7[Cấp 1] §8(test-mock-player)'/49, l='ServerLevel[Test Level]', x=1.00, y=-60.00, z=1.00] died: §dSmang (Wolf) §7[Cấp 1] §8(test-mock-player) fell from a high place
+[12:47:21] [Server thread/INFO] (Minecraft) Named entity WolfEntity['§dSmang (Wolf) §7[Cấp 1] §8(test-mock-player)'/50, l='ServerLevel[Test Level]', x=1.00, y=-60.00, z=1.00] died: §dSmang (Wolf) §7[Cấp 1] §8(test-mock-player) fell from a high place
+[12:47:21] [Server thread/INFO] (Minecraft) Named entity WolfEntity['§dSmang (Wolf) §7[Cấp 1] §8(test-mock-player)'/51, l='ServerLevel[Test Level]', x=1.00, y=-60.00, z=1.00] died: §dSmang (Wolf) §7[Cấp 1] §8(test-mock-player) fell from a high place
+[12:47:21] [Server thread/INFO] (Minecraft) Named entity WolfEntity['§dSmang (Wolf) §7[Cấp 1] §8(test-mock-player)'/52, l='ServerLevel[Test Level]', x=1.00, y=-60.00, z=1.00] died: §dSmang (Wolf) §7[Cấp 1] §8(test-mock-player) fell from a high place
+[12:47:22] [Server thread/INFO] (Minecraft) [++++++++++]
+[12:47:22] [Server thread/INFO] (Minecraft) ========= 10 GAME TESTS COMPLETE IN 3.847 s ======================
+[12:47:22] [Server thread/INFO] (Minecraft) All 10 required tests passed :)
+[12:47:22] [Server thread/INFO] (Minecraft) ====================================================
+[12:47:22] [Server thread/INFO] (Minecraft) Stopping server
+[12:47:22] [Server thread/INFO] (Minecraft) Saving players
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[12:47:22] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[12:47:22] [Server thread/INFO] (Minecraft) Saving worlds
+[12:47:22] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[12:47:23] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[12:47:23] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[12:47:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[12:47:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:47:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:47:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[12:47:23] [Server thread/INFO] (Minecraft) Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/ASUS/AppData/Roaming/PrismLauncher/instances/1.21.11(1)/minecraft/TNTD_WORKSPACE/PROJECTS/ThieuNienTayDu/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 17s
+6 actionable tasks: 2 executed, 4 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.4.0/userguide/configuration_cache_enabling.html

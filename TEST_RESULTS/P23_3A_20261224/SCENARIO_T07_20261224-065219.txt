@@ -1,0 +1,53 @@
+﻿[06:52:19] === SCENARIO T07 start (server copy PID console=10016) ===
+[06:52:21] STORE xp BEFORE = 7
+[06:52:21] bot started pid=24228
+[06:52:35] bot chat (last 3 non-actionbar):
+[06:52:35]    [2026-12-23T23:52:27.537Z] CHAT < 
+[06:52:35]    [2026-12-23T23:52:27.537Z] CHAT < This server uses AuthMeReloaded protection!
+[06:52:35]    [2026-12-23T23:52:27.620Z] CHAT < lo
+[06:52:35] tp bot -> 100.5 144 100.5 (ngoai tntd_spawn)
+[06:52:36] SEND 'tp XpBot01 100.5 144 100.5' -> ok=True written=54 err=0
+[06:52:40] summon mob tai 101.5 144 100.5 ten T07_OUTZONE
+[06:52:40] SEND 'summon zombie 101.5 144 100.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:"T07_OUTZONE"}' -> ok=True written=196 err=0
+[06:53:37] STORE xp AFTER = 9
+[06:53:37] --- chat evidence (loc bo action bar) ---
+[06:53:37]    [2026-12-23T23:52:21.922Z] BOOT bot starting host=127.0.0.1 port=25577 user=XpBot01 version=1.21.11
+[06:53:37]    [2026-12-23T23:52:22.438Z] LOGIN ok as XpBot01
+[06:53:37]    [2026-12-23T23:52:22.452Z] CHAT < Tu vi: Phàm (Bậc 1) — chọn tướng: /chontuong
+[06:53:37]    [2026-12-23T23:52:22.454Z] CHAT < [TNTD] Chao XpBot01! Dung /hoso de xem ho so, /tntd status de kiem tra he thong.
+[06:53:37]    [2026-12-23T23:52:22.457Z] SPAWN pos=4.50,142.00,3.50
+[06:53:37]    [2026-12-23T23:52:22.459Z] CHAT < [TNTD] XpBot01 da tham gia.
+[06:53:37]    [2026-12-23T23:52:24.381Z] CHAT < Please, login with the command: /login <password>
+[06:53:37]    [2026-12-23T23:52:24.971Z] ACTION sending /register
+[06:53:37]    [2026-12-23T23:52:25.081Z] CHAT < You already have registered this username!
+[06:53:37]    [2026-12-23T23:52:27.465Z] ACTION sending /login
+[06:53:37]    [2026-12-23T23:52:27.533Z] CHAT < Successful login!
+[06:53:37]    [2026-12-23T23:52:27.535Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[06:53:37]    [2026-12-23T23:52:27.537Z] CHAT < 
+[06:53:37]    [2026-12-23T23:52:27.537Z] CHAT < This server uses AuthMeReloaded protection!
+[06:53:37]    [2026-12-23T23:52:27.620Z] CHAT < lo
+[06:53:37]    [2026-12-23T23:52:38.789Z] STATUS pos=4.50,142.00,3.50 hp=20 food=20 entities=38
+[06:53:37]    [2026-12-23T23:52:41.826Z] LIST [{"name":"player","cn":"","d":1.5307884076208265},{"name":"villager","cn":"","d":8.06225774829855},{"name":"mannequin","cn":"","d":11.344834795735089},{"name":"villager","cn":"","d":15.394804318340652},{"name":"villager","cn":"","d":18.24828759089466}]
+[06:53:37]    [2026-12-23T23:52:42.846Z] ATTACK no target found (name=null type=zombie)
+[06:53:37]    [2026-12-23T23:52:46.718Z] CHAT < XpBot01 died
+[06:53:37]    [2026-12-23T23:52:46.734Z] CHAT < [TNTD] Chao mung den Thieu Nien Tay Du - A_PhongVN!
+[06:53:37]    [2026-12-23T23:52:46.780Z] SPAWN pos=1.50,142.00,-9.50
+[06:53:37]    [2026-12-23T23:52:46.984Z] CHAT < You're protected from attack by other players as long as your inventory is empty.
+[06:53:37]    [2026-12-23T23:52:52.039Z] ALIVE uptime=30s
+[06:53:37]    [2026-12-23T23:53:13.757Z] STATUS pos=1.50,142.00,-9.50 hp=20 food=20 entities=40
+[06:53:37]    [2026-12-23T23:53:14.727Z] CHAT < [TNTD] Hen gap lai!
+[06:53:37]    [2026-12-23T23:53:14.731Z] CHAT < Teleporting...
+[06:53:37]    [2026-12-23T23:53:22.044Z] ALIVE uptime=60s
+[06:53:37] --- latest.log (XP / summon / TP lines) ---
+[06:53:37]    [06:49:51] [Server thread/INFO]: [TntdRpgBridge] [TntdRpgBridge] Bật — 10 tướng, 9 bậc tu vi.
+[06:53:37]    [06:52:22] [User Authenticator #1/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[06:53:37]    [06:52:22] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[06:53:37]    [06:52:22] [Server thread/INFO]: XpBot01[/127.0.0.1:61205] logged in with entity id 316 at ([world]4.5, 142.0, 3.5)
+[06:53:37]    [06:52:27] [Craft Scheduler Thread - 16 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[06:53:37]    ttp XpBot01 100.5 144 100.5<--[HERE]
+[06:53:37]    [06:52:40] [Server thread/INFO]: Summoned new T07_OUTZONE
+[06:53:37]    [06:52:46] [Server thread/INFO]: A_PhongVN issued server command: /kill XpBot01
+[06:53:37]    [06:52:46] [Server thread/INFO]: XpBot01 died
+[06:53:37]    [06:53:14] [Server thread/INFO]: A_PhongVN issued server command: /tp XpBot01 100.5 144 100.5
+[06:53:37]    [06:53:20] [Server thread/INFO]: A_PhongVN issued server command: /tp XpBot01
+[06:53:37] === SCENARIO T07 end ===

@@ -1,0 +1,147 @@
+Downloading vanilla jar...
+Patching vanilla jar...
+System Info: Java 16 (OpenJDK 64-Bit Server VM 16.0.2+7) Host: Windows 10 10.0 (amd64)
+Loading libraries, please wait...
+2026-12-25 04:52:29,014 main WARN Advanced terminal features are not available in this environment
+[04:52:31 INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[04:52:31 INFO]: Found new data pack file/bukkit, loading it automatically
+[04:52:32 INFO]: Reloading ResourceManager: Default, bukkit
+[04:52:32 INFO]: Loaded 7 recipes
+[04:52:33 INFO]: Starting minecraft server version 1.16.5
+[04:52:33 INFO]: Loading properties
+[04:52:33 INFO]: This server is running Paper version git-Paper-794 (MC: 1.16.5) (Implementing API version 1.16.5-R0.1-SNAPSHOT)
+[04:52:33 INFO]: Debug logging is disabled
+[04:52:33 INFO]: Server Ping Player Sample Count: 12
+[04:52:33 INFO]: Using 4 threads for Netty based IO
+[04:52:33 INFO]: Default game type: SURVIVAL
+[04:52:33 INFO]: Generating keypair
+[04:52:33 INFO]: Starting Minecraft server on *:25578
+[04:52:33 INFO]: Using default channel type
+[04:52:35 ERROR]: Could not load 'plugins\PhongEconomy-1.0.0.jar' in folder 'plugins'
+org.bukkit.plugin.UnknownDependencyException: Unknown/missing dependency plugins: [Vault]. Please download and install these plugins to run 'PhongEconomy'.
+	at org.bukkit.plugin.SimplePluginManager.loadPlugins(SimplePluginManager.java:291) ~[patched_1.16.5.jar:git-Paper-794]
+	at org.bukkit.craftbukkit.v1_16_R3.CraftServer.loadPlugins(CraftServer.java:393) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.DedicatedServer.init(DedicatedServer.java:269) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.MinecraftServer.w(MinecraftServer.java:1074) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.MinecraftServer.lambda$a$0(MinecraftServer.java:291) ~[patched_1.16.5.jar:git-Paper-794]
+	at java.lang.Thread.run(Thread.java:831) [?:?]
+[04:52:35 INFO]: [PhongCore] Loading 1 libraries... please wait
+[04:52:35 WARN]: [org.bukkit.craftbukkit.libs.org.apache.http.client.protocol.ResponseProcessCookies] Invalid cookie header: "set-cookie: __cf_bm=95yH3SWxFecR92QQNRSkt1FCtp5nd.SZ2ZM2fkAwgu4-1798149155.7236025-1.0.1.1-14x6YyatmVQu984VYeAz6O5GcVBDEPj99hRp4eKvPeM7MJVgUbEuOJttPRa60b0JUHR1cMv01CrDbILkE6RqRAwXsUetAxnxbgEKpG9eS7j.xtTBHjv_E4gbnLn_V_Zy; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 24 Dec 2026 22:22:35 GMT". Invalid 'expires' attribute: Thu, 24 Dec 2026 22:22:35 GMT
+[04:52:35 INFO]: Downloading https://repo.maven.apache.org/maven2/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.pom
+[04:52:35 WARN]: [org.bukkit.craftbukkit.libs.org.apache.http.client.protocol.ResponseProcessCookies] Invalid cookie header: "set-cookie: __cf_bm=khLE9zXsvkECOq9luCRIT7DwpEvR0D9AdQZT8Wrs4eY-1798149155.805152-1.0.1.1-ZCUYPoSTtSGIPKbj6wQgx9yPZxpd5nG.2qD5bgeWHtFRRZJulQwV5Omd_COALtfnywp9fXO505H38OjTpBeM8JewwhOcPqrxoUofTQFcstFpnARi46k0bSUlH8K12bIT; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 24 Dec 2026 22:22:35 GMT". Invalid 'expires' attribute: Thu, 24 Dec 2026 22:22:35 GMT
+[04:52:36 WARN]: [org.bukkit.craftbukkit.libs.org.apache.http.client.protocol.ResponseProcessCookies] Invalid cookie header: "set-cookie: __cf_bm=izCjeWfEK0313c5Kqjsq5yRNcuXWFQnMLFNXLAHT_Kc-1798149156.064822-1.0.1.1-JMLuGYwzmBHCqHXcA2zkjjt7S4ccx3v..vBY4XUW.KzSchUFlh7Jx6T5MD43b_fq6YHRBbhWY9FIZujMNJXHsg_WohI9KXMAD1H4eCDcbnOrwICyC_UYq04Po3h4yWJT; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 24 Dec 2026 22:22:36 GMT". Invalid 'expires' attribute: Thu, 24 Dec 2026 22:22:36 GMT
+[04:52:36 INFO]: Downloading https://repo.maven.apache.org/maven2/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar
+[04:52:36 WARN]: [org.bukkit.craftbukkit.libs.org.apache.http.client.protocol.ResponseProcessCookies] Invalid cookie header: "set-cookie: __cf_bm=b5b8CRcgrOYGW6SEF_Ug7Mx7fTlOW8RN9woWerh7b7c-1798149156.9722838-1.0.1.1-OWjgsrBisNtggf5t77fXA6DiRNtcEnLBgrMPHoj_VwnYaYVUPJqY7XGmryg475zWz3Am2SORhUqTBxHvD8ymBjwxlT9D.p.RjcbKId.KCcjMpbLmr9JPGJWm7RiVQ2es; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 24 Dec 2026 22:22:36 GMT". Invalid 'expires' attribute: Thu, 24 Dec 2026 22:22:36 GMT
+[04:52:37 INFO]: [PhongCore] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P24_JAVA16_PAPER1165\server\libraries\org\xerial\sqlite-jdbc\3.49.1.0\sqlite-jdbc-3.49.1.0.jar
+[04:52:37 ERROR]: Could not load 'plugins\PhongCraft-1.0.0.jar' in folder 'plugins'
+org.bukkit.plugin.UnknownDependencyException: Unknown/missing dependency plugins: [PhongEconomy]. Please download and install these plugins to run 'PhongCraft'.
+	at org.bukkit.plugin.SimplePluginManager.loadPlugins(SimplePluginManager.java:291) ~[patched_1.16.5.jar:git-Paper-794]
+	at org.bukkit.craftbukkit.v1_16_R3.CraftServer.loadPlugins(CraftServer.java:393) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.DedicatedServer.init(DedicatedServer.java:269) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.MinecraftServer.w(MinecraftServer.java:1074) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.MinecraftServer.lambda$a$0(MinecraftServer.java:291) ~[patched_1.16.5.jar:git-Paper-794]
+	at java.lang.Thread.run(Thread.java:831) [?:?]
+[04:52:37 INFO]: [PhongCore] Loading PhongCore v2.0.0
+[04:52:37 INFO]: [PhongRpg] Loading PhongRpg v2.0.0
+[04:52:37 INFO]: [PhongBot] Loading PhongBot v1.0.0
+[04:52:37 INFO]: [PhongOps] Loading PhongOps v1.0.0
+[04:52:37 INFO]: [PhongWorld] Loading PhongWorld v1.0.0
+[04:52:37 INFO]: [PhongSkills] Loading PhongSkills v1.0.0
+[04:52:37 INFO]: [PhongGuard] Loading PhongGuard v2.0.0
+[04:52:37 INFO]: [PhongBoss] Loading PhongBoss v1.0.0
+[04:52:37 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[04:52:37 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[04:52:37 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[04:52:37 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[04:52:37 INFO]: Preparing level "world"
+[04:52:39 WARN]: Unable to find spawn biome
+[04:52:40 INFO]: Preparing start region for dimension minecraft:overworld
+[04:52:40 INFO]: Preparing spawn area: 1%
+[04:52:40 INFO]: Time elapsed: 79 ms
+[04:52:40 INFO]: Preparing start region for dimension minecraft:the_end
+[04:52:40 INFO]: Preparing spawn area: 1%
+[04:52:40 INFO]: Time elapsed: 80 ms
+[04:52:40 INFO]: [PhongCore] Enabling PhongCore v2.0.0
+[04:52:40 INFO]: [PhongCore] PlatformAdapter: legacy-1.16 | server=1.16.5-R0.1-SNAPSHOT | ItemDisplay=false
+[04:52:40 INFO]: [PhongCore] PhongCore DB migrated to schema_version 1
+[04:52:40 INFO]: [PhongCore] PhongCore DB migrated to schema_version 2
+[04:52:40 INFO]: [PhongCore] PhongCore DB migrated to schema_version 3
+[04:52:40 INFO]: [PhongCore] PhongCore DB migrated to schema_version 4
+[04:52:40 INFO]: [PhongCore] PhongCore 2.0.0 enabled � t�c gi? A_PhongVN | Vault=false LuckPerms=false PAPI=false
+[04:52:40 INFO]: [PhongRpg] Enabling PhongRpg v2.0.0
+[04:52:40 INFO]: [PhongRpg] PhongRpg 2.0.0 b?t � 10 t??ng, 9 b?c x 9 t?ng.
+[04:52:40 INFO]: [PhongBot] Enabling PhongBot v1.0.0
+[04:52:40 INFO]: [PhongBot] PhongBot 1.0.0 b?t � AI=gemini, action=10, forbidden=khong hien thuc.
+[04:52:40 INFO]: [PhongOps] Enabling PhongOps v1.0.0
+[04:52:40 INFO]: [PhongOps] PhongOps 1.0.0 b?t � sao l?u m?i 6h, ? ??a t?i thi?u 5.0 GB.
+[04:52:40 INFO]: [PhongWorld] Enabling PhongWorld v1.0.0
+[04:52:40 INFO]: [PhongWorld] PhongWorld 1.0.0 b?t � 6 c�i, c?ng kh�a b?c b?t.
+[04:52:40 INFO]: [PhongSkills] Enabling PhongSkills v1.0.0
+[04:52:40 INFO]: [PhongSkills] PhongSkills 1.0.0 b?t � 40 chi�u, 10 n?i t?i, ItemDisplay=false
+[04:52:40 INFO]: [PhongGuard] Enabling PhongGuard v2.0.0
+[04:52:40 INFO]: [PhongGuard] PhongGuard 2.0.0 b?t � ch?ng bot/spam/crash, lockdown=false, anti-autofarm=true (c?u h�nh AntiXray: ??c paper-world-defaults.yml).
+[04:52:40 INFO]: [PhongBoss] Enabling PhongBoss v1.0.0
+[04:52:40 INFO]: [PhongBoss] PhongBoss 1.0.0 b?t � 5 boss theo l?ch 20:00.
+[04:52:40 INFO]: Running delayed init tasks
+[04:52:40 INFO]: Done (7.314s)! For help, type "help"
+[04:52:40 INFO]: Timings Reset
+[04:52:42 INFO]: [TNTD] TR?NG TH�I PhongCore
+[04:52:42 INFO]:   CSDL: ho?t ??ng (phong.db)
+[04:52:42 INFO]:   TPS: 20.02, 20.00, 20.00
+[04:52:42 INFO]:   MSPT: 2.46 ms
+[04:52:42 INFO]:   B? nh? heap: 298 MB / 2048 MB
+[04:52:42 INFO]:   Ghi DB ?ang ch?: 0
+[04:52:42 INFO]:   Sao l?u g?n nh?t: ch?a c�
+[04:52:42 INFO]:   Platform: legacy-1.16 | ItemDisplay=false
+>>> CONSOLE CMD: phongadmin status
+[04:52:43 INFO]: [TNTD] TR?NG TH�I PhongCore
+[04:52:43 INFO]:   CSDL: ho?t ??ng (phong.db)
+[04:52:43 INFO]:   TPS: 20.01, 20.00, 20.00
+[04:52:43 INFO]:   MSPT: 3.51 ms
+[04:52:43 INFO]:   B? nh? heap: 335 MB / 2048 MB
+[04:52:43 INFO]:   Ghi DB ?ang ch?: 0
+[04:52:43 INFO]:   Sao l?u g?n nh?t: ch?a c�
+[04:52:43 INFO]:   Platform: legacy-1.16 | ItemDisplay=false
+>>> CONSOLE CMD: tuvi top
+[04:52:45 INFO]: [TNTD] ? B?NG X?P H?NG TU VI ?
+[04:52:45 INFO]: [TNTD] Ch?a ai c� tu vi.
+>>> CONSOLE CMD: phongadmin rpg migrate dry-run
+[04:52:47 INFO]: [PhongRpg migration DRY-RUN] profiles=0, withXp=0, totalXp=0 errors=[Kh�ng t�m th?y file: plugins\plugins\TntdRpgBridge\tntd_bridge_players.json]
+>>> CONSOLE CMD: tntdguard status
+[04:52:49 INFO]: [TNTD] PhongGuard 2.0.0 � ch?ng bot/spam/crash c?a [TNTD]
+[04:52:49 INFO]: ? Ng??i ch?i online: 0
+[04:52:49 INFO]: ? Chat: 800ms, t?i ?a 20/ph�t
+[04:52:49 INFO]: ? L?nh: 500ms, t?i ?a 30/ph�t
+[04:52:49 INFO]: ? Lockdown: t?t
+[04:52:49 INFO]: ? Anti-autofarm: b?t (ng??ng c? 3)
+[04:52:49 INFO]: ? Chunk limit: entity 80, item 120
+>>> CONSOLE CMD: stop
+[04:52:51 INFO]: Stopping the server
+[04:52:51 INFO]: Stopping server
+[04:52:51 INFO]: [PhongBoss] Disabling PhongBoss v1.0.0
+[04:52:51 INFO]: [PhongBoss] PhongBoss 1.0.0 t?t.
+[04:52:51 INFO]: [PhongGuard] Disabling PhongGuard v2.0.0
+[04:52:51 INFO]: [PhongSkills] Disabling PhongSkills v1.0.0
+[04:52:51 INFO]: [PhongSkills] PhongSkills 1.0.0 t?t.
+[04:52:51 INFO]: [PhongWorld] Disabling PhongWorld v1.0.0
+[04:52:51 INFO]: [PhongWorld] PhongWorld 1.0.0 t?t.
+[04:52:51 INFO]: [PhongOps] Disabling PhongOps v1.0.0
+[04:52:51 INFO]: [PhongOps] PhongOps 1.0.0 t?t.
+[04:52:51 INFO]: [PhongBot] Disabling PhongBot v1.0.0
+[04:52:51 INFO]: [PhongBot] PhongBot 1.0.0 t?t.
+[04:52:51 INFO]: [PhongRpg] Disabling PhongRpg v2.0.0
+[04:52:51 INFO]: [PhongRpg] PhongRpg 2.0.0 t?t.
+[04:52:51 INFO]: [PhongCore] Disabling PhongCore v2.0.0
+[04:52:51 INFO]: [PhongCore] PhongCore disabled.
+[04:52:51 INFO]: Saving players
+[04:52:51 INFO]: Saving worlds
+[04:52:51 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04:52:52 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04:52:52 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+[04:52:52 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:52:52 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04:52:52 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:52:52 INFO]: Flushing Chunk IO
+[04:52:52 INFO]: Closing Thread Pool
+[04:52:52 INFO]: Closing Server
+=== EXIT CODE: 0 ===

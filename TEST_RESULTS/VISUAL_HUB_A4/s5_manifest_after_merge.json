@@ -1,0 +1,14 @@
+{
+  "bakeCount": 3,
+  "recipe": "tam_gioi_slice",
+  "hubAnchor": "0,67,0",
+  "campAnchor": "0,63,-74",
+  "spawnAnchor": "0,67,0",
+  "thienDinhAnchor": "0,63,-220",
+  "linhSonAnchor": "220,63,0",
+  "npcStableKeys": "a4-merge-probe",
+  "portalRegistry": "keep-me",
+  "startedAt": "2026-12-18T13:45:30.047663900Z",
+  "structures": "[cong_tam_gioi:2977, road_hub_to_hoa_qua_son:265, hoa_qua_son_camp:708, spawn_relocation:1, region_portals:244, hub_service_stands:20, hub_npcs:4]",
+  "finishedAt": "2026-12-18T13:45:30.047663900Z"
+}

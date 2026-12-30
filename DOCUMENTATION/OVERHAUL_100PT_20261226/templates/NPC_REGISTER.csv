@@ -1,0 +1,22 @@
+npc_id,name,action,world,x,z,model,status
+hub_huongdan,Hướng Dẫn Viên,huongdan,world_hub,4,0,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_tudao,Trưởng Lão Tu Đạo,tudao,world_hub,-4,0,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_thuongnhan,Thương Nhân Linh Thạch,thuongnhan,world_hub,0,4,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_renluyen,Thợ Rèn Tiên,renluyen,world_hub,0,-4,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_sukien,Sứ Giả Lịch Trình,sukien,world_hub,4,4,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_dichchuyen,Dịch Chuyển Sứ Giả,dichchuyen,world_hub,-4,4,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_kynang,Võ Đường Sư Phụ,kynang,world_hub,4,-4,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_cholink,Sứ Giả Discord,cholink,world_hub,-4,-4,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hoaquason_su,Sơn Thần Hoa Quả,coi,world,-594,-600,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+longcung_su,Long Cung Sứ Giả,coi,world,606,-600,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+diaphu_su,Âm Phủ Phán Quan,coi,world,-606,600,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+thiendinh_su,Thiên Đình Tiên Quan,coi,world,606,600,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+taythien_su,Phật Tử Tây Thiên,coi,world,6,-1400,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_hero_shop,Sứ Giả Cửa Hàng Tướng,heroshop,world_hub,-28,-10,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_training,Sư Phụ Huấn Luyện,kynang,world_hub,34,-10,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_arena,Trọng Tài Đấu Trường,sukien,world_hub,40,-24,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_event,Sứ Giả Sự Kiện Và Boss,events,world_hub,0,30,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_boss_portal,Tháp Boss Thế Giới,boss,world_hub,0,46,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+hub_secret,Ẩn Sĩ Bí Cảnh,huongdan,world_hub,-44,-124,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+thuonghai_trade,Thương Nhân Thương Hải,market,world_hub,-20,16,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE
+taythien_craft,Thợ Rèn Tây Thiên,renluyen,world_hub,20,14,Mannequin A_PhongVN (signed),CONFIGURED_SMOKE_21_ALIVE

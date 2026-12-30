@@ -1,0 +1,27 @@
+Starting org.bukkit.craftbukkit.Main
+[16:10:46 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.4+7-LTS-189; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[16:10:46 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[16:10:47 INFO]: [PluginInitializerManager] Initializing plugins...
+[16:10:49 INFO]: [PluginInitializerManager] Initialized 43 plugins
+[16:10:49 INFO]: [PluginInitializerManager] Paper plugins (5):
+ - BetterModel (3.9.0-SNAPSHOT-564), EconomyShopGUI (7.4.0), FancyHolograms (2.13.0), LANBroadcaster (2.4.0), MiniMOTD (2.2.5)
+[16:10:49 INFO]: [PluginInitializerManager] Bukkit plugins (38):
+ - AuctionHouse (1.5.9), AuraSkills (2.4.2), AuthMe (6.1.0-b2795), BetonQuest (3.4.0-DEV-57), BlueMap (5.16), Chunky (1.4.40), CoreProtect (25.0), CrazyEnchantments (2.7.2), Essentials (2.22.1), EssentialsChat (2.22.1), GravesX (2026.4.9.3), GriefPrevention (16.18.7), GrimAC (2.3.75-71a1e59), ItemEdit (4.0.2), LuckPerms (5.5.95), Multiverse-Core (5.9.0), MythicMobs (5.14.0-SNAPSHOT-local), PhongBoss (1.0.0), PhongBot (1.0.0), PhongCore (2.0.0), PhongCraft (1.0.0), PhongEconomy (1.0.0), PhongGuard (2.0.0), PhongNpc (1.0.0), PhongOps (1.0.0), PhongRpg (2.0.0), PhongSkills (1.0.0), PhongWorld (1.0.0), PlaceholderAPI (2.12.3), SkinsRestorer (15.12.7), SuperEnchants (4.6.2), TAB (6.3.0), Vault (2.21.1), ViaBackwards (5.13.3-SNAPSHOT), ViaVersion (5.13.3-SNAPSHOT), WorldEdit (7.4.7-beta-01+113916974), WorldGuard (7.0.17+2370-e42d8bc), packetevents (2.15.1)
+Starting org.bukkit.craftbukkit.Main
+[16:12:34 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.4+7-LTS-189; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[16:12:34 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[16:12:34 INFO]: [PluginInitializerManager] Initializing plugins...
+[16:12:36 INFO]: [PluginInitializerManager] Initialized 43 plugins
+[16:12:36 INFO]: [PluginInitializerManager] Paper plugins (5):
+ - BetterModel (3.9.0-SNAPSHOT-564), EconomyShopGUI (7.4.0), FancyHolograms (2.13.0), LANBroadcaster (2.4.0), MiniMOTD (2.2.5)
+[16:12:36 INFO]: [PluginInitializerManager] Bukkit plugins (38):
+ - AuctionHouse (1.5.9), AuraSkills (2.4.2), AuthMe (6.1.0-b2795), BetonQuest (3.4.0-DEV-57), BlueMap (5.16), Chunky (1.4.40), CoreProtect (25.0), CrazyEnchantments (2.7.2), Essentials (2.22.1), EssentialsChat (2.22.1), GravesX (2026.4.9.3), GriefPrevention (16.18.7), GrimAC (2.3.75-71a1e59), ItemEdit (4.0.2), LuckPerms (5.5.95), Multiverse-Core (5.9.0), MythicMobs (5.14.0-SNAPSHOT-local), PhongBoss (1.0.0), PhongBot (1.0.0), PhongCore (2.0.0), PhongCraft (1.0.0), PhongEconomy (1.0.0), PhongGuard (2.0.0), PhongNpc (1.0.0), PhongOps (1.0.0), PhongRpg (2.0.0), PhongSkills (1.0.0), PhongWorld (1.0.0), PlaceholderAPI (2.12.3), SkinsRestorer (15.12.7), SuperEnchants (4.6.2), TAB (6.3.0), Vault (2.21.1), ViaBackwards (5.13.3-SNAPSHOT), ViaVersion (5.13.3-SNAPSHOT), WorldEdit (7.4.7-beta-01+113916974), WorldGuard (7.0.17+2370-e42d8bc), packetevents (2.15.1)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/C:/Users/ASUS/Desktop/TNTD_WORKSPACE/STAGING/P38_SMOKE_TEST/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[16:12:40 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[31;1m[16:12:41 ERROR]: Spawn data: Value must be positive: 0; Value must be positive: 0
+[m[16:12:42 INFO]: Loaded 1470 recipes
+[16:12:42 INFO]: Loaded 1584 advancements
+[16:12:42 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...

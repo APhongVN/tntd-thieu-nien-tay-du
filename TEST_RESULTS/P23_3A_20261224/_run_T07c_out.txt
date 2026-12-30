@@ -1,0 +1,64 @@
+[07:00:03] === SCENARIO T07 start (server copy PID console=10016) ===
+[07:00:05] STORE xp BEFORE = 10
+[07:00:05] bot started pid=27200
+[07:00:20] bot chat (last 3 non-actionbar):
+[07:00:20]    [2026-12-24T00:00:11.797Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[07:00:20]    [2026-12-24T00:00:11.798Z] CHAT < 
+[07:00:20]    [2026-12-24T00:00:11.800Z] CHAT < This server uses AuthMeReloaded protection!
+[07:00:20] tp bot -> 100.5 146 100.5 (lan 1, ngoai tntd_spawn)
+[07:00:25] tp OK (log): [07:00:20] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /tp XpBot01 100.5 146 100.5
+[07:00:27] summon husk tai 101.5 146 100.5 ten T07_OUTZONE
+[07:02:04] STORE xp AFTER = 14
+[07:02:04] --- chat evidence (loc bo action bar) ---
+[07:02:04]    [2026-12-24T00:00:06.273Z] BOOT bot starting host=127.0.0.1 port=25577 user=XpBot01 version=1.21.11
+[07:02:04]    [2026-12-24T00:00:06.704Z] LOGIN ok as XpBot01
+[07:02:04]    [2026-12-24T00:00:06.710Z] CHAT < Tu vi: Phàm (Bậc 1) — chọn tướng: /chontuong
+[07:02:04]    [2026-12-24T00:00:06.711Z] CHAT < [TNTD] Chao XpBot01! Dung /hoso de xem ho so, /tntd status de kiem tra he thong.
+[07:02:04]    [2026-12-24T00:00:06.713Z] SPAWN pos=100.50,144.00,100.50
+[07:02:04]    [2026-12-24T00:00:06.714Z] CHAT < [TNTD] XpBot01 da tham gia.
+[07:02:04]    [2026-12-24T00:00:08.686Z] CHAT < Please, login with the command: /login <password>
+[07:02:04]    [2026-12-24T00:00:09.225Z] ACTION sending /register
+[07:02:04]    [2026-12-24T00:00:09.338Z] CHAT < You already have registered this username!
+[07:02:04]    [2026-12-24T00:00:11.718Z] ACTION sending /login
+[07:02:04]    [2026-12-24T00:00:11.795Z] CHAT < Successful login!
+[07:02:04]    [2026-12-24T00:00:11.797Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[07:02:04]    [2026-12-24T00:00:11.798Z] CHAT < 
+[07:02:04]    [2026-12-24T00:00:11.800Z] CHAT < This server uses AuthMeReloaded protection!
+[07:02:04]    [2026-12-24T00:00:21.002Z] CHAT < Teleporting...
+[07:02:04]    [2026-12-24T00:00:22.080Z] STATUS pos=100.50,144.00,100.50 hp=20 food=20 entities=23
+[07:02:04]    [2026-12-24T00:00:36.362Z] ALIVE uptime=30s
+[07:02:04]    [2026-12-24T00:00:48.347Z] LIST [{"name":"zombie","cn":"","d":2.23606797749979},{"name":"husk","cn":"","d":2.23606797749979}]
+[07:02:04]    [2026-12-24T00:00:50.889Z] ATTACK engage target=husk at 101.5,146.0,100.5 dist=2.24
+[07:02:04]    [2026-12-24T00:01:02.055Z] CHAT < ✦ Tu vi: 14 / 100 · kill HUSK +3
+[07:02:04]    [2026-12-24T00:01:02.072Z] CHAT < XpBot01 has made the advancement [Monster Hunter]
+[07:02:04]    [2026-12-24T00:01:06.375Z] ALIVE uptime=60s
+[07:02:04]    [2026-12-24T00:01:30.382Z] ATTACK window closed
+[07:02:04]    [2026-12-24T00:01:32.403Z] STATUS pos=100.50,144.00,100.50 hp=20 food=20 entities=25
+[07:02:04]    [2026-12-24T00:01:36.381Z] ALIVE uptime=90s
+[07:02:04] --- latest.log (XP / summon / TP lines) ---
+[07:02:05]    [06:52:46] [Server thread/INFO]: XpBot01 died
+[07:02:05]    [06:53:14] [Server thread/INFO]: A_PhongVN issued server command: /tp XpBot01 100.5 144 100.5
+[07:02:05]    [06:53:20] [Server thread/INFO]: A_PhongVN issued server command: /tp XpBot01
+[07:02:05]    [06:53:37] [Server thread/INFO]: XpBot01 lost connection: Disconnected
+[07:02:05]    [06:53:38] [Server thread/INFO]: [TNTD] XpBot01 da roi di.
+[07:02:05]    [06:55:30] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /kill @e[type=zombie]
+[07:02:05]    [06:55:47] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /kill @e
+[07:02:05]    [06:55:56] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /kill *
+[07:02:05]    [06:56:59] [User Authenticator #2/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[07:02:05]    [06:57:00] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[07:02:05]    [06:57:00] [Server thread/INFO]: XpBot01[/127.0.0.1:55147] logged in with entity id 606 at ([world]100.5, 144.0, 100.5)
+[07:02:05]    [06:57:05] [Craft Scheduler Thread - 32 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[07:02:05]    [06:57:14] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /tp XpBot01 100.5 146 100.5
+[07:02:05]    [06:57:21] [Server thread/INFO]: Summoned new T07_OUTZONE
+[07:02:05]    [06:58:18] [Server thread/INFO]: XpBot01 lost connection: Disconnected
+[07:02:05]    [06:58:18] [Server thread/INFO]: [TNTD] XpBot01 da roi di.
+[07:02:05]    [07:00:06] [User Authenticator #3/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[07:02:05]    [07:00:06] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[07:02:05]    [07:00:06] [Server thread/INFO]: XpBot01[/127.0.0.1:55296] logged in with entity id 644 at ([world]100.5, 144.0, 100.5)
+[07:02:05]    [07:00:11] [Craft Scheduler Thread - 40 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[07:02:05]    [07:00:20] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /tp XpBot01 100.5 146 100.5
+[07:02:05]    [07:00:28] [Server thread/INFO]: Summoned new T07_OUTZONE
+[07:02:05]    [07:01:02] [Server thread/INFO]: XpBot01 has made the advancement [Monster Hunter]
+[07:02:05]    [07:01:02] [Server thread/INFO]: Named entity Husk['T07_OUTZONE'/651, uuid='ba0f7e82-7cb3-48f4-81c9-a390f82c163c', l='ServerLevel[world]', x=101.50, y=146.00, z=100.50, cpos=[6, 6], tl=680, v=true] died: T07_OUTZONE was slain by XpBot01
+[07:02:05]    [07:01:02] [Netty NIO IO #0/INFO]: Grim » XpBot01 failed Post (x20) interact entity v1.21.11
+[07:02:05] === SCENARIO T07 end ===

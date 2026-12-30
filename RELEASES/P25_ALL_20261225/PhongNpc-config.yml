@@ -1,0 +1,153 @@
+# PhongNpc 1.0.0 — NPC có hội thoại, hoạt ảnh, bảo vệ (A_PhongVN)
+# Tọa độ y: nếu <= 0 hoặc auto-ground: true thì tự chọn mặt đất cao nhất tại (x, z)
+settings:
+  # NPC dùng model người chơi A_PhongVN (Mannequin 1.21.9+, skin chính chủ tải sẵn trong jar)
+  # false hoặc server < 1.21.9: dùng dân làng làm phương án dự phòng
+  player-model: true
+  # Tự dựng lại NPC nếu bị mất (theo chu kỳ), xóa NPC sót sau restart
+  auto-respawn: true
+  respawn-interval-seconds: 8
+  # Tự chọn cao độ mặt đất tại (x, z)
+  auto-ground: true
+  # Khoảng cách tối đa để hiện hạt hiệu ứng quanh NPC (khối)
+  vfx-radius: 32.0
+  # Mỗi bao nhiêu tick phát 1 hạt hiệu ứng nhẹ quanh NPC (0 = tắt)
+  vfx-interval-ticks: 80
+
+# NPC mặc định: sứ giả tại Trung Tâm (hub) và các cõi
+npcs:
+  - id: hub_huongdan
+    name: "Hướng Dẫn Viên"
+    title: "§eSứ giả nhập môn"
+    action: "huongdan"
+    world: "world"
+    x: 4
+    y: 142
+    z: 0
+    profession: "LIBRARIAN"
+    color: "YELLOW"
+  - id: hub_tudao
+    name: "Trưởng Lão Tu Đạo"
+    title: "§6Truyền thụ công pháp"
+    action: "tudao"
+    world: "world"
+    x: -4
+    y: 142
+    z: 0
+    profession: "CLERIC"
+    color: "GOLD"
+  - id: hub_thuongnhan
+    name: "Thương Nhân Linh Thạch"
+    title: "§aMua bán & chợ người chơi"
+    action: "thuongnhan"
+    world: "world"
+    x: 0
+    y: 142
+    z: 4
+    profession: "FARMER"
+    color: "GREEN"
+  - id: hub_renluyen
+    name: "Thợ Rèn Tiên"
+    title: "§bChế tạo & cường hóa"
+    action: "renluyen"
+    world: "world"
+    x: 0
+    y: 142
+    z: -4
+    profession: "WEAPONSMITH"
+    color: "AQUA"
+  - id: hub_sukien
+    name: "Sứ Giả Sự Kiện"
+    title: "§cBoss & nhiệm vụ"
+    action: "sukien"
+    world: "world"
+    x: 4
+    y: 142
+    z: 4
+    profession: "NITWIT"
+    color: "RED"
+  - id: hub_dichchuyen
+    name: "Dịch Chuyển Sứ Giả"
+    title: "§dCánh cổng 5 cõi"
+    action: "dichchuyen"
+    world: "world"
+    x: -4
+    y: 142
+    z: 4
+    profession: "ARMORER"
+    color: "LIGHT_PURPLE"
+  - id: hub_kynang
+    name: "Võ Đường Sư Phụ"
+    title: "§fChiêu thức & vũ khí"
+    action: "kynang"
+    world: "world"
+    x: 4
+    y: 142
+    z: -4
+    profession: "BUTCHER"
+    color: "WHITE"
+  - id: hub_cholink
+    name: "Sứ Giả Discord"
+    title: "§9Liên kết & hỏi đáp"
+    action: "cholink"
+    world: "world"
+    x: -4
+    y: 142
+    z: -4
+    profession: "CARTOGRAPHER"
+    color: "BLUE"
+  - id: hoaquason_su
+    name: "Sơn Thần Hoa Quả"
+    title: "§6Cõi Hoa Quả Sơn"
+    action: "coi"
+    realm: "hoaquason"
+    world: "world"
+    x: -594
+    y: 142
+    z: -600
+    profession: "NITWIT"
+    color: "GOLD"
+  - id: longcung_su
+    name: "Long Cung Sứ Giả"
+    title: "§bCõi Long Cung"
+    action: "coi"
+    realm: "longcung"
+    world: "world"
+    x: 606
+    y: 142
+    z: -600
+    profession: "CLERIC"
+    color: "AQUA"
+  - id: diaphu_su
+    name: "Âm Phủ Phán Quan"
+    title: "§5Cõi Địa Phủ"
+    action: "coi"
+    realm: "diaphu"
+    world: "world"
+    x: -606
+    y: 142
+    z: 600
+    profession: "CLERIC"
+    color: "DARK_PURPLE"
+  - id: thiendinh_su
+    name: "Thiên Đình Tiên Quan"
+    title: "§eCõi Thiên Đình"
+    action: "coi"
+    realm: "thiendinh"
+    world: "world"
+    x: 606
+    y: 142
+    z: 600
+    profession: "LIBRARIAN"
+    color: "YELLOW"
+  - id: taythien_su
+    name: "Phật Tử Tây Thiên"
+    title: "§6Cõi Tây Thiên"
+    action: "coi"
+    realm: "taythien"
+    world: "world"
+    x: 6
+    y: 142
+    z: -1400
+    profession: "CLERIC"
+    color: "GOLD"

@@ -1,0 +1,670 @@
+{
+  "projects": [
+    {
+      "slug": "conquest_",
+      "title": "Conquest_",
+      "type": "resourcepack",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "license_name": "",
+      "license_url": null,
+      "versions_tail": [
+        "1.9",
+        "1.9.1",
+        "1.9.2",
+        "1.9.3",
+        "1.9.4"
+      ],
+      "has_1_21_11": true,
+      "downloads": 84066,
+      "categories": [
+        "modded",
+        "realistic",
+        "themed"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": null,
+      "authors": [],
+      "latest_ver": "1.21.11",
+      "latest_file": "Conquest_1.21.11.zip",
+      "latest_sha1": "634713a27b49e618d35fbd2a8a248b492110e473",
+      "latest_url": "https://cdn.modrinth.com/data/NuCC06Ep/versions/s9tuZvpY/Conquest_1.21.11.zip",
+      "latest_game_versions": [
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9"
+      ],
+      "deps": []
+    },
+    {
+      "slug": "klautos-fantasia",
+      "title": "Klautos Fantasia (Dark Medieval Fantasy)",
+      "type": "resourcepack",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "license_name": "",
+      "license_url": null,
+      "versions_tail": [
+        "1.21.11",
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2"
+      ],
+      "has_1_21_11": true,
+      "downloads": 5600,
+      "categories": [
+        "blocks",
+        "environment",
+        "realistic"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": null,
+      "authors": [
+        "Klautos"
+      ],
+      "latest_ver": "19.1",
+      "latest_file": "Klautos Fantasia v19.1 for 1.21.10-26.1.2.zip",
+      "latest_sha1": "f96bbd48c02ae45bcd74a7288a2e12210cfc82a8",
+      "latest_url": "https://cdn.modrinth.com/data/wjWZXV2C/versions/3FIToAhn/Klautos%20Fantasia%20v19.1%20for%201.21.10-26.1.2.zip",
+      "latest_game_versions": [
+        "1.21.11",
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2"
+      ],
+      "deps": [
+        {
+          "version_id": null,
+          "project_id": "DWuwk8aA",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "1IjD5062",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ]
+    },
+    {
+      "slug": "alacrity",
+      "title": "Alacrity",
+      "type": "resourcepack",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "license_name": "",
+      "license_url": null,
+      "versions_tail": [
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "has_1_21_11": true,
+      "downloads": 1816668,
+      "categories": [
+        "32x",
+        "environment",
+        "models"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": null,
+      "authors": [
+        "Satellence"
+      ],
+      "latest_ver": "39",
+      "latest_file": "Alacrity.zip",
+      "latest_sha1": "f50e9416c4176aef51fe0a181b8fd06c5ed20701",
+      "latest_url": "https://cdn.modrinth.com/data/PUUpX2qq/versions/Kc2ktOzs/Alacrity.zip",
+      "latest_game_versions": [
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "deps": []
+    },
+    {
+      "slug": "fantasy-texture-pack",
+      "title": "Fantasy Texture Pack",
+      "type": "resourcepack",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "license_name": "",
+      "license_url": null,
+      "versions_tail": [
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2"
+      ],
+      "has_1_21_11": true,
+      "downloads": 515879,
+      "categories": [
+        "32x",
+        "gui",
+        "themed"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": "https://github.com/BrandonItaly/LCE-Resources/tree/fantasy",
+      "authors": [
+        "BrandonItaly"
+      ],
+      "latest_ver": "1.0.14",
+      "latest_file": "Fantasy Texture Pack.zip",
+      "latest_sha1": "3d82154ef2c05b7ca8068a0b575dd0b1b64b1ade",
+      "latest_url": "https://cdn.modrinth.com/data/kFbEIMmd/versions/z6ctmmBE/Fantasy%20Texture%20Pack.zip",
+      "latest_game_versions": [
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2"
+      ],
+      "deps": [
+        {
+          "version_id": null,
+          "project_id": "4I1XuqiY",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "BVzZfTc1",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "76lEgqhs",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "nCQRBEiR",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "gHvKJofA",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "MK3k9U5o",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    {
+      "slug": "beaglie-ui-pack",
+      "title": "Beaglie's UI Pack",
+      "type": "resourcepack",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "license_name": "",
+      "license_url": null,
+      "versions_tail": [
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9"
+      ],
+      "has_1_21_11": true,
+      "downloads": 15085,
+      "categories": [
+        "gui",
+        "tweaks",
+        "vanilla-like"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": null,
+      "authors": [
+        "nolyoly_",
+        "PoeticRainbow",
+        "Noxmore",
+        "Kingybu",
+        "notandvm",
+        "TheOneTrueDev",
+        "railgun",
+        "AmboseTheCat",
+        "Zartrix",
+        "cubert1",
+        "tealover",
+        "mr_ch0c0late",
+        "loonz8",
+        "Beaglie"
+      ],
+      "latest_ver": "1.4",
+      "latest_file": "BeagleNF404's UI - v1.4.zip",
+      "latest_sha1": "d0f3773b392130f9669c2af879296c927db9de60",
+      "latest_url": "https://cdn.modrinth.com/data/OkyOmayE/versions/uXVUEJWE/BeagleNF404%27s%20UI%20-%20v1.4.zip",
+      "latest_game_versions": [
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9"
+      ],
+      "deps": [
+        {
+          "version_id": null,
+          "project_id": "JuksLGBQ",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "xEyZuswh",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "PRN43VSY",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    {
+      "slug": "gui-overhaul",
+      "title": "GUI Overhaul",
+      "type": "resourcepack",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "license_url": null,
+      "versions_tail": [
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "has_1_21_11": true,
+      "downloads": 63230,
+      "categories": [
+        "gui",
+        "simplistic",
+        "vanilla-like"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": "https://github.com/itsquasiab/gui-overhaul",
+      "authors": [
+        "itsquasi"
+      ],
+      "latest_ver": "3.1",
+      "latest_file": "GUI Overhaul 3.1.zip",
+      "latest_sha1": "70927f0a79222860810fa1fad94aa56b945f2901",
+      "latest_url": "https://cdn.modrinth.com/data/AsUvHjwh/versions/SawNOdyq/GUI%20Overhaul%203.1.zip",
+      "latest_game_versions": [
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "deps": []
+    },
+    {
+      "slug": "guis-hud-and-ui-edition",
+      "title": "Gui's HUD & UI Edition",
+      "type": "resourcepack",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "license_name": "",
+      "license_url": null,
+      "versions_tail": [
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "has_1_21_11": true,
+      "downloads": 137324,
+      "categories": [
+        "gui",
+        "tweaks",
+        "vanilla-like"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": null,
+      "authors": [
+        "GuiiVicent"
+      ],
+      "latest_ver": "0.4.5",
+      "latest_file": "Gui's HUD & UI Edition.zip",
+      "latest_sha1": "598d347219523b47033e2bad46dbbaa966e081e1",
+      "latest_url": "https://cdn.modrinth.com/data/5RQ83fJR/versions/uMqm56jA/Gui%27s%20HUD%20%26%20UI%20Edition.zip",
+      "latest_game_versions": [
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "deps": []
+    },
+    {
+      "slug": "bhud",
+      "title": "Better Hud",
+      "type": "resourcepack",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "license_name": "",
+      "license_url": null,
+      "versions_tail": [
+        "26.4-snapshot-7",
+        "26.4-snapshot-8",
+        "26.4-snapshot-9",
+        "26.4.1-rc-1",
+        "26w14a"
+      ],
+      "has_1_21_11": true,
+      "downloads": 3459,
+      "categories": [
+        "decoration",
+        "gui",
+        "vanilla-like"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": null,
+      "authors": [
+        "Astyll"
+      ],
+      "latest_ver": "BHUD-v1.0",
+      "latest_file": "Better HUD.zip",
+      "latest_sha1": "7033d0c7151055510d7cf2505e8980fd906e7015",
+      "latest_url": "https://cdn.modrinth.com/data/6GOQlr0N/versions/kio3YNms/Better%20HUD.zip",
+      "latest_game_versions": [
+        "26.3-snapshot-5",
+        "26.3-snapshot-4",
+        "26.3-snapshot-3",
+        "26.3-snapshot-2",
+        "26.3-snapshot-1"
+      ],
+      "deps": []
+    },
+    {
+      "slug": "fresh-animations",
+      "title": "Fresh Animations",
+      "type": "resourcepack",
+      "license": "LicenseRef-See-Terms-of-Use-in-Description",
+      "license_name": "",
+      "license_url": null,
+      "versions_tail": [
+        "26.1.2",
+        "26.2",
+        "26.3",
+        "26.4",
+        "26.4.1"
+      ],
+      "has_1_21_11": true,
+      "downloads": 55566756,
+      "categories": [
+        "entities",
+        "tweaks",
+        "vanilla-like"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": null,
+      "authors": [
+        "FreshLX"
+      ],
+      "latest_ver": "1.11.3",
+      "latest_file": "FreshAnimations_v1.11.3_26.1+.zip",
+      "latest_sha1": "739230e694000f0614f65154e71b97a6191437f7",
+      "latest_url": "https://cdn.modrinth.com/data/50dA9Sha/versions/2xpwnIdv/FreshAnimations_v1.11.3_26.1%2B.zip",
+      "latest_game_versions": [
+        "26.3",
+        "26.2",
+        "26.1.2",
+        "26.1.1",
+        "26.1"
+      ],
+      "deps": []
+    },
+    {
+      "slug": "omnis-enchantments",
+      "title": "Omnis' Enchantments",
+      "type": "resourcepack",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "license_name": "",
+      "license_url": null,
+      "versions_tail": [
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2"
+      ],
+      "has_1_21_11": true,
+      "downloads": 94233,
+      "categories": [
+        "items",
+        "vanilla-like"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": null,
+      "authors": [
+        "omnis"
+      ],
+      "latest_ver": "1.2.0",
+      "latest_file": "§lOmnis'§l §d§lEnchantments§l§d.zip",
+      "latest_sha1": "8dba71cb609bfd1f13e240175ef7a0d7fb365dbf",
+      "latest_url": "https://cdn.modrinth.com/data/HcOboGjl/versions/r7TFejg6/%C2%A7lOmnis%27%C2%A7l%20%C2%A7d%C2%A7lEnchantments%C2%A7l%C2%A7d.zip",
+      "latest_game_versions": [
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2"
+      ],
+      "deps": []
+    },
+    {
+      "slug": "komorebi-japanese-resourcepack",
+      "title": "Komorebi japanese resourcepack",
+      "type": "resourcepack",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "license_name": "",
+      "license_url": null,
+      "versions_tail": [
+        "24w20a",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2"
+      ],
+      "has_1_21_11": true,
+      "downloads": 660,
+      "categories": [
+        "128x"
+      ],
+      "client_side": "required",
+      "server_side": "unsupported",
+      "source_url": null,
+      "authors": [
+        "otyagames09"
+      ],
+      "latest_ver": "7",
+      "latest_file": "japanese_64px_v7.zip",
+      "latest_sha1": "cbe98a7b78963d00ef3435ab64f0704024894ff5",
+      "latest_url": "https://cdn.modrinth.com/data/FGahvoks/versions/DjbLIG8n/japanese_64px_v7.zip",
+      "latest_game_versions": [
+        "24w20a",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2"
+      ],
+      "deps": []
+    },
+    {
+      "slug": "crazyenchantments",
+      "title": "CrazyEnchantments",
+      "type": "mod",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "license_url": null,
+      "versions_tail": [
+        "1.21.9",
+        "1.8.8",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "has_1_21_11": true,
+      "downloads": 212404,
+      "categories": [
+        "magic"
+      ],
+      "client_side": "unsupported",
+      "server_side": "required",
+      "source_url": "https://github.com/Crazy-Crew/CrazyEnchantments",
+      "authors": [],
+      "latest_ver": "2.9.0",
+      "latest_file": "CrazyEnchantments-2.9.0.jar",
+      "latest_sha1": "fe5c197820a333b3e923ed14c0bf529b7cf1c5dc",
+      "latest_url": "https://cdn.modrinth.com/data/krxPuhWb/versions/85vV8W4U/CrazyEnchantments-2.9.0.jar",
+      "latest_game_versions": [
+        "26.3"
+      ],
+      "deps": [
+        {
+          "version_id": null,
+          "project_id": "hXiIvTyT",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "DKY9btbd",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "Vs77PB2W",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "O4o4mKaq",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ]
+    },
+    {
+      "slug": "more-chinese-structures",
+      "title": "More Chinese Structures",
+      "type": "mod",
+      "license": "MIT",
+      "license_name": "MIT License",
+      "license_url": null,
+      "versions_tail": [
+        "1.21",
+        "1.21.1"
+      ],
+      "has_1_21_11": false,
+      "downloads": 1393,
+      "categories": [
+        "adventure",
+        "worldgen"
+      ],
+      "client_side": "optional",
+      "server_side": "required",
+      "source_url": "https://github.com/Silicon23/MoreChineseStructures",
+      "authors": [
+        "shaoxiongduan",
+        "Silicon23"
+      ],
+      "latest_ver": "1.1.1",
+      "latest_file": "mcs-v1.1.1.zip",
+      "latest_sha1": "fb10889308d333c2911829d2e69911ee74fe6418",
+      "latest_url": "https://cdn.modrinth.com/data/ggOpkrVq/versions/AQb5QWz2/mcs-v1.1.1.zip",
+      "latest_game_versions": [
+        "1.21",
+        "1.21.1"
+      ],
+      "deps": []
+    }
+  ],
+  "permissive_1_21_11": [
+    {
+      "term": "chinese",
+      "slug": "sodium-chinese-localization-pack",
+      "title": "钠-汉化包（Sodium Chinese Localization Pack）",
+      "lic": "MIT",
+      "author": "LoongLy",
+      "dl": 144946
+    },
+    {
+      "term": "chinese",
+      "slug": "voxy-chinese",
+      "title": "[华仔的voxy汉化]Huazai's voxy module has been localized into Chinese",
+      "lic": "CC-BY-4.0",
+      "author": "Huashifu_HZ",
+      "dl": 40561
+    },
+    {
+      "term": "chinese",
+      "slug": "physics-mod-pro-chinese-translate",
+      "title": "Physics Mod Pro Chinese Translate 物理模組完整簡繁中文翻譯",
+      "lic": "MIT",
+      "author": "Yi_Sang",
+      "dl": 2809
+    },
+    {
+      "term": "hud",
+      "slug": "transparent-inventorys",
+      "title": "Transparent Inventorys (GUI & HUD)",
+      "lic": "CC-BY-SA-4.0",
+      "author": "xSpinHDx",
+      "dl": 159812
+    },
+    {
+      "term": "hud",
+      "slug": "ukus-armor-hud-russian-translation",
+      "title": "Uku's Armor HUD — Русская локализация",
+      "lic": "MIT",
+      "author": "Kreklins",
+      "dl": 110290
+    },
+    {
+      "term": "hud",
+      "slug": "fixed-ukus-armor-hud-warn",
+      "title": "Fixed uku's Armor HUD Warn",
+      "lic": "MIT",
+      "author": "NeoMakes3D",
+      "dl": 72221
+    },
+    {
+      "term": "vietnamese",
+      "slug": "vietnamese-dialects",
+      "title": "Vietnamese dialects — Phương ngữ tiếng Việt",
+      "lic": "GPL-3.0-only",
+      "author": "ThienFakeVN",
+      "dl": 656
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+Starting org.bukkit.craftbukkit.Main
+[09:13:30 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.4+7-LTS-189; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[09:13:30 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[09:13:31 INFO]: [PluginInitializerManager] Initializing plugins...
+[09:13:31 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongBoss-1.0.0.jar'...
+[09:13:31 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongBot-1.0.0.jar'...
+[09:13:31 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongCore-2.0.0.jar'...
+[09:13:31 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongCraft-1.0.0.jar'...
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongBoss-1.0.0.jar' in 393ms.
+[09:13:32 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongEconomy-1.0.0.jar'...
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongBot-1.0.0.jar' in 391ms.
+[09:13:32 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongGuard-2.0.0.jar'...
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongCraft-1.0.0.jar' in 383ms.
+[09:13:32 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongNpc-1.0.0.jar'...
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongCore-2.0.0.jar' in 413ms.
+[09:13:32 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongOps-1.0.0.jar'...
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongGuard-2.0.0.jar' in 109ms.
+[09:13:32 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongRpg-2.0.0.jar'...
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongNpc-1.0.0.jar' in 114ms.
+[09:13:32 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongSkills-1.0.0.jar'...
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongOps-1.0.0.jar' in 94ms.
+[09:13:32 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongWorld-1.0.0.jar'...
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongEconomy-1.0.0.jar' in 143ms.
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongRpg-2.0.0.jar' in 84ms.
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongWorld-1.0.0.jar' in 86ms.
+[09:13:32 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongSkills-1.0.0.jar' in 110ms.
+[09:13:34 INFO]: [PluginInitializerManager] Initialized 32 plugins
+[09:13:34 INFO]: [PluginInitializerManager] Paper plugins (3):
+ - BetterModel (3.9.0-SNAPSHOT-564), LANBroadcaster (2.4.0), Veinminer (2.14.1)
+[09:13:34 INFO]: [PluginInitializerManager] Bukkit plugins (29):
+ - AuraSkills (2.4.2), AuthMe (6.1.0-b2795), BlueMap (5.16), CoreProtect (25.0), Essentials (2.22.1), EssentialsChat (2.22.1), GravesX (2026.4.9.3), GriefPrevention (16.18.7), GrimAC (2.3.75-71a1e59), ItemEdit (4.0.2), LuckPerms (5.5.95), MythicMobs (5.14.0-SNAPSHOT-local), PhongBoss (1.0.0), PhongBot (1.0.0), PhongCore (2.0.0), PhongCraft (1.0.0), PhongEconomy (1.0.0), PhongGuard (2.0.0), PhongNpc (1.0.0), PhongOps (1.0.0), PhongRpg (2.0.0), PhongSkills (1.0.0), PhongWorld (1.0.0), PlaceholderAPI (2.12.3), Quests (5.3.2-b570), TimberReplant (1.2), Vault (2.21.1), WorldEdit (7.4.7-beta-01+113916974), WorldGuard (7.0.17+2370-e42d8bc)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/C:/Users/ASUS/Desktop/TNTD_WORKSPACE/STAGING/P23_3A_TESTCOPY_20261224/SERVER_PAPER_TEST/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[09:13:39 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[09:13:39 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[09:13:39 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 497.7ms
+[09:13:39 INFO]: Found new data pack file/aios_extra_structures, loading it automatically
+[09:13:39 INFO]: Found new data pack file/panda_temple, loading it automatically
+[31;1m[09:13:40 ERROR]: Registry loading errors:
+> Errors in registry minecraft:root:
+>> Errors in element minecraft:worldgen/biome:
+java.lang.IllegalStateException: Unbound tags in registry ResourceKey[minecraft:root / minecraft:worldgen/biome]: [cobblemon:has_block/dark_oak_log, c:is_badlands, cobblemon:is_cherry_blossom, cobblemon:is_cold_ocean, c:is_desert, c:is_flower_forest, c:is_forest, c:is_jungle, c:is_ocean, c:is_overworld, c:is_plains, c:is_savanna, c:is_snowy, c:is_taiga]
+	at net.minecraft.core.MappedRegistry.freeze(MappedRegistry.java:325)
+	at net.minecraft.resources.RegistryDataLoader.lambda$load$6(RegistryDataLoader.java:193)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at net.minecraft.resources.RegistryDataLoader.load(RegistryDataLoader.java:189)
+	at net.minecraft.resources.RegistryDataLoader.load(RegistryDataLoader.java:166)
+	at net.minecraft.server.WorldLoader.load(WorldLoader.java:45)
+	at net.minecraft.server.Main.lambda$main$1(Main.java:259)
+	at net.minecraft.util.Util.blockUntilDone(Util.java:1057)
+	at net.minecraft.util.Util.blockUntilDone(Util.java:1052)
+	at net.minecraft.server.Main.main(Main.java:258)
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:21)
+	at org.bukkit.craftbukkit.Main.main(Main.java:204)
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+[m[33;1m[09:13:40 WARN]: Failed to load datapacks, can't proceed with server load. You can either fix your datapacks or reset to vanilla with --safeMode
+java.util.concurrent.ExecutionException: net.minecraft.ReportedException: Registry Loading
+	at java.base/java.util.concurrent.CompletableFuture.wrapInExecutionException(CompletableFuture.java:345) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:440) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2094) ~[?:?]
+	at net.minecraft.server.Main.main(Main.java:283) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:21) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at org.bukkit.craftbukkit.Main.main(Main.java:204) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: net.minecraft.ReportedException: Registry Loading
+	at net.minecraft.resources.RegistryDataLoader.createReportWithBriefInfo(RegistryDataLoader.java:284) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.resources.RegistryDataLoader.logErrors(RegistryDataLoader.java:243) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.resources.RegistryDataLoader.load(RegistryDataLoader.java:203) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.resources.RegistryDataLoader.load(RegistryDataLoader.java:166) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.WorldLoader.load(WorldLoader.java:45) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.Main.lambda$main$1(Main.java:259) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.util.Util.blockUntilDone(Util.java:1057) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.util.Util.blockUntilDone(Util.java:1052) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.Main.main(Main.java:258) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	... 4 more
+Caused by: java.lang.IllegalStateException: Failed to load registries due to errors
+	at net.minecraft.resources.RegistryDataLoader.createReportWithBriefInfo(RegistryDataLoader.java:264) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	... 12 more
+[m
+!! NOT BOOTED in 180s
+=== EXIT CODE: 0 ===

@@ -1,0 +1,88 @@
+Starting a Gradle Daemon, 7 busy and 1 incompatible Daemons could not be reused, use --status for details
+
+> Configure project :
+Fabric Loom: 1.16.3
+
+> Task :compileJava
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\GuiOpenGameTests.java:24: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+        ServerPlayerEntity p = context.createMockCreativeServerPlayerInWorld();
+                                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\GuiOpenGameTests.java:60: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+        ServerPlayerEntity p = context.createMockCreativeServerPlayerInWorld();
+                                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\GuiOpenGameTests.java:81: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+        ServerPlayerEntity p = context.createMockCreativeServerPlayerInWorld();
+                                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\VanillaMenuGameTests.java:27: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+        ServerPlayerEntity player = context.createMockCreativeServerPlayerInWorld();
+                                           ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\VanillaMenuGameTests.java:67: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+        ServerPlayerEntity player = context.createMockCreativeServerPlayerInWorld();
+                                           ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHeroGui.java:77: error: cannot find symbol
+                    if (!firstChoice && !PENDING_CONFIRM.getOrDefault(p.getUuid(), "").equals(name)) {
+                                                                                              ^
+  symbol:   variable name
+  location: class VanillaHeroGui
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHeroGui.java:78: error: cannot find symbol
+                        PENDING_CONFIRM.put(p.getUuid(), name);
+                                                         ^
+  symbol:   variable name
+  location: class VanillaHeroGui
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHeroGui.java:81: error: cannot find symbol
+                            + "§e — click LẦN NỮA trên §f" + name + "§e để XÁC NHẬN."), false);
+                                                             ^
+  symbol:   variable name
+  location: class VanillaHeroGui
+3 errors
+5 warnings
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/ASUS/AppData/Roaming/PrismLauncher/instances/1.21.11(1)/minecraft/TNTD_WORKSPACE/PROJECTS/ThieuNienTayDu/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHeroGui.java:77: error: cannot find symbol
+                      if (!firstChoice && !PENDING_CONFIRM.getOrDefault(p.getUuid(), "").equals(name)) {
+                                                                                                ^
+    symbol:   variable name
+    location: class VanillaHeroGui
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHeroGui.java:78: error: cannot find symbol
+                          PENDING_CONFIRM.put(p.getUuid(), name);
+                                                           ^
+    symbol:   variable name
+    location: class VanillaHeroGui
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHeroGui.java:81: error: cannot find symbol
+                              + "§e — click LẦN NỮA trên §f" + name + "§e để XÁC NHẬN."), false);
+                                                               ^
+    symbol:   variable name
+    location: class VanillaHeroGui
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\GuiOpenGameTests.java:24: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+          ServerPlayerEntity p = context.createMockCreativeServerPlayerInWorld();
+                                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\GuiOpenGameTests.java:60: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+          ServerPlayerEntity p = context.createMockCreativeServerPlayerInWorld();
+                                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\GuiOpenGameTests.java:81: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+          ServerPlayerEntity p = context.createMockCreativeServerPlayerInWorld();
+                                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\VanillaMenuGameTests.java:27: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+          ServerPlayerEntity player = context.createMockCreativeServerPlayerInWorld();
+                                             ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\VanillaMenuGameTests.java:67: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+          ServerPlayerEntity player = context.createMockCreativeServerPlayerInWorld();
+                                             ^
+  3 errors
+  5 warnings
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 1m 30s
+1 actionable task: 1 executed
+EXITCODE=1 

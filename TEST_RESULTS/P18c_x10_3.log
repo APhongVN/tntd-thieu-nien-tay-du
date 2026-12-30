@@ -1,0 +1,1727 @@
+
+> Configure project :
+Fabric Loom: 1.16.3
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :jar UP-TO-DATE
+> Task :processIncludeJars UP-TO-DATE
+> Task :remapJar UP-TO-DATE
+> Task :remapSourcesJar SKIPPED
+> Task :assemble UP-TO-DATE
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch UP-TO-DATE
+
+> Task :runGameTest
+[08:16:56] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.19.5
+[08:16:56] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-api 0.141.6+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.14+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.48+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.0+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.27+4fc5413f3e
+	- fabric-item-api-v1 11.6.0+67f17bb43e
+	- fabric-item-group-api-v1 4.2.36+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.73+3f89f5a53e
+	- fabric-loot-api-v3 2.0.20+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.40+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.4+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.10+78c8b4663e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-tag-api-v1 1.3.0+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.19.5
+	- java 21
+	- minecraft 1.21.11
+	- mixinextras 0.5.5
+	- sgui 1.12.0+1.21.11
+	- thieunientaydu 1.0.0
+[08:16:56] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/E:/ASUS/Development/Caches/gradle-user-home/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/5f66cc9f59b8efaa942155a3d5a30599bf6640dd/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[08:16:56] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[08:16:57] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[08:17:03] [main/INFO] (thieunientaydu) Initializing Thieu Nien Tay Du RPG Mod...
+[08:17:04] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[08:17:04] [main/INFO] (FabricGameTestRunner) Starting test server
+[08:17:06] [main/INFO] (Minecraft) Loaded 1470 recipes
+[08:17:06] [main/INFO] (Minecraft) Loaded 1584 advancements
+[08:17:06] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 3.500 ms
+[08:17:06] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[08:17:07] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[08:17:07] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[08:17:07] [Server thread/INFO] (Minecraft) Time elapsed: 369 ms
+[08:17:07] [Server thread/INFO] (Minecraft) Started game test server
+[08:17:07] [Server thread/INFO] (TNTD-HeartHud) [TNTD] Heart pack server started at http://127.0.0.1:56560/tntd-heart-hud.zip (sha1=0698721124256976743bd943874786f33a20c212)
+[08:17:07] [Server thread/INFO] (TNTD-Cleanup) [TNTD] Auto-cleanup: VFX maps cleared
+[08:17:07] [Server thread/INFO] (thieunientaydu) [KiepNan] progress loaded: 84 player-trial entries
+[08:17:07] [Server thread/INFO] (Minecraft) 33 tests are now running at position -11327856, -59, 8042220!
+[08:17:08] [Server thread/INFO] (Minecraft) Running test environment 'minecraft:default' batch 0 (33 tests)...
+[08:17:08] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 1 at (0.0, 0.0, 0.0)
+[08:17:08] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:08] [Server thread/INFO] (TNTD-RaceGametest) RACE_VERIFY: C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\build\run\gameTest\world\tntd_data\races.json
+[08:17:08] [Server thread/INFO] (TNTD-RaceGametest) RACE_VERIFY: {
+  "schemaVersion": 1,
+  "players": {
+    "a65e7997-b522-4530-ae6c-e13b3ae92f94": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797917229445
+    },
+    "b7535a2b-6f0f-4691-9188-cae7468c5213": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797917229494
+    },
+    "da64ee8c-e193-4753-baca-dd71bfbe3349": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797917224523
+    },
+    "2ab05e8c-dc4d-49a1-a83c-2673300a57ea": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797917234552
+    },
+    "8399087a-3dda-4744-9e82-be9ea6c2f945": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797917239578
+    },
+    "73120125-9b40-4462-aa4e-281a18ae7723": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797917229603
+    },
+    "6fde831b-0f58-4602-a1ae-c9b449aecc9d": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797917229625
+    },
+    "f4661d05-3796-40ca-a432-a0ca643a2ab9": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797917244647
+    },
+    "be72f621-205d-4fc1-8383-1fb3d1a74274": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797917244671
+    },
+    "278f91bc-e064-4124-a5dd-17e19b18ffc3": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797935812733
+    },
+    "864e568c-5bd2-4d99-a83c-05dcb07aa487": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797935812826
+    },
+    "df29bc78-cdbb-4c15-b60d-75030caf1035": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797935807880
+    },
+    "51003fc1-95cf-4aca-b6b2-a5edf641d491": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797935817963
+    },
+    "5fc05e4b-8402-4998-afa9-8021b37194f8": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797935823015
+    },
+    "8990fcf8-c837-4592-bead-5ae120245cc3": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797935813067
+    },
+    "7ba53764-6262-4936-af4d-31f5020d5f66": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797935813125
+    },
+    "297b9ffe-e8b4-4d88-89e9-42f5fe9d85f7": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797935828167
+    },
+    "6ea5052b-bf7a-4448-b058-cc33b5c5c503": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797935828202
+    },
+    "cd00ce9b-fc07-48bc-9298-fb2ca786d33a": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797936019383
+    },
+    "6e7cccc1-924a-4de0-af99-c1337f8c53bc": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936019492
+    },
+    "d24aa9f9-c2b2-47a5-96d5-aa8d555e5a46": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936014585
+    },
+    "42c25ce3-a70d-4652-8d93-54e4a1a40b99": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936024639
+    },
+    "aea57c51-bc0a-401f-8489-f5f8f18d8715": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936029702
+    },
+    "f2f58507-3000-44eb-b244-0ac5ea5916f3": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936019783
+    },
+    "660ce468-c63c-4c93-9ad7-f65fdda051d8": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936019839
+    },
+    "e041c30c-ea24-4b8c-a6f9-0e8d044be15a": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936034874
+    },
+    "71fbc246-3af4-4451-af91-d8dfb88619a7": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936034907
+    },
+    "6492e769-3907-44b8-a7eb-de3d766504f5": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797936065877
+    },
+    "75c1bc77-9c91-472f-9c0e-c2640367c3c8": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936065963
+    },
+    "42faff38-901e-456c-a776-12a667210875": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936061043
+    },
+    "d9d55a24-eb12-4448-aac8-b90f7b6df9c0": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936071120
+    },
+    "74b72899-b3ee-43cb-898b-8578e68b865e": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936076168
+    },
+    "6d096280-195c-4662-88c8-393598be005d": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936066217
+    },
+    "46f911e1-a7d3-4377-8493-a4504f3acd61": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936066281
+    },
+    "596671a1-cdc5-4a62-96bc-cfc59c2f102b": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936081343
+    },
+    "c5d4cb3b-1134-4b88-9d19-120254c96fd6": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936081389
+    },
+    "61ce637f-8869-4ae8-b856-5d9aff3e4545": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797936124090
+    },
+    "1c6b4690-a860-4a7c-af32-d420840e6c4a": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936124182
+    },
+    "1c94c098-afaf-4000-b482-4184568b1766": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936119255
+    },
+    "83175a19-c3ec-4cfa-8421-3be07df20a36": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936129302
+    },
+    "cc27b997-e1c5-4859-82df-47f48476d428": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936134356
+    },
+    "4b8aa34f-9251-4e44-8b37-2d4173333daa": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936124399
+    },
+    "163afd15-a383-463f-ad69-b9a4c88f0bd7": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936124448
+    },
+    "8e074559-7891-4dab-861c-3ee3bf352de4": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936139499
+    },
+    "9de8a53a-1b0e-465a-9aa0-7fb0a28b72fb": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936139535
+    },
+    "a29db34d-8e70-4e34-8eb6-20f5affaf38e": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797936164410
+    },
+    "8d1b6517-5ce1-4d8d-954b-fdb62a6d33ee": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936164474
+    },
+    "92cfb1c6-7502-47e9-806f-2adf818ef2a2": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936159541
+    },
+    "b3551b3e-2fa8-45c5-83c3-a84ca1c829bf": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936169617
+    },
+    "09b19208-efc6-40b6-8e99-7924815011ea": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936174660
+    },
+    "372ea1ba-f3fc-4f1e-9e70-a3823588b60c": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936164728
+    },
+    "22f0da71-83ac-4faf-8e43-339a447de386": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936164775
+    },
+    "487f86cd-f61d-4ba0-8b2a-3d7a02468f61": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936179839
+    },
+    "62258e66-f757-4b5a-8006-b077075f5379": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936179885
+    },
+    "076a0c79-f86f-413a-b35c-cf7c839d6bd4": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797936208258
+    },
+    "71ad262e-f89d-494b-9e9c-38ec9cc65071": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936208380
+    },
+    "f9a99f8c-9868-4a1a-89db-a896cd0a1116": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936203440
+    },
+    "85d2d806-d908-4b8c-b923-b8c95919796d": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936213504
+    },
+    "7e58d862-8591-43be-943d-d9a357c54872": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936218551
+    },
+    "d0d60fee-805f-4f26-835f-4bbcc8e3dcf6": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936208586
+    },
+    "7aae5f29-f63c-45c4-8d63-7a46e5ac8e88": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936208641
+    },
+    "f6d166a6-fb07-4f21-a89b-a09b44e6c1cb": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936223696
+    },
+    "e4e0384d-70ab-4bdd-a3e7-d368152cad67": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936223770
+    },
+    "937d4a7e-ee1f-46eb-af80-56b7ce98ba4d": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797936247690
+    },
+    "dd5687bf-b5a9-44c3-9994-edde18fdbf36": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936247784
+    },
+    "51c53022-bf6c-4682-aca6-2fcf75caa1af": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936242861
+    },
+    "0baac173-7860-479e-bda9-522ffe59d5e5": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936252917
+    },
+    "8b122d4d-a900-4c00-aee7-16d2de820f81": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936257961
+    },
+    "72e473f6-d1f3-4044-88ee-03c76c86ab81": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936247997
+    },
+    "ed4e9985-15b9-4690-b5e1-07634c98fb77": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936248044
+    },
+    "7e838d5a-9776-4e19-8268-457f5d92da18": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936263099
+    },
+    "e2af7d60-6556-452e-a94f-558f24b8dc08": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936263130
+    },
+    "1b62974c-ad27-4a3d-9851-c0b89318cfc0": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797936307868
+    },
+    "e812b13e-6431-4e37-a544-d9302653d6df": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936307944
+    },
+    "9e9cf2cc-a4e7-4e5f-a922-d87ef504b3c9": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936302988
+    },
+    "0feb100e-5715-4ab3-88bf-da7a924c1b81": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936313058
+    },
+    "da042958-2ef3-44bb-add2-8e90e541406f": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936318111
+    },
+    "2e309d8a-fb07-474c-879e-1ad78a601d8f": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936308151
+    },
+    "23ac2488-57f0-4e4c-b942-f8f8dc1ee301": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936308189
+    },
+    "3bb4b40a-5e0b-497f-8268-2677f0a3c302": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936323250
+    },
+    "042304e4-74b6-45d9-96ca-0f313977db49": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936323317
+    },
+    "ec17e90d-1118-4c6a-86aa-8f68db2a6252": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797936345226
+    },
+    "96b6ed18-7071-41fe-ac89-a0b68cbf8e3b": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936345355
+    },
+    "95553fba-eef8-4e01-9579-9a2549d32787": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936340447
+    },
+    "61574820-100b-48db-8f20-3bb33d20be03": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936350501
+    },
+    "d7f86b92-3325-4872-b18a-1ac5d964953c": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936355535
+    },
+    "c970660b-df55-4b6c-a8a5-50c89f724e78": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936345599
+    },
+    "c595de49-c7d0-4fa3-a68b-327c78ba47f3": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936345637
+    },
+    "1236aeaa-5e9b-4c55-9f21-e4b7d9155198": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936360698
+    },
+    "a811e1a0-4082-466b-a060-e8fa0f40dc09": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936360750
+    },
+    "ad19f740-7f46-40ad-9544-75a9f7fe5269": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797936382985
+    },
+    "ac73e36d-d434-46a9-a362-1754e15cff9d": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936383116
+    },
+    "8cfd7cb8-d73c-446f-9863-a350c6ee3c9d": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936378203
+    },
+    "e06e5958-a2eb-4f90-a675-342efc0162d8": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936388262
+    },
+    "a75f8c7f-d47c-49fb-b487-7707976133ce": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936393305
+    },
+    "08ff09b2-a048-46f5-bd14-8eec4f20e054": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936383345
+    },
+    "695ec632-ab52-45f5-aa20-19d444246bb8": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936383397
+    },
+    "f4d95711-d94c-48b3-a434-b51958ea0f61": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936398438
+    },
+    "e3a8b9dc-3989-4e91-9bd1-254f386c335c": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936398488
+    },
+    "58bd6fb6-d449-421e-9fe3-f8203c5bc21e": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797936423753
+    },
+    "281b56a1-6a37-4b1e-be94-1b93764c33c4": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936423894
+    },
+    "4e397e0d-72ec-4fec-9d00-7e69824c3cdc": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936418965
+    },
+    "160b0a92-8aeb-4220-8cf0-37d45b699c83": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936429031
+    },
+    "1c7687ac-0d74-428a-be40-1ca6f43d615b": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936434095
+    },
+    "b55c048e-ada4-4c20-8ff7-add466eb1d39": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936424141
+    },
+    "292f7ba0-f32b-4ec7-a0e9-1ab060c7e48e": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936424192
+    },
+    "8bf8d05d-e56d-44c8-87a7-d6bcb3fb22b3": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936439258
+    },
+    "73f61979-fb86-4b23-a468-fb0e8c357883": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797936439303
+    },
+    "3ed23e60-cf07-4ba5-aab8-cdf39e33ed56": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797987254364
+    },
+    "695546c1-dae2-4b8a-8ac2-b25efa6d6bf7": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987254455
+    },
+    "1164318c-c009-4815-a5f7-7fa9fa42c44e": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987249496
+    },
+    "34186650-cc7a-44a5-bdb2-96917f1f9771": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987259537
+    },
+    "bd74ca80-16fe-4cc6-bd3f-205383e83520": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987264588
+    },
+    "d8a20002-47d4-4779-bc38-7d91ef5a4bc7": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987254638
+    },
+    "4418ec7b-98a3-48a0-b8b3-a2372743d7b0": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987254677
+    },
+    "8d432c34-2c8b-4eab-900c-8817babc558f": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987269728
+    },
+    "dac40b0e-4e31-481c-96a5-c0fa8063c193": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987269768
+    },
+    "910e1768-f1ad-4245-90f8-47172584412a": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797987427777
+    },
+    "506e6711-7107-4044-a87f-acb1c1e97156": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987427849
+    },
+    "441eb177-fff7-4c4e-91c8-fc933ef05c06": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987422883
+    },
+    "77bf880b-ef20-4841-8b0e-70eddcae3d4e": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987432919
+    },
+    "aa1dc6c6-ab1b-4d9e-86a4-1a93440484b9": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987437951
+    },
+    "bc04a80e-8c39-46d2-b801-1b9faedba73d": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987427986
+    },
+    "c6cd8394-1601-40a9-8ff6-3a42ff9fcd47": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987428015
+    },
+    "8a5f579f-f1dd-4852-9b57-acb1ff606315": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987443044
+    },
+    "2dcacd6e-4f5f-4929-80bf-0a06be888b02": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987443072
+    },
+    "804a0b9d-bdef-4ea8-99e3-8ea8d724cd09": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797987722619
+    },
+    "908a92d7-cff1-489f-9262-57e3fd411544": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987722698
+    },
+    "11c4d7be-9118-4268-9303-834731f5e46f": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987717746
+    },
+    "770a521d-93bf-437b-b59e-d44e13b55fa6": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987727803
+    },
+    "566c3a09-3989-4c64-bba1-f717b07a3605": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987732848
+    },
+    "d617ff88-6aa0-4433-9733-6de3be427655": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987722904
+    },
+    "0cab205a-2d5c-460e-9de8-263777033333": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987722956
+    },
+    "6120c861-6a09-4e98-a66e-88f7712cf88d": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987738024
+    },
+    "a7315505-1b2c-4f41-8b94-4e0c5cb81c2d": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987738062
+    },
+    "65785caa-3896-4c5c-8f3d-a146bce56a87": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797987829834
+    },
+    "f91b404f-a122-46d8-8d4e-ae2c21617ea5": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987829927
+    },
+    "ee2222c4-d77a-48c8-bdb1-366bb8d78594": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987824987
+    },
+    "6944b597-b758-4b08-b03d-643f1bf5bcb9": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987835034
+    },
+    "3f74533d-5a7f-44db-a508-dd7ba4c1a535": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987840103
+    },
+    "49628213-00a1-489b-9c3e-cda6ab3bcbb3": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987830155
+    },
+    "d966d706-518b-481b-8492-473499b726c2": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987830216
+    },
+    "671ffe91-55be-446c-8281-ff9314298e3a": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987845276
+    },
+    "5a225a66-69bf-4c64-82fd-346920c3b55d": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987845322
+    },
+    "62c8d8f6-977d-40ff-a1e4-290011eff73a": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797987904660
+    },
+    "87db101a-3c23-4b0e-9f72-a10bf3b54864": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987904800
+    },
+    "631e48ea-2efc-4e18-bc75-6527c32c2617": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987899879
+    },
+    "ffe7df6a-dbea-4d54-a99a-74df3fc29c14": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987909950
+    },
+    "7a86fcd5-9a92-4929-b483-379c858c3730": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987915030
+    },
+    "19c8d44a-2ef0-45ab-ac71-1a5271f8ef20": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987905088
+    },
+    "d2bd1a1e-33b6-46e9-9149-5ef0b0e6b18a": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987905139
+    },
+    "5d731ced-9583-4d62-a155-5e6d073991f9": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987920192
+    },
+    "8f571459-78eb-4489-9ef8-3f64e413581b": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987920253
+    },
+    "a1dfde26-7c37-49e9-9dff-b948b63b315c": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797987970491
+    },
+    "514fb07a-a4d1-4541-988d-0315caa89518": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987970595
+    },
+    "d874944c-83bb-422f-ab2f-8c4fb17a28f2": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987965666
+    },
+    "39b6cd22-f239-4769-8783-e32b1625277a": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987975713
+    },
+    "a47554fe-60e6-41ee-ad63-0801b96b5e82": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987980753
+    },
+    "22f490d5-5f9b-4cd2-9f89-98d2ed8eb2e7": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987970806
+    },
+    "4a468fb5-e23c-4a81-be1c-2af9a32d0eb7": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987970868
+    },
+    "c4428b64-2419-4d4b-af82-8b434cba2d1a": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987985929
+    },
+    "b1981fdb-f93e-4108-83c7-b893b410afc8": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797987985989
+    },
+    "d112f7ea-208e-4ad0-8e15-55cae725ec58": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797988013232
+    },
+    "c7991605-224d-442e-aca3-8da518d387b0": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988013430
+    },
+    "0f5e90f4-87c1-4983-990e-f1371442631e": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988008491
+    },
+    "4c3f0ffa-0a97-4c70-897a-f2a72124a9d4": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988018560
+    },
+    "ca4be01a-c770-45ab-9943-7a35cc3a0bb1": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988023623
+    },
+    "5d701e6d-267e-4a8e-9af7-caf0f98ab92c": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988013667
+    },
+    "9ce71a8d-078f-4dc6-b3b7-c2fe0d5208f6": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988013709
+    },
+    "7da407a7-30f3-48f1-96ab-4db1d12fadb6": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988028764
+    },
+    "07b246d8-fbd8-4f80-bfb9-617df96f9a0c": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988028809
+    },
+    "407024c0-43ee-4056-ad51-9ea07704ecf6": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797988062812
+    },
+    "f694575d-d503-40e3-9877-901357081082": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988062934
+    },
+    "5256f17e-3500-4e89-982a-6acb72d5ec00": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988058007
+    },
+    "39f75f35-0869-445f-aea5-ef650144c1db": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988068086
+    },
+    "c64f774b-f39c-44b0-84ba-03d1a4761218": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988073160
+    },
+    "aa3f31ed-e586-4c7a-ad35-4b9a78e86d2f": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988063226
+    },
+    "408d981a-45bf-42c9-bb42-770205d0cd89": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988063288
+    },
+    "2ed8ac15-13a7-4317-bcfa-d8beef734d5d": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988078366
+    },
+    "ca051c28-51ac-4e04-9c3c-fa9743c85aff": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988078413
+    },
+    "fbf7b10a-bbe6-4e4a-bd4d-ff89f5668b54": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797988123597
+    },
+    "0ebbb998-a278-41b5-8d89-eeef3ed4f6b0": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988123759
+    },
+    "81629c13-e762-4975-89aa-a399b74b6aca": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988118830
+    },
+    "ac7c937c-a288-42d2-95af-3d954e849dee": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988128888
+    },
+    "de61c5a6-5402-4dc1-b6e6-3febba1ab1aa": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988133942
+    },
+    "442d94dd-1e81-4a47-b119-ceacf11c0404": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988123989
+    },
+    "427fa049-9d1a-4669-b813-f3abc4d76d7f": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988124040
+    },
+    "0d40920e-d4d1-4d52-abbc-edd35fc89add": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988139108
+    },
+    "ca8c57d4-183a-4af5-9958-6e6e521fd353": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988139180
+    },
+    "6dddb78f-8a17-4e5f-9ee0-747a56895dd2": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797988202299
+    },
+    "f72722dc-bd74-4008-a25e-9e465cf1540a": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988202400
+    },
+    "9593822d-057f-40f6-80aa-fca3098c3f0f": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988197457
+    },
+    "f05a0367-af4b-44b2-ba35-34c746dcdbfa": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988207512
+    },
+    "04ad6d3f-01a1-40a5-90d8-db02d98cd067": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988212572
+    },
+    "facc588c-b19f-4728-ae9a-482220cae0e5": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988202621
+    },
+    "49403fcd-ee3c-4a7f-b0b2-fa677424b92b": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988202664
+    },
+    "008f5f43-68f8-4926-9e06-829494066947": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988217708
+    },
+    "099f670c-ae83-491e-a4ea-3d45b6de1fbd": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988217746
+    },
+    "7316d10c-7654-4be6-a35f-f89f3d44999d": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797988257202
+    },
+    "197b6f4f-7747-4c69-8e1d-6251d54752aa": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988257306
+    },
+    "9382ee49-7ad4-4341-956f-2c99815ed2f9": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988252362
+    },
+    "f5d84809-b422-4d27-af1f-6d2739ac0f6f": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988262429
+    },
+    "c081579c-60ee-4915-a4a2-d869640bf6a5": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988267506
+    },
+    "f0be6ffd-13b2-4cbd-b49b-1e73ccdfe220": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988257562
+    },
+    "5da133b2-eb18-4aab-8bd5-eec66af7ae9e": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988257617
+    },
+    "919f6a0b-71de-4dea-870c-5664af86ee7f": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988272673
+    },
+    "4aa982d1-81e3-43fa-96e2-4cc4a630378a": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988272735
+    },
+    "05feaf9e-bdc8-4a11-9733-c0672d89c8aa": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797988332051
+    },
+    "e0aa9eba-d9a9-4597-b6a7-d3092e1b2b8f": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988332760
+    },
+    "e650b4d5-81fe-4bd3-bce9-7f988f3d943b": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988328571
+    },
+    "bb4f56ef-d71b-47d0-b1a1-7fae4dc9eed7": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988339665
+    },
+    "9fb3534d-6abd-4518-925d-958352a8f518": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988345671
+    },
+    "fa489678-a67f-4f50-b1d5-5a0d93314841": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988335780
+    },
+    "d92922ef-4468-4aa2-a23d-9b1a3584baf2": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988335920
+    },
+    "b0a9f5f9-4b5b-4dad-8c7e-28fd5f74bb9d": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988351006
+    },
+    "a0d27650-5856-4bd5-ad85-7173533b6eaf": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988351103
+    },
+    "40211d91-9077-4d63-b9e7-c91515fa4a6e": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797988395755
+    },
+    "db6e607f-a962-4771-8495-859bf6d7a869": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988395840
+    },
+    "fea7cecd-c40d-4eae-848f-ab0a665b8788": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988390898
+    },
+    "98ddb6b7-dea3-4975-8922-29b944d6b796": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988400989
+    },
+    "4c089949-5ab2-4ba8-bc2a-2ae86f96d5cd": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988406060
+    },
+    "e529040f-815d-46d3-a663-fe57b2383ea4": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988396111
+    },
+    "90e85c92-8a12-4542-8794-2e895aefda99": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988396196
+    },
+    "6bfa3804-8f8f-43b9-b084-d8800350d09d": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988411262
+    },
+    "aec6d1bc-cfdd-4324-aaab-a4168b79ff6b": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988411329
+    },
+    "f33b09e6-4c62-401c-9abd-17ae4bfcea2d": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797988535135
+    },
+    "53cd030c-c9e2-4a51-98ed-8056a61c8548": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988535256
+    },
+    "9c4fe949-7272-4cef-809c-8bc592af2df1": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988530316
+    },
+    "1947db61-24ad-4e82-929f-a7ff7a71f09a": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988540372
+    },
+    "a4300799-1c83-407c-a3b2-ca03c7ad219c": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988545416
+    },
+    "3bd6f0eb-1981-4701-9fa9-795b0b16a770": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988535462
+    },
+    "d306d838-b019-4639-a3de-f3b1a70e456f": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988535527
+    },
+    "51780f25-18ce-44bb-9bbb-cd8a05f2c36b": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988550572
+    },
+    "2281853a-5a4f-44da-9628-ba8f61a4e7ca": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988550616
+    },
+    "44e94cf4-6bd8-49b6-aa71-4b78aa4031c4": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797988615369
+    },
+    "f0aa8fca-648a-4e3a-ade6-3ae252fd5b6d": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988615462
+    },
+    "744b270b-34d3-4d01-b60a-8eb3b1e7aaae": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988610504
+    },
+    "a28f377a-1ee5-4c17-98cf-8a0a8ff50bf0": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988620541
+    },
+    "dedb0811-5a35-4515-a78a-0826ded0c5e5": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988625577
+    },
+    "9f332c41-d686-4ca5-bcbb-c1cc558dd74b": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988615610
+    },
+    "fb88ee2f-c282-4347-8e98-9b4d64d9c68f": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988615649
+    },
+    "9ac06362-ec96-4621-b96f-bc7aac00c942": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988630686
+    },
+    "e486510b-420b-4f78-8473-7b7906c20040": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988630718
+    },
+    "0669c45a-97c4-4f5c-b3e9-066fb0f28356": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000,
+      "cd": 1797988638395
+    },
+    "e8962636-783c-4b3a-9d6e-0398934e0b82": {
+      "race": "HUMAN",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988638472
+    },
+    "02a4fcc7-1348-4c52-a1ba-f3ba23ac76e4": {
+      "race": "WOLF",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988633517
+    },
+    "885838fd-7979-456b-9f05-f57a55008a2f": {
+      "race": "DEMON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988643554
+    },
+    "3f80b452-28aa-4e6c-9b2b-765cc1e8b547": {
+      "race": "BLOOD",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988648584
+    },
+    "9471f570-d6e3-472f-b7ad-e95f399771b4": {
+      "race": "AQUATIC",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988638618
+    },
+    "189e929a-0abf-48a2-bc3b-ed701c7deabe": {
+      "race": "FAIRY",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988638648
+    },
+    "886bd290-ce1c-4449-84d9-6bddef7644e2": {
+      "race": "DRAGON",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988653679
+    },
+    "88837bc7-595d-47fe-937d-0182128ce570": {
+      "race": "CELESTIAL",
+      "level": 4,
+      "xp": 1150,
+      "cd": 1797988653709
+    },
+    "4dabc573-9883-452a-a4f4-7b723865291c": {
+      "race": "HUMAN",
+      "level": 5,
+      "xp": 2000
+    }
+  }
+}
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 3 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 4 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 5 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 6 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 7 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 8 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 9 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 10 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (TNTD-Natiame) HUB_LAYOUT 505 block edits
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 12 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (thieunientaydu) [KiepNan] test-mock-player completed W01-T02
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 13 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 14 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 15 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 16 at (0.0, 0.0, 0.0)
+[08:17:09] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:09] [Server thread/INFO] (thieunientaydu) [KiepNan] test-mock-player completed W01-T03
+[08:17:09] [Server thread/INFO] (thieunientaydu) [RealmInteriorBaker] arena_market done: 15994 edits
+[08:17:10] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 75 at (0.0, 0.0, 0.0)
+[08:17:10] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:10] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 76 at (0.0, 0.0, 0.0)
+[08:17:10] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:10] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2890ms or 57 ticks behind
+[08:17:11] [Server thread/INFO] (thieunientaydu) [RealmInteriorBaker] kiep_nan done: 83093 edits
+[08:17:11] [Server thread/INFO] (thieunientaydu) [RealmInteriorBaker] linh_son interior done: 2137 edits
+[08:17:11] [Server thread/INFO] (thieunientaydu) [RealmInteriorBaker] yeu_vuc interior done: 3575 edits
+[08:17:11] [Server thread/INFO] (Minecraft) §6§l[BOSS] §eBoss §cW4 Test Skeleton Boss §eđã xuất hiện tại §eOverworld!
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 333 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 334 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 335 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 366 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 367 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 368 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 1853 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 1858 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 1860 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 1861 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 1862 at (0.0, 0.0, 0.0)
+[08:17:11] [Server thread/INFO] (Minecraft) test-mock-player joined the game
+[08:17:12] [Server thread/INFO] (Minecraft) [+++_+++++++++++++++++++++++++++++]
+[08:17:13] [Server thread/INFO] (Minecraft) [+++_+++++++++++++++++++++++++++++]
+[08:17:13] [Server thread/INFO] (Minecraft) [+++++++++++++++++++++++++++++++++]
+[08:17:13] [Server thread/INFO] (Minecraft) ========= 33 GAME TESTS COMPLETE IN 5.595 s ======================
+[08:17:13] [Server thread/INFO] (Minecraft) All 33 required tests passed :)
+[08:17:13] [Server thread/INFO] (Minecraft) ====================================================
+[08:17:13] [Server thread/INFO] (Minecraft) Stopping server
+[08:17:13] [Server thread/INFO] (Minecraft) Saving players
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:17:13] [Server thread/INFO] (Minecraft) test-mock-player left the game
+[08:17:13] [Server thread/INFO] (Minecraft) Saving worlds
+[08:17:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[08:17:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[08:17:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[08:17:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[08:17:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[08:17:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[08:17:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[08:17:14] [Server thread/INFO] (Minecraft) Game test server shutting down
+
+> Task :compileTestJava UP-TO-DATE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test UP-TO-DATE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check
+> Task :build
+
+BUILD SUCCESSFUL in 20s
+11 actionable tasks: 1 executed, 10 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.4.0/userguide/configuration_cache_enabling.html
+EXITCODE=%ERRORLEVEL% 

@@ -1,0 +1,36 @@
+P23.3-A INVENTORY (read-only) - 2026-12-24 00:39:01
+SERVER_PAPER = C:\Users\ASUS\Desktop\TNTD_WORKSPACE\SERVER_PAPER
+UUID authority set: 23
+Files enumerated: 812   bodies scanned: 801
+Files with >=1 player UUID: 208
+Bridge store profiles: 22 (xp>0: 5, hero set: 3)
+AuthMe accounts: 19 (NGOAI PHAM VI)
+
+Files with UUID, by category:
+  (root)                     2
+  plugins                    114
+  world                      88
+  world_nether               2
+  world_the_end              2
+
+Skipped directories (reason):
+  bluemap                                          BlueMap web tiles/render data
+  cache                                            Paper cache (mojang/minecraft jar)
+  libraries                                        Paper runtime libraries (jar)
+  logs                                             server logs
+  plugins\.paper-remapped                          Paper remapped plugins (tai sinh)
+  plugins\BetterModel\.libs                        BetterModel runtime libs
+  plugins\BlueMap                                  BlueMap web tiles/render data
+  plugins\GravesX\lib                              GravesX runtime lib
+  plugins\GriefPreventionData\Logs                 server logs
+  plugins\GrimAC\databases                         GrimAC database
+  plugins\LuckPerms\libs                           LuckPerms runtime libs
+  plugins\WorldEdit\assets                         WorldEdit asset cache
+  plugins\WorldGuard\cache                         Paper cache (mojang/minecraft jar)
+  versions                                         Paper version jar
+  world\data                                       world boss/raids/map data
+  world\datapacks                                  datapack
+  world\entities                                   world entity NBT
+  world\poi                                        world POI
+  world\region                                     world region NBT (cong trinh/dia hinh)
+  world\serverconfig                               world server config

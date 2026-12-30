@@ -1,0 +1,10 @@
+compared 56180 cells in x,z=-26..26, y=61..80
+differences: 8
+   (-11, 76, -2, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'outer_right', 'facing': 'east'}, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'straight', 'facing': 'east'})
+   (-11, 76, 2, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'outer_left', 'facing': 'east'}, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'straight', 'facing': 'east'})
+   (-7, 76, -2, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'outer_left', 'facing': 'west'}, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'straight', 'facing': 'west'})
+   (-7, 64, 13, 'minecraft:chest', {'waterlogged': 'false', 'facing': 'north', 'type': 'single'}, 'minecraft:air', {})
+   (4, 64, 10, 'minecraft:chest', {'waterlogged': 'false', 'facing': 'north', 'type': 'single'}, 'minecraft:air', {})
+   (7, 76, -2, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'outer_right', 'facing': 'east'}, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'straight', 'facing': 'east'})
+   (7, 76, 2, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'outer_left', 'facing': 'east'}, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'straight', 'facing': 'east'})
+   (11, 76, -2, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'outer_left', 'facing': 'west'}, 'minecraft:quartz_stairs', {'waterlogged': 'false', 'half': 'bottom', 'shape': 'straight', 'facing': 'west'})

@@ -1,0 +1,7 @@
+[
+  {"type": "bot_bg", "script": "p46_verify3_bot.js", "out": "p46_verify3_out.txt", "args": ["25579", "P46Check3", "TestPass123"], "wait": 6.0},
+  {"type": "cmd", "cmd": "op P46Check3", "wait": 1.0},
+  {"type": "cmd", "cmd": "mvtp P46Check3 world_hub", "wait": 2.0},
+  {"type": "cmd", "cmd": "tp P46Check3 0 113 4", "wait": 1.5},
+  {"type": "join", "timeout": 60, "wait": 1.0}
+]

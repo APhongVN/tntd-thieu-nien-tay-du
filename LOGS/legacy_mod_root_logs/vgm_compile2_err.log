@@ -1,0 +1,58 @@
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:89: error: incompatible types: ItemStack[] cannot be converted to int
+                type, syncId, player.getInventory(), view);
+                                                     ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:91: error: constructor OpenScreenS2CPacket in class OpenScreenS2CPacket cannot be applied to given types;
+        player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.OpenScreenS2CPacket(
+                                         ^
+  required: int,ScreenHandlerType<?>,Text
+  found:    int,ScreenHandlerType<CAP#1>,MutableText,boolean
+  reason: actual and formal argument lists differ in length
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends ScreenHandler from capture of ?
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:97: error: cannot find symbol
+        handler.setClickListener(player);
+               ^
+  symbol:   method setClickListener(ServerPlayerEntity)
+  location: variable handler of type GenericContainerScreenHandler
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:141: error: cannot find symbol
+                    g.broadcastSlotUpdate(i);
+                     ^
+  symbol:   method broadcastSlotUpdate(int)
+  location: variable g of type GenericContainerScreenHandler
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+4 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:91: error: constructor OpenScreenS2CPacket in class OpenScreenS2CPacket cannot be applied to given types;
+          player.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.OpenScreenS2CPacket(
+                                           ^
+    required: int,ScreenHandlerType<?>,Text
+    found:    int,ScreenHandlerType<CAP#1>,MutableText,boolean
+    reason: actual and formal argument lists differ in length
+    where CAP#1 is a fresh type-variable:
+      CAP#1 extends ScreenHandler from capture of ?
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:89: error: incompatible types: ItemStack[] cannot be converted to int
+                  type, syncId, player.getInventory(), view);
+                                                       ^
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:97: error: cannot find symbol
+          handler.setClickListener(player);
+                 ^
+    symbol:   method setClickListener(ServerPlayerEntity)
+    location: variable handler of type GenericContainerScreenHandler
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:141: error: cannot find symbol
+                      g.broadcastSlotUpdate(i);
+                       ^
+    symbol:   method broadcastSlotUpdate(int)
+    location: variable g of type GenericContainerScreenHandler
+  4 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 5s

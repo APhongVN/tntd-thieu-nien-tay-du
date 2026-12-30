@@ -1,0 +1,87 @@
+
+> Configure project :
+Fabric Loom: 1.16.3
+
+> Task :compileJava FAILED
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:20: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+        ServerPlayerEntity p = context.createMockCreativeServerPlayerInWorld();
+                                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:62: error: cannot find symbol
+        JailCell.reset();
+        ^
+  symbol:   variable JailCell
+  location: class PunishmentGameTests
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:64: error: cannot find symbol
+            boolean built = JailCell.ensure(world, cx, cy, cz);
+                            ^
+  symbol:   variable JailCell
+  location: class PunishmentGameTests
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:66: error: cannot find symbol
+            if (JailCell.ensure(world, cx, cy, cz)) {
+                ^
+  symbol:   variable JailCell
+  location: class PunishmentGameTests
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:71: error: cannot find symbol
+            var wall = world.getBlockState(new net.minecraft.util.math.BlockPos(cx + JailCell.HALF, cy + 1, cz));
+                                                                                     ^
+  symbol:   variable JailCell
+  location: class PunishmentGameTests
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:80: error: cannot find symbol
+            JailCell.reset();
+            ^
+  symbol:   variable JailCell
+  location: class PunishmentGameTests
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:87: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+        ServerPlayerEntity p = context.createMockCreativeServerPlayerInWorld();
+                                      ^
+5 errors
+2 warnings
+
+[Incubating] Problems report is available at: file:///C:/Users/ASUS/AppData/Roaming/PrismLauncher/instances/1.21.11(1)/minecraft/TNTD_WORKSPACE/PROJECTS/ThieuNienTayDu/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:62: error: cannot find symbol
+          JailCell.reset();
+          ^
+    symbol:   variable JailCell
+    location: class PunishmentGameTests
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:64: error: cannot find symbol
+              boolean built = JailCell.ensure(world, cx, cy, cz);
+                              ^
+    symbol:   variable JailCell
+    location: class PunishmentGameTests
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:66: error: cannot find symbol
+              if (JailCell.ensure(world, cx, cy, cz)) {
+                  ^
+    symbol:   variable JailCell
+    location: class PunishmentGameTests
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:71: error: cannot find symbol
+              var wall = world.getBlockState(new net.minecraft.util.math.BlockPos(cx + JailCell.HALF, cy + 1, cz));
+                                                                                       ^
+    symbol:   variable JailCell
+    location: class PunishmentGameTests
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:80: error: cannot find symbol
+              JailCell.reset();
+              ^
+    symbol:   variable JailCell
+    location: class PunishmentGameTests
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:20: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+          ServerPlayerEntity p = context.createMockCreativeServerPlayerInWorld();
+                                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\PunishmentGameTests.java:87: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+          ServerPlayerEntity p = context.createMockCreativeServerPlayerInWorld();
+                                        ^
+  5 errors
+  2 warnings
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 2s
+1 actionable task: 1 executed
+EXITCODE=

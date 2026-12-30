@@ -1,0 +1,240 @@
+Starting org.bukkit.craftbukkit.Main
+[21:11:20 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.4+7-LTS-189; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[21:11:20 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[21:11:22 INFO]: [PluginInitializerManager] Initializing plugins...
+[21:11:25 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongEconomy-1.0.0.jar'...
+[21:11:26 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongEconomy-1.0.0.jar' in 1233ms.
+[21:11:32 INFO]: [PluginInitializerManager] Initialized 32 plugins
+[21:11:32 INFO]: [PluginInitializerManager] Paper plugins (3):
+ - BetterModel (3.9.0-SNAPSHOT-564), LANBroadcaster (2.4.0), Veinminer (2.14.1)
+[21:11:32 INFO]: [PluginInitializerManager] Bukkit plugins (29):
+ - AuraSkills (2.4.2), AuthMe (6.1.0-b2795), BlueMap (5.16), CoreProtect (25.0), Essentials (2.22.1), EssentialsChat (2.22.1), GravesX (2026.4.9.3), GriefPrevention (16.18.7), GrimAC (2.3.75-71a1e59), ItemEdit (4.0.2), LuckPerms (5.5.95), MythicMobs (5.14.0-SNAPSHOT-local), PhongBoss (1.0.0), PhongBot (1.0.0), PhongCore (2.0.0), PhongCraft (1.0.0), PhongEconomy (1.0.0), PhongGuard (2.0.0), PhongNpc (1.0.0), PhongOps (1.0.0), PhongRpg (2.0.0), PhongSkills (1.0.0), PhongWorld (1.0.0), PlaceholderAPI (2.12.3), Quests (5.3.2-b570), TimberReplant (1.2), Vault (2.21.1), WorldEdit (7.4.7-beta-01+113916974), WorldGuard (7.0.17+2370-e42d8bc)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/C:/Users/ASUS/Desktop/TNTD_WORKSPACE/STAGING/P27_TEST_READY/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[21:11:49 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[21:11:50 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[21:11:51 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 1,240.0ms
+[31;1m[21:12:00 ERROR]: Couldn't parse data file 'mcs:temples/root' from 'mcs:advancement/temples/root.json': DataResult.Error['Failed to parse either. First: Not a tag id; Second: Failed to parse either. First: Not a json array: "mcs:temple_megaplains"; Second: Failed to get element mcs:temple_megaplains missed input: {"megaplains":{"conditions":{"player":[{"condition":"minecraft:entity_properties","entity":"this","predicate":{"location":{"structures":"mcs:temple_megaplains"}}}]},"trigger":"minecraft:location"}}; Advancement completion requirements did not exactly match specified criteria. Missing: [shrine]. Unknown: []']
+[m[21:12:00 INFO]: Loaded 1470 recipes
+[31;1m[21:12:00 ERROR]: Failed to load function mcs:intended_features/azalea
+java.util.concurrent.CompletionException: java.lang.IllegalArgumentException: Whilst parsing command on line 1: Malformed 'minecraft:enchantments' component: 'Not a number; Failed to get element minecraft:levels missed input: {levels:{aqua_affinity:1,binding_curse:1,protection:4,respiration:3}}' at position 66: ...hantments=<--[HERE]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1791) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$0(SimpleReloadInstance.java:68) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019) ~[?:?]
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187) ~[?:?]
+Caused by: java.lang.IllegalArgumentException: Whilst parsing command on line 1: Malformed 'minecraft:enchantments' component: 'Not a number; Failed to get element minecraft:levels missed input: {levels:{aqua_affinity:1,binding_curse:1,protection:4,respiration:3}}' at position 66: ...hantments=<--[HERE]
+	at net.minecraft.commands.functions.CommandFunction.fromLines(CommandFunction.java:84) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.ServerFunctionLibrary.lambda$reload$3(ServerFunctionLibrary.java:88) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) ~[?:?]
+	... 8 more
+[m[31;1m[21:12:00 ERROR]: Couldn't load advancements: [mcs:grotto/root, mcs:buddha/root, mcs:castle/root, mcs:village_yurt/root, mcs:sky_palace/root, mcs:fleet/root, mcs:buddha/defuse_explode, mcs:village_ganlan/root, mcs:village_hui/root, mcs:village_yurt/kill_genghis_khan, mcs:tower/root]
+[m[21:12:00 INFO]: Loaded 1584 advancements
+[21:12:01 INFO]: Starting minecraft server version 1.21.11
+[21:12:01 INFO]: Loading properties
+[21:12:01 INFO]: This server is running Paper version 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[21:12:01 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[21:12:01 INFO]: Using 4 threads for Netty based IO
+[21:12:01 INFO]: Server Ping Player Sample Count: 12
+[21:12:03 INFO]: [MoonriseCommon] Paper is using 3 worker threads, 1 I/O threads
+[21:12:03 INFO]: Default game type: SURVIVAL
+[21:12:03 INFO]: Generating keypair
+[21:12:03 INFO]: Starting Minecraft server on *:25578
+> 
+  
+[21:12:04 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[21:12:04 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[21:12:05 INFO]: [SpigotLibraryLoader] [AuthMe] Loading 15 libraries... please wait
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\ch\jalu\injector\1.0\injector-1.0.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\javax\inject\javax.inject\1\javax.inject-1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\javax\annotation\javax.annotation-api\1.3.1\javax.annotation-api-1.3.1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\ricecode\string-similarity\1.0.0\string-similarity-1.0.0.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\maxmind\geoip2\geoip2\5.2.0\geoip2-5.2.0.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\maxmind\db\maxmind-db\4.1.0\maxmind-db-4.1.0.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\fasterxml\jackson\core\jackson-databind\2.22.1\jackson-databind-2.22.1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.22.1\jackson-datatype-jsr310-2.22.1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\fasterxml\jackson\core\jackson-core\2.22.1\jackson-core-2.22.1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\fasterxml\jackson\core\jackson-annotations\2.22\jackson-annotations-2.22.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\javatar\javatar\2.5\javatar-2.5.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\apache\commons\commons-email\1.6.0\commons-email-1.6.0.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\sun\mail\jakarta.mail\1.6.7\jakarta.mail-1.6.7.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\sun\activation\jakarta.activation\1.2.1\jakarta.activation-1.2.1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\zaxxer\HikariCP\7.1.0\HikariCP-7.1.0.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\slf4j\slf4j-simple\2.0.20\slf4j-simple-2.0.20.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\ch\jalu\datasourcecolumns\0.1.2\datasourcecolumns-0.1.2.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\google\protobuf\protobuf-java\4.31.1\protobuf-java-4.31.1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\mariadb\jdbc\mariadb-java-client\3.5.10\mariadb-java-client-3.5.10.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\postgresql\postgresql\42.7.14\postgresql-42.7.14.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\checkerframework\checker-qual\3.55.1\checker-qual-3.55.1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\bouncycastle\bcprov-jdk18on\1.86\bcprov-jdk18on-1.86.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\warrenstrange\googleauth\1.5.0\googleauth-1.5.0.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\commons-codec\commons-codec\1.14\commons-codec-1.14.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\apache\httpcomponents\httpclient\4.5.12\httpclient-4.5.12.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\apache\httpcomponents\httpcore\4.4.13\httpcore-4.4.13.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\commons-logging\commons-logging\1.2\commons-logging-1.2.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\ch\jalu\configme\1.3.1\configme-1.3.1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\yaml\snakeyaml\2.0\snakeyaml-2.0.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\bstats\bstats-bukkit\3.2.1\bstats-bukkit-3.2.1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\bstats\bstats-base\3.2.1\bstats-base-3.2.1.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [PhongCore] Loading 1 libraries... please wait
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [PhongCore] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\xerial\sqlite-jdbc\3.49.1.0\sqlite-jdbc-3.49.1.0.jar
+> 
+  
+[21:12:08 INFO]: [SpigotLibraryLoader] [MythicMobs] Loading 4 libraries... please wait
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-api\4.16.0\adventure-api-4.16.0.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-key\4.16.0\adventure-key-4.16.0.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\examination-api\1.3.0\examination-api-1.3.0.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\examination-string\1.3.0\examination-string-1.3.0.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\jetbrains\annotations\24.1.0\annotations-24.1.0.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-platform-bukkit\4.3.2\adventure-platform-bukkit-4.3.2.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-platform-api\4.3.2\adventure-platform-api-4.3.2.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-text-serializer-bungeecord\4.3.2\adventure-text-serializer-bungeecord-4.3.2.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-text-serializer-legacy\4.13.1\adventure-text-serializer-legacy-4.13.1.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-nbt\4.13.1\adventure-nbt-4.13.1.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-text-serializer-gson-legacy-impl\4.13.1\adventure-text-serializer-gson-legacy-impl-4.13.1.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-platform-facet\4.3.2\adventure-platform-facet-4.3.2.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-platform-viaversion\4.3.2\adventure-platform-viaversion-4.3.2.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-text-minimessage\4.16.0\adventure-text-minimessage-4.16.0.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-text-serializer-gson\4.16.0\adventure-text-serializer-gson-4.16.0.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\adventure-text-serializer-json\4.16.0\adventure-text-serializer-json-4.16.0.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\net\kyori\option\1.0.0\option-1.0.0.jar
+> 
+  
+[21:12:10 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\com\google\code\gson\gson\2.8.0\gson-2.8.0.jar
+> #
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 2628312 bytes. Error detail: Chunk::new
+# An error report file with more information is saved as:
+# C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\hs_err_pid29208.log
+[thread 5068 also had an error]
+[thread 4220 also had an error]
+
+  
+[21:12:12 INFO]: [SpigotLibraryLoader] [CoreProtect] Loading 1 libraries... please wait
+> 
+  
+[21:12:12 INFO]: [SpigotLibraryLoader] [CoreProtect] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\libraries\org\duckdb\duckdb_jdbc\1.4.5.0\duckdb_jdbc-1.4.5.0.jar
+> #
+# Compiler replay data is saved as:
+# C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P27_TEST_READY\replay_pid29208.log
+!! NOT BOOTED in 300s
+=== EXIT CODE: 1 ===

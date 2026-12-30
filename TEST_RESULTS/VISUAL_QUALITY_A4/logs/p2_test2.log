@@ -1,0 +1,34 @@
+
+> Configure project :
+Fabric Loom: 1.16.3
+
+> Task :compileJava FAILED
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\ArenaMarketElevationGameTests.java:90: error: ROAD_START_OUTSIDE_APRON is not public in RealmInteriorBaker; cannot be accessed from outside package
+            check(layout.eastRoadFirstX() == RealmInteriorBaker.ROAD_START_OUTSIDE_APRON,
+                                                               ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\ArenaMarketElevationGameTests.java:92: error: ROAD_START_OUTSIDE_APRON is not public in RealmInteriorBaker; cannot be accessed from outside package
+            check(layout.westRoadLastX() == -RealmInteriorBaker.ROAD_START_OUTSIDE_APRON,
+                                                               ^
+2 errors
+
+[Incubating] Problems report is available at: file:///C:/Users/ASUS/AppData/Roaming/PrismLauncher/instances/1.21.11(1)/minecraft/TNTD_WORKSPACE/PROJECTS/ThieuNienTayDu/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\ArenaMarketElevationGameTests.java:90: error: ROAD_START_OUTSIDE_APRON is not public in RealmInteriorBaker; cannot be accessed from outside package
+              check(layout.eastRoadFirstX() == RealmInteriorBaker.ROAD_START_OUTSIDE_APRON,
+                                                                 ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\ArenaMarketElevationGameTests.java:92: error: ROAD_START_OUTSIDE_APRON is not public in RealmInteriorBaker; cannot be accessed from outside package
+              check(layout.westRoadLastX() == -RealmInteriorBaker.ROAD_START_OUTSIDE_APRON,
+                                                                 ^
+  2 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 3s
+1 actionable task: 1 executed

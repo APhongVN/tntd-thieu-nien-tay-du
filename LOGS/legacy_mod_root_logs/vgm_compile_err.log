@@ -1,0 +1,42 @@
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:89: error: incompatible types: int cannot be converted to PlayerInventory
+                type, syncId, size, view, player);
+                              ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:91: error: cannot find symbol
+        player.openScreenHandler(new SimpleNamedScreenHandlerFactory(
+              ^
+  symbol:   method openScreenHandler(SimpleNamedScreenHandlerFactory)
+  location: variable player of type ServerPlayerEntity
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:131: error: cannot find symbol
+                ItemStack[] inv = g.getInventory().main; // not used; we set slots directly below
+                                                  ^
+  symbol:   variable main
+  location: interface Inventory
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+3 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:89: error: incompatible types: int cannot be converted to PlayerInventory
+                  type, syncId, size, view, player);
+                                ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:131: error: cannot find symbol
+                  ItemStack[] inv = g.getInventory().main; // not used; we set slots directly below
+                                                    ^
+    symbol:   variable main
+    location: interface Inventory
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaMenu.java:91: error: cannot find symbol
+          player.openScreenHandler(new SimpleNamedScreenHandlerFactory(
+                ^
+    symbol:   method openScreenHandler(SimpleNamedScreenHandlerFactory)
+    location: variable player of type ServerPlayerEntity
+  3 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 6s

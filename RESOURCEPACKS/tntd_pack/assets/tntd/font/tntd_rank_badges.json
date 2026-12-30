@@ -1,0 +1,27 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "tntd:gui/tntd_rank_badges.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ]
+}

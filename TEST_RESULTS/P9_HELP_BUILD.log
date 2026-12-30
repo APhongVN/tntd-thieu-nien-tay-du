@@ -1,0 +1,543 @@
+
+> Configure project :
+Fabric Loom: 1.16.3
+
+> Task :compileJava
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                 ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                  ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                     ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                                             ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                                              ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                                               ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                 ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                  ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                     ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                                                                                              ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                                                                                               ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                                                                                                ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                 ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                  ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                     ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                                                                                                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                                                                                                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                                                                                                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                 ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                  ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                     ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                                                                                                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                                                                                                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                                                                                                         ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                 ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                  ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                     ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                                                                                             ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                                                                                              ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                                                                                               ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                 ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                  ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                     ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                                                                                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                                                                                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                                                                                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                 ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                  ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                     ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                                                                                                   ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                                                                                                    ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                                                                                                     ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                 ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                  ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                     ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                      ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                       ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                                                             ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                                                              ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                                                               ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:130: error: orphaned case
+            case "character" -> {
+            ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:199: error: illegal start of type
+        return l;
+        ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:199: error: <identifier> expected
+        return l;
+                ^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:202: error: unnamed classes are a preview feature and are disabled by default.
+    private static Text t(String s) { return Text.literal(s); }
+                   ^
+  (use --enable-preview to enable unnamed classes)
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:240: error: class, interface, enum, or record expected
+}
+^
+C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:1: error: unnamed class should not have package declaration
+package A_TNTD.rpg.gui;
+^
+86 errors
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/ASUS/AppData/Roaming/PrismLauncher/instances/1.21.11(1)/minecraft/TNTD_WORKSPACE/PROJECTS/ThieuNienTayDu/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:202: error: unnamed classes are a preview feature and are disabled by default.
+      private static Text t(String s) { return Text.literal(s); }
+                     ^
+    (use --enable-preview to enable unnamed classes)
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:240: error: class, interface, enum, or record expected
+  }
+  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:130: error: orphaned case
+              case "character" -> {
+              ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                  l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                  l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                   ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                  l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                    ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                  l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                       ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                  l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                  l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                  l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                  l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                                               ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                  l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                                                ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:121: error: case, default, or '}' expected
+                  l.add(t("§6§lLỆNH NGƯỜI CHƠI"));
+                                                 ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                  l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                  l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                   ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                  l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                    ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                  l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                       ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                  l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                  l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                  l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                  l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                                                                                                ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                  l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                                                                                                 ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:122: error: case, default, or '}' expected
+                  l.add(t("§e/home <tên>§7 · §e/sethome <tên>§7 · §e/delhome <tên>§7 · §e/homes"));
+                                                                                                  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                  l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                  l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                   ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                  l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                    ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                  l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                       ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                  l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                  l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                  l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                  l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                                                                                                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                  l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                                                                                                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:123: error: case, default, or '}' expected
+                  l.add(t("§e/rtp§7 — dịch chuyển ngẫu nhiên · §e/shop§7 — cửa hàng · §e/ah§7 — đấu giá"));
+                                                                                                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                  l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                  l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                   ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                  l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                    ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                  l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                       ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                  l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                  l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                  l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                  l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                                                                                                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                  l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                                                                                                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:124: error: case, default, or '}' expected
+                  l.add(t("§e/chontuong§7 — chọn/đổi tướng · §e/skill§7 — bảng chiêu · §e/hoso§7 — hồ sơ"));
+                                                                                                           ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                  l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                  l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                   ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                  l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                    ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                  l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                       ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                  l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                  l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                  l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                  l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                                                                                               ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                  l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                                                                                                ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:125: error: case, default, or '}' expected
+                  l.add(t("§e/race§7 — tộc · §e/daily§7 — điểm danh · §e/quest§7 — sổ nhiệm vụ"));
+                                                                                                 ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                  l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                  l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                   ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                  l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                    ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                  l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                       ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                  l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                  l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                  l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                  l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                                                                                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                  l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                                                                                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:126: error: case, default, or '}' expected
+                  l.add(t("§e/npctrade§7 — bàn chế giao dịch · §e/kho§7 — rương cá nhân"));
+                                                                                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                  l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                  l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                   ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                  l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                    ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                  l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                       ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                  l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                  l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                  l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                  l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                                                                                                     ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                  l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                                                                                                      ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:127: error: case, default, or '}' expected
+                  l.add(t("§e/tutorial§7 — hướng dẫn · §e/help§7 — cẩm nang này · §e/panel§7 (admin)"));
+                                                                                                       ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                  l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                  l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                   ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                  l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                    ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                  l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                       ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                  l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                        ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                  l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                         ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                  l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                  l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                                                               ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                  l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                                                                ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:128: error: case, default, or '}' expected
+                  l.add(t("§7Chỉ hiện lệnh bạn được phép dùng."));
+                                                                 ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:199: error: illegal start of type
+          return l;
+          ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:1: error: unnamed class should not have package declaration
+  package A_TNTD.rpg.gui;
+  ^
+  C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gui\VanillaHelpGui.java:199: error: <identifier> expected
+          return l;
+                  ^
+  86 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 35s
+1 actionable task: 1 executed
+EXITCODE=

@@ -1,0 +1,12 @@
+
+> Configure project :
+Fabric Loom: 1.16.3
+
+> Task :compileJava
+> Task :processResources UP-TO-DATE
+> Task :classes
+> Task :compileTestJava
+
+BUILD SUCCESSFUL in 12s
+3 actionable tasks: 2 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.4.0/userguide/configuration_cache_enabling.html

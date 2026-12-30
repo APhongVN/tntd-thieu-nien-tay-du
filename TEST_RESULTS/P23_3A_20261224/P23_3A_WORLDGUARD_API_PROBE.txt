@@ -1,0 +1,55 @@
+﻿=== P23.3-A WORLDGUARD API PROBE (javap) ===
+time: 2026-12-24 07:16:59
+jar : C:\Users\ASUS\Desktop\TNTD_WORKSPACE\SERVER_PAPER\plugins\worldguard-bukkit-7.0.17.jar
+sha256: 3F14562509BF01E7680571B6F56932239157FF938F257C3226DF3B4088AE54F2
+
+--- com.sk89q.worldguard.bukkit.WorldGuardPlugin (methods) ---
+Compiled from "WorldGuardPlugin.java"
+public class com.sk89q.worldguard.bukkit.WorldGuardPlugin extends org.bukkit.plugin.java.JavaPlugin {
+  public com.sk89q.worldguard.bukkit.WorldGuardPlugin();
+  public static com.sk89q.worldguard.bukkit.WorldGuardPlugin inst();
+  public void onEnable();
+  public void onDisable();
+  public boolean onCommand(org.bukkit.command.CommandSender, org.bukkit.command.Command, java.lang.String, java.lang.String[]);
+  public boolean inGroup(org.bukkit.OfflinePlayer, java.lang.String);
+  public java.lang.String[] getGroups(org.bukkit.OfflinePlayer);
+  public boolean hasPermission(org.bukkit.command.CommandSender, java.lang.String);
+  public void checkPermission(org.bukkit.command.CommandSender, java.lang.String) throws com.sk89q.minecraft.util.commands.CommandPermissionsException;
+  public com.sk89q.worldedit.bukkit.WorldEditPlugin getWorldEdit() throws com.sk89q.minecraft.util.commands.CommandException;
+  public com.sk89q.worldguard.LocalPlayer wrapPlayer(org.bukkit.entity.Player);
+  public com.sk89q.worldguard.LocalPlayer wrapPlayer(org.bukkit.entity.Player, boolean);
+  public com.sk89q.worldedit.extension.platform.Actor wrapCommandSender(org.bukkit.command.CommandSender);
+  public org.bukkit.command.CommandSender unwrapActor(com.sk89q.worldedit.extension.platform.Actor);
+  public com.sk89q.worldguard.LocalPlayer wrapOfflinePlayer(org.bukkit.OfflinePlayer);
+  public com.sk89q.worldguard.bukkit.BukkitConfigurationManager getConfigManager();
+  public com.sk89q.worldguard.bukkit.ProtectionQuery createProtectionQuery();
+  public void createDefaultConfiguration(java.io.File, java.lang.String);
+  public com.sk89q.worldguard.bukkit.listener.PlayerMoveListener getPlayerMoveListener();
+  public boolean isFolia();
+  static {};
+}
+
+--- com.sk89q.worldguard.WorldGuard (methods) ---
+Compiled from "WorldGuard.java"
+public final class com.sk89q.worldguard.WorldGuard {
+  public static final java.util.logging.Logger logger;
+  public static com.sk89q.worldguard.WorldGuard getInstance();
+  public void setup();
+  public com.sk89q.worldguard.internal.platform.WorldGuardPlatform getPlatform();
+  public void setPlatform(com.sk89q.worldguard.internal.platform.WorldGuardPlatform);
+  public com.sk89q.worldguard.protection.flags.registry.FlagRegistry getFlagRegistry();
+  public com.sk89q.worldedit.util.task.Supervisor getSupervisor();
+  public com.google.common.util.concurrent.ListeningExecutorService getExecutorService();
+  public com.sk89q.worldguard.util.profile.resolver.ProfileService getProfileService();
+  public com.sk89q.worldguard.util.profile.cache.ProfileCache getProfileCache();
+  public com.sk89q.worldguard.util.WorldGuardExceptionConverter getExceptionConverter();
+  public com.sk89q.worldguard.LocalPlayer checkPlayer(com.sk89q.worldedit.extension.platform.Actor) throws com.sk89q.minecraft.util.commands.CommandException;
+  public void disable();
+  public static java.lang.String getVersion();
+  static {};
+}
+
+--- VERDICT ---
+WorldGuardPlugin.getPlatform present? False
+Therefore TntdRpgBridgePlugin.isInSafeZone() -> wg.getMethod("getPlatform") throws NoSuchMethodException,
+caught by catch(Throwable ignored) -> returns false ALWAYS. Safe-zone XP block is INOPERATIVE.

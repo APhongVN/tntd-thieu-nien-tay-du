@@ -1,0 +1,24 @@
+Path,Category,Status,Notes
+src/main/java/A_TNTD/rpg/npc/NpcIdentity.java,P13-NPC,NEW,Key grammar tntd:v1:scope:role + translit VN + strip §
+src/main/java/A_TNTD/rpg/npc/NpcTemplate.java,P13-NPC,NEW,Immutable template + key validation
+src/main/java/A_TNTD/rpg/npc/NpcRegistry.java,P13-NPC,NEW,Pure-Java reconcile engine (idempotent)
+src/test/java/A_TNTD/rpg/npc/NpcIdentityTest.java,P13-NPC-TEST,NEW,6 tests PASS
+src/test/java/A_TNTD/rpg/npc/NpcRegistryTest.java,P13-NPC-TEST,NEW,11 tests PASS
+src/main/java/A_TNTD/rpg/systems/NpcManager.java,P13-NPC,MODIFIED,hasNpcNamed canonical + reconcileP13 + P13_TEMPLATES
+src/main/java/A_TNTD/rpg/events/ModEvents.java,P13-NPC+GUI,MODIFIED,wire reconcileP13 + VanillaMenu cleanup on disconnect
+src/main/java/A_TNTD/rpg/gui/VanillaMenu.java,P13-GUI,NEW,Vanilla chest engine + click consume + anti-spam + openInfoMenu
+src/main/java/A_TNTD/rpg/gui/VanillaTradeGui.java,P13-GUI,NEW,Shop/trade menu (atomic buy via ShopManager)
+src/main/java/A_TNTD/rpg/gui/VanillaHelpGui.java,P13-GUI,NEW,Help Center 14 topics
+src/main/java/A_TNTD/rpg/gui/RpgGuis.java,P13-GUI,MODIFIED,openHelpGui/openNpcTradeGui/openQuestNpcGui -> vanilla; legacy SGui private
+src/main/java/A_TNTD/rpg/commands/MarketCommands.java,P13-GUI,MODIFIED,/shop -> VanillaTradeGui
+src/main/java/A_TNTD/rpg/races/RaceGui.java,P13-GUI,MODIFIED,open -> vanilla race menu; legacy SGui private
+src/main/java/A_TNTD/rpg/config/TutorialManager.java,P13-GUI,MODIFIED,openTutorialGui -> vanilla; progress persist; legacy SGui private
+src/main/java/A_TNTD/rpg/systems/ClanManager.java,P13-GUI,MODIFIED,openGui -> vanilla read-only; legacy SGui private
+src/main/java/A_TNTD/rpg/systems/DailyQuestManager.java,P13-GUI,MODIFIED,openGui -> vanilla read-only; legacy SGui private
+src/main/java/A_TNTD/rpg/gui/MarketGuis.java,P13-GUI,MODIFIED,openDailyReward -> vanilla claim; legacy SGui private
+src/main/java/A_TNTD/rpg/gui/ItemEditGui.java,P13-GUI-ADMIN,LEGACY (SGui),Admin; permission check server-side; Stage 2 S2-01
+src/main/java/A_TNTD/rpg/gui/NpcTradeAdminGui.java,P13-GUI-ADMIN,LEGACY (SGui),Admin; permission check server-side; Stage 2 S2-01
+src/main/java/A_TNTD/rpg/gui/TradeEditorGui.java,P13-GUI-ADMIN,LEGACY (SGui),Admin; permission check server-side; Stage 2 S2-01
+src/main/java/A_TNTD/rpg/gui/GuiFx.java,P13-GUI,LEGACY INTERNAL,Marquee animation; cosmetic only
+src/main/java/A_TNTD/rpg/gui/GuiStyle.java,P13-GUI,LEGACY INTERNAL,Styling helpers; new GUIs use vanilla components
+build.gradle,P13-DEP,UNCHANGED,sgui dependency retained (still used by admin/legacy) — §8

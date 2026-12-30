@@ -1,0 +1,25 @@
+================ BLK-14: static command-overlap probe ================
+--- essential_commands | file=essential_commands-0.38.6-mc1.21.11.jar | enabled=YES | env=*
+    classes-with-cmd-callback -> literals: 3
+    failed https melius-vanish
+--- antilog | file=PhongAntiLog-1.0.0.jar | enabled=YES | env=*
+    classes-with-cmd-callback -> literals: 0
+--- phongcheckprofiles | file=PhongCheckProfiles-1.0.0.jar | enabled=YES | env=*
+    classes-with-cmd-callback -> literals: 10
+    dd gui local name phongprofiles properties raw signature textures value
+--- noobtrade | file=noobtrade-1.0.0.jar | enabled=YES | env=*
+    classes-with-cmd-callback -> literals: 1
+    noobtrade
+--- trade | file=trade-1.4.2+1.21.11.jar | enabled=YES | env=*
+    classes-with-cmd-callback -> literals: 12
+    config_settings cooldown cooldown-mode gui target text timeout trade tradeaccept tradecancel tradeconfig tradedeny
+--- TNTD (candidate P6B) literals: 1
+    thieunientaydu
+================ INTERSECTION ================
+antilog  no shared command literal
+essential_commands  no shared command literal
+phongcheckprofiles  no shared command literal
+trade  no shared command literal
+noobtrade  no shared command literal
+TOTAL shared literals = 0
+PROBE DONE

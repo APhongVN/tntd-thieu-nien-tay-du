@@ -1,0 +1,50 @@
+disabled: false
+display_name: "<gold>Rebirth"
+description:
+  - "<gray>Respawn with strength and regeneration."
+max_level: 3
+applicable_items:
+  - ARMOR
+trigger: RESPAWN
+target: SELF
+enchanting_table:
+  enabled: true
+  weight: 2
+  min_cost: 20
+  max_cost: 30
+
+sound:
+  type: item.totem.use
+  volume: 1.0
+  pitch: 1.0
+
+particle:
+  type: TOTEM_OF_UNDYING
+  count: 30
+  spread: 0.5
+  speed: 0.1
+  location: SELF
+
+actions:
+  strength:
+    type: potion_effect
+    effect: strength
+    duration:
+      base: 100
+      per_level: 60
+    amplifier:
+      base: 0
+      per_level: 1
+    particles: true
+    icon: true
+  regeneration:
+    type: potion_effect
+    effect: regeneration
+    duration:
+      base: 80
+      per_level: 40
+    amplifier:
+      base: 0
+      per_level: 1
+    particles: true
+    icon: true

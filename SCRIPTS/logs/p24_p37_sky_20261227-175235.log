@@ -1,0 +1,2511 @@
+Downloading mojang_1.21.11.jar
+Starting org.bukkit.craftbukkit.Main
+[17:52:43 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.4+7-LTS-189; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[17:52:43 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[17:52:44 INFO]: [PluginInitializerManager] Initializing plugins...
+[17:52:44 INFO]: [ReobfServer] Remapping server...
+[17:52:51 INFO]: [ReobfServer] Done remapping server in 6570ms.
+[17:52:51 INFO]: [PluginRemapper] Remapping plugin 'plugins\worldguard-bukkit-7.0.17.jar'...
+[17:52:51 INFO]: [PluginRemapper] Remapping plugin 'plugins\TimberReplant-1.2.jar'...
+[17:52:51 INFO]: [PluginRemapper] Remapping plugin 'plugins\TAB.jar'...
+[17:52:51 INFO]: [PluginRemapper] Remapping plugin 'plugins\SuperEnchants-4.6.2-all.jar'...
+[17:52:51 INFO]: [PluginRemapper] Done remapping plugin 'plugins\TimberReplant-1.2.jar' in 251ms.
+[17:52:51 INFO]: [PluginRemapper] Remapping plugin 'plugins\Sky_Islands_1.21.11.jar'...
+[17:52:51 INFO]: [PluginRemapper] Done remapping plugin 'plugins\Sky_Islands_1.21.11.jar' in 86ms.
+[17:52:51 INFO]: [PluginRemapper] Remapping plugin 'plugins\SkinsRestorer-15.12.7.jar'...
+[17:52:51 INFO]: [PluginRemapper] Done remapping plugin 'plugins\worldguard-bukkit-7.0.17.jar' in 603ms.
+[17:52:51 INFO]: [PluginRemapper] Remapping plugin 'plugins\PlaceholderAPI-2.12.3.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\SuperEnchants-4.6.2-all.jar' in 941ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongWorld-1.0.0.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PlaceholderAPI-2.12.3.jar' in 361ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongSkills-1.0.0.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongWorld-1.0.0.jar' in 129ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongRpg-2.0.0.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongSkills-1.0.0.jar' in 142ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongOps-1.0.0.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongRpg-2.0.0.jar' in 121ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongNpc-1.0.0.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongOps-1.0.0.jar' in 100ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongGuard-2.0.0.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongNpc-1.0.0.jar' in 120ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongEconomy-1.0.0.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongGuard-2.0.0.jar' in 106ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongCraft-1.0.0.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongCraft-1.0.0.jar' in 171ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongCore-2.0.0.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongEconomy-1.0.0.jar' in 180ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongBot-1.0.0.jar'...
+[17:52:52 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongBot-1.0.0.jar' in 91ms.
+[17:52:52 INFO]: [PluginRemapper] Remapping plugin 'plugins\PhongBoss-1.0.0.jar'...
+[17:52:53 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongCore-2.0.0.jar' in 124ms.
+[17:52:53 INFO]: [PluginRemapper] Remapping plugin 'plugins\MythicMobs-5.14.0.jar'...
+[17:52:53 INFO]: [PluginRemapper] Done remapping plugin 'plugins\PhongBoss-1.0.0.jar' in 107ms.
+[17:52:53 INFO]: [PluginRemapper] Remapping plugin 'plugins\multiverse-core-5.9.0.jar'...
+[17:52:54 INFO]: [PluginRemapper] Done remapping plugin 'plugins\SkinsRestorer-15.12.7.jar' in 2349ms.
+[17:52:54 INFO]: [PluginRemapper] Remapping plugin 'plugins\ItemEdit-4.0.2.jar'...
+[17:52:54 INFO]: [PluginRemapper] Done remapping plugin 'plugins\TAB.jar' in 2770ms.
+[17:52:54 INFO]: [PluginRemapper] Remapping plugin 'plugins\GriefPrevention.jar'...
+[17:52:54 INFO]: [PluginRemapper] Done remapping plugin 'plugins\ItemEdit-4.0.2.jar' in 177ms.
+[17:52:54 INFO]: [PluginRemapper] Remapping plugin 'plugins\GravesX-2026.4.9.3.jar'...
+[17:52:54 INFO]: [PluginRemapper] Done remapping plugin 'plugins\GriefPrevention.jar' in 133ms.
+[17:52:54 INFO]: [PluginRemapper] Remapping plugin 'plugins\EconomyShopGUI-7.4.0.jar'...
+[17:52:54 INFO]: [PluginRemapper] Done remapping plugin 'plugins\multiverse-core-5.9.0.jar' in 1290ms.
+[17:52:54 INFO]: [PluginRemapper] Remapping plugin 'plugins\DeluxeMenus-1.14.1-Release.jar'...
+[17:52:54 INFO]: [PluginRemapper] Done remapping plugin 'plugins\GravesX-2026.4.9.3.jar' in 421ms.
+[17:52:54 INFO]: [PluginRemapper] Remapping plugin 'plugins\bluemap-5.16-spigot.jar'...
+[17:52:54 INFO]: [PluginRemapper] Done remapping plugin 'plugins\EconomyShopGUI-7.4.0.jar' in 546ms.
+[17:52:54 INFO]: [PluginRemapper] Remapping plugin 'plugins\BetonQuest-3.4.0-DEV-57.jar'...
+[17:52:55 INFO]: [PluginRemapper] Done remapping plugin 'plugins\DeluxeMenus-1.14.1-Release.jar' in 1103ms.
+[17:52:55 INFO]: [PluginRemapper] Remapping plugin 'plugins\AuthMe-6.1.0-Spigot-1.21.jar'...
+[17:52:55 INFO]: [PluginRemapper] Done remapping plugin 'plugins\AuthMe-6.1.0-Spigot-1.21.jar' in 302ms.
+[17:52:55 INFO]: [PluginRemapper] Remapping plugin 'plugins\AuraSkills-2.4.2.jar'...
+[17:52:55 INFO]: [PluginRemapper] Done remapping plugin 'plugins\bluemap-5.16-spigot.jar' in 1275ms.
+[17:52:55 INFO]: [PluginRemapper] Remapping plugin 'plugins\AuctionHouse-1.5.9.jar'...
+[17:52:56 INFO]: [PluginRemapper] Done remapping plugin 'plugins\AuctionHouse-1.5.9.jar' in 301ms.
+[17:52:56 INFO]: [PluginRemapper] Done remapping plugin 'plugins\BetonQuest-3.4.0-DEV-57.jar' in 1570ms.
+[17:52:56 INFO]: [PluginRemapper] Done remapping plugin 'plugins\AuraSkills-2.4.2.jar' in 947ms.
+[17:52:58 INFO]: [PluginRemapper] Done remapping plugin 'plugins\MythicMobs-5.14.0.jar' in 5494ms.
+[31;1m[17:53:00 ERROR]: [DirectoryProviderSource] Error loading plugin: java.lang.IllegalArgumentException: Directory 'plugins\.paper-remapped\Sky_Islands_1.21.11.jar' does not contain a paper-plugin.yml or plugin.yml! Could not determine plugin type, cannot load a plugin from it!
+java.lang.RuntimeException: java.lang.IllegalArgumentException: Directory 'plugins\.paper-remapped\Sky_Islands_1.21.11.jar' does not contain a paper-plugin.yml or plugin.yml! Could not determine plugin type, cannot load a plugin from it!
+	at io.papermc.paper.plugin.provider.source.FileProviderSource.registerProviders(FileProviderSource.java:85) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.plugin.provider.source.DirectoryProviderSource.registerProviders(DirectoryProviderSource.java:63) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.plugin.provider.source.DirectoryProviderSource.registerProviders(DirectoryProviderSource.java:17) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.plugin.util.EntrypointUtil.registerProvidersFromSource(EntrypointUtil.java:15) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.plugin.PluginInitializerManager.load(PluginInitializerManager.java:113) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at net.minecraft.server.Main.main(Main.java:108) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:21) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at org.bukkit.craftbukkit.Main.main(Main.java:204) ~[paper-1.21.11.jar:1.21.11-133-55000b1]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: java.lang.IllegalArgumentException: Directory 'plugins\.paper-remapped\Sky_Islands_1.21.11.jar' does not contain a paper-plugin.yml or plugin.yml! Could not determine plugin type, cannot load a plugin from it!
+	... 10 more
+[m[17:53:00 INFO]: [PluginInitializerManager] Initialized 44 plugins
+[17:53:00 INFO]: [PluginInitializerManager] Paper plugins (7):
+ - BetterModel (3.9.0-SNAPSHOT-564), EconomyShopGUI (7.4.0), FancyHolograms (2.13.0), FancyNpcs (2.13.0+392), LANBroadcaster (2.4.0), MiniMOTD (2.2.5), Veinminer (2.14.1)
+[17:53:00 INFO]: [PluginInitializerManager] Bukkit plugins (37):
+ - AuctionHouse (1.5.9), AuraSkills (2.4.2), AuthMe (6.1.0-b2795), BetonQuest (3.4.0-DEV-57), BlueMap (5.16), Chunky (1.4.40), CoreProtect (25.0), DeluxeMenus (1.14.1-Release), Essentials (2.22.1), EssentialsChat (2.22.1), GravesX (2026.4.9.3), GriefPrevention (16.18.7), GrimAC (2.3.75-71a1e59), ItemEdit (4.0.2), LuckPerms (5.5.95), Multiverse-Core (5.9.0), MythicMobs (5.14.0-SNAPSHOT-local), PhongBoss (1.0.0), PhongBot (1.0.0), PhongCore (2.0.0), PhongCraft (1.0.0), PhongEconomy (1.0.0), PhongGuard (2.0.0), PhongNpc (1.0.0), PhongOps (1.0.0), PhongRpg (2.0.0), PhongSkills (1.0.0), PhongWorld (1.0.0), PlaceholderAPI (2.12.3), SkinsRestorer (15.12.7), SuperEnchants (4.6.2), TAB (6.3.0), TimberReplant (1.2), Vault (2.21.1), WorldEdit (7.4.7-beta-01+113916974), WorldGuard (7.0.17+2370-e42d8bc), packetevents (2.15.1)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/C:/Users/ASUS/Desktop/TNTD_WORKSPACE/STAGING/P37_SKY_TEST/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[17:53:06 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[17:53:06 INFO]: Found new data pack Veinminer/provided-c-tags, loading it automatically
+[17:53:06 INFO]: Found new data pack file/bukkit, loading it automatically
+[17:53:06 INFO]: Found new data pack paper, loading it automatically
+[17:53:07 INFO]: No existing world data, creating new world
+[33;1m[17:53:07 WARN]: Failed to parse level-type skyislands\:skyislands, defaulting to minecraft:normal
+[m[17:53:08 INFO]: Loaded 1470 recipes
+[17:53:08 INFO]: Loaded 1584 advancements
+[17:53:08 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[17:53:09 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 429.0ms
+[17:53:09 INFO]: Starting minecraft server version 1.21.11
+[17:53:09 INFO]: Loading properties
+[17:53:09 INFO]: This server is running Paper version 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[17:53:09 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[17:53:09 INFO]: Using 4 threads for Netty based IO
+[17:53:09 INFO]: Server Ping Player Sample Count: 12
+[17:53:09 INFO]: [MoonriseCommon] Paper is using 3 worker threads, 1 I/O threads
+[17:53:10 INFO]: Default game type: SURVIVAL
+[17:53:10 INFO]: Generating keypair
+> 
+  
+[17:53:10 INFO]: Starting Minecraft server on *:25579
+> 
+  
+[17:53:10 INFO]: Paper: Using Java compression from Velocity.
+> 
+  
+[17:53:10 INFO]: Paper: Using Java cipher from Velocity.
+> 
+  
+[17:53:10 INFO]: [SpigotLibraryLoader] [AuthMe] Loading 15 libraries... please wait
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\ch\jalu\injector\1.0\injector-1.0.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\javax\inject\javax.inject\1\javax.inject-1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\javax\annotation\javax.annotation-api\1.3.1\javax.annotation-api-1.3.1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\ricecode\string-similarity\1.0.0\string-similarity-1.0.0.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\maxmind\geoip2\geoip2\5.2.0\geoip2-5.2.0.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\maxmind\db\maxmind-db\4.1.0\maxmind-db-4.1.0.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\fasterxml\jackson\core\jackson-databind\2.22.1\jackson-databind-2.22.1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.22.1\jackson-datatype-jsr310-2.22.1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\fasterxml\jackson\core\jackson-core\2.22.1\jackson-core-2.22.1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\fasterxml\jackson\core\jackson-annotations\2.22\jackson-annotations-2.22.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\javatar\javatar\2.5\javatar-2.5.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\apache\commons\commons-email\1.6.0\commons-email-1.6.0.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\sun\mail\jakarta.mail\1.6.7\jakarta.mail-1.6.7.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\sun\activation\jakarta.activation\1.2.1\jakarta.activation-1.2.1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\zaxxer\HikariCP\7.1.0\HikariCP-7.1.0.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\slf4j\slf4j-simple\2.0.20\slf4j-simple-2.0.20.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\ch\jalu\datasourcecolumns\0.1.2\datasourcecolumns-0.1.2.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\google\protobuf\protobuf-java\4.31.1\protobuf-java-4.31.1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\mariadb\jdbc\mariadb-java-client\3.5.10\mariadb-java-client-3.5.10.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\postgresql\postgresql\42.7.14\postgresql-42.7.14.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\checkerframework\checker-qual\3.55.1\checker-qual-3.55.1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\bouncycastle\bcprov-jdk18on\1.86\bcprov-jdk18on-1.86.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\warrenstrange\googleauth\1.5.0\googleauth-1.5.0.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\commons-codec\commons-codec\1.14\commons-codec-1.14.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\apache\httpcomponents\httpclient\4.5.12\httpclient-4.5.12.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\apache\httpcomponents\httpcore\4.4.13\httpcore-4.4.13.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\commons-logging\commons-logging\1.2\commons-logging-1.2.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\ch\jalu\configme\1.3.1\configme-1.3.1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\yaml\snakeyaml\2.0\snakeyaml-2.0.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\bstats\bstats-bukkit\3.2.1\bstats-bukkit-3.2.1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\bstats\bstats-base\3.2.1\bstats-base-3.2.1.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [PhongCore] Loading 1 libraries... please wait
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [PhongCore] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\xerial\sqlite-jdbc\3.49.1.0\sqlite-jdbc-3.49.1.0.jar
+> 
+  
+[17:53:11 INFO]: [SpigotLibraryLoader] [MythicMobs] Loading 4 libraries... please wait
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-api\4.16.0\adventure-api-4.16.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-key\4.16.0\adventure-key-4.16.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\examination-api\1.3.0\examination-api-1.3.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\examination-string\1.3.0\examination-string-1.3.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\jetbrains\annotations\24.1.0\annotations-24.1.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-platform-bukkit\4.3.2\adventure-platform-bukkit-4.3.2.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-platform-api\4.3.2\adventure-platform-api-4.3.2.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-bungeecord\4.3.2\adventure-text-serializer-bungeecord-4.3.2.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-legacy\4.13.1\adventure-text-serializer-legacy-4.13.1.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-nbt\4.13.1\adventure-nbt-4.13.1.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-gson-legacy-impl\4.13.1\adventure-text-serializer-gson-legacy-impl-4.13.1.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-platform-facet\4.3.2\adventure-platform-facet-4.3.2.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-platform-viaversion\4.3.2\adventure-platform-viaversion-4.3.2.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-minimessage\4.16.0\adventure-text-minimessage-4.16.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-gson\4.16.0\adventure-text-serializer-gson-4.16.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-json\4.16.0\adventure-text-serializer-json-4.16.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\option\1.0.0\option-1.0.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [MythicMobs] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\google\code\gson\gson\2.8.0\gson-2.8.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [CoreProtect] Loading 1 libraries... please wait
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [CoreProtect] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\duckdb\duckdb_jdbc\1.4.5.0\duckdb_jdbc-1.4.5.0.jar
+> 
+  
+[17:53:12 INFO]: [SpigotLibraryLoader] [AuraSkills] Loading 3 libraries... please wait
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-api\4.25.0\adventure-api-4.25.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-key\4.25.0\adventure-key-4.25.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\examination-api\1.3.0\examination-api-1.3.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\examination-string\1.3.0\examination-string-1.3.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\jetbrains\annotations\26.0.2-1\annotations-26.0.2-1.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-minimessage\4.25.0\adventure-text-minimessage-4.25.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-platform-bukkit\4.4.1\adventure-platform-bukkit-4.4.1.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-platform-api\4.4.1\adventure-platform-api-4.4.1.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-bungeecord\4.4.1\adventure-text-serializer-bungeecord-4.4.1.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-legacy\4.21.0\adventure-text-serializer-legacy-4.21.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-nbt\4.21.0\adventure-nbt-4.21.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-gson\4.21.0\adventure-text-serializer-gson-4.21.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-json\4.21.0\adventure-text-serializer-json-4.21.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\option\1.1.0\option-1.1.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\com\google\auto\service\auto-service-annotations\1.1.1\auto-service-annotations-1.1.1.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-commons\4.21.0\adventure-text-serializer-commons-4.21.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-gson-legacy-impl\4.21.0\adventure-text-serializer-gson-legacy-impl-4.21.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-text-serializer-json-legacy-impl\4.21.0\adventure-text-serializer-json-legacy-impl-4.21.0.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-platform-facet\4.4.1\adventure-platform-facet-4.4.1.jar
+> 
+  
+[17:53:13 INFO]: [SpigotLibraryLoader] [AuraSkills] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\libraries\net\kyori\adventure-platform-viaversion\4.4.1\adventure-platform-viaversion-4.4.1.jar
+> 
+  
+[17:53:14 INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+> 
+  
+[17:53:14 INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.95
+> 
+  
+[17:53:14 INFO]: [LuckPerms] Loading configuration...
+> 
+  
+[17:53:15 INFO]: [Vault] Loading server plugin Vault v2.21.1
+> 
+  
+[17:53:15 INFO]: [CoreLogging] Loading server plugin Multiverse-Core v5.9.0
+> 
+  
+[17:53:15 INFO]: [Essentials] Loading server plugin Essentials v2.22.1
+> 
+  
+[17:53:15 INFO]: [packetevents] Loading server plugin packetevents v2.15.1
+> 
+  
+[17:53:15 INFO]: [96m[packetevents] [0mLoading packetevents...
+> 
+  
+[17:53:17 INFO]: [96m[packetevents] [0mLoading block mappings for V_26_4/24...
+> 
+  
+[17:53:17 INFO]: [96m[packetevents] [0mFinished loading block mappings for V_26_4/24 in 420.8046ms
+> 
+  
+[17:53:18 INFO]: [96m[packetevents] [0mLoaded packetevents v2.15.1
+> 
+  
+[17:53:18 INFO]: [WorldEdit] Loading server plugin WorldEdit v7.4.7-beta-01+113916974
+> 
+  
+[17:53:19 INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@49171db3]
+> 
+  
+[17:53:19 INFO]: [WorldEdit] Default configuration file written: config.yml
+> 
+  
+[17:53:19 INFO]: [AuthMe] Loading server plugin AuthMe v6.1.0-b2795
+> 
+  
+[17:53:19 INFO]: [WorldGuard] Loading server plugin WorldGuard v7.0.17+2370-e42d8bc
+> 
+  
+[17:53:19 INFO]: [PhongCore] Loading server plugin PhongCore v2.0.0
+> 
+  
+[17:53:19 INFO]: [MythicMobs] Loading server plugin MythicMobs v5.14.0-SNAPSHOT-local
+> 
+  
+[17:53:19 INFO]: [LumineUtils] (io.lumine.mythic.bukkit.utils.) is bound to plugin MythicMobs - io.lumine.mythic.bukkit.MythicBukkit
+> 
+  
+[17:53:19 INFO]: [MythicMobs] §x§f§f§0§0§0§0M§x§f§f§6§d§0§0y§x§f§f§d§a§0§0t§x§b§6§f§f§0§0h§x§4§8§f§f§0§0i§x§0§0§f§f§2§4c§x§0§0§f§f§9§1 §x§0§0§f§f§f§fL§x§0§0§9§1§f§fo§x§0§0§2§4§f§fa§x§4§8§0§0§f§fd§x§b§6§0§0§f§fe§x§f§f§0§0§d§ad§x§f§f§0§0§6§d![0m
+> 
+  
+[17:53:19 INFO]: [FancyNpcs] Loading server plugin FancyNpcs v2.13.0+392
+> 
+  
+[17:53:19 INFO]: [PhongRpg] Loading server plugin PhongRpg v2.0.0
+> 
+  
+[17:53:19 INFO]: [FancyHolograms] Loading server plugin FancyHolograms v2.13.0
+> 
+  
+[17:53:19 INFO]: [PhongSkills] Loading server plugin PhongSkills v1.0.0
+> 
+  
+[17:53:19 INFO]: [PhongEconomy] Loading server plugin PhongEconomy v1.0.0
+> 
+  
+[17:53:19 INFO]: [CoreProtect] Loading server plugin CoreProtect v25.0
+> 
+  
+[17:53:19 INFO]: [AuraSkills] Loading server plugin AuraSkills v2.4.2
+> 
+  
+[17:53:19 INFO]: [FancyHolograms] (Server thread) INFO: Successfully loaded FancyHolograms version 2.13.0
+> 
+  
+[17:53:19 INFO]: [SkinsRestorer] Loading server plugin SkinsRestorer v15.12.7
+> 
+  
+[17:53:19 INFO]: [PhongCraft] Loading server plugin PhongCraft v1.0.0
+> 
+  
+[17:53:19 INFO]: [GravesX] Loading server plugin GravesX v2026.4.9.3
+> 
+  
+[17:53:19 INFO]: [GravesX] [Modules] No module jars found in plugins\GravesX\modules
+> 
+  
+[17:53:19 INFO]: [GriefPrevention] Loading server plugin GriefPrevention v16.18.7
+> 
+  
+[17:53:19 INFO]: [BetonQuest] Loading server plugin BetonQuest v3.4.0-DEV-57
+> 
+  
+[17:53:19 INFO]: [BetterModel] Loading server plugin BetterModel v3.9.0-SNAPSHOT-564
+> 
+  
+[17:53:20 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.5.0/kotlin-stdlib-2.5.0.jar
+> 
+  
+[17:53:21 INFO]: [BetterModel] Downloaded library https://repo1.maven.org/maven2/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar
+> 
+  
+[17:53:21 INFO]: [BetterModel] Downloaded library https://repo1.maven.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar
+> 
+  
+[17:53:21 INFO]: [BetterModel] Downloaded library https://repo1.maven.org/maven2/me/lucko/jar-relocator/1.7/jar-relocator-1.7.jar
+> 
+  
+[17:53:22 INFO]: [BetterModel] Relocations applied to .libs\org\jetbrains\kotlin\kotlin-stdlib\2.5.0\kotlin-stdlib-2.5.0.jar
+> 
+  
+[17:53:22 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/bstats/bstats-bukkit/3.2.1/bstats-bukkit-3.2.1.jar
+> 
+  
+[17:53:22 INFO]: [BetterModel] Relocations applied to .libs\org\bstats\bstats-bukkit\3.2.1\bstats-bukkit-3.2.1.jar
+> 
+  
+[17:53:23 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/bstats/bstats-base/3.2.1/bstats-base-3.2.1.jar
+> 
+  
+[17:53:23 INFO]: [BetterModel] Relocations applied to .libs\org\bstats\bstats-base\3.2.1\bstats-base-3.2.1.jar
+> 
+  
+[17:53:23 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/incendo/cloud-paper/2.0.1/cloud-paper-2.0.1.jar
+> 
+  
+[17:53:23 INFO]: [BetterModel] Relocations applied to .libs\org\incendo\cloud-paper\2.0.1\cloud-paper-2.0.1.jar
+> 
+  
+[17:53:23 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/incendo/cloud-brigadier/2.0.1/cloud-brigadier-2.0.1.jar
+> 
+  
+[17:53:23 INFO]: [BetterModel] Relocations applied to .libs\org\incendo\cloud-brigadier\2.0.1\cloud-brigadier-2.0.1.jar
+> 
+  
+[17:53:24 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/incendo/cloud-bukkit/2.0.1/cloud-bukkit-2.0.1.jar
+> 
+  
+[17:53:24 INFO]: [BetterModel] Relocations applied to .libs\org\incendo\cloud-bukkit\2.0.1\cloud-bukkit-2.0.1.jar
+> 
+  
+[17:53:24 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/incendo/cloud-core/2.1.0/cloud-core-2.1.0.jar
+> 
+  
+[17:53:24 INFO]: [BetterModel] Relocations applied to .libs\org\incendo\cloud-core\2.1.0\cloud-core-2.1.0.jar
+> 
+  
+[17:53:25 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/incendo/cloud-services/2.1.0/cloud-services-2.1.0.jar
+> 
+  
+[17:53:25 INFO]: [BetterModel] Relocations applied to .libs\org\incendo\cloud-services\2.1.0\cloud-services-2.1.0.jar
+> 
+  
+[17:53:25 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/redlance/mochafloats/runtime/6.3.0/runtime-6.3.0.jar
+> 
+  
+[17:53:26 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/redlance/mochafloats/lexer/6.3.0/lexer-6.3.0.jar
+> 
+  
+[17:53:26 INFO]: [BetterModel] Downloaded library https://maven-central.storage-download.googleapis.com/maven2/org/redlance/mochafloats/parser/6.3.0/parser-6.3.0.jar
+> 
+  
+[17:53:26 INFO]: [GrimAC] Loading server plugin GrimAC v2.3.75-71a1e59
+> 
+  
+[17:53:26 INFO]: [GrimAC] Loading PacketEvents...
+> 
+  
+[17:53:27 INFO]: [96m[packetevents] [0mLoading packetevents...
+> 
+  
+[17:53:28 INFO]: [96m[packetevents] [0mLoading block mappings for V_26_4/24...
+> 
+  
+[17:53:28 INFO]: [96m[packetevents] [0mFinished loading block mappings for V_26_4/24 in 421.7147ms
+> 
+  
+[17:53:29 INFO]: [96m[packetevents] [0mLoaded packetevents v2.15.2+15c3cc2-SNAPSHOT for GrimAC
+> 
+  
+[17:53:29 INFO]: [96m[packetevents] [0mLoading block mappings for V_1_21_9/20...
+> 
+  
+[17:53:29 INFO]: [PhongBoss] Loading server plugin PhongBoss v1.0.0
+> 
+  
+[17:53:29 INFO]: [EssentialsChat] Loading server plugin EssentialsChat v2.22.1
+> 
+  
+[17:53:29 INFO]: [BlueMap] Loading server plugin BlueMap v5.16
+> 
+  
+[17:53:29 INFO]: [Veinminer] Loading server plugin Veinminer v2.14.1
+> 
+  
+[17:53:29 INFO]: [Veinminer] Detected platform: Paper
+> 
+  
+[17:53:29 INFO]: [96m[packetevents] [0mFinished loading block mappings for V_1_21_9/20 in 320.833ms
+> 
+  
+[17:53:29 INFO]: [de.miraculixx.veinminer.Veinminer] Created settings.json default config
+> 
+  
+[17:53:29 INFO]: [TimberReplant] Loading server plugin TimberReplant v1.2
+> 
+  
+[17:53:29 INFO]: [TAB] Loading server plugin TAB v6.3.0
+> 
+  
+[17:53:29 INFO]: [SuperEnchants] Loading server plugin SuperEnchants v4.6.2
+> 
+  
+[17:53:29 INFO]: [PhongWorld] Loading server plugin PhongWorld v1.0.0
+> 
+  
+[17:53:29 INFO]: [PhongOps] Loading server plugin PhongOps v1.0.0
+> 
+  
+[17:53:29 INFO]: [PhongNpc] Loading server plugin PhongNpc v1.0.0
+> 
+  
+[17:53:29 INFO]: [PhongGuard] Loading server plugin PhongGuard v2.0.0
+> 
+  
+[17:53:29 INFO]: [PhongBot] Loading server plugin PhongBot v1.0.0
+> 
+  
+[17:53:29 INFO]: [MiniMOTD] Loading server plugin MiniMOTD v2.2.5
+> 
+  
+[17:53:29 INFO]: [LANBroadcaster] Loading server plugin LANBroadcaster v2.4.0
+> 
+  
+[17:53:29 INFO]: [ItemEdit] Loading server plugin ItemEdit v4.0.2
+> 
+  
+[17:53:29 INFO]: [EconomyShopGUI] Loading server plugin EconomyShopGUI v7.4.0
+> 
+  
+[17:53:29 INFO]: [DeluxeMenus] Loading server plugin DeluxeMenus v1.14.1-Release
+> 
+  
+[33;1m[17:53:29 WARN]: [DeluxeMenus] Could not setup a NMS hook for your server version! The following Item options will not work: nbt_int, nbt_ints, nbt_string and nbt_strings.
+[m> 
+  
+[17:53:29 INFO]: [Chunky] Loading server plugin Chunky v1.4.40
+> 
+  
+[17:53:29 INFO]: [AuctionHouse] Loading server plugin AuctionHouse v1.5.9
+> 
+  
+[17:53:29 INFO]: Server permissions file permissions.yml is empty, ignoring it
+> 
+  
+[17:53:29 INFO]: [LuckPerms] Enabling LuckPerms v5.5.95
+> 
+  
+[17:53:30 INFO]: [96m       [36m __    [0m
+> 
+  
+[17:53:30 INFO]: [96m  |    [36m|__)   [32mLuckPerms[0m [96mv5.5.95[0m
+> 
+  
+[17:53:30 INFO]: [96m  |___ [36m|      [90mRunning on Bukkit - Paper[0m
+> 
+  
+[17:53:30 INFO]: 
+> 
+  
+[17:53:30 INFO]: [LuckPerms] Loading storage provider... [H2]
+> 
+  
+[17:53:31 INFO]: [LuckPerms] Loading internal permission managers...
+> 
+  
+[17:53:31 INFO]: [LuckPerms] Performing initial data load...
+> 
+  
+[17:53:31 INFO]: [LuckPerms] Successfully enabled. (took 1732ms)
+> 
+  
+[17:53:31 INFO]: [Vault] Enabling Vault v2.21.1
+> 
+  
+[17:53:31 INFO]: [Vault] -------------------------------------------------------------------------------
+> 
+  
+[17:53:31 INFO]: [Vault] This plugin uses FastStats to collect pseudonymous usage statistics and errors.
+> 
+  
+[17:53:31 INFO]: [Vault] No personal or identifying information is ever collected.
+> 
+  
+[17:53:31 INFO]: [Vault] To opt out, set 'enabled=false' in the metrics configuration file.
+> 
+  
+[17:53:31 INFO]: [Vault] Learn more at: https://faststats.dev/info
+> 
+  
+[17:53:31 INFO]: [Vault] 
+> 
+  
+[17:53:31 INFO]: [Vault] Since this is your first start with FastStats, submission will not start
+> 
+  
+[17:53:31 INFO]: [Vault] until after a restart, to allow you to opt out if you prefer.
+> 
+  
+[17:53:31 INFO]: [Vault] -------------------------------------------------------------------------------
+> 
+  
+[17:53:31 INFO]: [Vault] Enabled Version 2.21.1
+> 
+  
+[17:53:31 INFO]: [LuckPerms] Registered Vault permission & chat hook.
+> 
+  
+[17:53:31 INFO]: [WorldEdit] Enabling WorldEdit v7.4.7-beta-01+113916974
+> 
+  
+[17:53:31 INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+> 
+  
+[17:53:32 INFO]: WEPIF: Vault detected! Using Vault for permissions
+> 
+  
+[17:53:32 INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.v1_21_11.PaperweightAdapter as the Bukkit adapter
+> 
+  
+[17:53:32 INFO]: [SkinsRestorer] Enabling SkinsRestorer v15.12.7
+> 
+  
+[17:53:33 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1mRunning on Minecraft [33;1m1.21.11[32;1m.[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39mUsing paper join listener![0;39m
+> 
+  
+[17:53:34 INFO]: [PlaceholderAPI] Successfully registered internal expansion: skinsrestorer [15.12.7]
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39mPlaceholderAPI expansion registered![0;39m
+> 
+  
+[17:53:34 INFO]: [Veinminer] Enabling Veinminer v2.14.1
+> 
+  
+[33;1m[17:53:34 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[m> 
+  
+[33;1m[17:53:34 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[m> 
+  
+[33;1m[17:53:34 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[m> 
+  
+[33;1m[17:53:34 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[m> 
+  
+[17:53:34 INFO]: Preparing level "world_sky"
+> 
+  
+[33;1m[17:53:34 WARN]: Failed to parse level-type skyislands\:skyislands, defaulting to minecraft:normal
+[m> 
+  
+[31;1m[17:53:34 ERROR]: Could not set generator for default world 'world_sky': Plugin 'skyislands_p37' does not exist
+[m> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    +===================+[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |   SkinsRestorer   |[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |-------------------|[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    |  [34;1m[4m[21mStandalone Mode[0;39m[32;1m  |[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    +===================+[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[36;1m    Version: [32;1m15.12.7[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[36;1m    Commit: [32;1m14fdec7[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m    This is the latest version![0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[32;1m----------------------------------------------[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[34;1mDo you have issues? Read our troubleshooting guide: [33;1mhttps://skinsrestorer.net/docs/troubleshooting[0;39m
+> 
+  
+[17:53:34 INFO]: [33;1m[[32;22mSkinsRestorer[33;1m] [0;39m[34;1mWant to support SkinsRestorer or receive priority support? Become a supporter: [33;1mhttps://skinsrestorer.net/pricing[0;39m
+> 
+  
+[17:53:34 INFO]: [de.miraculixx.veinminer.Veinminer] veinminer is up to date
+> 
+  
+[17:53:35 INFO]: Selecting spawn point for world 'minecraft:overworld'...
+> 
+  
+[33;1m[17:53:39 WARN]: Failed to parse level-type skyislands\:skyislands, defaulting to minecraft:normal
+[m> 
+  
+[17:53:39 INFO]: Selecting spawn point for world 'minecraft:the_nether'...
+> 
+  
+[33;1m[17:53:40 WARN]: Failed to parse level-type skyislands\:skyislands, defaulting to minecraft:normal
+[m> 
+  
+[17:53:41 INFO]: Selecting spawn point for world 'minecraft:the_end'...
+> 
+  
+[17:53:41 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
+> 
+  
+[17:53:41 INFO]: Preparing spawn area: 100%
+> 
+  
+[17:53:41 INFO]: Prepared spawn area in 6190 ms
+> 
+  
+[17:53:41 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+> 
+  
+[17:53:41 INFO]: Preparing spawn area: 100%
+> 
+  
+[17:53:41 INFO]: Prepared spawn area in 1718 ms
+> 
+  
+[17:53:41 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+> 
+  
+[17:53:41 INFO]: Preparing spawn area: 100%
+> 
+  
+[17:53:41 INFO]: Prepared spawn area in 460 ms
+> 
+  
+[17:53:41 INFO]: Done preparing level "world_sky" (7.047s)
+> 
+  
+[17:53:41 INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+> 
+  
+[17:53:41 INFO]: [PlaceholderAPI] Fetching available expansion information...
+> 
+  
+[17:53:41 INFO]: [PlaceholderAPI] Successfully registered internal expansion: vaultunlocked [2.13.1]
+> 
+  
+[17:53:41 INFO]: [Multiverse-Core] Enabling Multiverse-Core v5.9.0
+> 
+  
+[33;1m[17:53:42 WARN]: [Multiverse-Core] Spawn location from world.dat file was unsafe. Adjusting...
+[m> 
+  
+[33;1m[17:53:42 WARN]: [Multiverse-Core] Original Location: X: 0 Y: 60 Z: 0 P: 0 Y: 0 
+[m> 
+  
+[17:53:42 INFO]: [Multiverse-Core] New Spawn for 'world_sky_nether' is located at: world_sky_nether:0.50,63.00,0.50:0.00:0.00
+> 
+  
+[17:53:43 INFO]: [PlaceholderAPI] Successfully registered internal expansion: multiverse-core [5.9.0]
+> 
+  
+[17:53:43 INFO]: [Multiverse-Core] API service loaded!
+> 
+  
+[17:53:43 INFO]: [Multiverse-Core] [32mVersion 5.9.0 (API v5.9) Enabled - By dumptruckman, Rigby, fernferret, lithium3141, main--, benwoo1110 and Zax71[0m
+> 
+  
+[17:53:43 INFO]: [Multiverse-Core] [32mLoving Multiverse-Core? Please consider supporting the project with a small donation: https://github.com/sponsors/Multiverse[0m
+> 
+  
+[17:53:43 INFO]: [Essentials] Enabling Essentials v2.22.1
+> 
+  
+[17:53:43 INFO]: [Essentials] Attempting to convert old kits in config.yml to new kits.yml
+> 
+  
+[17:53:43 INFO]: [Essentials] No kits found to migrate.
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Paper Serialization Provider as the provider for SerializationProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.12.2+ Player Locale Provider as the provider for PlayerLocaleProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Reflection Formatted Command Alias Provider as the provider for FormattedCommandAliasProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Paper Container Provider as the provider for ContainerProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Paper Server State Provider as the provider for ServerStateProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.13+ Spawn Egg Provider as the provider for SpawnEggProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Legacy Biome Name Provider as the provider for BiomeNameProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Paper Material Tag Provider as the provider for MaterialTagProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.14.4+ Persistent Data Container Provider as the provider for PersistentDataProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.17.1+ World Info Provider as the provider for WorldInfoProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Paper Biome Key Provider as the provider for BiomeKeyProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.20.5+ Banner Data Provider as the provider for BannerDataProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.20.6+ Potion Meta Provider as the provider for PotionMetaProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.20.4+ Damage Event Provider as the provider for DamageEventProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.11+ Item Unbreakable Provider as the provider for ItemUnbreakableProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Reflection Online Mode Provider as the provider for OnlineModeProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Paper Tick Count Provider as the provider for TickCountProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.21+ InventoryView Interface ABI Provider as the provider for InventoryViewProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.14+ Sign Data Provider as the provider for SignDataProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.12+ Spawner Block Provider as the provider for SpawnerBlockProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Modern (Registry-based) PatternType Provider as the provider for PatternTypeProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Paper 1.13+ Tile Entity Provider as the provider for TileEntityProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.8.3+ Spawner Item Provider as the provider for SpawnerItemProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected Paper Known Commands Provider as the provider for KnownCommandsProvider
+> 
+  
+[17:53:43 INFO]: [Essentials] Selected 1.21.4+ Sync Commands Provider as the provider for SyncCommandsProvider
+> 
+  
+[17:53:44 INFO]: [Essentials] Loaded 49768 items from items.json.
+> 
+  
+[17:53:44 INFO]: [Essentials] Using locale vi
+> 
+  
+[17:53:44 INFO]: [Essentials] ServerListPingEvent: Spigot iterator API
+> 
+  
+[17:53:44 INFO]: [Essentials] Starting Metrics. Opt-out using the global bStats config.
+> 
+  
+[17:53:44 INFO]: [Essentials] Using Vault based permissions (LuckPerms)
+> 
+  
+[17:53:44 INFO]: [packetevents] Enabling packetevents v2.15.1
+> 
+  
+[17:53:44 INFO]: [96m[packetevents] [0mChecking for updates, please wait...
+> 
+  
+[17:53:44 INFO]: [AuthMe] Enabling AuthMe v6.1.0-b2795
+> 
+  
+[17:53:44 INFO]: [96m[packetevents] [0mYou are running the latest release: 2.15.1
+> 
+  
+[17:53:45 INFO]: [AuthMe] SQLite Setup finished
+> 
+  
+[17:53:45 INFO]: [AuthMe] Hooked into LuckPerms!
+> 
+  
+[17:53:45 INFO]: [AuthMe] Hooked successfully into Essentials
+> 
+  
+[17:53:45 INFO]: [AuthMe] Essentials spawn file not found: 'C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\plugins\Essentials\spawn.yml'
+> 
+  
+[33;1m[17:53:45 WARN]: [AuthMe] "AuthMe v6.1.0-b2795" has registered a listener for org.spigotmc.event.player.PlayerSpawnLocationEvent on method "public void fr.xephi.authme.listener.LegacyPlayerSpawnLocationListener.onPlayerSpawn(org.spigotmc.event.player.PlayerSpawnLocationEvent)", but the event is Deprecated. "Listening to this event causes the player to be created early. Using the player from this event will result in undefined behavior. Prefer AsyncPlayerSpawnLocationEvent."; please notify the authors [sgdc3, games647, Hex3l, krusic22].
+[m> 
+  
+[17:53:45 INFO]: [AuthMe] AuthMe 6.1.0 build n.2795 successfully enabled!
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Enabling WorldGuard v7.0.17+2370-e42d8bc
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Default configuration file written: config_world.yml
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Default configuration file written: blacklist.txt
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky) TNT ignition is PERMITTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky) Lighters are PERMITTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky) Lava fire is PERMITTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky) Fire spread is UNRESTRICTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Loaded configuration for world 'world_sky'
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Default configuration file written: config_world.yml
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Default configuration file written: blacklist.txt
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky_nether) TNT ignition is PERMITTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky_nether) Lighters are PERMITTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky_nether) Lava fire is PERMITTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky_nether) Fire spread is UNRESTRICTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Loaded configuration for world 'world_sky_nether'
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Default configuration file written: config_world.yml
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Default configuration file written: blacklist.txt
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky_the_end) TNT ignition is PERMITTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky_the_end) Lighters are PERMITTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky_the_end) Lava fire is PERMITTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] (world_sky_the_end) Fire spread is UNRESTRICTED.
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Loaded configuration for world 'world_sky_the_end'
+> 
+  
+[17:53:45 INFO]: [WorldGuard] Loading region data...
+> 
+  
+[17:53:45 INFO]: [PhongCore] Enabling PhongCore v2.0.0
+> 
+  
+[17:53:45 INFO]: [PhongCore] PlatformAdapter: modern-1.21 | server=1.21.11-R0.1-SNAPSHOT | ItemDisplay=true
+> 
+  
+[17:53:45 INFO]: [PhongCore] EconomyService đã nối Vault/EssentialsX.
+> 
+  
+[17:53:45 INFO]: [PhongCore] Đã đăng ký chào mừng sau xác thực AuthMe: LoginEvent
+> 
+  
+[17:53:45 INFO]: [PhongCore] Đã đăng ký chào mừng sau xác thực AuthMe: RegisterEvent
+> 
+  
+[17:53:45 INFO]: [PhongCore] PhongCore 2.0.0 enabled — tác giả A_PhongVN | Vault=true LuckPerms=true PAPI=true
+> 
+  
+[17:53:45 INFO]: [MythicMobs] Enabling MythicMobs v5.14.0-SNAPSHOT-local
+> 
+  
+[17:53:46 INFO]: [MythicMobs] Loading MythicMobs for Paper (MC: 1.21.11)...[0m
+> 
+  
+[17:53:46 INFO]: [MythicMobs] The server is running Paper; enabled Paper exclusive functionality[0m
+> 
+  
+[17:53:46 INFO]: [MythicMobs] Mythic GriefPrevention Support has been enabled![0m
+> 
+  
+[17:53:46 INFO]: [PlaceholderAPI] Successfully registered internal expansion: mythic [5.0.0]
+> 
+  
+[17:53:46 INFO]: [MythicMobs] Mythic PlaceholderAPI Support has been enabled![0m
+> 
+  
+[17:53:46 INFO]: [MythicMobs] Mythic Vault Support has been enabled![0m
+> 
+  
+[17:53:46 INFO]: [MythicMobs] Mythic WorldGuard Support has been enabled![0m
+> 
+  
+[17:53:48 INFO]: [MythicMobs] Loading Packs...[0m
+> 
+  
+[17:53:48 INFO]: [MythicMobs] Spawners folder not found in base pack! Creating...[0m
+> 
+  
+[17:53:48 INFO]: [MythicMobs] Menus folder not found in base pack! Creating...[0m
+> 
+  
+[17:53:48 INFO]: [MythicMobs] placeholders.yml file not found in base pack! Creating...[0m
+> 
+  
+[17:53:48 INFO]: [MythicMobs] Loading Items...[0m
+> 
+  
+[17:53:48 INFO]: [MythicMobs] Loading Item Groups...[0m
+> 
+  
+[17:53:48 INFO]: [MythicMobs] All items loaded after 69ms![0m
+> 
+  
+[17:53:48 INFO]: [MythicMobs] Loading Skills...[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] Loading Drop Tables...[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] Loading Random Spawns...[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] Loading Spawn Blocks...[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] Second passes loaded after 18ms![0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] [32m✓[37m Loaded 8 mobs.[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] [32m✓[37m Loaded 3 vanilla mob overrides.[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] [32m✓[37m Loaded 0 mob stacks.[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] [32m✓[37m Loaded 3 skills.[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] [32m✓[37m Loaded 0 random spawns.[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] [32m✓[37m Loaded 3 mythic items.[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] [32m✓[37m Loaded 2 drop tables.[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] [32m✓[37m Loaded 0 mob spawners.[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] MythicMobs configuration file loaded successfully.[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] Loaded 0 camera path(s).[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] Started up bStats Metrics[0m
+> 
+  
+[17:53:49 INFO]: [MythicMobs] [32m✓ MythicMobs v5.14.0 ( build local ) has been successfully loaded![0m[0m
+> 
+  
+[17:53:49 INFO]: [FancyNpcs] Enabling FancyNpcs v2.13.0+392
+> 
+  
+[33;1m[17:53:49 WARN]: [org.mineskin.MineSkinClient] Creating MineSkinClient without API key - Please get an API key from https://account.mineskin.org/keys
+[m> 
+  
+[17:53:49 INFO]: [FancyNpcs] (Server thread) INFO: Plugin has been updated from version N/A to 2.13.0+392.
+> 
+  
+[17:53:49 INFO]: [FancyNpcs] (Server thread) INFO: Cloud commands have been registered.
+> 
+  
+[17:53:49 INFO]: [FancyNpcs] (Server thread) INFO: FancyNpcs (2.13.0+392) has been enabled.
+> 
+  
+[17:53:49 INFO]: [PhongRpg] Enabling PhongRpg v2.0.0
+> 
+  
+[17:53:50 INFO]: [PlaceholderAPI] Successfully registered internal expansion: tntd [2.0.0]
+> 
+  
+[17:53:50 INFO]: [PhongRpg] Đã đăng ký PlaceholderAPI %tntd_*% từ PhongRpg: true
+> 
+  
+[17:53:50 INFO]: [PhongRpg] Đã bật AuraSkillsGuard: giảm 50% XP AuraSkills để tránh cộng trùng với PhongRpg.
+> 
+  
+[17:53:50 INFO]: [PhongRpg] PhongRpg 2.0.0 bật — 30 tướng, 9 bậc x 9 tầng.
+> 
+  
+[17:53:50 INFO]: [FancyHolograms] Enabling FancyHolograms v2.13.0
+> 
+  
+[17:53:50 INFO]: [FancyHolograms] (Server thread) WARN: Outdated config detected! Attempting to migrate previous settings to new config...
+> 
+  
+[17:53:50 INFO]: [FancyHolograms] (Server thread) WARN: > CONFIG: Option 'config_version' is deprecated/invalid! Please migrate this manually from config_old.yml
+> 
+  
+[17:53:50 INFO]: [FancyHolograms] (Server thread) INFO: Configuration has finished migrating. Please double check your settings in config.yml.
+> 
+  
+[17:53:50 INFO]: [FancyHolograms] (FancyHolograms-Holograms) WARN: No holograms section found in config
+> 
+  
+[17:53:50 INFO]: [FancyHolograms] (FancyHolograms-Holograms) WARN: No holograms section found in config
+> 
+  
+[17:53:50 INFO]: [FancyHolograms] (FancyHolograms-Holograms) WARN: No holograms section found in config
+> 
+  
+[17:53:50 INFO]: [FancyHolograms] (Server thread) INFO: Successfully enabled FancyHolograms version 2.13.0
+> 
+  
+[17:53:50 INFO]: [PhongSkills] Enabling PhongSkills v1.0.0
+> 
+  
+[17:53:50 INFO]: [PhongSkills] PhongSkills 1.0.0 bật — 120 chiêu (30 tướng), ItemDisplay=true
+> 
+  
+[17:53:50 INFO]: [PhongEconomy] Enabling PhongEconomy v1.0.0
+> 
+  
+[17:53:50 INFO]: [PhongEconomy] Đã đăng ký chặn bán item custom tntd:* trong EconomyShopGUI (PreTransactionEvent).
+> 
+  
+[17:53:50 INFO]: [PhongEconomy] PhongEconomy 1.0.0 bật — tiền tệ Linh Thạch + Công Đức (soulbound) | Vault=true | Mail SQL + Market SQL + EcoMetricsJob 00:00 VN.
+> 
+  
+[17:53:50 INFO]: [CoreProtect] Enabling CoreProtect v25.0
+> 
+  
+[17:53:51 INFO]: [CoreProtect] CoreProtect Community Edition has been successfully enabled![97m [0m
+> 
+  
+[17:53:51 INFO]: [CoreProtect] Using DuckDB for data storage.
+> 
+  
+[17:53:51 INFO]: --------------------
+> 
+  
+[17:53:51 INFO]: [CoreProtect] Enjoy CoreProtect? Join our Discord!
+> 
+  
+[17:53:51 INFO]: [CoreProtect] Discord: www.coreprotect.net/discord/
+> 
+  
+[17:53:51 INFO]: --------------------
+> 
+  
+[17:53:51 INFO]: [AuraSkills] Enabling AuraSkills v2.4.2
+> 
+  
+[17:53:52 INFO]: [AuraSkills] Loaded 21 message files
+> 
+  
+[17:53:53 INFO]: [AuraSkills] Successfully registered hook LuckPerms
+> 
+  
+[17:53:53 INFO]: [PlaceholderAPI] Successfully registered internal expansion: auraskills [2.4.2]
+> 
+  
+[17:53:53 INFO]: [PlaceholderAPI] Successfully registered internal expansion: aureliumskills [2.4.2]
+> 
+  
+[17:53:53 INFO]: [AuraSkills] Successfully registered hook PlaceholderAPI
+> 
+  
+[17:53:53 INFO]: [AuraSkills] Successfully registered hook Vault
+> 
+  
+[17:53:53 INFO]: [AuraSkills] Successfully registered hook WorldGuard
+> 
+  
+[17:53:53 INFO]: [AuraSkills] Successfully registered hook MythicMobs
+> 
+  
+[17:53:53 INFO]: [AuraSkills] Successfully registered hook packetevents
+> 
+  
+[17:53:53 INFO]: [AuraSkills] Loaded 173 config options in 71 ms
+> 
+  
+[17:53:53 INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 1.21.11! Trying to find NMS support
+> 
+  
+[17:53:53 INFO]: [NBTAPI] [NBTAPI] NMS support 'MC1_21_R7' loaded!
+> 
+  
+[17:53:53 INFO]: [NBTAPI] [NBTAPI] Using the plugin 'AuraSkills' to create a bStats instance!
+> 
+  
+[17:53:53 INFO]: [AuraSkills] Loaded 3 blocked/disabled worlds
+> 
+  
+[17:53:53 INFO]: [AuraSkills] [ACF] Enabled Asynchronous Tab Completion Support!
+> 
+  
+[17:53:53 INFO]: [PhongCraft] Enabling PhongCraft v1.0.0
+> 
+  
+[17:53:53 INFO]: [PhongCraft] CraftMachineGuard: đã đăng ký chặn Crafter (1.21).
+> 
+  
+[17:53:53 INFO]: [PhongCraft] CraftMachineGuard: đã đăng ký chặn Grindstone (1.21).
+> 
+  
+[17:53:53 INFO]: [PhongCraft] PhongCraft 1.0.0 bật — 27 nguyên liệu, 8 công thức, cường hóa +0..+12.
+> 
+  
+[17:53:53 INFO]: [GravesX] Enabling GravesX v2026.4.9.3
+> 
+  
+[17:53:53 INFO]: [GravesX] Loaded 1 language file(s): en-us
+> 
+  
+[17:53:53 INFO]: [GravesX] Loading Libraries for GravesX
+> 
+  
+[33;1m[17:53:53 WARN]: [GravesX] Paper v.1.21.11-133-55000b1 (MC: 1.21.11) detected. Using BukkitLibraryManager to download and load libraries.
+[m> 
+  
+[17:53:54 INFO]: [GravesX] Downloaded library https://repo1.maven.org/maven2/org/bstats/bstats-base/3.2.1/bstats-base-3.2.1.jar
+> 
+  
+[17:53:54 INFO]: [GravesX] Downloaded library https://repo1.maven.org/maven2/org/ow2/asm/asm-commons/9.7/asm-commons-9.7.jar
+> 
+  
+[17:53:54 INFO]: [GravesX] Downloaded library https://repo1.maven.org/maven2/org/ow2/asm/asm/9.7/asm-9.7.jar
+> 
+  
+[17:53:54 INFO]: [GravesX] Downloaded library https://repo1.maven.org/maven2/me/lucko/jar-relocator/1.7/jar-relocator-1.7.jar
+> 
+  
+[17:54:01 INFO]: [GravesX] Downloaded library https://repo.alessiodp.com/releases/com/alessiodp/libby/maven/resolver/libby-maven-resolver/1.0.1/libby-maven-resolver-1.0.1.jar
+> 
+  
+[17:54:02 INFO]: [GravesX] Downloaded library https://repo1.maven.org/maven2/org/bstats/bstats-bukkit/3.2.1/bstats-bukkit-3.2.1.jar
+> 
+  
+[17:54:03 INFO]: [GravesX] Downloaded library https://repo1.maven.org/maven2/com/zaxxer/HikariCP/7.1.0/HikariCP-7.1.0.jar
+> 
+  
+[17:54:10 INFO]: [GravesX] Downloaded library https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.51.2.0/sqlite-jdbc-3.51.2.0.jar
+> 
+  
+[17:54:12 INFO]: [GravesX] Downloaded library https://repo1.maven.org/maven2/org/json/json/20260814/json-20260814.jar
+> 
+  
+[17:54:12 INFO]: [GravesX] Downloaded library https://repo1.maven.org/maven2/com/h2database/h2/2.4.240/h2-2.4.240.jar
+> 
+  
+[17:54:15 INFO]: [GravesX] Downloaded library https://repo.clojars.org/com/github/puregero/multilib/1.2.4/multilib-1.2.4.jar
+> 
+  
+[17:54:21 INFO]: [GravesX] Downloaded library https://repo1.maven.org/maven2/org/apache/commons/commons-text/1.15.0/commons-text-1.15.0.jar
+> 
+  
+[17:54:23 INFO]: [GravesX] Finished Loading Libraries for GravesX.
+> 
+  
+[17:54:23 INFO]: [GravesX] Integration: Hooked into Vault 2.21.1's permissions provider.
+> 
+  
+[17:54:23 INFO]: [GravesX] Integration: Hooked into MiniMessage.
+> 
+  
+[17:54:23 INFO]: [PlaceholderAPI] Successfully registered internal expansion: gravesx [2026.4.9.3]
+> 
+  
+[17:54:23 INFO]: [GravesX] Integration: Hooked into PlaceholderAPI 2.12.3.
+> 
+  
+[33;1m[17:54:23 WARN]: [GravesX] Compatibility: Essentials Detected, make sure you don't have the essentials.keepinv or essentials.keepxp permissions. This is not a bug.
+[m> 
+  
+[33;1m[17:54:23 WARN]: [GravesX] Compatibility: Paper or a Paper fork detected. To ensure holograms disappear correctly when looting graves, make sure 'armor-stands-tick' or 'armor-stands.tick' is set to true. This is not a bug.
+[m> 
+  
+[17:54:23 INFO]: [GravesX] Integration: Hooked into LuckPerms 5.5.95.
+> 
+  
+[17:54:23 INFO]: [GravesX] Integration: Hooked into CoreProtect 25.0.
+> 
+  
+[17:54:23 INFO]: [com.ranull.graves.libraries.hikari.HikariDataSource] GravesX h2 - Starting...
+> 
+  
+[17:54:23 INFO]: [com.ranull.graves.libraries.hikari.pool.HikariPool] GravesX h2 - Added connection conn0: url=jdbc:h2:file:C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\plugins\GravesX\data\graves.data user=SA
+> 
+  
+[17:54:23 INFO]: [com.ranull.graves.libraries.hikari.HikariDataSource] GravesX h2 - Start completed.
+> 
+  
+[17:54:23 INFO]: [GravesX] Cache backend: NORMAL
+> 
+  
+[17:54:23 INFO]: [GravesX] [Modules] Loading GravesX Modules...
+> 
+  
+[17:54:23 INFO]: [GravesX] [Modules] Detected 0 module(s).
+> 
+  
+[17:54:24 INFO]: [GravesX] Loading grave maps...
+> 
+  
+[17:54:24 INFO]: [GravesX] Found 0 grave maps to load into cache.
+> 
+  
+[17:54:24 INFO]: [GravesX] Loading Block Map cache...
+> 
+  
+[17:54:24 INFO]: [GravesX] Queued 0 Blocks into the Block Map Cache (batched by chunk).
+> 
+  
+[17:54:24 INFO]: [GravesX] Loading Entity Map Cache for armorstand...
+> 
+  
+[17:54:24 INFO]: [GravesX] Loading Entity Map Cache for itemframe...
+> 
+  
+[17:54:24 INFO]: [GravesX] Loading Holograms into Hologram Map Cache...
+> 
+  
+[17:54:24 INFO]: [GravesX] Loaded 0 entities into Entity Map Cache for itemframe.
+> 
+  
+[17:54:24 INFO]: [GravesX] Loaded 0 entities into Entity Map Cache for armorstand.
+> 
+  
+[17:54:24 INFO]: [GravesX] Loaded 0 Holograms into Hologram Map Cache.
+> 
+  
+[17:54:24 INFO]: [GravesX] Loading bStats Metrics Manager...
+> 
+  
+[17:54:24 INFO]: [GravesX] bStats metrics loaded: https://bstats.org/plugin/bukkit/GravesX/23069
+> 
+  
+[17:54:24 INFO]: [GravesX] bStats legacy metrics loaded: https://bstats.org/plugin/bukkit/Graves/12849
+> 
+  
+[17:54:24 INFO]: [GriefPrevention] Enabling GriefPrevention v16.18.7
+> 
+  
+[17:54:24 INFO]: [GriefPrevention] Finished loading configuration.
+> 
+  
+[17:54:24 INFO]: [GriefPrevention] 0 total claims loaded.
+> 
+  
+[17:54:24 INFO]: [GriefPrevention] Customizable messages loaded.
+> 
+  
+[17:54:24 INFO]: [GriefPrevention] Successfully hooked into WorldGuard.
+> 
+  
+[17:54:24 INFO]: [GriefPrevention] Finished loading data (File Mode).
+> 
+  
+[17:54:24 INFO]: [GriefPrevention] Boot finished.
+> 
+  
+[17:54:24 INFO]: [BetonQuest] Enabling BetonQuest v3.4.0-DEV-57
+> 
+  
+[17:54:24 INFO]: [BetonQuest] Loading '62' BetonQuest components...
+> 
+  
+[17:54:25 INFO]: [BetonQuest] Loaded '1' font index files.
+> 
+  
+[17:54:25 INFO]: [BetonQuest] Using SQLite for storing data!
+> 
+  
+[17:54:25 INFO]: [BetonQuest] Running on JRE 25.0.4 (build 7, optional LTS-189, pre-release info N/A) by Oracle Corporation
+> 
+  
+[17:54:26 INFO]: [BetonQuest] All '62' components successfully loaded.
+> 
+  
+[17:54:26 INFO]: [BetonQuest] BetonQuest successfully enabled!
+> 
+  
+[17:54:26 INFO]: [PlaceholderAPI] Successfully registered internal expansion: betonquest [3.4.0-DEV-57]
+> 
+  
+[17:54:26 INFO]: [BetterModel] Enabling BetterModel v3.9.0-SNAPSHOT-564
+> 
+  
+[17:54:26 INFO]: [BetterModel] [96mPlugin hooks MythicMobs[0m
+> 
+  
+[17:54:26 INFO]: [BetterModel] [96mPlugin hooks SkinsRestorer[0m
+> 
+  
+[33;1m[17:54:26 WARN]: [BetterModel] This build is dev version: be careful to use it!
+[m> 
+  
+[33;1m[17:54:26 WARN]: [BetterModel] [95mBuild number: 564[0m
+[m> 
+  
+[17:54:27 INFO]: [GrimAC] Enabling GrimAC v2.3.75-71a1e59
+> 
+  
+[17:54:27 INFO]: [GrimAC] Registering packets...
+> 
+  
+[17:54:27 INFO]: [GrimAC] Registering tick schedulers...
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [grim-datastore] SQLite engine 3.49.1 — using modern dialect
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_sessions (sessions): 0 migration(s)
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_players (players): 0 migration(s)
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_settings (settings): 0 migration(s)
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_violations (violations): 0 migration(s)
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_checks (checks): 0 migration(s)
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [v2-bootstrap] grim:verbose_schemas (verbose_schemas): 0 migration(s)
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [v2-bootstrap] grim:server_startups (server_startups): 0 migration(s)
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [grim-datastore] storage initialized: 1 backend(s), 7 route(s) installed
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [grim-datastore] storage startup claimed: serverName='ChangeMe' instanceId=d3b3be11-096d-4d38-a761-d2390e70ee8a startupId=9824fee4-ed28-4496-beb5-02baf366bcd9 fence=8e4ec05a-6453-4d67-b12d-1afab4d1ef16.
+> 
+  
+[17:54:28 INFO]: [grim-datastore] [grim-datastore] History retention is configured but disabled; set database.retention.enabled: true to delete sessions older than 90 days and violations older than 365 days
+> 
+  
+[17:54:28 INFO]: [GrimAC] LuckPerms detected
+> 
+  
+[17:54:28 INFO]: [PlaceholderAPI] Successfully registered internal expansion: grim [2.3.75-71a1e59]
+> 
+  
+[17:54:28 INFO]: [PhongBoss] Enabling PhongBoss v1.0.0
+> 
+  
+[17:54:28 INFO]: [PhongBoss] PhongBoss 1.0.0 bật — 5 boss theo lịch 20:00.
+> 
+  
+[17:54:28 INFO]: [EssentialsChat] Enabling EssentialsChat v2.22.1
+> 
+  
+[17:54:28 INFO]: [EssentialsChat] Starting Metrics. Opt-out using the global bStats config.
+> 
+  
+[17:54:28 INFO]: [BlueMap] Enabling BlueMap v5.16
+> 
+  
+[17:54:28 INFO]: [BlueMap] Saving all worlds once, to make sure the level.dat is present...
+> 
+  
+[33;1m[17:54:28 WARN]: A manual (plugin-induced) save has been detected while server is configured to auto-save. This may affect performance.
+[m> 
+  
+[17:54:28 INFO]: [TimberReplant] Enabling TimberReplant v1.2
+> 
+  
+[17:54:28 INFO]: [TimberReplant] TimberReplant enabled. Natural trees will fell and replant automatically.
+> 
+  
+[17:54:28 INFO]: [TAB] Enabling TAB v6.3.0
+> 
+  
+[17:54:28 INFO]: [TAB] [37mFound NMS implementation: me.neznamy.tab.platforms.bukkit.paper_1_21_11.NMSImplementationProvider[0m
+> 
+  
+[17:54:28 INFO]: [TAB] [92mEnabled in 324ms[0m
+> 
+  
+[17:54:28 INFO]: [SuperEnchants] Enabling SuperEnchants v4.6.2
+> 
+  
+[33;1m[17:54:29 WARN]: [SuperEnchants] Failed to save default enchant: piercing
+[m> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: aqua_guard
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: armor_pierce
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: buddha_aura
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: cloud_jump
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: divine_light
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: execute_mark
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: fire_aspect_custom
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: frenzy_rage
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: frost_bite
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: harvest_master
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: haste_steps
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: holy_shield
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: iron_will
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: journey_wisdom
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: mana_siphon
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: mending_custom
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: monkey_agility
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: samadhi_flame
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: spirit_aegis
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: thorns_custom
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: thunder_strike
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: undying_grace
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: vampiric_strike
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded enchant: wind_cleave
+> 
+  
+[17:54:29 INFO]: [SuperEnchants] Loaded 24 custom enchant(s)
+> 
+  
+[17:54:29 INFO]: [PhongWorld] Enabling PhongWorld v1.0.0
+> 
+  
+[17:54:29 INFO]: [PhongWorld] PhongWorld 1.0.0 bật — 6 cõi, cổng khóa bậc bật, 25 điểm nguyên liệu.
+> 
+  
+[17:54:29 INFO]: [PhongOps] Enabling PhongOps v1.0.0
+> 
+  
+[17:54:29 INFO]: [PhongOps] Resource pack phục vụ LAN tại http://127.0.0.1:8126/tntd_resourcepack.zip SHA-1=4400ef9401849be42b7d566ce73caa42a0358b68
+> 
+  
+[17:54:29 INFO]: [PhongOps] ResourcePack: Đã bật resource pack: http://127.0.0.1:8126/tntd_resourcepack.zip (SHA-1 4400ef9401849be42b7d566ce73caa42a0358b68)
+> 
+  
+[17:54:29 INFO]: [PhongOps] PhongOps 1.0.0 bật — sao lưu mỗi 6h, ổ đĩa tối thiểu 5.0 GB.
+> 
+  
+[17:54:29 INFO]: [PhongNpc] Enabling PhongNpc v1.0.0
+> 
+  
+[17:54:36 INFO]: [MythicMobs] Async pathfinding and async goal scans require Mythic Premium[0m
+> 
+  
+[17:54:38 INFO]: [PhongNpc] PhongNpc 1.0.0 bật — 21 NPC, đang sống 21, TextDisplay/ItemDisplay=true
+> 
+  
+[17:54:38 INFO]: [PhongNpc] PhongNpc: NPC định nghĩa: 21 | Đang sống: 21 | Model: Mannequin A_PhongVN | ItemDisplay/TextDisplay: bật
+> 
+  
+[17:54:38 INFO]: [PhongGuard] Enabling PhongGuard v2.0.0
+> 
+  
+[33;1m[17:54:38 WARN]: [PhongGuard] "PhongGuard v2.0.0" has registered a listener for ac.grim.grimac.api.events.FlagEvent on method "public void vn.tntd.guard.GrimFlagListener.onFlag(ac.grim.grimac.api.events.FlagEvent)", but the event is Deprecated. "Server performance will be affected"; please notify the authors [A_PhongVN].
+[m> 
+  
+[17:54:38 INFO]: [PhongGuard] Đã đăng ký GrimAC FlagEvent listener (thu thập alert, không tắt kiểm tra).
+> 
+  
+[17:54:38 INFO]: [PhongGuard] PhongGuard 2.0.0 bật — chống bot/spam/crash, lockdown=false, anti-autofarm=true (AntiXray đọc paper-world-defaults.yml).
+> 
+  
+[17:54:38 INFO]: [PhongBot] Enabling PhongBot v1.0.0
+> 
+  
+[17:54:38 INFO]: [PhongBot] KnowledgeIndex BM25: 77 đoạn từ kb_generated.jsonl
+> 
+  
+[17:54:38 INFO]: [PhongBot] PhongBot 1.0.0 bật — AI=gemini, keys=1, action=10, KB=77, sink=noop.
+> 
+  
+[17:54:38 INFO]: [MiniMOTD] Enabling MiniMOTD v2.2.5
+> 
+  
+[17:54:38 INFO]: [LANBroadcaster] Enabling LANBroadcaster v2.4.0
+> 
+  
+[17:54:38 INFO]: [LANBroadcaster] Broadcasting server with port 25579 over LAN.
+> 
+  
+[17:54:38 INFO]: [ItemEdit] Enabling ItemEdit v4.0.2
+> 
+  
+[17:54:38 INFO]: [34m[[97mItemEdit[34m] [97mHooking into [31mM[33mi[33mn[33mi[32mM[32me[36ms[36ms[36ma[34mg[34me[35mA[35mP[31mI[97m see https://webui.advntr.dev/[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97mSelected Storage Type: YAML[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97mHooking into Vault[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97mHooking into PlaceHolderAPI[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97mplaceholders:[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97m  [93m%itemedit_amount_[33m<{itemid}>[93m_[33m[{slot}][93m_[33m[{player}][93m%[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97m    shows how many [33mitemid player [97mhas on [33mslot[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97m    <{itemid}> for item id on serveritem[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97m    [{slot}] for the slot where the item should be counted, by default [92minventory[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97m      Values: [93minventory[97m (include offhand), [93mequip[97m (include offhand), [93minventoryandequip[97m (include offhand), [93mhand[97m, [93moffhand[97m, [93mhead[97m, [93mchest[97m, [93mlegs[97m, [93mfeet[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97m    [{player}] for the player, by default [92mself[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97m    example: %itemedit_amount_{[33mmy_item_id[97m}_{[33mhand[97m}%[0m
+> 
+  
+[17:54:55 INFO]: [PlaceholderAPI] Successfully registered internal expansion: itemedit [1.0]
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [97mHooking into MythicMobs[0m
+> 
+  
+[17:54:55 INFO]: [34m[[97mItemEdit[34m] [92m# [97mEnabled (took [93m17175[97m ms)[0m
+> 
+  
+[17:54:55 INFO]: [EconomyShopGUI] Enabling EconomyShopGUI v7.4.0
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Initializing paper meta...
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Using lang-vi.yml as language file
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Đã hoàn tất tải cấu hình mục 5 từ /sections/
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Đã hoàn tất tải 5 cấu hình cửa hàng từ /shops/
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Đang cập nhật cài đặt Cửa hàng...
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Successfully hooked into Vault and using EssentialsX Economy as economy provider
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Đã hoàn tất tải các plugin cung cấp tiền tệ 1 cho tất cả các mục cửa hàng 5.
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Sử dụng phiên bản minecraft 1.21.11...
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Nhà cung cấp Spawner được đặt thành AUTO trong cấu hình
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Automatically searching for compatible spawner provider....
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Failed to automatically find compatible spawner provider, using default...
+> 
+  
+[17:54:55 INFO]: [PlaceholderAPI] Successfully registered internal expansion: esgui [1.1.0]
+> 
+  
+[17:54:55 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Đang tải tất cả các mục...
+> 
+  
+[17:54:56 INFO]: [90m[[36mEconomyShopGUI[90m][0m [90m[[37mINFO[90m][0m: Đã khởi tạo - mất 501ms để hoàn thành
+> 
+  
+[17:54:56 INFO]: [DeluxeMenus] Enabling DeluxeMenus v1.14.1-Release
+> 
+  
+[17:54:56 INFO]: [DeluxeMenus] Successfully hooked into PlaceholderAPI!
+> 
+  
+[17:54:56 INFO]: [DeluxeMenus] Successfully hooked into Vault!
+> 
+  
+[17:54:56 INFO]: [DeluxeMenus] 1 GUI menus loaded!
+> 
+  
+[17:54:56 INFO]: [PlaceholderAPI] Successfully registered internal expansion: deluxemenus [1.14.1-Release]
+> 
+  
+[17:54:56 INFO]: [DeluxeMenus] You are running the latest version of DeluxeMenus!
+> 
+  
+[17:54:56 INFO]: [Chunky] Enabling Chunky v1.4.40
+> 
+  
+[17:54:56 INFO]: [AuctionHouse] Enabling AuctionHouse v1.5.9
+> 
+  
+[17:54:56 INFO]: [AuctionHouse] Legacy economy plugin found: EssentialsX Economy
+> 
+  
+[17:54:56 INFO]: [PlaceholderAPI] Successfully registered internal expansion: auctionhouse [1.5.9]
+> 
+  
+[17:54:56 INFO]: [AuctionHouse] PlaceholderAPI expansion registered.
+> 
+  
+[17:54:56 INFO]: [AuctionHouse] AuctionHouse enabled in 247ms
+> 
+  
+[17:54:57 INFO]: [spark] Starting background profiler...
+> 
+  
+[17:54:57 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+> 
+  
+[17:54:57 INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+> 
+  
+[17:54:57 INFO]: [33m0 placeholder hook(s) registered![0m
+> 
+  
+[17:55:02 INFO]: [BetterModel] [92mPlugin is loaded. (5,179 ms)[0m
+> 
+  
+[17:55:02 INFO]: [BetterModel] [96mMinecraft version: 1.21.11, NMS version: V1_21_R7[0m
+> 
+  
+[17:55:02 INFO]: [BetterModel] [96mPlatform: Paper[0m
+> 
+  
+[17:55:02 INFO]: Running delayed init tasks
+> 
+  
+[17:55:02 INFO]: [Essentials] Essentials found a compatible payment resolution method: Vault Compatibility Layer (v2.21.1)!
+> 
+  
+[17:55:02 INFO]: [BlueMap] Loading...
+> 
+  
+[17:55:02 INFO]: [AuthMe] Downloading GEO IP database, because the old database is older than 30 days or doesn't exist
+> 
+  
+[17:55:02 INFO]: [Essentials] [33mFetching version information...[0m
+> 
+  
+[33;1m[17:55:02 WARN]: [AuthMe] No MaxMind credentials found in the configuration file! GeoIp protections will be disabled.
+[m> 
+  
+[17:55:02 INFO]: [AuthMe] There is no newer GEO IP database uploaded to MaxMind. Using the old one for now.
+> 
+  
+[33;1m[17:55:02 WARN]: [AuthMe] Could not download GeoLiteAPI database [FileNotFoundException]: plugins\AuthMe\GeoLite2-Country.mmdb (The system cannot find the file specified)
+[m> 
+  
+[17:55:02 INFO]: [CoreProtect] WorldEdit logging successfully initialized.
+> 
+  
+[17:55:02 INFO]: [BetonQuest] Enabled compatibility   for 'Minecraft (>=1.20.6), Minecraft (>=1.21.4), Minecraft (>=1.21.8), MythicMobs (>=5), Vault (>=1.7.1), WorldGuard (>=7), WorldEdit (7.4.7-beta-01+113916974), PlaceholderAPI (>=2.11.6), packetevents (>=2.9.5), LuckPerms (>=5.4), AuraSkills (>=2.2), [FancyNpcs (2.13.0+392), FancyNpcs (>=2.4.1), FancyNpcs (<=2.999)], [FancyHolograms (2.13.0), FancyHolograms (>=2.8), FancyHolograms (<=2.999)]'!
+> 
+  
+[17:55:03 INFO]: [BetonQuest] There are [28 Actions, 0 Compasses, 36 Conditions, 2 Conversations, 0 Functions, 0 Holograms, 4 Items, 53 Journal Entries, 0 Journal Main Pages, 0 Menu Items, 0 Menus, 0 Npc Holograms, 0 Npcs, 25 Objectives, 0 Particles, 0 Placeholders, 0 Quest Cancelers, 0 Schedules] loaded from '2' packages.
+> 
+  
+[17:55:03 INFO]: [BetonQuest] Synced Command Map for (Menu) Commands...
+> 
+  
+[17:55:03 INFO]: [37mGrim Version: [96m2.3.75-71a1e59[0m
+> 
+  
+[17:55:03 INFO]: [de.miraculixx.veinminer.Veinminer] Created blocks.json default config
+> 
+  
+[17:55:03 INFO]: [de.miraculixx.veinminer.Veinminer] Created groups.json default config
+> 
+  
+[17:55:03 INFO]: [de.miraculixx.veinminer.Veinminer] All events enabled!
+> 
+  
+[17:55:03 INFO]: [de.miraculixx.veinminer.Veinminer] Veinminer sends anonymous usage statistics once a day (versions, settings, amounts). Opt out with "metrics": false in plugins\Veinminer\settings.json
+> 
+  
+[33;1m[17:55:03 WARN]: [BlueMap] BlueMap is missing important resources!
+[m> 
+  
+[33;1m[17:55:03 WARN]: [BlueMap] You must accept the required file download in order for BlueMap to work!
+[m> 
+  
+[33;1m[17:55:03 WARN]: [BlueMap] Please check: C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P37_SKY_TEST\plugins\BlueMap\core.conf
+[m> 
+  
+[17:55:03 INFO]: [BlueMap] If you have changed the config you can simply reload the plugin using: /bluemap reload
+> 
+  
+[17:55:03 INFO]: [AuraSkills] Loaded 11 skills with 328 total sources
+> 
+  
+[17:55:03 INFO]: [AuraSkills] Loaded 9 stats and 17 traits
+> 
+  
+[17:55:03 INFO]: [AuraSkills] Loaded 22 pattern rewards and 0 level rewards
+> 
+  
+[17:55:03 INFO]: [AuraSkills] Loaded 53 loot entries in 4 pools and 2 tables
+> 
+  
+[17:55:03 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+> 
+  
+[17:55:04 INFO]: [AuraSkills] Loaded 7 menus
+> 
+  
+[17:55:04 INFO]: Done (141.889s)! For help, type "help"
+> 
+  
+[17:55:04 INFO]: [GravesX] Registering Soft Crash Handler...
+> 
+  
+[17:55:04 INFO]: [GravesX] Registered Soft Crash Handler. Server will handle crashes in a separate thread. This does not work on hard crashes.
+> 
+  
+[17:55:04 INFO]: [MythicMobs] Loaded 5 dialog definition(s)[0m
+> 
+  
+[17:55:04 INFO]: [MythicMobs] Loaded 5 dialog definition(s)[0m
+> 
+  
+[17:55:04 INFO]: [92mYou are using the latest version of GrimAC[0m
+> 
+  
+[33;1m[17:55:04 WARN]: *************************************************************************************
+[m> 
+  
+[33;1m[17:55:04 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[m> 
+  
+[33;1m[17:55:04 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[m> 
+  
+[33;1m[17:55:04 WARN]: It is recommended that you update as soon as possible
+[m> 
+  
+[33;1m[17:55:04 WARN]: https://papermc.io/downloads/paper
+[m> 
+  
+[33;1m[17:55:04 WARN]: *************************************************************************************
+[m> 
+  
+[17:55:05 INFO]: [BetonQuest] Found newer version '3.4.0-DEV-65', it will be installed, if you execute '/bq update'!
+>>> CONSOLE CMD: datapack list enabled
+> > 
+  
+[17:55:06 INFO]: There are 4 data pack(s) enabled: [92m[[37mvanilla (built-in)[92m][37m, [92m[[37mVeinminer/provided-c-tags (plugin)[92m][37m, [92m[[37mfile/bukkit (world)[92m][37m, [92m[[37mpaper (built-in)[92m][0m
+>>> CONSOLE CMD: datapack list available
+> > 
+  
+[17:55:07 INFO]: There are no more data packs available
+>>> CONSOLE CMD: execute in minecraft:overworld run forceload add -64 -64 64 64
+> > 
+  
+[17:55:11 INFO]: Marked 81 chunks in minecraft:overworld from [-4, -4] to [4, 4] to be force loaded
+> 
+  
+[33;1m[17:55:11 WARN]: [PhongWorld] [WorldIntegrity] WARN: tntd_spawn thiếu cờ WorldGuard: pvp
+[m> 
+  
+[33;1m[17:55:11 WARN]: [PhongWorld] [WorldIntegrity] WARN: tntd_spawn thiếu cờ WorldGuard: mob-spawning
+[m> 
+  
+[33;1m[17:55:11 WARN]: [PhongWorld] [WorldIntegrity] WARN: tntd_spawn thiếu cờ WorldGuard: block-break
+[m> 
+  
+[33;1m[17:55:11 WARN]: [PhongWorld] [WorldIntegrity] WARN: tntd_spawn thiếu cờ WorldGuard: block-place
+[m> 
+  
+[33;1m[17:55:11 WARN]: [PhongWorld] [WorldIntegrity] WARN: tntd_spawn thiếu cờ WorldGuard: item-drop
+[m> 
+  
+[33;1m[17:55:11 WARN]: [PhongWorld] [WorldIntegrity] WARN: tntd_spawn thiếu cờ WorldGuard: invincible
+>>> CONSOLE CMD: execute in minecraft:overworld if block 0 0 0 minecraft:air run say BLOCK_AT_0_0_0_AIR
+>>> CONSOLE CMD: execute in minecraft:overworld run locate biome minecraft:plains
+[m> > > 
+  
+[17:55:13 INFO]: [91mToo many arguments.[0m
+> 
+  
+[17:55:13 INFO]: [91m/locate [player][0m
+>>> CONSOLE CMD: mv list
+> > 
+  
+[17:55:15 INFO]: [33m====[ Multiverse World List ]====[0m
+> 
+  
+[17:55:15 INFO]: [94mworld_sky - [92mNORMAL[0m
+> 
+  
+[17:55:15 INFO]: [94mworld_sky_nether - [91mNETHER[0m
+> 
+  
+[17:55:15 INFO]: [94mworld_sky_the_end - [96mTHE_END[0m
+>>> CONSOLE CMD: execute in minecraft:overworld run setblock 0 200 0 minecraft:gold_block
+> > 
+  
+[17:55:17 INFO]: Changed the block at 0, 200, 0
+>>> CONSOLE CMD: execute in minecraft:overworld if block 0 200 0 minecraft:gold_block run say SKY_WORLD_GEN_OK
+> > 
+  
+[17:55:18 INFO]: [Not Secure] [Server] SKY_WORLD_GEN_OK
+>>> CONSOLE CMD: stop
+> > 
+  
+[17:55:19 INFO]: Stopping the server
+> 
+  
+[17:55:19 INFO]: Stopping server
+> 
+  
+[17:55:19 INFO]: [AuctionHouse] Disabling AuctionHouse v1.5.9
+> 
+  
+[17:55:19 INFO]: [Chunky] Disabling Chunky v1.4.40
+> 
+  
+[17:55:19 INFO]: [DeluxeMenus] Disabling DeluxeMenus v1.14.1-Release
+> 
+  
+[17:55:19 INFO]: [EconomyShopGUI] Disabling EconomyShopGUI v7.4.0
+> 
+  
+[17:55:19 INFO]: [ItemEdit] Disabling ItemEdit v4.0.2
+> 
+  
+[17:55:19 INFO]: [PlaceholderAPI] Unregistered placeholder expansion itemedit
+> 
+  
+[17:55:19 INFO]: [PlaceholderAPI] Reason: required plugin ItemEdit was disabled.
+> 
+  
+[17:55:19 INFO]: [LANBroadcaster] Disabling LANBroadcaster v2.4.0
+> 
+  
+[17:55:19 INFO]: [MiniMOTD] Disabling MiniMOTD v2.2.5
+> 
+  
+[17:55:19 INFO]: [PhongBot] Disabling PhongBot v1.0.0
+> 
+  
+[17:55:19 INFO]: [PhongBot] PhongBot 1.0.0 tắt.
+> 
+  
+[17:55:19 INFO]: [PhongGuard] Disabling PhongGuard v2.0.0
+> 
+  
+[17:55:19 INFO]: [PhongNpc] Disabling PhongNpc v1.0.0
+> 
+  
+[17:55:19 INFO]: [PhongNpc] PhongNpc 1.0.0 tắt.
+> 
+  
+[17:55:19 INFO]: [PhongOps] Disabling PhongOps v1.0.0
+> 
+  
+[17:55:19 INFO]: [PhongOps] PhongOps 1.0.0 tắt.
+> 
+  
+[17:55:19 INFO]: [PhongWorld] Disabling PhongWorld v1.0.0
+> 
+  
+[17:55:19 INFO]: [PhongWorld] PhongWorld 1.0.0 tắt.
+> 
+  
+[17:55:19 INFO]: [SuperEnchants] Disabling SuperEnchants v4.6.2
+> 
+  
+[17:55:19 INFO]: [SuperEnchants] SuperEnchants disabled.
+> 
+  
+[17:55:19 INFO]: [TAB] Disabling TAB v6.3.0
+> 
+  
+[17:55:19 INFO]: [TAB] [92mDisabled in 1ms[0m
+> 
+  
+[17:55:19 INFO]: [TimberReplant] Disabling TimberReplant v1.2
+> 
+  
+[17:55:19 INFO]: [Veinminer] Disabling Veinminer v2.14.1
+> 
+  
+[17:55:19 INFO]: [BlueMap] Disabling BlueMap v5.16
+> 
+  
+[17:55:19 INFO]: [BlueMap] Stopping...
+> 
+  
+[17:55:19 INFO]: [BlueMap] Saved and stopped!
+> 
+  
+[17:55:19 INFO]: [EssentialsChat] Disabling EssentialsChat v2.22.1
+> 
+  
+[17:55:19 INFO]: [PhongBoss] Disabling PhongBoss v1.0.0
+> 
+  
+[17:55:19 INFO]: [PhongBoss] PhongBoss 1.0.0 tắt.
+> 
+  
+[17:55:19 INFO]: [GrimAC] Disabling GrimAC v2.3.75-71a1e59
+> 
+  
+[17:55:19 INFO]: [GrimAC] Terminating PacketEvents...
+> 
+  
+[17:55:19 INFO]: [BetterModel] Disabling BetterModel v3.9.0-SNAPSHOT-564
+> 
+  
+[17:55:19 INFO]: [BetonQuest] Disabling BetonQuest v3.4.0-DEV-57
+> 
+  
+[17:55:19 INFO]: [BetonQuest] BetonQuest successfully disabled!
+> 
+  
+[17:55:19 INFO]: [GriefPrevention] Disabling GriefPrevention v16.18.7
+> 
+  
+[17:55:19 INFO]: [GriefPrevention] GriefPrevention disabled.
+> 
+  
+[17:55:19 INFO]: [GravesX] Disabling GravesX v2026.4.9.3
+> 
+  
+[17:55:19 INFO]: [GravesX] [Modules] Disabling modules...
+> 
+  
+[17:55:19 INFO]: [GravesX] [Modules] All modules have been disabled. Running remaining shutdown tasks.
+> 
+  
+[17:55:19 INFO]: [GravesX] Waiting for pending grave database writes to finish...
+> 
+  
+[17:55:19 INFO]: [GravesX] All pending database writes completed.
+> 
+  
+[17:55:19 INFO]: [GravesX] Saving Grave inventories before shutting down...
+> 
+  
+[17:55:19 INFO]: [GravesX] Grave inventories saved.
+> 
+  
+[17:55:19 INFO]: [GravesX] Clearing temporary GravesX cache...
+> 
+  
+[17:55:19 INFO]: [GravesX] Shutting Down GravesX...
+> 
+  
+[17:55:19 INFO]: [GravesX] Unloading and Shutting Down DataManager...
+> 
+  
+[17:55:19 INFO]: [com.ranull.graves.libraries.hikari.HikariDataSource] GravesX h2 - Shutdown initiated...
+> 
+  
+[17:55:19 INFO]: [com.ranull.graves.libraries.hikari.HikariDataSource] GravesX h2 - Shutdown completed.
+> 
+  
+[17:55:19 INFO]: [GravesX] Unloaded DataManager Successfully.
+> 
+  
+[17:55:19 INFO]: [GravesX] Unloading GraveManager...
+> 
+  
+[17:55:19 INFO]: [GravesX] Unloaded GraveManager Successfully.
+> 
+  
+[17:55:19 INFO]: [GravesX] Unloading IntegrationManager...
+> 
+  
+[17:55:19 INFO]: [GravesX] Unloaded IntegrationManager Successfully.
+> 
+  
+[17:55:19 INFO]: [GravesX] Unloading RecipeManager...
+> 
+  
+[17:55:19 INFO]: [GravesX] Unloaded RecipeManager Successfully.
+> 
+  
+[17:55:19 INFO]: [GravesX] Unloading DebugManager...
+> 
+  
+[17:55:19 INFO]: [GravesX] Unloaded DebugManager Successfully.
+> 
+  
+[17:55:19 INFO]: [GravesX] Shutting down SchedulerManager...
+> 
+  
+[17:55:19 INFO]: [GravesX] Shutting down SchedulerManager Successfully.
+> 
+  
+[17:55:19 INFO]: [GravesX] Shutdown Completed :)
+> 
+  
+[17:55:19 INFO]: [PhongCraft] Disabling PhongCraft v1.0.0
+> 
+  
+[17:55:19 INFO]: [PhongCraft] PhongCraft 1.0.0 tắt.
+> 
+  
+[17:55:19 INFO]: [SkinsRestorer] Disabling SkinsRestorer v15.12.7
+> 
+  
+[17:55:19 INFO]: [AuraSkills] Disabling AuraSkills v2.4.2
+> 
+  
+[17:55:19 INFO]: [CoreProtect] Disabling CoreProtect v25.0
+> 
+  
+[17:55:19 INFO]: [CoreProtect] WorldEdit logging successfully disabled.
+> 
+  
+[17:55:19 INFO]: [CoreProtect] Finishing up data logging. Please wait...
+> 
+  
+[17:55:22 INFO]: [CoreProtect] Success! Disabled CoreProtect v25.0
+> 
+  
+[17:55:22 INFO]: [PhongEconomy] Disabling PhongEconomy v1.0.0
+> 
+  
+[17:55:22 INFO]: [PhongEconomy] PhongEconomy 1.0.0 tắt.
+> 
+  
+[17:55:22 INFO]: [PhongSkills] Disabling PhongSkills v1.0.0
+> 
+  
+[17:55:22 INFO]: [PhongSkills] PhongSkills 1.0.0 tắt.
+> 
+  
+[17:55:22 INFO]: [FancyHolograms] Disabling FancyHolograms v2.13.0
+> 
+  
+[17:55:22 INFO]: [FancyHolograms] (Server thread) INFO: Successfully disabled FancyHolograms version 2.13.0
+> 
+  
+[17:55:22 INFO]: [PhongRpg] Disabling PhongRpg v2.0.0
+> 
+  
+[17:55:22 INFO]: [PlaceholderAPI] Unregistered placeholder expansion tntd
+> 
+  
+[17:55:22 INFO]: [PlaceholderAPI] Reason: required plugin PhongRpg was disabled.
+> 
+  
+[17:55:22 INFO]: [PhongRpg] PhongRpg 2.0.0 tắt.
+> 
+  
+[17:55:22 INFO]: [FancyNpcs] Disabling FancyNpcs v2.13.0+392
+> 
+  
+[17:55:22 INFO]: [FancyNpcs] (Server thread) INFO: FancyNpcs has been disabled.
+> 
+  
+[17:55:22 INFO]: [MythicMobs] Disabling MythicMobs v5.14.0-SNAPSHOT-local
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m------------------------------------------------------------[0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m- [0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m- [33mUnloading Mythic...[0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m- [0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m------------------------------------------------------------[0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m- [0mSpawners saved and unloaded...[0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m- [0mMobs saved and unloaded...[0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] Saving plugin data...[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [32m✓[37mSaving Finished[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m- [0mVariables saved...[0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m- [0mAll active settings have been saved![0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m- [0mMythic has been unloaded![0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [35m[1m------------------------------------------------------------[0m[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] Saving plugin data...[0m
+> 
+  
+[17:55:22 INFO]: [MythicMobs] [32m✓[37mSaving Finished[0m
+> 
+  
+[17:55:22 INFO]: [PhongCore] Disabling PhongCore v2.0.0
+> 
+  
+[17:55:22 INFO]: [PhongCore] PhongCore disabled.
+> 
+  
+[17:55:22 INFO]: [WorldGuard] Disabling WorldGuard v7.0.17+2370-e42d8bc
+> 
+  
+[17:55:22 INFO]: [WorldGuard] Shutting down executor and cancelling any pending tasks...
+> 
+  
+[17:55:22 INFO]: [AuthMe] Disabling AuthMe v6.1.0-b2795
+> 
+  
+[17:55:22 INFO]: [AuthMe] Waiting for 0 tasks to finish
+> 
+  
+[17:55:22 INFO]: [AuthMe] AuthMe 6.1.0-b2795 disabled!
+> 
+  
+[17:55:22 INFO]: [WorldEdit] Disabling WorldEdit v7.4.7-beta-01+113916974
+> 
+  
+[17:55:22 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+> 
+  
+[17:55:22 INFO]: [packetevents] Disabling packetevents v2.15.1
+> 
+  
+[17:55:22 INFO]: [Essentials] Disabling Essentials v2.22.1
+> 
+  
+[17:55:22 INFO]: [Multiverse-Core] Disabling Multiverse-Core v5.9.0
+> 
+  
+[17:55:22 INFO]: [Multiverse-Core] - Disabled
+> 
+  
+[17:55:22 INFO]: [Vault] Disabling Vault v2.21.1
+> 
+  
+[17:55:22 INFO]: [LuckPerms] Disabling LuckPerms v5.5.95
+> 
+  
+[17:55:22 INFO]: [LuckPerms] Starting shutdown process...
+> 
+  
+[17:55:22 INFO]: [LuckPerms] Closing storage...
+> 
+  
+[17:55:22 INFO]: [LuckPerms] Goodbye!
+> 
+  
+[17:55:22 INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.3
+> 
+  
+[17:55:22 INFO]: Saving players
+> 
+  
+[17:55:22 INFO]: Saving worlds
+> 
+  
+[17:55:22 INFO]: Saving chunks for level 'ServerLevel[world_sky]'/minecraft:overworld
+> 
+  
+[17:55:22 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_sky'
+> 
+  
+[17:55:22 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_sky'
+> 
+  
+[17:55:22 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_sky'
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Saved 4350 block chunks, 215 entity chunks, 2 poi chunks in world 'world_sky' in 0.96s
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_sky'
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_sky'
+> 
+  
+[17:55:23 INFO]: Saving chunks for level 'ServerLevel[world_sky_nether]'/minecraft:the_nether
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_sky_nether'
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_sky_nether'
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_sky_nether'
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_sky_nether' in 0.00s
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_sky_nether'
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_sky_nether'
+> 
+  
+[17:55:23 INFO]: Saving chunks for level 'ServerLevel[world_sky_the_end]'/minecraft:the_end
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_sky_the_end'
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_sky_the_end'
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_sky_the_end'
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_sky_the_end' in 0.00s
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_sky_the_end'
+> 
+  
+[17:55:23 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_sky_the_end'
+> 
+  
+[17:55:23 INFO]: ThreadedAnvilChunkStorage (world_sky): All chunks are saved
+> 
+  
+[17:55:23 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> 
+  
+[17:55:23 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> 
+  
+[17:55:23 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> 
+  
+[17:55:23 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> 
+  
+[17:55:23 INFO]: All RegionFile I/O tasks to complete
+> 
+  
+[17:55:23 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> 
+  
+[17:55:23 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> 
+=== EXIT CODE: 0 ===

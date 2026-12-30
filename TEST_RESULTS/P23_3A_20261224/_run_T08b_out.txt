@@ -1,0 +1,60 @@
+[06:45:37] === SCENARIO T08 start (server copy PID console=4652) ===
+[06:45:39] STORE xp BEFORE = 6
+[06:45:39] bot started pid=13104
+[06:45:53] bot chat (last 3 non-actionbar):
+[06:45:53]    [2026-12-23T23:45:45.787Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[06:45:53]    [2026-12-23T23:45:45.788Z] CHAT < 
+[06:45:53]    [2026-12-23T23:45:45.789Z] CHAT < This server uses AuthMeReloaded protection!
+[06:45:53] summon mob tai 5.5 142 3.5 ten T08_INZONE
+[06:46:50] STORE xp AFTER = 7
+[06:46:50] --- chat evidence (loc bo action bar) ---
+[06:46:50]    [2026-12-23T23:45:40.017Z] BOOT bot starting host=127.0.0.1 port=25565 user=XpBot01 version=1.21.11
+[06:46:50]    [2026-12-23T23:45:40.684Z] LOGIN ok as XpBot01
+[06:46:50]    [2026-12-23T23:45:40.694Z] CHAT < Tu vi: Phàm (Bậc 1) — chọn tướng: /chontuong
+[06:46:50]    [2026-12-23T23:45:40.695Z] CHAT < [TNTD] Chao XpBot01! Dung /hoso de xem ho so, /tntd status de kiem tra he thong.
+[06:46:50]    [2026-12-23T23:45:40.697Z] SPAWN pos=4.50,142.00,3.50
+[06:46:50]    [2026-12-23T23:45:40.698Z] CHAT < [TNTD] XpBot01 da tham gia.
+[06:46:50]    [2026-12-23T23:45:42.634Z] CHAT < Please, login with the command: /login <password>
+[06:46:50]    [2026-12-23T23:45:43.200Z] ACTION sending /register
+[06:46:50]    [2026-12-23T23:45:43.284Z] CHAT < You already have registered this username!
+[06:46:50]    [2026-12-23T23:45:45.710Z] ACTION sending /login
+[06:46:50]    [2026-12-23T23:45:45.786Z] CHAT < Successful login!
+[06:46:50]    [2026-12-23T23:45:45.787Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[06:46:50]    [2026-12-23T23:45:45.788Z] CHAT < 
+[06:46:50]    [2026-12-23T23:45:45.789Z] CHAT < This server uses AuthMeReloaded protection!
+[06:46:50]    [2026-12-23T23:45:56.341Z] STATUS pos=4.50,142.00,3.50 hp=20 food=20 entities=62
+[06:46:50]    [2026-12-23T23:45:59.359Z] LIST [{"name":"villager","cn":"","d":8.06225774829855},{"name":"mannequin","cn":"","d":10.546265773767093},{"name":"villager","cn":"","d":15.394804318340652},{"name":"villager","cn":"","d":18.24828759089466}]
+[06:46:50]    [2026-12-23T23:46:00.387Z] ATTACK begin target=zombie at -6.5,72.0,-79.2 dist=108.91
+[06:46:50]    [2026-12-23T23:46:10.218Z] ALIVE uptime=30s
+[06:46:50]    [2026-12-23T23:46:22.251Z] ATTACK target gone
+[06:46:50]    [2026-12-23T23:46:30.390Z] ATTACK window closed
+[06:46:50]    [2026-12-23T23:46:31.744Z] STATUS pos=4.50,142.00,3.50 hp=20 food=20 entities=58
+[06:46:50]    [2026-12-23T23:46:36.116Z] CHAT < [TNTD] A_PhongVN da tham gia.
+[06:46:50]    [2026-12-23T23:46:40.228Z] ALIVE uptime=60s
+[06:46:50] --- latest.log (XP / summon / TP lines) ---
+[06:46:50]    [06:42:53] [User Authenticator #3/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[06:46:50]    [06:42:53] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[06:46:50]    [06:42:53] [Server thread/INFO]: XpBot01[/127.0.0.1:64378] logged in with entity id 514 at ([world]4.5, 142.0, 3.5)
+[06:46:50]    [06:42:58] [Craft Scheduler Thread - 56 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[06:46:50]    [06:43:07] [Server thread/INFO]: Summoned new T08_INZONE
+[06:46:50]    [06:44:04] [Server thread/INFO]: XpBot01 lost connection: Disconnected
+[06:46:50]    [06:44:04] [Server thread/INFO]: [TNTD] XpBot01 da roi di.
+[06:46:50]    [06:45:40] [User Authenticator #4/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[06:46:51]    [06:45:40] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[06:46:51]    [06:45:40] [Server thread/INFO]: XpBot01[/127.0.0.1:59232] logged in with entity id 670 at ([world]4.5, 142.0, 3.5)
+[06:46:51]    [06:45:45] [Craft Scheduler Thread - 64 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[06:46:51]    [06:45:54] [Server thread/INFO]: Summoned new T08_INZONE
+[06:46:51]    [06:46:03] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x5) type=zombie
+[06:46:51]    [06:46:04] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x8) type=zombie
+[06:46:51]    [06:46:06] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x11) type=zombie
+[06:46:51]    [06:46:08] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x14) type=zombie
+[06:46:51]    [06:46:09] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x17) type=zombie
+[06:46:51]    [06:46:11] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x20) type=zombie
+[06:46:51]    [06:46:12] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Post (x20) interact entity v1.21.11
+[06:46:51]    [06:46:13] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x23) type=zombie
+[06:46:51]    [06:46:14] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x26) type=zombie
+[06:46:51]    [06:46:16] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x29) type=zombie
+[06:46:51]    [06:46:18] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x32) type=zombie
+[06:46:51]    [06:46:19] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x35) type=zombie
+[06:46:51]    [06:46:21] [Netty NIO IO #1/INFO]: Grim » XpBot01 failed Hitboxes (x38) type=zombie
+[06:46:51] === SCENARIO T08 end ===

@@ -1,0 +1,4 @@
+C:\Users\ASUS\ThieuNienTayDu_Migration_20261214\01_PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\RaceLifecycleGameTests.java:21: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
+            ServerPlayerEntity actor = context.createMockCreativeServerPlayerInWorld();
+                                              ^
+1 warning

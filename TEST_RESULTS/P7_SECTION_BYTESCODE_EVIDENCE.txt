@@ -1,0 +1,16 @@
+﻿EVIDENCE: does Minecraft 1.21.11 parse § inside Text.literal at RENDER time?  (2026-12-20)
+JAR (loom remapped, Yarn 1.21.11 build 4): minecraft-merged-0cd9ec5146-1.21.11-net.fabricmc.yarn.1_21_11.1.21.11+build.4-v2.jar
+
+[1] TextVisitFactory = the § parser (javap -c):
+    29: sipush        167
+    59: invokestatic  #96                 // Method net/minecraft/util/Formatting.byCode:(C)Lnet/minecraft/util/Formatting;
+    71: getstatic     #100                // Field net/minecraft/util/Formatting.RESET:Lnet/minecraft/util/Formatting;
+    85: invokevirtual #104                // Method net/minecraft/text/Style.withExclusiveFormatting:(Lnet/minecraft/util/Formatting;)Lnet/minecraft/text/Style;
+
+[2] client render path calls it:
+    net.minecraft.client.font.TextHandler -> visitFormatted x5
+    net.minecraft.client.font.TextRenderer -> visitFormatted x1
+
+[3] CONCLUSION: § in Text.literal IS parsed by the 1.21.11 renderer.
+    => the 760 Text.literal("§...") lines in 51 mod files are NOT a display bug.
+    => &#RRGGBB hex (BungeeCord) IS still unsupported: only 2 refs, both in tests/docs.

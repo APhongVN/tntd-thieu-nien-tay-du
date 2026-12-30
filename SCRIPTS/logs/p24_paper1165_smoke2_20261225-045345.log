@@ -1,0 +1,147 @@
+System Info: Java 16 (OpenJDK 64-Bit Server VM 16.0.2+7) Host: Windows 10 10.0 (amd64)
+Loading libraries, please wait...
+2026-12-25 04:53:46,117 main WARN Advanced terminal features are not available in this environment
+[04:53:48 INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[04:53:48 INFO]: Reloading ResourceManager: Default, bukkit
+[04:53:48 INFO]: Loaded 7 recipes
+[04:53:49 INFO]: Starting minecraft server version 1.16.5
+[04:53:49 INFO]: Loading properties
+[04:53:49 INFO]: This server is running Paper version git-Paper-794 (MC: 1.16.5) (Implementing API version 1.16.5-R0.1-SNAPSHOT)
+[04:53:49 INFO]: Debug logging is disabled
+[04:53:49 INFO]: Server Ping Player Sample Count: 12
+[04:53:49 INFO]: Using 4 threads for Netty based IO
+[04:53:49 INFO]: Default game type: SURVIVAL
+[04:53:49 INFO]: Generating keypair
+[04:53:49 INFO]: Starting Minecraft server on *:25578
+[04:53:49 INFO]: Using default channel type
+[04:53:50 ERROR]: Could not load 'plugins\VaultUnlocked-2.21.1.jar' in folder 'plugins'
+org.bukkit.plugin.InvalidPluginException: java.lang.UnsupportedClassVersionError: net/milkbowl/vault/Vault has been compiled by a more recent version of the Java Runtime (class file version 61.0), this version of the Java Runtime only recognizes class file versions up to 60.0
+	at org.bukkit.plugin.java.JavaPluginLoader.loadPlugin(JavaPluginLoader.java:157) ~[patched_1.16.5.jar:git-Paper-794]
+	at org.bukkit.plugin.SimplePluginManager.loadPlugin(SimplePluginManager.java:414) ~[patched_1.16.5.jar:git-Paper-794]
+	at org.bukkit.plugin.SimplePluginManager.loadPlugins(SimplePluginManager.java:322) ~[patched_1.16.5.jar:git-Paper-794]
+	at org.bukkit.craftbukkit.v1_16_R3.CraftServer.loadPlugins(CraftServer.java:393) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.DedicatedServer.init(DedicatedServer.java:269) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.MinecraftServer.w(MinecraftServer.java:1074) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.MinecraftServer.lambda$a$0(MinecraftServer.java:291) ~[patched_1.16.5.jar:git-Paper-794]
+	at java.lang.Thread.run(Thread.java:831) [?:?]
+Caused by: java.lang.UnsupportedClassVersionError: net/milkbowl/vault/Vault has been compiled by a more recent version of the Java Runtime (class file version 61.0), this version of the Java Runtime only recognizes class file versions up to 60.0
+	at java.lang.ClassLoader.defineClass1(Native Method) ~[?:?]
+	at java.lang.ClassLoader.defineClass(ClassLoader.java:1010) ~[?:?]
+	at java.security.SecureClassLoader.defineClass(SecureClassLoader.java:150) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:201) ~[patched_1.16.5.jar:git-Paper-794]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:586) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:119) ~[patched_1.16.5.jar:git-Paper-794]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:114) ~[patched_1.16.5.jar:git-Paper-794]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:519) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:466) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:82) ~[patched_1.16.5.jar:git-Paper-794]
+	at org.bukkit.plugin.java.JavaPluginLoader.loadPlugin(JavaPluginLoader.java:153) ~[patched_1.16.5.jar:git-Paper-794]
+	... 7 more
+[04:53:50 ERROR]: Could not load 'plugins\PhongEconomy-1.0.0.jar' in folder 'plugins'
+org.bukkit.plugin.UnknownDependencyException: Unknown/missing dependency plugins: [Vault]. Please download and install these plugins to run 'PhongEconomy'.
+	at org.bukkit.plugin.SimplePluginManager.loadPlugins(SimplePluginManager.java:291) ~[patched_1.16.5.jar:git-Paper-794]
+	at org.bukkit.craftbukkit.v1_16_R3.CraftServer.loadPlugins(CraftServer.java:393) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.DedicatedServer.init(DedicatedServer.java:269) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.MinecraftServer.w(MinecraftServer.java:1074) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.MinecraftServer.lambda$a$0(MinecraftServer.java:291) ~[patched_1.16.5.jar:git-Paper-794]
+	at java.lang.Thread.run(Thread.java:831) [?:?]
+[04:53:50 INFO]: [PhongCore] Loading 1 libraries... please wait
+[04:53:50 INFO]: [PhongCore] Loaded library C:\Users\ASUS\Desktop\TNTD_WORKSPACE\STAGING\P24_JAVA16_PAPER1165\server\libraries\org\xerial\sqlite-jdbc\3.49.1.0\sqlite-jdbc-3.49.1.0.jar
+[04:53:50 ERROR]: Could not load 'plugins\PhongCraft-1.0.0.jar' in folder 'plugins'
+org.bukkit.plugin.UnknownDependencyException: Unknown/missing dependency plugins: [PhongEconomy]. Please download and install these plugins to run 'PhongCraft'.
+	at org.bukkit.plugin.SimplePluginManager.loadPlugins(SimplePluginManager.java:291) ~[patched_1.16.5.jar:git-Paper-794]
+	at org.bukkit.craftbukkit.v1_16_R3.CraftServer.loadPlugins(CraftServer.java:393) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.DedicatedServer.init(DedicatedServer.java:269) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.MinecraftServer.w(MinecraftServer.java:1074) ~[patched_1.16.5.jar:git-Paper-794]
+	at net.minecraft.server.v1_16_R3.MinecraftServer.lambda$a$0(MinecraftServer.java:291) ~[patched_1.16.5.jar:git-Paper-794]
+	at java.lang.Thread.run(Thread.java:831) [?:?]
+[04:53:50 INFO]: [PhongCore] Loading PhongCore v2.0.0
+[04:53:50 INFO]: [PhongRpg] Loading PhongRpg v2.0.0
+[04:53:50 INFO]: [PhongBot] Loading PhongBot v1.0.0
+[04:53:50 INFO]: [PhongOps] Loading PhongOps v1.0.0
+[04:53:50 INFO]: [PhongWorld] Loading PhongWorld v1.0.0
+[04:53:50 INFO]: [PhongSkills] Loading PhongSkills v1.0.0
+[04:53:50 INFO]: [PhongGuard] Loading PhongGuard v2.0.0
+[04:53:50 INFO]: [PhongBoss] Loading PhongBoss v1.0.0
+[04:53:50 INFO]: Server permissions file permissions.yml is empty, ignoring it
+[04:53:50 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[04:53:50 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[04:53:50 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[04:53:50 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[04:53:50 INFO]: Preparing level "world"
+[04:53:50 INFO]: Preparing start region for dimension minecraft:overworld
+[04:53:50 INFO]: Time elapsed: 157 ms
+[04:53:50 INFO]: Preparing start region for dimension minecraft:the_end
+[04:53:50 INFO]: Time elapsed: 46 ms
+[04:53:50 INFO]: [PhongCore] Enabling PhongCore v2.0.0
+[04:53:50 INFO]: [PhongCore] PlatformAdapter: legacy-1.16 | server=1.16.5-R0.1-SNAPSHOT | ItemDisplay=false
+[04:53:50 INFO]: [PhongCore] PhongCore 2.0.0 enabled � t�c gi? A_PhongVN | Vault=false LuckPerms=false PAPI=false
+[04:53:50 INFO]: [PhongRpg] Enabling PhongRpg v2.0.0
+[04:53:50 INFO]: [PhongRpg] PhongRpg 2.0.0 b?t � 10 t??ng, 9 b?c x 9 t?ng.
+[04:53:50 INFO]: [PhongBot] Enabling PhongBot v1.0.0
+[04:53:51 INFO]: [PhongBot] PhongBot 1.0.0 b?t � AI=gemini, action=10, forbidden=khong hien thuc.
+[04:53:51 INFO]: [PhongOps] Enabling PhongOps v1.0.0
+[04:53:51 INFO]: [PhongOps] PhongOps 1.0.0 b?t � sao l?u m?i 6h, ? ??a t?i thi?u 5.0 GB.
+[04:53:51 INFO]: [PhongWorld] Enabling PhongWorld v1.0.0
+[04:53:51 INFO]: [PhongWorld] PhongWorld 1.0.0 b?t � 6 c�i, c?ng kh�a b?c b?t.
+[04:53:51 INFO]: [PhongSkills] Enabling PhongSkills v1.0.0
+[04:53:51 INFO]: [PhongSkills] PhongSkills 1.0.0 b?t � 40 chi�u, 10 n?i t?i, ItemDisplay=false
+[04:53:51 INFO]: [PhongGuard] Enabling PhongGuard v2.0.0
+[04:53:51 INFO]: [PhongGuard] PhongGuard 2.0.0 b?t � ch?ng bot/spam/crash, lockdown=false, anti-autofarm=true (c?u h�nh AntiXray: ??c paper-world-defaults.yml).
+[04:53:51 INFO]: [PhongBoss] Enabling PhongBoss v1.0.0
+[04:53:51 INFO]: [PhongBoss] PhongBoss 1.0.0 b?t � 5 boss theo l?ch 20:00.
+[04:53:51 INFO]: Running delayed init tasks
+[04:53:51 INFO]: Done (1.601s)! For help, type "help"
+[04:53:51 INFO]: Timings Reset
+[04:53:53 INFO]: [TNTD] TR?NG TH�I PhongCore
+[04:53:53 INFO]:   CSDL: ho?t ??ng (phong.db)
+[04:53:53 INFO]:   TPS: 20.02, 20.00, 20.00
+[04:53:53 INFO]:   MSPT: 4.79 ms
+[04:53:53 INFO]:   B? nh? heap: 278 MB / 2048 MB
+[04:53:53 INFO]:   Ghi DB ?ang ch?: 0
+[04:53:53 INFO]:   Sao l?u g?n nh?t: ch?a c�
+[04:53:53 INFO]:   Platform: legacy-1.16 | ItemDisplay=false
+>>> CONSOLE CMD: phongadmin status
+[04:53:54 INFO]: [TNTD] TR?NG TH�I PhongCore
+[04:53:54 INFO]:   CSDL: ho?t ??ng (phong.db)
+[04:53:54 INFO]:   TPS: 20.02, 20.00, 20.00
+[04:53:54 INFO]:   MSPT: 5.60 ms
+[04:53:54 INFO]:   B? nh? heap: 367 MB / 2048 MB
+[04:53:54 INFO]:   Ghi DB ?ang ch?: 0
+[04:53:54 INFO]:   Sao l?u g?n nh?t: ch?a c�
+[04:53:54 INFO]:   Platform: legacy-1.16 | ItemDisplay=false
+>>> CONSOLE CMD: phongadmin rpg migrate dry-run
+[04:53:56 INFO]: [PhongRpg migration DRY-RUN] profiles=27, withXp=9, totalXp=41
+>>> CONSOLE CMD: phongadmin economy report
+[04:53:58 INFO]: [TNTD] L?nh con kh�ng t?n t?i. Xem /phongadmin help
+>>> CONSOLE CMD: stop
+[04:54:00 INFO]: Stopping the server
+[04:54:00 INFO]: Stopping server
+[04:54:00 INFO]: [PhongBoss] Disabling PhongBoss v1.0.0
+[04:54:00 INFO]: [PhongBoss] PhongBoss 1.0.0 t?t.
+[04:54:00 INFO]: [PhongGuard] Disabling PhongGuard v2.0.0
+[04:54:00 INFO]: [PhongSkills] Disabling PhongSkills v1.0.0
+[04:54:00 INFO]: [PhongSkills] PhongSkills 1.0.0 t?t.
+[04:54:00 INFO]: [PhongWorld] Disabling PhongWorld v1.0.0
+[04:54:00 INFO]: [PhongWorld] PhongWorld 1.0.0 t?t.
+[04:54:00 INFO]: [PhongOps] Disabling PhongOps v1.0.0
+[04:54:00 INFO]: [PhongOps] PhongOps 1.0.0 t?t.
+[04:54:00 INFO]: [PhongBot] Disabling PhongBot v1.0.0
+[04:54:00 INFO]: [PhongBot] PhongBot 1.0.0 t?t.
+[04:54:00 INFO]: [PhongRpg] Disabling PhongRpg v2.0.0
+[04:54:00 INFO]: [PhongRpg] PhongRpg 2.0.0 t?t.
+[04:54:00 INFO]: [PhongCore] Disabling PhongCore v2.0.0
+[04:54:00 INFO]: [PhongCore] PhongCore disabled.
+[04:54:00 INFO]: Saving players
+[04:54:00 INFO]: Saving worlds
+[04:54:00 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04:54:00 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04:54:00 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+[04:54:00 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:54:00 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04:54:00 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:54:00 INFO]: Flushing Chunk IO
+[04:54:00 INFO]: Closing Thread Pool
+[04:54:00 INFO]: Closing Server
+=== EXIT CODE: 0 ===

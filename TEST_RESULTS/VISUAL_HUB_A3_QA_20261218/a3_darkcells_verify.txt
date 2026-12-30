@@ -1,0 +1,253 @@
+walkable cells with block light < 8: 251
+  light= 1 ( -8, -9) floor=polished_andesite
+  light= 1 (  8, -9) floor=polished_andesite
+  light= 2 ( -9, -9) floor=polished_andesite
+  light= 2 ( -9, -8) floor=polished_andesite
+  light= 2 ( -8,-10) floor=polished_andesite
+  light= 2 ( -8, -8) floor=polished_andesite
+  light= 2 ( -7, -9) floor=polished_andesite
+  light= 2 (  7, -9) floor=polished_andesite
+  light= 2 (  8,-10) floor=polished_andesite
+  light= 2 (  8, -8) floor=polished_andesite
+  light= 2 (  9, -9) floor=polished_andesite
+  light= 2 (  9, -8) floor=polished_andesite
+  light= 3 (-10, -9) floor=polished_andesite
+  light= 3 (-10, -8) floor=polished_andesite
+  light= 3 ( -9,-10) floor=polished_andesite
+  light= 3 ( -9, -7) floor=polished_andesite
+  light= 3 ( -8,-11) floor=polished_andesite
+  light= 3 ( -8, -7) floor=polished_andesite
+  light= 3 ( -7,-10) floor=polished_andesite
+  light= 3 ( -7, -8) floor=polished_andesite
+  light= 3 ( -6, -9) floor=polished_andesite
+  light= 3 (  6, -9) floor=polished_andesite
+  light= 3 (  7,-10) floor=polished_andesite
+  light= 3 (  7, -8) floor=polished_andesite
+  light= 3 (  8,-11) floor=polished_andesite
+  light= 3 (  8, -7) floor=polished_andesite
+  light= 3 (  9,-10) floor=polished_andesite
+  light= 3 (  9, -7) floor=polished_andesite
+  light= 3 ( 10, -9) floor=polished_andesite
+  light= 3 ( 10, -8) floor=polished_andesite
+  light= 4 (-11, -9) floor=polished_andesite
+  light= 4 (-11, -8) floor=polished_andesite
+  light= 4 (-10,-10) floor=polished_andesite
+  light= 4 (-10, -7) floor=polished_andesite
+  light= 4 ( -9,-11) floor=polished_andesite
+  light= 4 ( -9, -6) floor=polished_andesite
+  light= 4 ( -8,-16) floor=calcite
+  light= 4 ( -8,-12) floor=polished_andesite
+  light= 4 ( -8, -6) floor=polished_andesite
+  light= 4 ( -7,-11) floor=polished_andesite
+  light= 4 ( -7, -7) floor=polished_andesite
+  light= 4 ( -6,-10) floor=polished_andesite
+  light= 4 ( -6, -8) floor=polished_andesite
+  light= 4 ( -5, -9) floor=polished_andesite
+  light= 4 (  0, -8) floor=polished_andesite
+  light= 4 (  5, -9) floor=polished_andesite
+  light= 4 (  6,-10) floor=polished_andesite
+  light= 4 (  6, -8) floor=polished_andesite
+  light= 4 (  7,-11) floor=polished_andesite
+  light= 4 (  7, -7) floor=polished_andesite
+  light= 4 (  8,-16) floor=calcite
+  light= 4 (  8,-12) floor=polished_andesite
+  light= 4 (  8, -6) floor=polished_andesite
+  light= 4 (  9,-11) floor=polished_andesite
+  light= 4 (  9, -6) floor=polished_andesite
+  light= 4 ( 10,-10) floor=polished_andesite
+  light= 4 ( 10, -7) floor=polished_andesite
+  light= 4 ( 11, -9) floor=polished_andesite
+  light= 4 ( 11, -8) floor=polished_andesite
+  light= 5 (-16, -9) floor=calcite
+  light= 5 (-16, -8) floor=calcite
+  light= 5 (-12, -9) floor=polished_andesite
+  light= 5 (-12, -8) floor=polished_andesite
+  light= 5 (-11,-10) floor=polished_andesite
+  light= 5 (-11, -7) floor=polished_andesite
+  light= 5 (-10,-11) floor=polished_andesite
+  light= 5 (-10, -6) floor=polished_andesite
+  light= 5 ( -9,-16) floor=calcite
+  light= 5 ( -9,-12) floor=polished_andesite
+  light= 5 ( -9, -5) floor=polished_andesite
+  light= 5 ( -8,-15) floor=polished_andesite
+  light= 5 ( -8,-13) floor=polished_andesite
+  light= 5 ( -8, -5) floor=polished_andesite
+  light= 5 ( -7,-16) floor=calcite
+  light= 5 ( -7,-12) floor=polished_andesite
+  light= 5 ( -7, -6) floor=polished_andesite
+  light= 5 ( -6,-11) floor=polished_andesite
+  light= 5 ( -6, -7) floor=polished_andesite
+  light= 5 ( -5,-10) floor=polished_andesite
+  light= 5 ( -5, -8) floor=polished_andesite
+  light= 5 ( -4, -9) floor=polished_andesite
+  light= 5 ( -1, -8) floor=polished_andesite
+  light= 5 (  0, -9) floor=polished_andesite
+  light= 5 (  0, -7) floor=polished_andesite
+  light= 5 (  1, -8) floor=polished_andesite
+  light= 5 (  4, -9) floor=polished_andesite
+  light= 5 (  5,-10) floor=polished_andesite
+  light= 5 (  5, -8) floor=polished_andesite
+  light= 5 (  6,-11) floor=polished_andesite
+  light= 5 (  6, -7) floor=polished_andesite
+  light= 5 (  7,-16) floor=calcite
+  light= 5 (  7,-12) floor=polished_andesite
+  light= 5 (  7, -6) floor=polished_andesite
+  light= 5 (  8,-15) floor=polished_andesite
+  light= 5 (  8,-13) floor=polished_andesite
+  light= 5 (  8, -5) floor=polished_andesite
+  light= 5 (  9,-16) floor=calcite
+  light= 5 (  9,-12) floor=polished_andesite
+  light= 5 (  9, -5) floor=polished_andesite
+  light= 5 ( 10,-11) floor=polished_andesite
+  light= 5 ( 10, -6) floor=polished_andesite
+  light= 5 ( 11,-10) floor=polished_andesite
+  light= 5 ( 11, -7) floor=polished_andesite
+  light= 5 ( 12, -9) floor=polished_andesite
+  light= 5 ( 12, -8) floor=polished_andesite
+  light= 5 ( 16, -9) floor=calcite
+  light= 5 ( 16, -8) floor=calcite
+  light= 6 (-16,-10) floor=calcite
+  light= 6 (-16, -7) floor=calcite
+  light= 6 (-15, -9) floor=polished_andesite
+  light= 6 (-15, -8) floor=polished_andesite
+  light= 6 (-13, -9) floor=polished_andesite
+  light= 6 (-13, -8) floor=polished_andesite
+  light= 6 (-12,-10) floor=polished_andesite
+  light= 6 (-12, -7) floor=polished_andesite
+  light= 6 (-11,-11) floor=polished_andesite
+  light= 6 (-11, -6) floor=polished_andesite
+  light= 6 (-10,-16) floor=calcite
+  light= 6 (-10,-12) floor=polished_andesite
+  light= 6 (-10, -5) floor=polished_andesite
+  light= 6 ( -9,-15) floor=polished_andesite
+  light= 6 ( -9,-13) floor=polished_andesite
+  light= 6 ( -9, -4) floor=polished_andesite
+  light= 6 ( -8,-14) floor=polished_andesite
+  light= 6 ( -8, -4) floor=polished_andesite
+  light= 6 ( -7,-15) floor=polished_andesite
+  light= 6 ( -7,-13) floor=polished_andesite
+  light= 6 ( -7, -5) floor=polished_andesite
+  light= 6 ( -6,-16) floor=calcite
+  light= 6 ( -6,-12) floor=polished_andesite
+  light= 6 ( -6, -6) floor=polished_andesite
+  light= 6 ( -5,-11) floor=polished_andesite
+  light= 6 ( -5, -7) floor=polished_andesite
+  light= 6 ( -4,-10) floor=polished_andesite
+  light= 6 ( -4, -8) floor=polished_andesite
+  light= 6 ( -3, -9) floor=polished_andesite
+  light= 6 ( -2, -8) floor=polished_andesite
+  light= 6 ( -1, -9) floor=polished_andesite
+  light= 6 ( -1, -7) floor=polished_andesite
+  light= 6 (  0,-10) floor=polished_andesite
+  light= 6 (  0, -6) floor=polished_andesite
+  light= 6 (  1, -9) floor=polished_andesite
+  light= 6 (  1, -7) floor=polished_andesite
+  light= 6 (  2, -8) floor=polished_andesite
+  light= 6 (  3, -9) floor=polished_andesite
+  light= 6 (  4,-10) floor=polished_andesite
+  light= 6 (  4, -8) floor=polished_andesite
+  light= 6 (  5,-11) floor=polished_andesite
+  light= 6 (  5, -7) floor=polished_andesite
+  light= 6 (  6,-16) floor=calcite
+  light= 6 (  6,-12) floor=polished_andesite
+  light= 6 (  6, -6) floor=polished_andesite
+  light= 6 (  7,-15) floor=polished_andesite
+  light= 6 (  7,-13) floor=polished_andesite
+  light= 6 (  7, -5) floor=polished_andesite
+  light= 6 (  8,-14) floor=polished_andesite
+  light= 6 (  8, -4) floor=polished_andesite
+  light= 6 (  9,-15) floor=polished_andesite
+  light= 6 (  9,-13) floor=polished_andesite
+  light= 6 (  9, -4) floor=polished_andesite
+  light= 6 ( 10,-16) floor=calcite
+  light= 6 ( 10,-12) floor=polished_andesite
+  light= 6 ( 10, -5) floor=polished_andesite
+  light= 6 ( 11,-11) floor=polished_andesite
+  light= 6 ( 11, -6) floor=polished_andesite
+  light= 6 ( 12,-10) floor=polished_andesite
+  light= 6 ( 12, -7) floor=polished_andesite
+  light= 6 ( 13, -9) floor=polished_andesite
+  light= 6 ( 13, -8) floor=polished_andesite
+  light= 6 ( 15, -9) floor=polished_andesite
+  light= 6 ( 15, -8) floor=polished_andesite
+  light= 6 ( 16,-10) floor=calcite
+  light= 6 ( 16, -7) floor=calcite
+  light= 7 (-16,-11) floor=calcite
+  light= 7 (-16, -6) floor=calcite
+  light= 7 (-16,  6) floor=calcite
+  light= 7 (-15,-10) floor=polished_andesite
+  light= 7 (-15, -7) floor=polished_andesite
+  light= 7 (-14, -9) floor=polished_andesite
+  light= 7 (-14, -8) floor=polished_andesite
+  light= 7 (-13,-10) floor=polished_andesite
+  light= 7 (-13, -7) floor=polished_andesite
+  light= 7 (-12,-11) floor=polished_andesite
+  light= 7 (-12, -6) floor=polished_andesite
+  light= 7 (-11,-16) floor=calcite
+  light= 7 (-11,-12) floor=polished_andesite
+  light= 7 (-11, -5) floor=polished_andesite
+  light= 7 (-10,-15) floor=polished_andesite
+  light= 7 (-10,-13) floor=polished_andesite
+  light= 7 (-10, -4) floor=polished_andesite
+  light= 7 ( -9,-14) floor=polished_andesite
+  light= 7 ( -9, -3) floor=polished_andesite
+  light= 7 ( -9,  3) floor=polished_andesite
+  light= 7 ( -8, -3) floor=polished_andesite
+  light= 7 ( -8,  3) floor=polished_andesite
+  light= 7 ( -8,  4) floor=polished_andesite
+  light= 7 ( -7,-14) floor=polished_andesite
+  light= 7 ( -7, -4) floor=polished_andesite
+  light= 7 ( -7,  4) floor=polished_andesite
+  light= 7 ( -7,  5) floor=polished_andesite
+  light= 7 ( -6,-15) floor=polished_andesite
+  light= 7 ( -6,-13) floor=polished_andesite
+  light= 7 ( -6, -5) floor=polished_andesite
+  light= 7 ( -5,-16) floor=calcite
+  light= 7 ( -5,-12) floor=polished_andesite
+  light= 7 ( -5, -6) floor=polished_andesite
+  light= 7 ( -4,-11) floor=polished_andesite
+  light= 7 ( -4, -7) floor=polished_andesite
+  light= 7 ( -3,-10) floor=polished_andesite
+  light= 7 ( -3, -8) floor=polished_andesite
+  light= 7 ( -2, -9) floor=polished_andesite
+  light= 7 ( -2, -7) floor=polished_andesite
+  light= 7 ( -1,-10) floor=polished_andesite
+  light= 7 ( -1, -6) floor=polished_andesite
+  light= 7 (  0,-11) floor=polished_andesite
+  light= 7 (  0, -5) floor=polished_andesite
+  light= 7 (  1,-10) floor=polished_andesite
+  light= 7 (  1, -6) floor=polished_andesite
+  light= 7 (  2, -9) floor=polished_andesite
+  light= 7 (  2, -7) floor=polished_andesite
+  light= 7 (  3,-10) floor=polished_andesite
+  light= 7 (  3, -8) floor=polished_andesite
+  light= 7 (  4,-11) floor=polished_andesite
+  light= 7 (  4, -7) floor=polished_andesite
+  light= 7 (  5,-16) floor=calcite
+  light= 7 (  5,-12) floor=polished_andesite
+  light= 7 (  5, -6) floor=polished_andesite
+  light= 7 (  6,-15) floor=polished_andesite
+  light= 7 (  6,-13) floor=polished_andesite
+  light= 7 (  6, -5) floor=polished_andesite
+  light= 7 (  7,-14) floor=polished_andesite
+  light= 7 (  7, -4) floor=polished_andesite
+  light= 7 (  8, -3) floor=polished_andesite
+  light= 7 (  9,-14) floor=polished_andesite
+  light= 7 (  9, -3) floor=polished_andesite
+  light= 7 ( 10,-15) floor=polished_andesite
+  light= 7 ( 10,-13) floor=polished_andesite
+  light= 7 ( 10, -4) floor=polished_andesite
+  light= 7 ( 11,-16) floor=calcite
+  light= 7 ( 11,-12) floor=polished_andesite
+  light= 7 ( 11, -5) floor=polished_andesite
+  light= 7 ( 12,-11) floor=polished_andesite
+  light= 7 ( 12, -6) floor=polished_andesite
+  light= 7 ( 13,-10) floor=polished_andesite
+  light= 7 ( 13, -7) floor=polished_andesite
+  light= 7 ( 14, -9) floor=polished_andesite
+  light= 7 ( 14, -8) floor=polished_andesite
+  light= 7 ( 15,-10) floor=polished_andesite
+  light= 7 ( 15, -7) floor=polished_andesite
+  light= 7 ( 16,-11) floor=calcite
+  light= 7 ( 16, -6) floor=calcite
+histogram: {1: 2, 2: 10, 3: 18, 4: 29, 5: 48, 6: 66, 7: 78, 8: 88, 9: 112, 10: 148, 11: 159, 12: 119, 13: 73, 14: 29}

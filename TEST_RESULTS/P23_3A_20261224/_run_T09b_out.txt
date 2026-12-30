@@ -1,0 +1,31 @@
+[07:19:58] === SCENARIO T09b (activity while walking) start ===
+[07:20:00] STORE xp BEFORE = 25
+[07:20:00] bot started pid=6020; WALK bat dau sau 15s, keo dai 110s
+[07:20:20] sample 20s: xp=25
+[07:20:40] sample 40s: xp=26
+[07:21:00] sample 60s: xp=26
+[07:21:20] sample 80s: xp=26
+[07:21:40] sample 100s: xp=26
+[07:22:00] sample 120s: xp=26
+[07:22:00] STORE xp AFTER = 26
+[07:22:01] --- chat (non actionbar) ---
+[07:22:01]    [2026-12-24T00:20:01.139Z] BOOT bot starting host=127.0.0.1 port=25577 user=XpBot01 version=1.21.11
+[07:22:01]    [2026-12-24T00:20:01.501Z] LOGIN ok as XpBot01
+[07:22:01]    [2026-12-24T00:20:01.509Z] CHAT < Tu vi: Phàm (Bậc 1) — chọn tướng: /chontuong
+[07:22:01]    [2026-12-24T00:20:01.510Z] CHAT < [TNTD] Chao XpBot01! Dung /hoso de xem ho so, /tntd status de kiem tra he thong.
+[07:22:01]    [2026-12-24T00:20:01.512Z] SPAWN pos=39.50,142.00,0.50
+[07:22:01]    [2026-12-24T00:20:01.513Z] CHAT < [TNTD] XpBot01 da tham gia.
+[07:22:01]    [2026-12-24T00:20:03.515Z] CHAT < Please, login with the command: /login <password>
+[07:22:01]    [2026-12-24T00:20:04.012Z] ACTION sending /register
+[07:22:01]    [2026-12-24T00:20:04.088Z] CHAT < You already have registered this username!
+[07:22:01]    [2026-12-24T00:20:06.559Z] ACTION sending /login
+[07:22:01]    [2026-12-24T00:20:06.654Z] CHAT < Successful login!
+[07:22:01]    [2026-12-24T00:20:06.660Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[07:22:01]    [2026-12-24T00:20:06.663Z] CHAT < 
+[07:22:01]    [2026-12-24T00:20:06.665Z] CHAT < This server uses AuthMeReloaded protection!
+[07:22:01]    [2026-12-24T00:20:15.925Z] WALK start 110000ms
+[07:22:01]    [2026-12-24T00:20:31.236Z] ALIVE uptime=30s
+[07:22:01]    [2026-12-24T00:21:01.238Z] ALIVE uptime=60s
+[07:22:01]    [2026-12-24T00:21:31.245Z] ALIVE uptime=90s
+[07:22:01]    [2026-12-24T00:22:01.260Z] ALIVE uptime=120s
+[07:22:01] === SCENARIO T09b end ===

@@ -1,0 +1,98 @@
+[
+  {
+    "file": "TAB-v6.3.0.jar",
+    "url": "https://github.com/NEZNAMY/TAB/releases/download/6.3.0/TAB.v6.3.0.jar",
+    "size": 8344558,
+    "sha256": "cc3abae189503a34d4d70aa869a9d9e85f9b6328b55588d26c0fbb52bf2a2000",
+    "author": "NEZNAMY/TAB 6.3.0",
+    "license": "GPL-3.0"
+  },
+  {
+    "file": "packetevents-spigot-2.15.1.jar",
+    "url": "https://cdn.modrinth.com/data/HYKaKraK/versions/qayhOCO2/packetevents-spigot-2.15.1.jar",
+    "size": 5982960,
+    "sha256": "7574f06ce5bbe2fc6c342c220465eeba4bae95b1aa9765d7ae2c636f370ddd53",
+    "author": "PacketEvents 2.15.1",
+    "license": "GPL-3.0"
+  },
+  {
+    "file": "EconomyShopGUI-7.4.0.jar",
+    "url": "https://cdn.modrinth.com/data/khsXZqla/versions/hgq1ZuDM/EconomyShopGUI-7.4.0.jar",
+    "size": 1948801,
+    "sha256": "122507128283364ce45e1ba7e67c2e495bee20584d84f193d7057db80235866d",
+    "author": "EconomyShopGUI 7.4.0",
+    "license": "GPPlugins terms"
+  },
+  {
+    "file": "AuctionHouse-1.5.9.jar",
+    "url": "https://cdn.modrinth.com/data/scEbl04C/versions/KrZuYk6M/AuctionHouse-1.5.9.jar",
+    "size": 1045193,
+    "sha256": "7796422b1038c9940ae866c37b5b66ab97138924646af7141b55be1da3c2212d",
+    "author": "Auction House (ElaineQheart) 1.5.9",
+    "license": "GPL-3.0"
+  },
+  {
+    "file": "FancyNpcs-2.13.0+392.jar",
+    "url": "https://cdn.modrinth.com/data/EeyAn23L/versions/7BRtMrhx/FancyNpcs-2.13.0%2B392.jar",
+    "size": 7559262,
+    "sha256": "6b75ebe471ebbe126f06cdcb8cd7cb5e0a331855d4d0eee5962ce59d5a9a5d33",
+    "author": "FancyNpcs 2.13.0",
+    "license": "MIT"
+  },
+  {
+    "file": "SkinsRestorer-15.12.7.jar",
+    "url": "https://cdn.modrinth.com/data/TsLS8Py5/versions/kDI5xf0m/SkinsRestorer.jar",
+    "size": 8127194,
+    "sha256": "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3",
+    "author": "SkinsRestorer 15.12.7",
+    "license": "GPL-3.0"
+  },
+  {
+    "file": "FancyHolograms-2.13.0.jar",
+    "url": "https://cdn.modrinth.com/data/5QNgOj66/versions/ieoBW9v7/FancyHolograms-2.13.0.jar",
+    "size": 1242459,
+    "sha256": "2a2f72bde23ab8a425b2f79a231336ca3d4fadfcc012aa256d6b35436b5b5e99",
+    "author": "FancyHolograms 2.13.0",
+    "license": "MIT"
+  },
+  {
+    "file": "SuperEnchants-4.6.2-all.jar",
+    "url": "https://cdn.modrinth.com/data/npfwqUFV/versions/gXfQx3Zd/SuperEnchants-4.6.2-all.jar",
+    "size": 2238421,
+    "sha256": "c8fe6f4fdd3147afe74bc531619fcdbe43e53c89944a4c8146aa0f67e94d1a65",
+    "author": "SuperEnchants 4.6.2",
+    "license": "ARR"
+  },
+  {
+    "file": "multiverse-core-5.9.0.jar",
+    "url": "https://cdn.modrinth.com/data/3wmN97b8/versions/2KFzaPNh/multiverse-core-5.9.0.jar",
+    "size": 4648725,
+    "sha256": "5eef63454113aa9a0fe1b2e7a624c24b6020b0cbd16f9b2575b102a8f719de1c",
+    "author": "Multiverse-Core 5.9.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "file": "DeluxeMenus-1.14.1-Release.jar",
+    "url": "https://cdn.modrinth.com/data/kKZkPgJ7/versions/PNKQ6RMs/DeluxeMenus-1.14.1-Release.jar",
+    "size": 4075217,
+    "sha256": "ec10a1317152aa57d76eec8cb3e1e7dc7f52e45c7a5d742c0baa1e394496ec20",
+    "author": "DeluxeMenus 1.14.1",
+    "license": "MIT"
+  },
+  {
+    "file": "minimotd-paper-2.2.5.jar",
+    "url": "https://cdn.modrinth.com/data/16vhQOQN/versions/Ch5nDFAs/minimotd-paper-2.2.5.jar",
+    "size": 758777,
+    "sha256": "a1f5bff3abf4c9c90bd4417ce26612e621c83a1564f3fc7aa39848996cbea6c6",
+    "author": "MiniMOTD 2.2.5",
+    "license": "MIT"
+  },
+  {
+    "file": "BetonQuest-3.4.0-DEV-57.jar",
+    "url": "https://cdn.modrinth.com/data/uVhukxY9/versions/QIs2Vaf3/BetonQuest-3.4.0-DEV-57.jar",
+    "size": 6262461,
+    "sha256": "7c206966ff32e9e5a438fe947cadb597d4a9c04b5cba5107404f649365f32def",
+    "author": "BetonQuest 3.4.0",
+    "license": "GPL-3.0"
+  }
+]

@@ -1,0 +1,7 @@
+The property 'StandardInputEncoding' cannot be found on this object. Verify that the property exists and can be set.
+At C:\Users\ASUS\Desktop\TNTD_WORKSPACE\SCRIPTS\paper_console.ps1:48 char:1
++ $psi.StandardInputEncoding = New-Object Text.UTF8Encoding($false)
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : PropertyAssignmentException
+ 

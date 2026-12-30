@@ -1,0 +1,9 @@
+world=C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\run\world_a4_s6
+column (5,5) plaza-material rows: [(63, 'polished_andesite')]
+column (0,0) plaza-material rows: [(63, 'polished_andesite'), (74, 'calcite'), (75, 'quartz_block')]
+column (0,4) plaza-material rows: [(63, 'gold_block')]
+column (9,0) plaza-material rows: [(63, 'polished_andesite'), (77, 'gold_block')]
+column (-9,0) plaza-material rows: [(63, 'polished_andesite'), (77, 'gold_block')]
+top solid at (0,0) = 75
+polished_andesite y-level histogram (y: count over 33x33 plaza footprint):
+  y=63: 833

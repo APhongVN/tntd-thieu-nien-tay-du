@@ -1,0 +1,12 @@
+﻿[11:34:37] === SCENARIO T07 start (server copy PID console=11552) ===
+[11:34:39] STORE xp BEFORE = 9
+[11:34:40] bot started pid=26392
+[11:34:54] bot chat (last 3 non-actionbar):
+[11:34:54]    [2026-12-24T04:34:46.514Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[11:34:54]    [2026-12-24T04:34:46.514Z] CHAT < 
+[11:34:54]    [2026-12-24T04:34:46.515Z] CHAT < This server uses AuthMeReloaded protection!
+[11:34:54] tp bot -> 100.5 146 100.5 (lan 1, ngoai tntd_spawn)
+[11:34:55] SEND 'tp XpBot01 100.5 146 100.5' -> ok=True written=54 err=0
+[11:34:59] tp OK (log): [11:34:55] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /tp XpBot01 100.5 146 100.5
+[11:35:01] summon husk tai 101.5 146 100.5 ten T07_AFTERFIX
+[11:35:02] SEND 'summon husk 101.5 146 100.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:"T07_AFTERFIX"}' -> ok=True written=194 err=0

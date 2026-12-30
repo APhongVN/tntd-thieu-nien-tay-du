@@ -1,34 +1,30 @@
 # --- TNTD workspace root .gitignore ---
+# P47 FULL PUSH: chi loai runtime junk + legacy git objects; giu moi thu khac
+# (user yeu cau day TUYET DOI MOI THU, repo private)
 SECRETS/
 SERVER_PAPER/
 BACKUPS/
 ARCHIVE*/
 STAGING/
 STAGING_OLD/
-RELEASES/
 WORLDS/
 RECOVERY/
 DATAPACKS/
-RESOURCEPACKS/
-TEST_RESULTS/
-LOGS/
-REPORTS/
-MOD_RESEARCH/
 *.db
 *.db-wal
 *.db-shm
 *.sqlite
 *.hprof
-*.log
-*.zip
-*.jar
 .env
+__pycache__/
+SCRIPTS/_p47_jar_extract/
+SCRIPTS/ProbePlugin/
+# legacy project copies mang .git rieng (868MB, co object >100MB se bi GitHub tu choi)
+PROJECTS/ThieuNienTayDu/
+PROJECTS/TntdBackup/
+# build outputs tam (jar van duoc giu qua RELEASES; build/ chi la artifact cache)
 **/build/
 **/.gradle/
 *~
-PROJECTS/ThieuNienTayDu/
-PROJECTS/TntdBackup/
-PROJECTS/.git/
 DOCUMENTATION/15_COMPREHENSIVE_AUDIT_READONLY/
-# allow docs & scripts & project sources
 !DOCUMENTATION/16_REMEDIATION_TRACKER.md

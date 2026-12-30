@@ -1,0 +1,59 @@
+﻿[06:56:57] === SCENARIO T07 start (server copy PID console=10016) ===
+[06:56:59] STORE xp BEFORE = 9
+[06:56:59] bot started pid=4328
+[06:57:13] bot chat (last 3 non-actionbar):
+[06:57:13]    [2026-12-23T23:57:05.300Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[06:57:13]    [2026-12-23T23:57:05.305Z] CHAT < 
+[06:57:13]    [2026-12-23T23:57:05.306Z] CHAT < This server uses AuthMeReloaded protection!
+[06:57:13] tp bot -> 100.5 146 100.5 (lan 1, ngoai tntd_spawn)
+[06:57:14] SEND 'tp XpBot01 100.5 146 100.5' -> ok=True written=54 err=0
+[06:57:18] tp OK (log): [06:57:14] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /tp XpBot01 100.5 146 100.5
+[06:57:20] summon mob tai 101.5 146 100.5 ten T07_OUTZONE
+[06:57:21] SEND 'summon zombie 101.5 146 100.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,CustomName:"T07_OUTZONE"}' -> ok=True written=196 err=0
+[06:58:17] STORE xp AFTER = 10
+[06:58:17] --- chat evidence (loc bo action bar) ---
+[06:58:17]    [2026-12-23T23:56:59.654Z] BOOT bot starting host=127.0.0.1 port=25577 user=XpBot01 version=1.21.11
+[06:58:17]    [2026-12-23T23:57:00.179Z] LOGIN ok as XpBot01
+[06:58:17]    [2026-12-23T23:57:00.196Z] CHAT < Tu vi: Phàm (Bậc 1) — chọn tướng: /chontuong
+[06:58:17]    [2026-12-23T23:57:00.199Z] CHAT < [TNTD] Chao XpBot01! Dung /hoso de xem ho so, /tntd status de kiem tra he thong.
+[06:58:17]    [2026-12-23T23:57:00.201Z] SPAWN pos=100.50,144.00,100.50
+[06:58:17]    [2026-12-23T23:57:00.202Z] CHAT < [TNTD] XpBot01 da tham gia.
+[06:58:17]    [2026-12-23T23:57:02.042Z] CHAT < Please, login with the command: /login <password>
+[06:58:17]    [2026-12-23T23:57:02.714Z] ACTION sending /register
+[06:58:17]    [2026-12-23T23:57:02.803Z] CHAT < You already have registered this username!
+[06:58:17]    [2026-12-23T23:57:05.216Z] ACTION sending /login
+[06:58:17]    [2026-12-23T23:57:05.295Z] CHAT < Successful login!
+[06:58:17]    [2026-12-23T23:57:05.300Z] CHAT < Welcome XpBot01 on Your Minecraft Server server
+[06:58:17]    [2026-12-23T23:57:05.305Z] CHAT < 
+[06:58:17]    [2026-12-23T23:57:05.306Z] CHAT < This server uses AuthMeReloaded protection!
+[06:58:17]    [2026-12-23T23:57:14.342Z] CHAT < Teleporting...
+[06:58:17]    [2026-12-23T23:57:16.450Z] STATUS pos=100.50,144.00,100.50 hp=20 food=20 entities=16
+[06:58:18]    [2026-12-23T23:57:19.492Z] LIST []
+[06:58:18]    [2026-12-23T23:57:20.522Z] ATTACK no target found (name=null type=zombie)
+[06:58:18]    [2026-12-23T23:57:29.753Z] ALIVE uptime=30s
+[06:58:18]    [2026-12-23T23:57:51.447Z] STATUS pos=100.50,144.00,100.50 hp=20 food=20 entities=20
+[06:58:18]    [2026-12-23T23:57:59.762Z] ALIVE uptime=60s
+[06:58:18] --- latest.log (XP / summon / TP lines) ---
+[06:58:18]    [06:49:51] [Server thread/INFO]: [TntdRpgBridge] [TntdRpgBridge] Bật — 10 tướng, 9 bậc tu vi.
+[06:58:18]    [06:52:22] [User Authenticator #1/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[06:58:18]    [06:52:22] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[06:58:18]    [06:52:22] [Server thread/INFO]: XpBot01[/127.0.0.1:61205] logged in with entity id 316 at ([world]4.5, 142.0, 3.5)
+[06:58:18]    [06:52:27] [Craft Scheduler Thread - 16 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[06:58:18]    ttp XpBot01 100.5 144 100.5<--[HERE]
+[06:58:18]    [06:52:40] [Server thread/INFO]: Summoned new T07_OUTZONE
+[06:58:18]    [06:52:46] [Server thread/INFO]: A_PhongVN issued server command: /kill XpBot01
+[06:58:18]    [06:52:46] [Server thread/INFO]: XpBot01 died
+[06:58:18]    [06:53:14] [Server thread/INFO]: A_PhongVN issued server command: /tp XpBot01 100.5 144 100.5
+[06:58:18]    [06:53:20] [Server thread/INFO]: A_PhongVN issued server command: /tp XpBot01
+[06:58:18]    [06:53:37] [Server thread/INFO]: XpBot01 lost connection: Disconnected
+[06:58:18]    [06:53:38] [Server thread/INFO]: [TNTD] XpBot01 da roi di.
+[06:58:18]    [06:55:30] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /kill @e[type=zombie]
+[06:58:18]    [06:55:47] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /kill @e
+[06:58:18]    [06:55:56] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /kill *
+[06:58:18]    [06:56:59] [User Authenticator #2/INFO]: UUID of player XpBot01 is 8b1b7799-0237-3f19-b6b2-fa8dd036c9b9
+[06:58:18]    [06:57:00] [Server thread/INFO]: [TNTD] XpBot01 da tham gia.
+[06:58:18]    [06:57:00] [Server thread/INFO]: XpBot01[/127.0.0.1:55147] logged in with entity id 606 at ([world]100.5, 144.0, 100.5)
+[06:58:18]    [06:57:05] [Craft Scheduler Thread - 32 - AuthMe/INFO]: [AuthMe] XpBot01 logged in 127.0.0.1
+[06:58:18]    [06:57:14] [Server thread/INFO]: [Essentials] CONSOLE issued server command: /tp XpBot01 100.5 146 100.5
+[06:58:18]    [06:57:21] [Server thread/INFO]: Summoned new T07_OUTZONE
+[06:58:18] === SCENARIO T07 end ===

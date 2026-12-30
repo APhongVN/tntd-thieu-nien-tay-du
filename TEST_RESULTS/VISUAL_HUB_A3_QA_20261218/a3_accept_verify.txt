@@ -1,0 +1,42 @@
+A1. Spawn pad (0, cz+4):
+    z=3: ['quartz_bricks', 'calcite', 'quartz_bricks']
+    z=4: ['calcite', 'gold_block', 'calcite']
+    z=5: ['quartz_bricks', 'calcite', 'quartz_bricks']
+    spawn cell (0,cy+1,4): minecraft:air
+A2. Race pad centres visible at cy+1 (must be AIR) and mineral at cy:
+    pad(-12,  8) cy=iron_block      cy+1=air corner(px+1,cy+1,pz+1)=sea_lantern
+    pad( -4,  8) cy=gold_block      cy+1=air corner(px+1,cy+1,pz+1)=sea_lantern
+    pad(  4,  8) cy=redstone_block  cy+1=air corner(px+1,cy+1,pz+1)=sea_lantern
+    pad( 12,  8) cy=lapis_block     cy+1=air corner(px+1,cy+1,pz+1)=sea_lantern
+    pad(-12, 13) cy=quartz_block    cy+1=air corner(px+1,cy+1,pz+1)=sea_lantern
+    pad( -4, 13) cy=amethyst_block  cy+1=air corner(px+1,cy+1,pz+1)=sea_lantern
+    pad(  4, 13) cy=emerald_block   cy+1=air corner(px+1,cy+1,pz+1)=sea_lantern
+    pad( 12, 13) cy=diamond_block   cy+1=air corner(px+1,cy+1,pz+1)=sea_lantern
+A3. Lane-mouth bollards (quartz pillar + lantern):
+    north ( -2,-14): [(1, 'quartz_pillar'), (2, 'quartz_pillar'), (3, 'quartz_pillar'), (4, 'lantern')]
+    north (  2,-14): [(1, 'quartz_pillar'), (2, 'quartz_pillar'), (3, 'quartz_pillar'), (4, 'lantern')]
+    east ( 14, -2): [(1, 'quartz_pillar'), (2, 'quartz_pillar'), (3, 'lantern'), (4, 'air')]
+    east ( 14,  2): [(1, 'quartz_pillar'), (2, 'quartz_pillar'), (3, 'lantern'), (4, 'air')]
+    south ( -2, 14): [(1, 'quartz_pillar'), (2, 'quartz_pillar'), (3, 'lantern'), (4, 'air')]
+    south (  2, 14): [(1, 'quartz_pillar'), (2, 'quartz_pillar'), (3, 'lantern'), (4, 'air')]
+    west (-14, -2): [(1, 'quartz_pillar'), (2, 'quartz_pillar'), (3, 'lantern'), (4, 'air')]
+    west (-14,  2): [(1, 'quartz_pillar'), (2, 'quartz_pillar'), (3, 'lantern'), (4, 'air')]
+A4. Tower outer-face lanterns (dy=11):
+    tower x= -9: [((-11, 0), 'sea_lantern'), ((-7, 0), 'sea_lantern'), ((-9, -2), 'sea_lantern'), ((-9, 2), 'sea_lantern')]
+    tower x=  9: [((7, 0), 'sea_lantern'), ((11, 0), 'sea_lantern'), ((9, -2), 'sea_lantern'), ((9, 2), 'sea_lantern')]
+A5. Diagonal lane end and SE corner (must be clear):
+    t= 9 (t,t) cy=nether_bricks   cy+1=air
+    t=10 (t,t) cy=nether_bricks   cy+1=air
+    t=11 (t,t) cy=polished_andes  cy+1=air
+    t=12 (t,t) cy=quartz_bricks   cy+1=air
+    t=13 (t,t) cy=quartz_bricks   cy+1=air
+    t=14 (t,t) cy=polished_andes  cy+1=quartz_pillar
+A6. Realm gateway openings (cy+1..cy+5 at portal axis):
+    thienDinh (  0,-19): ['air', 'air', 'air', 'air', 'air', 'gold_block']
+      linhSon ( 19,  0): ['air', 'air', 'air', 'air', 'air', 'amethyst_block']
+     longCung (  0, 19): ['air', 'air', 'air', 'air', 'air', 'sea_lantern']
+       diaPhu (-19,  0): ['air', 'air', 'air', 'air', 'air', 'redstone_block']
+    yeuVuc (19,19): ['nether_bricks', 'nether_bricks', 'nether_bricks', 'nether_bricks', 'magma_block', 'air']
+A7. Block light histogram (walkable plaza cells, x,z in -16..16):
+    histogram: {1: 2, 2: 10, 3: 18, 4: 29, 5: 48, 6: 66, 7: 78, 8: 88, 9: 112, 10: 148, 11: 159, 12: 119, 13: 73, 14: 29}
+    light==0 cells: 0 []

@@ -1,0 +1,8 @@
+world=C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\run\world_a4_s2 cy=67
+  arena centre (80,67,0)   = minecraft:gold_block
+  arena centre (80,67,1)   = minecraft:gold_block
+  market centre (-80,67,0) = minecraft:granite
+  gold_block rows in arena centre column: [67]
+  beacon rows in arena centre column: [68]
+  block at legacy y=141 in arena column: none
+  polished_andesite rows at (81,z=0): []

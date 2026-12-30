@@ -1,0 +1,34 @@
+disabled: false
+display_name: "<yellow>Quick Draw"
+description:
+  - "<gray>Swapping to this weapon gives you a speed boost."
+max_level: 3
+applicable_items:
+  - SWORDS
+  - AXES
+trigger: ITEM_SWAP
+target: SELF
+cooldown: 5000
+enchanting_table:
+  enabled: true
+  weight: 5
+  min_cost: 8
+  max_cost: 20
+
+sound:
+  type: item.armor.equip.iron
+  volume: 0.8
+  pitch: 1.2
+
+actions:
+  speed:
+    type: potion_effect
+    effect: speed
+    duration:
+      base: 60
+      per_level: 40
+    amplifier:
+      base: 0
+      per_level: 1
+    particles: true
+    icon: true

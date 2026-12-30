@@ -1,0 +1,335 @@
+﻿HeroCommands.java:30: dispatcher.register(CommandManager.literal("chontuong")
+HeroCommands.java:37: .then(CommandManager.literal("list").executes(ctx -> {
+HeroCommands.java:40: p.sendMessage(Text.literal("§6§l✦ DANH SÁCH 10 TƯỚNG ✦"), false);
+HeroCommands.java:44: p.sendMessage(Text.literal("§e" + (i + 1) + ". §f" + h
+HeroCommands.java:47: p.sendMessage(Text.literal("§7Đổi: §f/chontuong <số hoặc tên> §7(-$"
+HeroCommands.java:68: dispatcher.register(CommandManager.literal("hero")
+HeroCommands.java:83: dispatcher.register(CommandManager.literal("sethero")
+HeroCommands.java:84: .requires(HeroCommands::isAdmin)
+HeroCommands.java:98: ctx.getSource().sendFeedback(() -> Text.literal("§aĐã đổi tướng của §f"
+HeroCommands.java:106: dispatcher.register(CommandManager.literal("resetcd")
+HeroCommands.java:107: .requires(HeroCommands::isAdmin)
+HeroCommands.java:111: ctx.getSource().sendError(Text.literal("§cCần chỉ định người chơi khi chạy từ console"));
+HeroCommands.java:115: p.sendMessage(Text.literal("§a§l✔ Đã xoá TOÀN BỘ hồi chiêu!"), false);
+HeroCommands.java:124: target.sendMessage(Text.literal("§a§l✔ Admin đã xoá hồi chiêu của bạn!"), false);
+HeroCommands.java:126: () -> Text.literal("§aĐã xoá hồi chiêu cho §f" + target.getName().getString()), false);
+HeroCommands.java:131: dispatcher.register(CommandManager.literal("clearcd")
+HeroCommands.java:132: .requires(HeroCommands::isAdmin)
+HeroCommands.java:137: p.sendMessage(Text.literal("§a§l✔ Đã xoá hồi chiêu!"), false);
+HeroCommands.java:146: target.sendMessage(Text.literal("§a§l✔ Hồi chiêu đã được xoá!"), false);
+HeroCommands.java:151: dispatcher.register(CommandManager.literal("resetskill")
+HeroCommands.java:152: .requires(HeroCommands::isAdmin)
+HeroCommands.java:161: target.sendMessage(Text.literal("§a✔ Chiêu " + slot + " đã sẵn sàng!"), false);
+HeroCommands.java:168: dispatcher.register(CommandManager.literal("pet")
+HeroCommands.java:175: p.sendMessage(Text.literal("§d§l✦ PET CỦA BẠN ✦"), false);
+HeroCommands.java:176: p.sendMessage(Text.literal("§7Cấp: §f" + lv + "§7/20"), false);
+HeroCommands.java:177: if (lv >= 20) p.sendMessage(Text.literal("§aĐã đạt cấp tối đa!"), false);
+HeroCommands.java:178: else p.sendMessage(Text.literal("§7Nâng cấp: §e$" + cost
+HeroCommands.java:182: .then(CommandManager.literal("upgrade").executes(ctx -> {
+HeroCommands.java:187: .then(CommandManager.literal("revive").executes(ctx -> {
+HeroCommands.java:191: p.sendMessage(Text.literal("§aĐã gọi pet về."), false);
+HeroCommands.java:211: p.sendMessage(Text.literal("§cTướng không tồn tại: §f" + hero), false);
+HeroCommands.java:212: p.sendMessage(Text.literal("§7Danh sách: §f" + String.join(", ", ModData.HEROES)), false);
+HeroCommands.java:217: p.sendMessage(Text.literal("§eBạn đang dùng tướng này rồi."), false);
+HeroCommands.java:222: p.sendMessage(Text.literal("§cCần §e$" + String.format("%.0f", HERO_SWITCH_COST)
+HeroCommands.java:227: p.sendMessage(Text.literal("§cSố dư vừa thay đổi; không thể trừ tiền. Hãy thử lại."), false);
+HeroCommands.java:231: p.sendMessage(Text.literal("§a§l✔ Đã đổi sang §f" + matched
+HeroCommands.java:241: target.sendMessage(Text.literal("§cTướng không tồn tại: §f" + hero), false);
+HeroCommands.java:245: target.sendMessage(Text.literal("§a§l✔ Admin đổi tướng của bạn sang §f" + matched), false);
+MarketCommands.java:23: dispatcher.register(CommandManager.literal("ah")
+MarketCommands.java:30: .then(CommandManager.literal("sell")
+MarketCommands.java:37: player.sendMessage(Text.literal("§cGiá bán phải là một số dương hữu hạn."), false);
+MarketCommands.java:41: player.sendMessage(Text.literal(listed
+MarketCommands.java:46: .then(CommandManager.literal("cancel")
+MarketCommands.java:64: player.sendMessage(Text.literal("§cMã tin không hợp lệ."), false);
+MarketCommands.java:68: player.sendMessage(Text.literal(cancelled
+MarketCommands.java:73: .then(CommandManager.literal("mine").executes(ctx -> {
+MarketCommands.java:77: player.sendMessage(Text.literal("§6§lTin đang đăng của bạn:"), false);
+MarketCommands.java:81: player.sendMessage(Text.literal("§e" + item.listingId + " §7$"
+MarketCommands.java:86: if (count == 0) player.sendMessage(Text.literal("§7Bạn chưa có tin nào."), false);
+MarketCommands.java:90: dispatcher.register(CommandManager.literal("shop").executes(ctx -> {
+MarketCommands.java:99: dispatcher.register(CommandManager.literal("dailyreward")
+MarketCommands.java:106: .then(CommandManager.literal("claim").executes(ctx -> {
+MarketCommands.java:111: if (!claimed) player.sendMessage(Text.literal(ready
+MarketCommands.java:117: dispatcher.register(CommandManager.literal("money").executes(ctx -> {
+MarketCommands.java:120: player.sendMessage(Text.literal("§6§lSố dư: §a$"
+MarketCommands.java:125: dispatcher.register(CommandManager.literal("score").executes(ctx -> {
+MarketCommands.java:131: player.sendMessage(Text.literal("§6§lHỒ SƠ ĐIỂM §7| §f" + player.getName().getString()), false);
+MarketCommands.java:132: player.sendMessage(Text.literal("§7Tướng: §f" + hero), false);
+MarketCommands.java:133: player.sendMessage(Text.literal("§7Cảnh giới: §e" + ModCommandsUtils.getRankName(rank)
+MarketCommands.java:135: player.sendMessage(Text.literal("§7Tiền: §a$"
+MarketCommands.java:140: dispatcher.register(CommandManager.literal("helpbook").executes(ctx -> {
+MarketCommands.java:147: dispatcher.register(CommandManager.literal("claim").executes(ctx -> {
+MarketCommands.java:154: player.sendMessage(Text.literal(remaining == 0
+ModCommands.java:75: dispatcher.register(CommandManager.literal("trade").executes(ctx -> {
+ModCommands.java:82: dispatcher.register(CommandManager.literal("quest").executes(ctx -> {
+ModCommands.java:87: }).then(CommandManager.literal("list").executes(ctx -> {
+ModCommands.java:94: dispatcher.register(CommandManager.literal("tutorial")
+ModCommands.java:101: .then(CommandManager.literal("help").executes(ctx -> {
+ModCommands.java:104: p.sendMessage(Text.literal("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━").formatted(Formatting.GOLD), false);
+ModCommands.java:106: .append(Text.literal("   ✦ ").formatted(Formatting.GOLD, Formatting.BOLD))
+ModCommands.java:107: .append(Text.literal("HƯỚNG DẪN TUTORIAL").formatted(Formatting.GOLD, Formatting.BOLD))
+ModCommands.java:108: .append(Text.literal(" ✦").formatted(Formatting.GOLD, Formatting.BOLD)), false);
+ModCommands.java:109: p.sendMessage(Text.literal("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━").formatted(Formatting.GOLD), false);
+ModCommands.java:116: p.sendMessage(Text.literal("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━").formatted(Formatting.GOLD), false);
+ModCommands.java:119: .then(CommandManager.literal("next").executes(ctx -> {
+ModCommands.java:136: .then(CommandManager.literal("skip").executes(ctx -> {
+ModCommands.java:142: p.sendMessage(Text.literal("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━").formatted(Formatting.GOLD), false);
+ModCommands.java:145: p.sendMessage(Text.literal("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━").formatted(Formatting.GOLD), false);
+ModCommands.java:148: .then(CommandManager.literal("finish").executes(ctx -> {
+ModCommands.java:156: p.sendMessage(Text.literal("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━").formatted(Formatting.GOLD), false);
+ModCommands.java:159: p.sendMessage(Text.literal("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━").formatted(Formatting.GOLD), false);
+ModCommands.java:162: .then(CommandManager.literal("reset").executes(ctx -> {
+ModCommands.java:174: .then(CommandManager.literal("tips")
+ModCommands.java:200: dispatcher.register(CommandManager.literal("castskill")
+ModCommands.java:210: dispatcher.register(CommandManager.literal("pay")
+ModCommands.java:241: dispatcher.register(CommandManager.literal("day").requires(ModCommands::hasAdminPermission)
+ModCommands.java:247: dispatcher.register(CommandManager.literal("night").requires(ModCommands::hasAdminPermission)
+ModCommands.java:253: dispatcher.register(CommandManager.literal("noon").requires(ModCommands::hasAdminPermission)
+ModCommands.java:259: dispatcher.register(CommandManager.literal("sun").requires(ModCommands::hasAdminPermission)
+ModCommands.java:265: dispatcher.register(CommandManager.literal("rain").requires(ModCommands::hasAdminPermission)
+ModCommands.java:277: dispatcher.register(CommandManager.literal("skill").executes(ctx -> {
+ModCommands.java:283: dispatcher.register(CommandManager.literal("home")
+ModCommands.java:291: dispatcher.register(CommandManager.literal("sethome")
+ModCommands.java:299: dispatcher.register(CommandManager.literal("delhome")
+ModCommands.java:307: dispatcher.register(CommandManager.literal("homes").executes(ctx -> {
+ModCommands.java:313: dispatcher.register(CommandManager.literal("daily").executes(ctx -> {
+ModCommands.java:319: dispatcher.register(CommandManager.literal("treasure").executes(ctx -> {
+ModCommands.java:325: dispatcher.register(CommandManager.literal("hero")
+ModCommands.java:326: .then(CommandManager.literal("reset").executes(ctx -> {
+ModCommands.java:332: p.sendMessage(Text.literal("§a§l✦ Đã reset lựa chọn tướng và tất cả XP! Hãy dùng §e/hero §ađể chọn lại."), false);
+ModCommands.java:343: dispatcher.register(CommandManager.literal("setxp").requires(ModCommands::hasAdminPermission)
+ModCommands.java:350: p.sendMessage(Text.literal("§a§l✦ Đã đặt XP: §e" + amount), false);
+ModCommands.java:363: if (p != null) p.sendMessage(Text.literal("§a§l✦ Đã cộng §e" + amount + " §aXP cho §e" + target.getName().getString()), false);
+ModCommands.java:369: p.sendMessage(Text.literal("§7XP hiện tại: §e" + DataManager.getXp(p.getUuidAsString())), false);
+ModCommands.java:370: p.sendMessage(Text.literal("§7Dùng: §e/setxp <amount> §7hoặc §e/setxp <người chơi> <số XP>"), false);
+ModCommands.java:374: dispatcher.register(CommandManager.literal("profile").executes(ctx -> {
+ModCommands.java:381: dispatcher.register(CommandManager.literal("tradeadmin").requires(ModCommands::hasAdminPermission)
+ModCommands.java:388: .then(CommandManager.literal("setcost")
+ModCommands.java:396: p.sendMessage(Text.literal("§cChưa chọn giao dịch! Mở /tradeadmin và click trái 1 offer."), false);
+ModCommands.java:401: p.sendMessage(Text.literal("§cCầm item GIÁ trên tay, hoặc dùng amount=0 cho miễn phí."), false);
+ModCommands.java:407: p.sendMessage(Text.literal(ok ? "§aĐã đặt giá: " + amt + "× "
+ModCommands.java:414: .then(CommandManager.literal("setreward")
+ModCommands.java:422: p.sendMessage(Text.literal("§cChưa chọn giao dịch! Mở /tradeadmin và click phải 1 offer."), false);
+ModCommands.java:427: p.sendMessage(Text.literal("§cCầm item THƯỞNG trên tay!"), false);
+ModCommands.java:433: p.sendMessage(Text.literal(ok ? "§aĐã đặt thưởng: " + amt + "× "
+ModCommands.java:439: .then(CommandManager.literal("reload").executes(ctx -> {
+ModCommands.java:442: if (p != null) p.sendMessage(Text.literal("§aĐã tải lại danh sách giao dịch."), false);
+ModCommands.java:445: .then(CommandManager.literal("save").executes(ctx -> {
+ModCommands.java:448: if (p != null) p.sendMessage(Text.literal(ok ? "§aĐã lưu." : "§cLỗi lưu!"), false);
+ModCommands.java:452: dispatcher.register(CommandManager.literal("npcconfig").requires(ModCommands::hasAdminPermission)
+ModCommands.java:459: dispatcher.register(CommandManager.literal("bossconfig").requires(ModCommands::hasAdminPermission)
+ModCommands.java:460: .then(CommandManager.literal("name")
+ModCommands.java:471: .then(CommandManager.literal("size")
+ModCommands.java:482: .then(CommandManager.literal("speed")
+ModCommands.java:493: .then(CommandManager.literal("type")
+ModCommands.java:504: .then(CommandManager.literal("barcolor")
+ModCommands.java:515: .then(CommandManager.literal("barstyle")
+ModCommands.java:526: .then(CommandManager.literal("damage")
+ModCommands.java:537: .then(CommandManager.literal("hp")
+ModCommands.java:548: .then(CommandManager.literal("duration")
+ModCommands.java:565: dispatcher.register(CommandManager.literal("logout").requires(ModCommands::hasAdminPermission)
+ModCommands.java:573: dispatcher.register(CommandManager.literal("tythi")
+ModCommands.java:581: .then(CommandManager.literal("chap_nhan")
+ModCommands.java:587: .then(CommandManager.literal("tu_choi")
+ModCommands.java:593: .then(CommandManager.literal("huy")
+ModCommands.java:616: dispatcher.register(CommandManager.literal("cleanup").requires(ModCommands::hasAdminPermission)
+ModCommands.java:623: dispatcher.register(CommandManager.literal("reload").requires(ModCommands::hasAdminPermission)
+ModCommands.java:630: dispatcher.register(CommandManager.literal("gmc").requires(ModCommands::hasAdminPermission)
+ModCommands.java:640: dispatcher.register(CommandManager.literal("survival").requires(ModCommands::hasAdminPermission)
+ModCommands.java:650: dispatcher.register(CommandManager.literal("boss").requires(ModCommands::hasAdminPermission)
+ModCommands.java:651: .then(CommandManager.literal("spawn")
+ModCommands.java:663: .then(CommandManager.literal("remove")
+ModCommands.java:687: dispatcher.register(CommandManager.literal("itemedit").requires(ModCommands::hasAdminPermission)
+ModCommands.java:694: .then(CommandManager.literal("count")
+ModCommands.java:706: .then(CommandManager.literal("name")
+ModCommands.java:718: .then(CommandManager.literal("lore")
+ModCommands.java:730: .then(CommandManager.literal("clearlore")
+ModCommands.java:740: .then(CommandManager.literal("enchant")
+ModCommands.java:749: .then(CommandManager.literal("disenchant")
+ModCommands.java:757: .then(CommandManager.literal("cmd")
+ModCommands.java:769: .then(CommandManager.literal("unbreakable")
+ModCommands.java:779: .then(CommandManager.literal("damage")
+ModCommands.java:801: dispatcher.register(CommandManager.literal("tranphap")
+ModCommands.java:807: p.sendMessage(Text.literal("§7Bạn chưa ở trong trận pháp nào."), false);
+ModCommands.java:808: p.sendMessage(Text.literal("§7Dùng §e/tranphap list §7để xem các trận pháp, "
+ModCommands.java:813: if (f == null) { p.sendMessage(Text.literal("§7Bạn chưa ở trong trận pháp nào."), false); return 1; }
+ModCommands.java:816: p.sendMessage(Text.literal("§6§l✦ TRẬN PHÁP: §e" + (def != null ? def.name : f.formationId)), false);
+ModCommands.java:817: p.sendMessage(Text.literal("§7Thành viên: §a" + online.size() + "§7/§e"
+ModCommands.java:820: p.sendMessage(Text.literal("§7Bán kính: §f" + def.radius + "m"), false);
+ModCommands.java:825: p.sendMessage(Text.literal(sb.toString()), false);
+ModCommands.java:829: .then(CommandManager.literal("list")
+ModCommands.java:833: p.sendMessage(Text.literal("§6§l✦ DANH SÁCH TRẬN PHÁP"), false);
+ModCommands.java:835: p.sendMessage(Text.literal("§e/tranphap tao " + def.id + " §7- §f" + def.name
+ModCommands.java:837: p.sendMessage(Text.literal("   §7" + def.description), false);
+ModCommands.java:841: .then(CommandManager.literal("tao")
+ModCommands.java:856: .then(CommandManager.literal("moi")
+ModCommands.java:866: .then(CommandManager.literal("roi")
+ModCommands.java:873: .then(CommandManager.literal("giai")
+ModCommands.java:881: dispatcher.register(CommandManager.literal("help").executes(ctx -> {
+ModCommands.java:889: dispatcher.register(CommandManager.literal("npcquest").executes(ctx -> {
+ModCommands.java:895: dispatcher.register(CommandManager.literal("stats").executes(ctx -> {
+ModCommands.java:901: dispatcher.register(CommandManager.literal("rtp").executes(ctx -> {
+ModCommands.java:927: p.sendMessage(Text.literal("§a§l✦ RTP thành công! Đã di chuyển đến vị trí ngẫu nhiên."), false);
+ModCommands.java:931: p.sendMessage(Text.literal("§cKhông tìm thấy nơi an toàn để RTP! Hãy thử lại."), false);
+ModCommands.java:938: dispatcher.register(CommandManager.literal("give").requires(ModCommands::hasAdminPermission)
+ModCommands.java:943: .then(CommandManager.literal("hero")
+ModCommands.java:955: .then(CommandManager.literal("skill")
+ModCommands.java:967: .then(CommandManager.literal("kit")
+ModCommands.java:978: .then(CommandManager.literal("stele").executes(ctx -> {
+ModCommands.java:982: p.sendMessage(Text.literal("§a§l✦ Đã đưa Bia Đá Cổ vào kho đồ!"), false);
+ModCommands.java:985: .then(CommandManager.literal("mirror").executes(ctx -> {
+ModCommands.java:989: p.sendMessage(Text.literal("§a§l✦ Đã đưa Gương chiếu yêu vào kho đồ!"), false);
+ModCommands.java:992: .then(CommandManager.literal("incense").executes(ctx -> {
+ModCommands.java:996: p.sendMessage(Text.literal("§a§l✦ Đã đưa Lư hương vào kho đồ!"), false);
+ModCommands.java:999: .then(CommandManager.literal("ditich").executes(ctx -> {
+ModCommands.java:1003: p.sendMessage(Text.literal("§a§l✦ Đã đưa Di Tích vào kho đồ!"), false);
+ModCommands.java:1006: .then(CommandManager.literal("itemedit").executes(ctx -> {
+ModCommands.java:1010: p.sendMessage(Text.literal("§a§l✦ Đã đưa Item Editor vào kho đồ!"), false);
+ModCommands.java:1013: .then(CommandManager.literal("dailyquest").executes(ctx -> {
+ModCommands.java:1017: p.sendMessage(Text.literal("§a§l✦ Đã đưa Item Nhiệm vụ Hàng Ngày vào kho đồ!"), false);
+ModCommands.java:1020: .then(CommandManager.literal("bossconfig").executes(ctx -> {
+ModCommands.java:1024: p.sendMessage(Text.literal("§a§l✦ Đã đưa Item Quản lý Boss vào kho đồ!"), false);
+ModCommands.java:1028: dispatcher.register(CommandManager.literal("clan")
+ModCommands.java:1029: .then(CommandManager.literal("create")
+ModCommands.java:1036: p.sendMessage(Text.literal("§a§l✦ Đã tạo clan: §e" + name), false);
+ModCommands.java:1038: p.sendMessage(Text.literal("§cKhông thể tạo clan (tên trùng hoặc đã có clan)"), false);
+ModCommands.java:1042: .then(CommandManager.literal("join")
+ModCommands.java:1049: p.sendMessage(Text.literal("§a§l✦ Đã tham gia clan: §e" + name), false);
+ModCommands.java:1051: p.sendMessage(Text.literal("§cKhông thể tham gia clan"), false);
+ModCommands.java:1055: .then(CommandManager.literal("leave")
+ModCommands.java:1060: p.sendMessage(Text.literal("§a§l✦ Đã rời clan"), false);
+ModCommands.java:1062: p.sendMessage(Text.literal("§cKhông thể rời clan"), false);
+ModCommands.java:1066: .then(CommandManager.literal("delete")
+ModCommands.java:1071: p.sendMessage(Text.literal("§a§l✦ Đã xóa clan"), false);
+ModCommands.java:1073: p.sendMessage(Text.literal("§cKhông thể xóa clan (bạn không phải bang chủ)"), false);
+ModCommands.java:1077: .then(CommandManager.literal("info")
+ModCommands.java:1084: p.sendMessage(Text.literal("§cBạn chưa có clan"), false);
+ModCommands.java:1086: p.sendMessage(Text.literal("§6§l✦ CLAN: §e" + clan.name), false);
+ModCommands.java:1087: p.sendMessage(Text.literal("§7Bang chủ: §f" + clan.leaderUuid), false);
+ModCommands.java:1088: p.sendMessage(Text.literal("§7Cấp độ: §a" + clan.level), false);
+ModCommands.java:1089: p.sendMessage(Text.literal("§7Thành viên: §f" + clan.getMemberCount()), false);
+ModCommands.java:1090: p.sendMessage(Text.literal("§7XP: §e" + clan.xp + "§7/" + clan.maxXp), false);
+ModCommands.java:1097: p.sendMessage(Text.literal("§6§l✦ LỆNH CLAN ✦"), false);
+ModCommands.java:1098: p.sendMessage(Text.literal("§e/clan create <tên> §7- Tạo clan mới"), false);
+ModCommands.java:1099: p.sendMessage(Text.literal("§e/clan join <tên> §7- Tham gia clan"), false);
+ModCommands.java:1100: p.sendMessage(Text.literal("§e/clan leave §7- Rời clan"), false);
+ModCommands.java:1101: p.sendMessage(Text.literal("§e/clan delete §7- Xóa clan (chỉ bang chủ)"), false);
+ModCommands.java:1102: p.sendMessage(Text.literal("§e/clan info §7- Xem thông tin clan"), false);
+ModCommands.java:1108: dispatcher.register(CommandManager.literal("arena").requires(ModCommands::hasAdminPermission)
+ModCommands.java:1109: .then(CommandManager.literal("create")
+ModCommands.java:1118: p.sendMessage(Text.literal("§a§l✦ Đã tạo arena: §e" + name), false);
+ModCommands.java:1120: p.sendMessage(Text.literal("§cKhông thể tạo arena (tên trùng)"), false);
+ModCommands.java:1124: .then(CommandManager.literal("join")
+ModCommands.java:1131: p.sendMessage(Text.literal("§a§l✦ Đã vào arena: §e" + name), false);
+ModCommands.java:1133: p.sendMessage(Text.literal("§cKhông thể vào arena"), false);
+ModCommands.java:1137: .then(CommandManager.literal("leave")
+ModCommands.java:1142: p.sendMessage(Text.literal("§a§l✦ Đã rời arena"), false);
+ModCommands.java:1144: p.sendMessage(Text.literal("§cKhông thể rời arena"), false);
+ModCommands.java:1151: p.sendMessage(Text.literal("§6§l✦ LỆNH ARENA ✦"), false);
+ModCommands.java:1152: p.sendMessage(Text.literal("§e/arena create <tên> §7- Tạo arena mới"), false);
+ModCommands.java:1153: p.sendMessage(Text.literal("§e/arena join <tên> §7- Vào arena"), false);
+ModCommands.java:1154: p.sendMessage(Text.literal("§e/arena leave §7- Rời arena"), false);
+ModCommands.java:1159: dispatcher.register(CommandManager.literal("itemeditgui").requires(ModCommands::hasAdminPermission).executes(ctx -> {
+ModCommands.java:1165: dispatcher.register(CommandManager.literal("dailyquestgui").executes(ctx -> {
+ModCommands.java:1171: dispatcher.register(CommandManager.literal("bossconfiggui").requires(ModCommands::hasAdminPermission).executes(ctx -> {
+ModCommands.java:1177: dispatcher.register(CommandManager.literal("spawnboss").requires(ModCommands::hasAdminPermission).executes(ctx -> {
+ModCommands.java:1182: p.sendMessage(Text.literal("§a§l✦ Đã spawn boss tại vị trí của bạn!"), false);
+ModCommands.java:1186: dispatcher.register(CommandManager.literal("spawnnpcquest").requires(ModCommands::hasAdminPermission).executes(ctx -> {
+ModCommands.java:1193: p.sendMessage(Text.literal("§cSpawn NPC thất bại! Xem log server."), false);
+ModCommands.java:1196: p.sendMessage(Text.literal("§a§l✦ Đã spawn NPC nhiệm vụ! §7UUID: §f" + id), false);
+ModCommands.java:1197: p.sendMessage(Text.literal("§7Chuột phải vào NPC để mở GUI nhiệm vụ. Chỉnh sửa: §f/npc edit"), false);
+ModCommands.java:1201: dispatcher.register(CommandManager.literal("spawnnpctrade").requires(ModCommands::hasAdminPermission).executes(ctx -> {
+ModCommands.java:1206: p.sendMessage(Text.literal("§cSpawn NPC thất bại! Xem log server."), false);
+ModCommands.java:1209: p.sendMessage(Text.literal("§a§l✦ Đã spawn NPC giao dịch! §7UUID: §f" + id), false);
+ModCommands.java:1214: dispatcher.register(CommandManager.literal("npc").requires(ModCommands::hasAdminPermission)
+ModCommands.java:1215: .then(CommandManager.literal("count").executes(ctx -> {
+ModCommands.java:1218: p.sendMessage(Text.literal("§eNPC trong world này: §f" + A_TNTD.rpg.systems.NpcManager.countNpc(p)), false);
+ModCommands.java:1221: .then(CommandManager.literal("remove").executes(ctx -> {
+ModCommands.java:1225: p.sendMessage(Text.literal(ok ? "§aĐã xoá NPC gần nhất." : "§cKhông tìm thấy NPC nào trong 8 ô."), false);
+ModCommands.java:1228: .then(CommandManager.literal("edit").executes(ctx -> {
+ModCommands.java:1233: p.sendMessage(Text.literal("§cKhông tìm thấy NPC nào trong 8 ô!"), false);
+ModCommands.java:1239: .then(CommandManager.literal("rename")
+ModCommands.java:1246: p.sendMessage(Text.literal(ok ? "§aĐã đổi tên NPC thành: §f" + name
+ModCommands.java:1250: .then(CommandManager.literal("list").executes(ctx -> {
+ModCommands.java:1253: p.sendMessage(Text.literal("§6§lDANH SÁCH NPC §7(" + A_TNTD.rpg.config.NPCConfigManager.npcConfigs.size() + ")"), false);
+ModCommands.java:1257: p.sendMessage(Text.literal("§7- §f" + cfg.name + " §8[" + cfg.type + "] §7"
+ModCommands.java:1264: if (p != null) p.sendMessage(Text.literal("§eDùng: §f/npc <list|count|remove>"), false);
+ModCommands.java:1268: dispatcher.register(CommandManager.literal("tophero").executes(ctx -> {
+ModCommands.java:1282: dispatcher.register(CommandManager.literal("bal").executes(ctx -> {
+ModCommands.java:1286: p.sendMessage(Text.literal("§6§l✦ BALANCE: §e$" + String.format("%.0f", bal)), false);
+ModCommands.java:1290: dispatcher.register(CommandManager.literal("baltop").executes(ctx -> {
+ModCommands.java:1299: p.sendMessage(Text.literal("§6§l╔══════════════════════════╗"), false);
+ModCommands.java:1300: p.sendMessage(Text.literal("§6§l  ✦ BẢNG XẾP HẠNG GIÀU NHẤT ✦"), false);
+ModCommands.java:1301: p.sendMessage(Text.literal("§6§l╚══════════════════════════╝"), false);
+ModCommands.java:1314: p.sendMessage(Text.literal(medal + " §f" + name + " §8- §a$"
+ModCommands.java:1318: if (shown == 0) p.sendMessage(Text.literal("§7Chưa có dữ liệu."), false);
+ModCommands.java:1320: p.sendMessage(Text.literal("§cKhông lấy được bảng xếp hạng."), false);
+ModCommands.java:1325: dispatcher.register(CommandManager.literal("lp").executes(ctx -> {
+ModCommands.java:1334: dispatcher.register(CommandManager.literal("ec").executes(ctx -> {
+ModCommands.java:1342: p.sendMessage(Text.literal("§cLỗi mở kho: " + ex.getMessage()), false);
+ModCommands.java:1349: dispatcher.register(CommandManager.literal("view").requires(ModCommands::hasAdminPermission)
+ModCommands.java:1350: .then(CommandManager.literal("inv")
+ModCommands.java:1356: p.sendMessage(Text.literal("§a§l✦ Đã mở kho đồ của §e" + target.getName().getString()), false);
+ModCommands.java:1359: .then(CommandManager.literal("env")
+ModCommands.java:1365: p.sendMessage(Text.literal("§a§l✦ THÔNG TIN NGƯỜI CHƠI: §e" + target.getName().getString()), false);
+ModCommands.java:1366: p.sendMessage(Text.literal("§7Máu: §c" + (int)target.getHealth() + "§7/" + (int)target.getMaxHealth()), false);
+ModCommands.java:1367: p.sendMessage(Text.literal("§7XP: §e" + A_TNTD.rpg.managers.DataManager.getXp(target.getUuidAsString())), false);
+ModCommands.java:1373: p.sendMessage(Text.literal("§7Dùng: /view inv <người chơi> | /view env <người chơi>"), false);
+ModCommands.java:1377: dispatcher.register(CommandManager.literal("dropchest").executes(ctx -> {
+ModCommands.java:1381: p.sendMessage(Text.literal("§a§l✦ Mở GUI drop chest..."), false);
+ModCommands.java:1386: // AUDIT P0 FIX: 3 lệnh dưới đây được đăng ký LẠI (đè lên bản có .requires()
+ModCommands.java:1395: dispatcher.register(CommandManager.literal("dailyquest").executes(ctx -> {
+ModCommands.java:1406: dispatcher.register(CommandManager.literal("fly").requires(ModCommands::hasAdminPermission)
+ModCommands.java:1416: p.sendMessage(Text.literal("§a§l✦ BAY: §aBẬT"), false);
+ModCommands.java:1418: p.sendMessage(Text.literal("§c§l✦ BAY: §cTẮT"), false);
+ModCommands.java:1433: p.sendMessage(Text.literal("§cNgười chơi chưa chọn tướng! Dùng §f/chontuong"), false);
+ModCommands.java:1439: p.sendMessage(Text.literal("§a§l✔ Đã cấp VŨ KHÍ TƯỚNG: §f" + hero), false);
+ModCommands.java:1447: p.sendMessage(Text.literal("§a§l✔ Đã cấp 4 ITEM KỸ NĂNG: §f" + hero), false);
+ModCommands.java:1452: p.sendMessage(Text.literal("§cLỗi cấp item: " + t.getMessage()), false);
+ModCommands.java:1463: p.sendMessage(Text.literal("§cNgười chơi chưa chọn tướng! Dùng §f/chontuong"), false);
+ModCommands.java:1479: p.sendMessage(Text.literal("§a§l✔ Đã cấp TOÀN BỘ KIT: §f" + hero
+ModCommands.java:1483: p.sendMessage(Text.literal("§cLỗi cấp kit: " + t.getMessage()), false);
+ModCommands.java:1494: dispatcher.register(CommandManager.literal("kiepnan")
+ModCommands.java:1495: .then(CommandManager.literal("status").executes(ctx -> {
+ModCommands.java:1505: p.sendMessage(net.minecraft.text.Text.literal("§5§l[81 Kiếp Nạn] §7Hoàn thành: §a"
+ModCommands.java:1508: p.sendMessage(net.minecraft.text.Text.literal("§7W" + String.format("%02d", w)
+ModCommands.java:1513: .then(CommandManager.literal("complete")
+ModCommands.java:1514: .requires(ModCommands::hasAdminPermission)
+ModCommands.java:1521: p.sendMessage(net.minecraft.text.Text.literal(ok ? "§a[DEBUG] Completed " + id
+ModCommands.java:1525: .then(CommandManager.literal("claim")
+ModCommands.java:1532: p.sendMessage(net.minecraft.text.Text.literal(ok ? "§aClaimed rewards for " + id
+ModCommands.java:1538: private static boolean hasAdminPermission(ServerCommandSource source) {        // Nguon source da co permission predicate dung (tu op list), console = ALL.
+ModCommands.java:1547: return AuthBootstrap.hasAdminPermission(player.getUuid());
+ModCommands.java:1556: return Text.literal(text);
+PvpToggleCommand.java:15: dispatcher.register(CommandManager.literal("pvp").executes(ctx -> {
+PvpToggleCommand.java:21: p.sendMessage(Text.literal("§aPvP: BẬT"), false);
+PvpToggleCommand.java:24: p.sendMessage(Text.literal("§cPvP: TẮT (không bị và không thể tấn công người khác)"), false);
+RpgCommands.java:17: dispatcher.register(CommandManager.literal("hoso").executes(ctx -> {
+RpgCommands.java:23: dispatcher.register(CommandManager.literal("capbac").executes(ctx -> {
+RpgCommands.java:29: dispatcher.register(CommandManager.literal("kynang").executes(ctx -> {
+RpgCommands.java:35: dispatcher.register(CommandManager.literal("hieuung")
+RpgCommands.java:36: .requires(ctx -> ModCommandsUtils.hasAdminPermission(ctx.getPlayer()))
+RpgCommands.java:42: .then(CommandManager.literal("thap").executes(ctx -> setQuality(ctx, 1)))
+RpgCommands.java:43: .then(CommandManager.literal("vua").executes(ctx -> setQuality(ctx, 2)))
+RpgCommands.java:44: .then(CommandManager.literal("cao").executes(ctx -> setQuality(ctx, 3))));
+RaceCommands.java:13: dispatcher.register(CommandManager.literal("chontoc").executes(ctx -> {
+RaceCommands.java:18: dispatcher.register(CommandManager.literal("toc")
+RaceCommands.java:20: .then(CommandManager.literal("kichhoat").executes(ctx -> RaceManager.cast(ctx.getSource().getPlayer()) ? 1 : 0)));
+RaceCommands.java:21: dispatcher.register(CommandManager.literal("tntdrace")
+RaceCommands.java:22: .requires(source -> source.getPermissions().hasPermission(new net.minecraft.command.permission.Permission.Level(net.minecraft.command.permission.PermissionLevel.fromLevel(2))))
+RaceCommands.java:23: .then(CommandManager.literal("xp")
+RaceCommands.java:32: if (type == null) { player.sendMessage(Text.literal("§7Chưa chọn tộc. Dùng §e/chontoc"), false); return; }
+RaceCommands.java:33: player.sendMessage(Text.literal("§d" + type.displayName() + " §7— cấp §e" + RaceManager.level(player) + "§7/5 §8• §f/toc kichhoat"), false);
+RaceGui.java:36: s.set(DataComponentTypes.CUSTOM_NAME, Text.literal("§6§l" + race.displayName()));
+RaceGui.java:38: lore.add(Text.literal("§b" + race.theme() + " §8• §d" + race.abilityName()));
+RaceGui.java:39: lore.add(Text.literal("§7" + race.balance()));
+RaceGui.java:40: lore.add(Text.literal("§fMana: §b" + race.manaCost() + " §8| §fHồi: §e" + race.cooldownSeconds() + "s"));
+RaceGui.java:41: lore.add(Text.literal(current == null ? "§a▶ Chọn tộc này"
+RaceGui.java:47: close.set(DataComponentTypes.CUSTOM_NAME, Text.literal("§cĐóng"));
+RaceManager.java:51: player.sendMessage(Text.literal("§d✦ Bạn đã thức tỉnh " + type.displayName() + " §7— tối đa cấp 5."), false);
+RaceManager.java:66: player.sendMessage(Text.literal("§b✦ " + after.race().displayName() + " thăng cấp §e" + after.level() + "§b/5."), false);
+RaceManager.java:74: if (record == null) { player.sendMessage(Text.literal("§cDùng /chontoc để thức tỉnh tộc."), true); return false; }
+RaceManager.java:77: if (remaining > 0) { player.sendMessage(Text.literal("§c" + record.race().abilityName() + " hồi sau " + ((remaining + 999) / 1000) + "s."), true); return false; }
+RaceManager.java:79: if (mana < record.race().manaCost()) { player.sendMessage(Text.literal("§cKhông đủ mana: cần " + record.race().manaCost() + "."), true); return false; }
+RaceManager.java:102: player.sendMessage(Text.literal("§d✦ " + record.race().abilityName() + " §7kích hoạt."), true);
