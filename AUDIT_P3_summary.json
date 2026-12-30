@@ -1,0 +1,287 @@
+{
+  "repo": "APhongVN/tntd-thieu-nien-tay-du",
+  "branch": "main",
+  "commit": "dac1318a06e73878c2ac39ba2fc681c487388ff0",
+  "audit_time": "2026-12-30T20:29:00+07:00",
+  "scope": "P3 Economy, Items, Craft, Resource Pack and release asset integrity",
+  "score": 52,
+  "confidence": "HIGH",
+  "repo_access_verified": true,
+  "inventory": {
+    "tree_entries": 2977,
+    "blob_files": 2670,
+    "p3_scope_blob_files": 1000,
+    "deep_primary_artifacts": 15,
+    "resourcepack_tree_entries": 867,
+    "resourcepack_blob_files": 847,
+    "resourcepack_classes": {
+      "item_definition_json": 269,
+      "model_json": 269,
+      "textures": 273,
+      "fonts": 3,
+      "sounds": 6,
+      "data_files": 22
+    },
+    "releases_tree_entries": 103,
+    "method": "Full tree manifest and sampled source/config/test/license files; no full binary or visual review."
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "name": "Currency invariants/single source of truth",
+      "score": 6,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/TradeEscrowLogic.java#L23-L67"
+      ],
+      "risk": "Wallet operations and durable escrow state are not one atomic transaction."
+    },
+    {
+      "id": 2,
+      "name": "Faucets/sinks/daily caps/admin audit",
+      "score": 4,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/FaucetService.java#L97-L129"
+      ],
+      "risk": "NPC cap is RAM-only; quest method lacks its own idempotency marker."
+    },
+    {
+      "id": 3,
+      "name": "Trade escrow/recovery/idempotence",
+      "score": 2,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/TradeEscrowLogic.java#L50-L93",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/EconomyStore.java#L123-L145"
+      ],
+      "risk": "Crash and failed refund paths risk lost or duplicated currency."
+    },
+    {
+      "id": 4,
+      "name": "Auction lifecycle/concurrency",
+      "score": 7,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/MarketSql.java#L113-L168"
+      ],
+      "risk": "Atomic listing transition exists; full money/item settlement not fully sampled."
+    },
+    {
+      "id": 5,
+      "name": "Shop guards/pricing/custom-item exclusions",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/PhongEconomyPlugin.java#L1-L120"
+      ],
+      "risk": "Only part of shop paths reviewed."
+    },
+    {
+      "id": 6,
+      "name": "Craft recipes/consumption/vanilla exploit",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCraft/src/main/java/vn/tntd/craft/CraftService.java#L178-L222"
+      ],
+      "risk": "Cross-store consumption rollback not proven."
+    },
+    {
+      "id": 7,
+      "name": "Enhancement/pity/rollback/item identity",
+      "score": 7,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCraft/src/main/java/vn/tntd/craft/EnhancePityLogic.java#L13-L45",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCraft/src/test/java/vn/tntd/craft/EnhancePityLogicTest.java#L1-L49"
+      ],
+      "risk": "Pure logic tests do not cover all inventory persistence paths."
+    },
+    {
+      "id": 8,
+      "name": "Custom item identity/lore/model/stacking",
+      "score": 7,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCraft/src/main/java/vn/tntd/craft/CraftService.java#L145-L176"
+      ],
+      "risk": "Complete storage/trade/stacking matrix not tested."
+    },
+    {
+      "id": 9,
+      "name": "Resource pack coverage/references/readability",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/RESOURCEPACKS/tntd_pack/pack.mcmeta#L1-L15"
+      ],
+      "risk": "847 blobs inventoried; full reference and visual audit not done."
+    },
+    {
+      "id": 10,
+      "name": "Asset licensing/provenance/release integrity",
+      "score": 4,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/ASSET_LICENSE_LEDGER.csv#L1-L40"
+      ],
+      "risk": "CSV normalization and downloaded artifact hash verification remain."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P3-F01",
+      "severity": "BLOCKER",
+      "confidence": "HIGH",
+      "title": "Escrow snapshot persists before wallet debit and is not saved per debit leg",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/TradeService.java#L325-L345",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/EconomyStore.java#L123-L145"
+      ],
+      "impact": "Crash recovery may see OPEN with stale debit flags and fail to compensate money already removed.",
+      "reproduce": "In isolated DB persist OPEN, debit one wallet, stop before next persistence, restart and compare balances."
+    },
+    {
+      "id": "P3-F02",
+      "severity": "CRITICAL",
+      "confidence": "HIGH",
+      "title": "Rollback marks REFUNDED before compensation and always returns true",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/TradeEscrowLogic.java#L69-L85"
+      ],
+      "impact": "Failed compensation is treated complete and may not be retried.",
+      "reproduce": "Inject deposit=false for both refund legs; assert state remains recoverable and false is returned."
+    },
+    {
+      "id": "P3-F03",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "Release partial deposits have no durable per-leg receipt",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/TradeEscrowLogic.java#L50-L67"
+      ],
+      "impact": "Retry/recovery can duplicate a credit or leave asymmetric settlement.",
+      "reproduce": "Wallet succeeds on first deposit and fails second; retry and assert one valid terminal result."
+    },
+    {
+      "id": "P3-F04",
+      "severity": "HIGH",
+      "confidence": "HIGH_NPC_CAP_MEDIUM_QUEST_CALLER",
+      "title": "NPC sale cap is RAM-only; quest award method does not enforce idempotency",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/FaucetService.java#L41-L113",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/FaucetService.java#L117-L129"
+      ],
+      "impact": "Restart may reset sale cap; duplicate quest payout depends on caller-side guard not proven by code search.",
+      "reproduce": "Restart against same DB and repeat the same player/day cap; concurrently call same quest index."
+    },
+    {
+      "id": "P3-F05",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "title": "Pack/license/release evidence is inventory-level, not full independent verification",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/ASSET_LICENSE_LEDGER.csv#L1-L40",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/RESOURCEPACKS/tntd_pack/pack.mcmeta#L1-L15"
+      ],
+      "impact": "Model mapping, CSV parsing and release drift may pass unchecked.",
+      "reproduce": "Strict CSV parser, generated code-to-pack model ID coverage and downloaded jar SHA verification."
+    }
+  ],
+  "top_actions": [
+    {
+      "priority": "P0",
+      "action": "Implement durable escrow state machine with per-leg receipts",
+      "owner_role": "Economy maintainer",
+      "dependency": "Core ledger transaction contract",
+      "acceptance_test": "Crash injection at every transition yields exactly one terminal settlement and conserved total currency",
+      "estimate": "L"
+    },
+    {
+      "priority": "P0",
+      "action": "Fix rollback state ordering and return semantics",
+      "owner_role": "Economy maintainer",
+      "dependency": "P3-F02",
+      "acceptance_test": "Failed refund is recoverable and retry completes exactly once",
+      "estimate": "M"
+    },
+    {
+      "priority": "P0",
+      "action": "Persist each debit/credit leg or use atomic ledger transaction",
+      "owner_role": "Economy + Core DB",
+      "dependency": "P3-F01/F03",
+      "acceptance_test": "Restart at every crash point yields one exact terminal outcome",
+      "estimate": "L"
+    },
+    {
+      "priority": "P1",
+      "action": "Persist NPC sale caps and quest claim identifiers",
+      "owner_role": "Economy + World",
+      "dependency": "DB migration",
+      "acceptance_test": "Restart and duplicate calls do not exceed reward caps",
+      "estimate": "M"
+    },
+    {
+      "priority": "P1",
+      "action": "Make crafting bag/warehouse consumption transactional",
+      "owner_role": "Craft maintainer",
+      "dependency": "Warehouse API",
+      "acceptance_test": "Injected failure leaves both stores unchanged or fully settled",
+      "estimate": "L"
+    },
+    {
+      "priority": "P2",
+      "action": "Normalize license CSV and verify release hashes",
+      "owner_role": "Asset/release steward",
+      "dependency": "Asset manifest",
+      "acceptance_test": "All external assets have traceable license/source; jar hashes match",
+      "estimate": "M"
+    },
+    {
+      "priority": "P2",
+      "action": "Generate model-ID reference coverage",
+      "owner_role": "Pack engineer",
+      "dependency": "Source parser",
+      "acceptance_test": "Every referenced custom ID resolves to definitions and files",
+      "estimate": "M"
+    }
+  ],
+  "unknowns": [
+    "TradeEscrowTest FakeWallet.deposit always returns true; failed refund and partial release paths are untested.",
+    "The daily quest award method lacks its own durable claim marker; the direct caller was not located, so actual call-path exploitability remains unverified.",
+    "The full code-to-pack custom model ID reconciliation was not completed.",
+    "Release JAR bytes were not downloaded; tracked checksums remain claims in this audit.",
+    "No full client visual or audio inspection of all pack assets was performed."
+  ],
+  "economy_sources_uses": [
+    {
+      "type": "faucet",
+      "name": "Daily quest reward",
+      "value": "EconomyService.deposit from awardDailyQuest",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/FaucetService.java#L117-L129",
+      "status": "Code path exists; idempotency not inside this method"
+    },
+    {
+      "type": "faucet",
+      "name": "NPC sale",
+      "value": "per-player daily limit",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/FaucetService.java#L97-L113",
+      "status": "RAM-only"
+    },
+    {
+      "type": "faucet",
+      "name": "Boss pool",
+      "value": "pool/statistics methods",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/FaucetService.java#L130-L155",
+      "status": "Static source; full caller settlement not sampled"
+    },
+    {
+      "type": "sink",
+      "name": "Economy sink statistics",
+      "value": "market/craft/breakthrough/hero change counters",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongEconomy/src/main/java/vn/tntd/economy/FaucetService.java#L140-L175",
+      "status": "Metrics do not alone prove wallet settlement"
+    }
+  ]
+}
