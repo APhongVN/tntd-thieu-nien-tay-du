@@ -1,0 +1,42 @@
+name: PhongWorld
+version: 1.0.0
+main: vn.tntd.world.PhongWorldPlugin
+api-version: '1.21'
+description: Module the gioi THIEU NIEN TAY DU (A_PhongVN) - 5 coi, dich chuyen co khoa bac, node nguyen lieu, nhiem vu
+author: A_PhongVN
+website: local
+depend: [PhongCore, PhongRpg]
+softdepend: [WorldGuard, WorldEdit, Essentials, BetonQuest, PhongEconomy, PhongCraft]
+
+commands:
+  warps:
+    description: Mo GUI dich chuyen 54 o giua 5 coi (khoa theo bac)
+    usage: /warps
+    aliases: [dichchuyen, islands, realms]
+    permission: phong.world.travel
+  quests:
+    description: Mo GUI nhiem vu 54 o (chuoi chinh 5 coi + nhiem vu ngay)
+    usage: /quests [claim <1-3>]
+    aliases: [nhiemvu, journal]
+    permission: phong.world.travel
+  flag:
+    description: Bat/tat co tinh nang (/flag list|enable|disable)
+    usage: /flag <list|enable <ten>|disable <ten>>
+    permission: phong.world.admin
+  events:
+    description: Xem lich su kien hom nay theo gio Viet Nam (GUI 54 o)
+    usage: /events
+    aliases: [sukien]
+    permission: phong.world.travel
+  rtp:
+    description: Dich chuyen ngau nhien toi The Gioi Sinh Ton
+    usage: /rtp
+    permission: phong.world.travel
+
+permissions:
+  phong.world.travel:
+    description: Dung /dichchuyen va /nhiemvu
+    default: true
+  phong.world.admin:
+    description: Quan tri the gioi (/phongadmin world)
+    default: op

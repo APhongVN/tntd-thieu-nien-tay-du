@@ -1,0 +1,423 @@
+# NGUỒN SỰ THẬT (SSOT) cho 30 tướng TNTD — đồng bộ với HeroCatalog.java, SkillCatalog.java và SkillSpecs.java.
+# Mỗi tướng: role, stats (atk/def/cc/mob/diff 1..5), 4 chiêu (id, label, cd, mana, dmgMult, range, type)
+heroes:
+  - name: "Tôn Ngộ Không"
+    role: "DPS"
+    title: "Sát thương cận chiến"
+    race: "Yêu tộc"
+    rarity: "MIEN_PHI"
+    price: 0
+    weapon: "Gậy Như Ý"
+    stats: {atk: 5, def: 3, cc: 3, mob: 5, diff: 3}
+    lore: "Linh thạch sinh từ trời đất, đại náo Thiên Cung rồi quy y Tây Thiên. Gậy Như Ý quét sạch yêu ma, Hỏa Nhãn Kim Tinh soi thấu hóa hình."
+    skills:
+      - {id: "TNTD_TonNgoKhong_KimCoBong", label: "Kim Cô Bổng", cd: 5, mana: 10, dmg: 1.0, range: 4.0, type: "single"}
+      - {id: "TNTD_TonNgoKhong_CanDauVan", label: "Cân Đẩu Vân", cd: 8, mana: 15, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_TonNgoKhong_HoaNhanKimTinh", label: "Hỏa Nhãn Kim Tinh", cd: 18, mana: 30, dmg: 1.4, range: 18.0, type: "aoe"}
+      - {id: "TNTD_TonNgoKhong_DaiNaoThienCung", label: "Đại Náo Thiên Cung", cd: 45, mana: 60, dmg: 2.5, range: 12.0, type: "aoe"}
+  - name: "Trư Bát Giới"
+    role: "TANK"
+    title: "Hộ vệ tuyến đầu"
+    race: "Yêu tộc"
+    rarity: "THUONG"
+    price: 1200
+    weapon: "Đinh Ba"
+    stats: {atk: 3, def: 5, cc: 3, mob: 4, diff: 2}
+    lore: "Thiên Bồng Nguyên Soái lỡ phạm thiên điều, đầu thai thành heo rồi theo Đường Tăng. Đinh Ba chắc khỏe, thân hình chịu đòn cho cả đội."
+    skills:
+      - {id: "TNTD_TruBatGioi_DinhBaDapDat", label: "Đinh Ba Đập Đất", cd: 5, mana: 10, dmg: 0.9, range: 5.0, type: "aoe"}
+      - {id: "TNTD_TruBatGioi_KhieuKhich", label: "Khiêu Khích", cd: 12, mana: 15, dmg: 0.0, range: 10.0, type: "taunt"}
+      - {id: "TNTD_TruBatGioi_AnNoHoiSuc", label: "Ăn No Hồi Sức", cd: 18, mana: 20, dmg: 0.0, range: 0.0, type: "heal"}
+      - {id: "TNTD_TruBatGioi_ThienBongNguyenSoai", label: "Thiên Bồng Nguyên Soái", cd: 45, mana: 50, dmg: 1.8, range: 8.0, type: "aoe"}
+  - name: "Thái Thượng Lão Quân"
+    role: "MAGE"
+    title: "Pháp sư thiêu đốt"
+    race: "Tiên tộc"
+    rarity: "HIEM"
+    price: 2500
+    weapon: "Phất Trần"
+    stats: {atk: 4, def: 3, cc: 5, mob: 3, diff: 4}
+    lore: "Thái tổ Đan Đạo Thiên Đình, luyện Tam Muội Chân Hỏa trong Bát Quái Lô. Một đốt thiêu tan yêu khí lẫn hồn phách tà ma."
+    skills:
+      - {id: "TNTD_LaoQuan_TamMuoiChanHoa", label: "Tam Muội Chân Hỏa", cd: 5, mana: 12, dmg: 1.1, range: 14.0, type: "aoe"}
+      - {id: "TNTD_LaoQuan_BatQuaiLo", label: "Bát Quái Lô", cd: 14, mana: 25, dmg: 1.6, range: 10.0, type: "aoe"}
+      - {id: "TNTD_LaoQuan_KimDanHoThe", label: "Kim Đan Hộ Thể", cd: 20, mana: 20, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_LaoQuan_ThienHoaLuyenDan", label: "Thiên Hỏa Luyện Đan", cd: 42, mana: 55, dmg: 2.4, range: 12.0, type: "aoe"}
+  - name: "Dương Ngọc Hoàn"
+    role: "SUPPORT"
+    title: "Hỗ trợ hồi phục"
+    race: "Tiên tộc"
+    rarity: "THUONG"
+    price: 1800
+    weapon: "Lụa Nghê Thường"
+    stats: {atk: 2, def: 3, cc: 4, mob: 3, diff: 3}
+    lore: "Tiên nữ cung Nghê Thường, lấy vũ điệu phù dung làm phép cứu người. Lụa Nghê Thường vung lên là sinh khí tràn khắp chiến trường."
+    skills:
+      - {id: "TNTD_NgocHoan_PhuDungTanVu", label: "Phù Dung Tán Vũ", cd: 6, mana: 12, dmg: 0.8, range: 8.0, type: "aoe"}
+      - {id: "TNTD_NgocHoan_HongNhanKhuc", label: "Hồng Nhan Khúc", cd: 14, mana: 20, dmg: 0.0, range: 10.0, type: "heal"}
+      - {id: "TNTD_NgocHoan_HoaVuKinhHong", label: "Hoa Vũ Kinh Hồng", cd: 18, mana: 25, dmg: 1.2, range: 12.0, type: "aoe"}
+      - {id: "TNTD_NgocHoan_ThienNuGiangThe", label: "Thiên Nữ Giáng Thế", cd: 44, mana: 55, dmg: 1.2, range: 14.0, type: "heal"}
+  - name: "Phi Thiên"
+    role: "DPS"
+    title: "Xạ thủ tầm xa"
+    race: "Nhân tộc"
+    rarity: "THUONG"
+    price: 1800
+    weapon: "Tỳ Bà"
+    stats: {atk: 5, def: 2, cc: 2, mob: 5, diff: 4}
+    lore: "Nữ xạ thủ Tây Vực với cây Tỳ Bà mang linh lực. Mỗi dây đàn là một mũi tên ánh sáng xuyên vân, trấn giữ tuyến sau."
+    skills:
+      - {id: "TNTD_PhiThien_PhiThienLienKich", label: "Phi Thiên Liên Kích", cd: 4, mana: 8, dmg: 0.85, range: 16.0, type: "single"}
+      - {id: "TNTD_PhiThien_VuDieuPhiThien", label: "Vũ Điệu Phi Thiên", cd: 10, mana: 16, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_PhiThien_LuaTroiXuyenVan", label: "Lửa Trời Xuyên Vân", cd: 16, mana: 28, dmg: 1.6, range: 20.0, type: "single"}
+      - {id: "TNTD_PhiThien_ThienYVoPhung", label: "Thiên Y Vô Phùng", cd: 40, mana: 50, dmg: 2.2, range: 16.0, type: "aoe"}
+  - name: "Hàng Ma"
+    role: "MAGE"
+    title: "Pháp sư hủy diệt"
+    race: "Nhân tộc"
+    rarity: "THUONG"
+    price: 2000
+    weapon: "Hàng Ma Trượng"
+    stats: {atk: 4, def: 2, cc: 4, mob: 4, diff: 3}
+    lore: "Hàng Ma Nhân giữ ải biên thùy, lấy lửa địa ngục rèn thành Hàng Ma Trượng. Chuyên săn quỷ dữ và thiêu rụi binh đoàn yêu ma."
+    skills:
+      - {id: "TNTD_HangMa_HangMaHoaChuong", label: "Hàng Ma Hỏa Chưởng", cd: 5, mana: 12, dmg: 1.2, range: 12.0, type: "single"}
+      - {id: "TNTD_HangMa_LuaDiaNguc", label: "Lửa Địa Ngục", cd: 12, mana: 22, dmg: 1.5, range: 10.0, type: "aoe"}
+      - {id: "TNTD_HangMa_ThieuDotHuyetMach", label: "Thiêu Đốt Huyết Mạch", cd: 18, mana: 25, dmg: 1.3, range: 10.0, type: "dot"}
+      - {id: "TNTD_HangMa_DaiHoaThieuThien", label: "Đại Hỏa Thiêu Thiên", cd: 43, mana: 55, dmg: 2.3, range: 12.0, type: "aoe"}
+  - name: "Như Lai"
+    role: "SUPPORT"
+    title: "Hộ vệ khống chế"
+    race: "Phật tộc"
+    rarity: "HIEM"
+    price: 2500
+    weapon: "Kim Liên"
+    stats: {atk: 3, def: 5, cc: 4, mob: 3, diff: 3}
+    lore: "Đức Phật Như Lai, đấng tối cao Linh Sơn, một chưởng Ngũ Chỉ Sơn trấn giữ trời đất. Kim Thân bất hoại, từ bi mà nghiêm minh."
+    skills:
+      - {id: "TNTD_NhuLai_PhatQuangPhoChieu", label: "Phật Quang Phổ Chiếu", cd: 6, mana: 12, dmg: 1.0, range: 10.0, type: "aoe"}
+      - {id: "TNTD_NhuLai_KimThanBatHoai", label: "Kim Thân Bất Hoại", cd: 20, mana: 25, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_NhuLai_NguChiSon", label: "Ngũ Chỉ Sơn", cd: 16, mana: 25, dmg: 1.5, range: 10.0, type: "cc"}
+      - {id: "TNTD_NhuLai_ThienPhatGiangThe", label: "Thiên Phật Giáng Thế", cd: 48, mana: 60, dmg: 2.2, range: 14.0, type: "aoe"}
+  - name: "Bạch Cốt Phu Nhân"
+    role: "MAGE"
+    title: "Triệu hồi hút máu"
+    race: "Quỷ tộc"
+    rarity: "HIEM"
+    price: 2500
+    weapon: "Cốt Trảo"
+    stats: {atk: 4, def: 2, cc: 5, mob: 3, diff: 4}
+    lore: "Yêu tinh Bạch Hổ Lĩnh, tu nghìn năm xương trắng thành hình. Cốt Trảo hút hồn phách, gọi bão xương nhấn chìm kẻ địch."
+    skills:
+      - {id: "TNTD_BachCot_XuongTrangTrao", label: "Xương Trắng Trào", cd: 5, mana: 12, dmg: 1.1, range: 12.0, type: "aoe"}
+      - {id: "TNTD_BachCot_HutHon", label: "Hút Hồn", cd: 12, mana: 20, dmg: 0.9, range: 10.0, type: "dot"}
+      - {id: "TNTD_BachCot_ThiKhiLanTran", label: "Thi Khí Lan Tràn", cd: 18, mana: 25, dmg: 1.4, range: 8.0, type: "aoe"}
+      - {id: "TNTD_BachCot_VanCotHoaSinh", label: "Vạn Cốt Hóa Sinh", cd: 46, mana: 55, dmg: 2.4, range: 12.0, type: "aoe"}
+  - name: "Lục Nhĩ Mĩ Hầu"
+    role: "DPS"
+    title: "Đấu sĩ linh hoạt"
+    race: "Yêu tộc"
+    rarity: "THUONG"
+    price: 1800
+    weapon: "Thiết Bổng"
+    stats: {atk: 4, def: 3, cc: 3, mob: 5, diff: 3}
+    lore: "Lục Nhĩ Mĩ Hầu, kẻ mạo danh Tôn Ngộ Không với sáu tai nghe thấu trời đất. Thiết Bổng song hành cùng phân thân ảo ảnh."
+    skills:
+      - {id: "TNTD_LucNhi_LinhNhiThinhPhong", label: "Linh Nhĩ Thính Phong", cd: 5, mana: 10, dmg: 0.9, range: 6.0, type: "single"}
+      - {id: "TNTD_LucNhi_PhanThanAoAnh", label: "Phân Thân Ảo Ảnh", cd: 16, mana: 22, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_LucNhi_HauQuyenLienHoan", label: "Hầu Quyền Liên Hoàn", cd: 12, mana: 20, dmg: 1.5, range: 5.0, type: "single"}
+      - {id: "TNTD_LucNhi_LucNhiChanThien", label: "Lục Nhĩ Chấn Thiên", cd: 44, mana: 55, dmg: 2.4, range: 10.0, type: "aoe"}
+  - name: "Đường Tam Tạng"
+    role: "SUPPORT"
+    title: "Hỗ trợ cứu đội"
+    race: "Phật tộc"
+    rarity: "THUONG"
+    price: 1200
+    weapon: "Tích Trượng"
+    stats: {atk: 1, def: 4, cc: 4, mob: 2, diff: 2}
+    lore: "Kim Thiền Tử chuyển thế, thánh tăng Đại Đường sang Tây Thiên thỉnh kinh. Tích Trượng phát kim quang cứu độ đồng đội khỏi khổ nạn."
+    skills:
+      - {id: "TNTD_TamTang_KimCoChu", label: "Kim Cô Chú", cd: 6, mana: 12, dmg: 0.8, range: 10.0, type: "cc"}
+      - {id: "TNTD_TamTang_NiemKinhHoiSinh", label: "Niệm Kinh Hồi Sinh", cd: 14, mana: 20, dmg: 0.0, range: 9.0, type: "heal"}
+      - {id: "TNTD_TamTang_CaSaBaoHo", label: "Cà Sa Bảo Hộ", cd: 22, mana: 25, dmg: 0.0, range: 11.0, type: "buff"}
+      - {id: "TNTD_TamTang_PhatQuangDoThe", label: "Phật Quang Độ Thế", cd: 45, mana: 55, dmg: 1.0, range: 13.0, type: "heal"}
+  - name: "Dao Trì Kim Mẫu"
+    role: "SUPPORT"
+    title: "Thánh mẫu sinh mệnh"
+    race: "Tiên tộc"
+    rarity: "TUYET"
+    price: 9000
+    weapon: "Ngọc Như Ý"
+    stats: {atk: 3, def: 4, cc: 4, mob: 3, diff: 4}
+    lore: "Chủ nhân Dao Trì Thánh Địa, mẹ của vạn hoa và suối sống. Bà nắm quy luật sinh mệnh, chuyển hóa HP và Mana để giữ đồng đội đứng vững."
+    skills:
+      - {id: "TNTD_KimMau_SuongSenHoiSinh", label: "Sương Sen Hồi Sinh", cd: 6, mana: 14, dmg: 0.8, range: 12.0, type: "heal"}
+      - {id: "TNTD_KimMau_DaoTienBatLao", label: "Đào Tiên Bất Lão", cd: 12, mana: 20, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_KimMau_HoanMenhCanKhon", label: "Hoán Mệnh Càn Khôn", cd: 18, mana: 22, dmg: 0.9, range: 10.0, type: "cc"}
+      - {id: "TNTD_KimMau_VanHoaThanhMau", label: "Vạn Hoa Thánh Mẫu", cd: 44, mana: 55, dmg: 1.4, range: 14.0, type: "heal"}
+  - name: "Đấu Chiến Thắng Phật"
+    role: "DPS"
+    title: "Chiến thần bùng nổ"
+    race: "Phật tộc"
+    rarity: "HUYEN"
+    price: 12000
+    weapon: "Kim Cương Bửu Xử"
+    stats: {atk: 5, def: 4, cc: 2, mob: 5, diff: 5}
+    lore: "Đấu Chiến Thắng Phật trong hàng Thất Phật, lấy chiến ý làm gốc tu hành. Ba chiêu đầu dọn đường, Tuyệt Kỹ hóa thân vạn quyền với bán kính tăng tới 20m."
+    skills:
+      - {id: "TNTD_DauChien_PhaVanQuyen", label: "Phá Vân Quyền", cd: 5, mana: 10, dmg: 0.7, range: 5.0, type: "single"}
+      - {id: "TNTD_DauChien_BoChienVan", label: "Bộ Chiến Vân", cd: 8, mana: 14, dmg: 0.65, range: 8.0, type: "single"}
+      - {id: "TNTD_DauChien_ThangPhatAn", label: "Thắng Phật Ấn", cd: 14, mana: 22, dmg: 0.85, range: 10.0, type: "aoe"}
+      - {id: "TNTD_DauChien_DaiChienPhatThien", label: "Đại Chiến Thắng Phật Thiên", cd: 48, mana: 75, dmg: 2.6, range: 14.0, type: "aoe"}
+  - name: "Quan Thế Âm Bồ Tát"
+    role: "SUPPORT"
+    title: "Bồ tát hộ thế"
+    race: "Phật tộc"
+    rarity: "TUYET"
+    price: 7000
+    weapon: "Dương Chi Ngọc Tịnh Bình"
+    stats: {atk: 2, def: 5, cc: 5, mob: 3, diff: 3}
+    lore: "Đại sĩ Quan Thế Âm nghe tiếng khổ của chúng sinh, lấy cành dương nhỏ cam lồ. Tịnh bình hộ thế, thiên thủ thiên nhãn trấn yêu."
+    skills:
+      - {id: "TNTD_QuanAm_CamLoPhoTu", label: "Cam Lồ Phổ Tứ", cd: 6, mana: 14, dmg: 0.75, range: 10.0, type: "heal"}
+      - {id: "TNTD_QuanAm_TinhBinhHoThe", label: "Tịnh Bình Hộ Thế", cd: 14, mana: 22, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_QuanAm_LienHoaTranHon", label: "Liên Hoa Trấn Hồn", cd: 16, mana: 24, dmg: 1.1, range: 10.0, type: "cc"}
+      - {id: "TNTD_QuanAm_ThienThuDoThe", label: "Thiên Thủ Thiên Nhãn Độ Thế", cd: 46, mana: 60, dmg: 1.8, range: 14.0, type: "heal"}
+  - name: "Na Tra"
+    role: "DPS"
+    title: "Chiến sĩ cơ động"
+    race: "Thần tộc"
+    rarity: "TUYET"
+    price: 4500
+    weapon: "Hỏa Tiêm Thương"
+    stats: {atk: 5, def: 3, cc: 3, mob: 4, diff: 4}
+    lore: "Tam thái tử Trần Đường Quan, sinh ra từ liên hoa, chân đạp Phong Hỏa Luân. Cơ động bùng nổ, khác biệt với lối đứng đánh của Đấu Chiến Thắng Phật."
+    skills:
+      - {id: "TNTD_NaTra_PhongHoaThuong", label: "Phong Hỏa Thương", cd: 5, mana: 10, dmg: 0.95, range: 5.0, type: "single"}
+      - {id: "TNTD_NaTra_PhongHoaLuan", label: "Phong Hỏa Luân", cd: 9, mana: 16, dmg: 0.7, range: 7.0, type: "aoe"}
+      - {id: "TNTD_NaTra_CanKhonVong", label: "Càn Khôn Vòng", cd: 14, mana: 22, dmg: 1.2, range: 12.0, type: "aoe"}
+      - {id: "TNTD_NaTra_TamDauLucTy", label: "Tam Đầu Lục Tỷ Hóa Thân", cd: 42, mana: 58, dmg: 2.4, range: 10.0, type: "aoe"}
+  - name: "Ngưu Ma Vương"
+    role: "TANK"
+    title: "Ma vương thống trị"
+    race: "Yêu tộc"
+    rarity: "TUYET"
+    price: 4500
+    weapon: "Hỗn Nguyên Côn"
+    stats: {atk: 4, def: 5, cc: 4, mob: 5, diff: 3}
+    lore: "Đại vương Bình Thiên Đại Thánh, huynh đệ kết nghĩa của Tôn Ngộ Không. Thân thể khổng lồ, sức ép cận chiến và uy hiếp vùng rộng."
+    skills:
+      - {id: "TNTD_NguuMa_CuPhuTranDia", label: "Cự Phủ Trấn Địa", cd: 5, mana: 10, dmg: 0.85, range: 5.0, type: "aoe"}
+      - {id: "TNTD_NguuMa_MaNguuGam", label: "Ma Ngưu Gầm", cd: 11, mana: 16, dmg: 0.6, range: 8.0, type: "taunt"}
+      - {id: "TNTD_NguuMa_BatDongMaThan", label: "Bất Động Ma Thân", cd: 20, mana: 24, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_NguuMa_VanThuTrieuTay", label: "Vạn Thú Triều Tây", cd: 44, mana: 56, dmg: 2.2, range: 10.0, type: "aoe"}
+  - name: "Cửu Thiên Thần Nữ"
+    role: "MAGE"
+    title: "Thần nữ huyền thuật"
+    race: "Tiên tộc"
+    rarity: "TUYET"
+    price: 7500
+    weapon: "Cửu Tiêu Ngọc Cầm"
+    stats: {atk: 4, def: 3, cc: 5, mob: 4, diff: 5}
+    lore: "Chín tầng trời Huyền Nữ chưởng quản tinh đấu và âm luật. Thần thuật trận pháp khống chế chiến trường bằng vũ trụ sao và trăng thanh."
+    skills:
+      - {id: "TNTD_CuuThien_TienAmKhuc", label: "Tiên Âm Khúc", cd: 5, mana: 12, dmg: 0.9, range: 14.0, type: "aoe"}
+      - {id: "TNTD_CuuThien_HuyenVuTran", label: "Huyền Vũ Trận", cd: 13, mana: 24, dmg: 1.1, range: 10.0, type: "aoe"}
+      - {id: "TNTD_CuuThien_ThanQuangHoThe", label: "Thần Quang Hộ Thể", cd: 18, mana: 22, dmg: 0.5, range: 0.0, type: "buff"}
+      - {id: "TNTD_CuuThien_CuuThienNgocVuc", label: "Cửu Thiên Ngọc Vực", cd: 44, mana: 58, dmg: 2.3, range: 14.0, type: "aoe"}
+  - name: "Sa Ngộ Tịnh"
+    role: "TANK"
+    title: "Sa tăng giữ trận"
+    race: "Nhân tộc"
+    rarity: "TUYET"
+    price: 3500
+    weapon: "Hàng Yêu Bảo Trượng"
+    stats: {atk: 3, def: 5, cc: 4, mob: 3, diff: 2}
+    lore: "Sa Ngộ Tịnh trấn giữ Lưu Sa Hà, gánh nặng hành lý Tây Du. Phòng thủ kiên cố, khống chế địa hình và che chở đồng đội."
+    skills:
+      - {id: "TNTD_SaNgo_KhangYeuTruong", label: "Hàng Yêu Trượng", cd: 5, mana: 10, dmg: 0.8, range: 4.0, type: "aoe"}
+      - {id: "TNTD_SaNgo_SaMacCanBuoc", label: "Sa Mạc Cản Bước", cd: 12, mana: 18, dmg: 0.6, range: 9.0, type: "cc"}
+      - {id: "TNTD_SaNgo_ThuyGioiTinhTho", label: "Thủy Giới Tịnh Thổ", cd: 18, mana: 22, dmg: 0.4, range: 10.0, type: "buff"}
+      - {id: "TNTD_SaNgo_KimThanLaHan", label: "Kim Thân La Hán", cd: 42, mana: 54, dmg: 1.8, range: 8.0, type: "aoe"}
+  - name: "Vạn Thánh Long Vương"
+    role: "MAGE"
+    title: "Long vương thủy triều"
+    race: "Long tộc"
+    rarity: "TUYET"
+    price: 8000
+    weapon: "Thương Hải Long Nha"
+    stats: {atk: 4, def: 4, cc: 4, mob: 5, diff: 4}
+    lore: "Long vương cai quản vạn hải, hô mưa gọi gió bằng Long Nha. Sức mạnh thủy hệ cuồn cuộn nhấn chìm chiến trường."
+    skills:
+      - {id: "TNTD_LongVuong_LongTucThuyTrieu", label: "Long Tức Thủy Triều", cd: 5, mana: 12, dmg: 1.0, range: 14.0, type: "aoe"}
+      - {id: "TNTD_LongVuong_BangGiapLongLan", label: "Băng Giáp Long Lân", cd: 14, mana: 20, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_LongVuong_LoiDienLongChau", label: "Lôi Điện Long Châu", cd: 16, mana: 26, dmg: 1.4, range: 16.0, type: "aoe"}
+      - {id: "TNTD_LongVuong_VanThanhLongHai", label: "Vạn Thánh Long Hải", cd: 46, mana: 60, dmg: 2.4, range: 16.0, type: "aoe"}
+  - name: "Vạn Thánh Công Chúa"
+    role: "SUPPORT"
+    title: "Công chúa điều binh"
+    race: "Thần tộc"
+    rarity: "TUYET"
+    price: 7500
+    weapon: "Thánh Quang Quyền Trượng"
+    stats: {atk: 3, def: 4, cc: 5, mob: 3, diff: 4}
+    lore: "Công chúa Vạn Thánh cầm quyền trượng thánh quang, chỉ huy chiến trận bằng mệnh lệnh và kết giới. Khác Long Vương ở lối điều phối chiến thuật."
+    skills:
+      - {id: "TNTD_CongChua_ThanhAnChiHuy", label: "Thánh Ấn Chỉ Huy", cd: 6, mana: 14, dmg: 1.0, range: 12.0, type: "aoe"}
+      - {id: "TNTD_CongChua_ChienThuatDieuBinh", label: "Chiến Thuật Điều Binh", cd: 15, mana: 22, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_CongChua_ThanQuyenCuuVien", label: "Thần Quyền Cứu Viện", cd: 18, mana: 24, dmg: 0.0, range: 0.0, type: "heal"}
+      - {id: "TNTD_CongChua_VanThanhQuangMinhGioi", label: "Vạn Thánh Quang Minh Giới", cd: 45, mana: 58, dmg: 2.0, range: 14.0, type: "heal"}
+  - name: "Nhị Lang Thần Dương Tiễn"
+    role: "DPS"
+    title: "Chiến thần truy kích"
+    race: "Thần tộc"
+    rarity: "TUYET"
+    price: 5000
+    weapon: "Tam Tiêm Lưỡng Nhận Đao"
+    stats: {atk: 5, def: 4, cc: 3, mob: 4, diff: 4}
+    lore: "Hiển Thánh Nhị Lang Chân Quân, mở Thiên Nhãn nhìn thấu yêu ma, mang Khiếu Thiên Khuyển truy kích. Đao pháp sắc bén, truy sát không tha."
+    skills:
+      - {id: "TNTD_NhiLang_ThienNhanTram", label: "Thiên Nhãn Trảm", cd: 5, mana: 10, dmg: 1.0, range: 6.0, type: "single"}
+      - {id: "TNTD_NhiLang_KhieuThienKhuyen", label: "Khiếu Thiên Khuyển", cd: 12, mana: 18, dmg: 0.9, range: 10.0, type: "single"}
+      - {id: "TNTD_NhiLang_PhucMaTamDao", label: "Phục Ma Tam Đao", cd: 14, mana: 22, dmg: 1.4, range: 12.0, type: "aoe"}
+      - {id: "TNTD_NhiLang_PhapTuongNhiLang", label: "Pháp Tướng Nhị Lang", cd: 44, mana: 56, dmg: 2.5, range: 14.0, type: "aoe"}
+  - name: "Bạch Long Mã Tiểu Bạch"
+    role: "SUPPORT"
+    title: "Long mã hộ tống"
+    race: "Long tộc"
+    rarity: "TUYET"
+    price: 3500
+    weapon: "Bạch Long Ngọc Kỵ"
+    stats: {atk: 3, def: 4, cc: 3, mob: 3, diff: 2}
+    lore: "Tam thái tử Tây Hải Long Cung hóa Bạch Long Mã cõng Tam Tạng. Nhanh nhẹn hộ tống, tăng tốc và hồi phục cho cả đội."
+    skills:
+      - {id: "TNTD_BachLong_LongVanDap", label: "Long Vân Đạp", cd: 6, mana: 12, dmg: 1.0, range: 8.0, type: "aoe"}
+      - {id: "TNTD_BachLong_HoTongThanQuang", label: "Hộ Tống Thần Quang", cd: 14, mana: 20, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_BachLong_ThanhLongCamLo", label: "Thanh Long Cam Lồ", cd: 16, mana: 22, dmg: 0.0, range: 10.0, type: "heal"}
+      - {id: "TNTD_BachLong_BachLongHangThe", label: "Bạch Long Hàng Thế", cd: 44, mana: 56, dmg: 1.8, range: 14.0, type: "heal"}
+  - name: "Thiết Phiến Công Chúa"
+    role: "MAGE"
+    title: "Hỏa phong càn quét"
+    race: "Yêu tộc"
+    rarity: "TUYET"
+    price: 4000
+    weapon: "Ba Tiêu Phiến"
+    stats: {atk: 5, def: 2, cc: 4, mob: 4, diff: 4}
+    lore: "Công chúa La Sát nữ, chủ nhân Ba Tiêu Phiến quạt bay lửa Hỏa Diệm Sơn. Hỏa phong kết hợp, gây bỏng và cuốn quét diện rộng."
+    skills:
+      - {id: "TNTD_ThietPhien_PhienHoa", label: "Phiến Hỏa", cd: 5, mana: 12, dmg: 1.1, range: 12.0, type: "aoe"}
+      - {id: "TNTD_ThietPhien_CuongPhongPhien", label: "Cuồng Phong Phiến", cd: 12, mana: 22, dmg: 0.8, range: 10.0, type: "aoe"}
+      - {id: "TNTD_ThietPhien_HoaDiemSonAn", label: "Hỏa Diệm Sơn Ấn", cd: 16, mana: 26, dmg: 1.5, range: 12.0, type: "dot"}
+      - {id: "TNTD_ThietPhien_BaTieuHoaLongPhong", label: "Ba Tiêu Hỏa Long Phong", cd: 44, mana: 58, dmg: 2.5, range: 14.0, type: "aoe"}
+  - name: "Hồng Hài Nhi"
+    role: "MAGE"
+    title: "Thần đồng tam hỏa"
+    race: "Yêu tộc"
+    rarity: "TUYET"
+    price: 4000
+    weapon: "Hỏa Tiêm Thương Nhỏ"
+    stats: {atk: 4, def: 2, cc: 3, mob: 5, diff: 3}
+    lore: "Thánh Anh Đại Vương con Ngưu Ma Vương, tu Tam Muội Chân Hỏa từ lò Bát Quái. Hỏa pháp liên tục, thiêu đốt diện rộng."
+    skills:
+      - {id: "TNTD_HongHai_TamMuoiHoaCau", label: "Tam Muội Hỏa Cầu", cd: 5, mana: 12, dmg: 1.0, range: 12.0, type: "aoe"}
+      - {id: "TNTD_HongHai_HoaXaLuot", label: "Hỏa Xa Lướt", cd: 10, mana: 18, dmg: 0.9, range: 8.0, type: "aoe"}
+      - {id: "TNTD_HongHai_TamMuoiChanHoaAn", label: "Tam Muội Chân Hỏa Ấn", cd: 16, mana: 25, dmg: 1.3, range: 10.0, type: "aoe"}
+      - {id: "TNTD_HongHai_TamMuoiLuyenNguc", label: "Tam Muội Luyện Ngục", cd: 42, mana: 56, dmg: 2.4, range: 14.0, type: "aoe"}
+  - name: "Trấn Nguyên Tử Đại Tiên"
+    role: "TANK"
+    title: "Địa tiên trấn núi"
+    race: "Tiên tộc"
+    rarity: "TUYET"
+    price: 5000
+    weapon: "Phất Trần Địa Tiên"
+    stats: {atk: 3, def: 5, cc: 5, mob: 4, diff: 4}
+    lore: "Đại tiên Ngũ Trang Quan, tổ sư Địa Tiên, bạn thân Thái Thượng Lão Quân. Tay áo Càn Khôn thu vạn vật, Nhân Sâm Quả hộ mệnh bất hoại."
+    skills:
+      - {id: "TNTD_TranNguyen_DiaTienTranTho", label: "Địa Tiên Trấn Thổ", cd: 5, mana: 10, dmg: 0.8, range: 6.0, type: "aoe"}
+      - {id: "TNTD_TranNguyen_CanKhonTuLy", label: "Càn Khôn Tụ Lý", cd: 16, mana: 24, dmg: 0.7, range: 12.0, type: "cc"}
+      - {id: "TNTD_TranNguyen_NhanSamQuaHoMenh", label: "Nhân Sâm Quả Hộ Mệnh", cd: 20, mana: 24, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_TranNguyen_DiaTienTranSon", label: "Địa Tiên Trấn Sơn", cd: 45, mana: 56, dmg: 2.1, range: 10.0, type: "aoe"}
+  - name: "Thái Bạch Kim Tinh"
+    role: "SUPPORT"
+    title: "Tiên sứ điều phối"
+    race: "Tiên tộc"
+    rarity: "TUYET"
+    price: 3500
+    weapon: "Thiên Sứ Kim Bảng"
+    stats: {atk: 2, def: 3, cc: 5, mob: 2, diff: 3}
+    lore: "Lão tiên Thái Bạch Kim Tinh, sứ giả hòa giải Thiên Đình. Không giỏi sát thương nhưng điều phối, chiếu lệnh và hồi phục cực kỳ hiệu quả."
+    skills:
+      - {id: "TNTD_ThaiBach_TienSuChieu", label: "Tiên Sứ Chiếu", cd: 6, mana: 12, dmg: 0.85, range: 10.0, type: "aoe"}
+      - {id: "TNTD_ThaiBach_LoDanTienQuang", label: "Lộ Dẫn Tiên Quang", cd: 14, mana: 20, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_ThaiBach_NgocChiDieuHoa", label: "Ngọc Chỉ Điều Hòa", cd: 18, mana: 22, dmg: 0.0, range: 10.0, type: "heal"}
+      - {id: "TNTD_ThaiBach_ThienDinhChieuLenh", label: "Thiên Đình Chiếu Lệnh", cd: 42, mana: 54, dmg: 1.6, range: 12.0, type: "buff"}
+  - name: "Ngọc Hoàng Đại Đế"
+    role: "SUPPORT"
+    title: "Thiên đế thống lĩnh"
+    race: "Thần tộc"
+    rarity: "HUYEN"
+    price: 9500
+    weapon: "Thiên Tử Ngọc Khuê"
+    stats: {atk: 3, def: 4, cc: 5, mob: 3, diff: 5}
+    lore: "Chúa tể Tam Thập Tam Thiên, người đứng đầu Thiên Đình. Uy quyền tối thượng, vừa trấn áp địch vừa cường hóa toàn đội."
+    skills:
+      - {id: "TNTD_NgocHoang_ThienUyChuong", label: "Thiên Uy Chưởng", cd: 6, mana: 14, dmg: 0.9, range: 10.0, type: "aoe"}
+      - {id: "TNTD_NgocHoang_ThienDinhPhapLenh", label: "Thiên Đình Pháp Lệnh", cd: 16, mana: 24, dmg: 0.7, range: 12.0, type: "cc"}
+      - {id: "TNTD_NgocHoang_VanTienTrieuBai", label: "Vạn Tiên Triều Bái", cd: 20, mana: 26, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_NgocHoang_ThienDeGiangLam", label: "Thiên Đế Giáng Lâm", cd: 46, mana: 64, dmg: 2.0, range: 14.0, type: "aoe"}
+  - name: "Thác Tháp Lý Thiên Vương"
+    role: "TANK"
+    title: "Thiên vương trấn tháp"
+    race: "Thần tộc"
+    rarity: "TUYET"
+    price: 4500
+    weapon: "Thất Bảo Kim Lung Tháp"
+    stats: {atk: 3, def: 5, cc: 5, mob: 3, diff: 3}
+    lore: "Lý Tịnh, Thiên Vương trấn giữ Thiên Môn, cha của Na Tra. Thất Bảo Kim Lung Tháp vừa che chở vừa trấn áp vạn yêu."
+    skills:
+      - {id: "TNTD_LyThienVuong_ThapTran", label: "Tháp Trấn", cd: 5, mana: 10, dmg: 0.8, range: 5.0, type: "aoe"}
+      - {id: "TNTD_LyThienVuong_KimLungHoSThan", label: "Kim Lung Hộ Thân", cd: 16, mana: 22, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_LyThienVuong_ThatBaoTranYeu", label: "Thất Bảo Trấn Yêu", cd: 16, mana: 24, dmg: 1.0, range: 10.0, type: "cc"}
+      - {id: "TNTD_LyThienVuong_ThienVuongHangMa", label: "Thiên Vương Hàng Ma", cd: 44, mana: 56, dmg: 2.0, range: 10.0, type: "aoe"}
+  - name: "Diêm La Vương"
+    role: "MAGE"
+    title: "U minh phán quan"
+    race: "Quỷ tộc"
+    rarity: "TUYET"
+    price: 8000
+    weapon: "U Minh Phán Quan Bút"
+    stats: {atk: 5, def: 2, cc: 5, mob: 4, diff: 5}
+    lore: "Vua cõi âm phán xét sinh tử bằng Sổ Sinh Tử. U minh hỏa và xích hồn giam giữ linh hồn tội nhân."
+    skills:
+      - {id: "TNTD_DiemLa_DiemHoaChuong", label: "Diêm Hỏa Chưởng", cd: 5, mana: 12, dmg: 1.1, range: 12.0, type: "aoe"}
+      - {id: "TNTD_DiemLa_SoSinhTu", label: "Sổ Sinh Tử", cd: 14, mana: 24, dmg: 1.3, range: 10.0, type: "dot"}
+      - {id: "TNTD_DiemLa_HonXich", label: "Hồn Xích", cd: 16, mana: 24, dmg: 1.0, range: 10.0, type: "cc"}
+      - {id: "TNTD_DiemLa_UminhThamPhan", label: "U Minh Thẩm Phán", cd: 46, mana: 60, dmg: 2.5, range: 12.0, type: "aoe"}
+  - name: "Địa Tạng Vương Bồ Tát"
+    role: "SUPPORT"
+    title: "Địa tạng độ thế"
+    race: "Phật tộc"
+    rarity: "TUYET"
+    price: 8500
+    weapon: "Tích Trượng Minh Châu"
+    stats: {atk: 2, def: 5, cc: 5, mob: 3, diff: 4}
+    lore: "Đại nguyện "Địa ngục bất không, thệ bất thành Phật". Minh châu chiếu đường, độ hồn và hộ trì chúng sinh giữa u minh."
+    skills:
+      - {id: "TNTD_DiaTang_MinhChauChieuDuong", label: "Minh Châu Chiếu Đường", cd: 6, mana: 14, dmg: 0.9, range: 12.0, type: "aoe"}
+      - {id: "TNTD_DiaTang_DiaNgucBatKhong", label: "Địa Ngục Bất Không", cd: 16, mana: 24, dmg: 0.0, range: 0.0, type: "buff"}
+      - {id: "TNTD_DiaTang_DoHonLien", label: "Độ Hồn Liên", cd: 16, mana: 24, dmg: 0.9, range: 12.0, type: "cc"}
+      - {id: "TNTD_DiaTang_DiaTangDoThe", label: "Địa Tạng Độ Thế", cd: 46, mana: 60, dmg: 1.8, range: 14.0, type: "heal"}
+  - name: "Hạo Thiên Khuyển"
+    role: "DPS"
+    title: "Thần khuyển truy yêu"
+    race: "Thần tộc"
+    rarity: "TUYET"
+    price: 4500
+    weapon: "Hạo Thiên Thần Nha"
+    stats: {atk: 5, def: 2, cc: 4, mob: 5, diff: 3}
+    lore: "Thần khuyển trung thành của Nhị Lang Thần, tinh thông săn đuổi tà ma. Nanh thần cắn xé yêu quái, càng truy kích càng bùng nổ sát thương."
+    skills:
+      - {id: "TNTD_HaoThien_CanhGiacThienNha", label: "Cảnh Giác Thiên Nha", cd: 5, mana: 10, dmg: 1.05, range: 5.0, type: "single"}
+      - {id: "TNTD_HaoThien_KhaiThienTruyAn", label: "Khai Thiên Truy Ấn", cd: 12, mana: 16, dmg: 0.8, range: 12.0, type: "single"}
+      - {id: "TNTD_HaoThien_ThienKhuyenPhongBao", label: "Thiên Khuyển Phong Bạo", cd: 15, mana: 22, dmg: 1.35, range: 10.0, type: "aoe"}
+      - {id: "TNTD_HaoThien_HaoThienThienKhuyen", label: "Hạo Thiên Thần Khuyển", cd: 44, mana: 54, dmg: 2.2, range: 14.0, type: "aoe"}

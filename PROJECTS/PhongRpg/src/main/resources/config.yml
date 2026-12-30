@@ -1,0 +1,72 @@
+# PhongRpg 2.0.0 - cấu hình tu luyện (A_PhongVN)
+# Các con số là điểm khởi đầu để cân bằng.
+progression:
+  ranks: 9
+  stages-per-rank: 9
+  # XP cần đi từ bước i tới i+1: floor(80 * i^1.5) -> tổng ~1.86 triệu XP
+  xp-base: 80.0
+  xp-exponent: 1.5
+
+hero:
+  # Mua Lệnh Bài Tướng vĩnh viễn qua /heroshop; đổi giữa các tướng ĐÃ sở hữu miễn phí, không hồi chờ.
+  change-cost: 0
+  change-cooldown-hours: 0
+
+breakthrough:
+  # Từ bậc b (1..8): chi phí 500*b^2 qua EconomyService
+  cost-per-square: 500
+  # Tỉ lệ thành công: min(95, 90 - 5*(b-1) + 10*previous_fails)
+  base-chance: 90
+  chance-per-rank: 5
+  chance-per-fail: 10
+  max-chance: 95
+  # Thất bại: mất 10% XP yêu cầu tầng hiện tại, không tụt bậc, fails+1
+  fail-penalty-percent: 10
+
+bonuses:
+  # Mỗi bậc trên 1: +2 máu tối đa, +2% sát thương
+  health-per-rank: 2.0
+  damage-percent-per-rank: 2.0
+
+xp:
+  hostile-mob: 3
+  animal: 1
+  boss-pool: 100
+  boss-min-share: 0.05
+  activity: 1
+  activity-interval-seconds: 30
+
+anti-autofarm:
+  # XP vận động cần di chuyển ngang >= 8 khối và đổi hướng nhìn kể từ mẫu trước
+  activity-min-horizontal-blocks: 8.0
+  # Quái từ bể triệu hồi chỉ 25%
+  spawner-multiplier: 0.25
+  # Giết quá 40 con trong 1 chunk trong 10 phút -> chỉ 10%
+  chunk-kill-limit: 40
+  chunk-window-minutes: 10
+  chunk-farm-multiplier: 0.10
+  # Cần gây >= 30% sát thương cho quái
+  min-damage-share: 0.30
+  # Trần XP quái hằng ngày: 8000 đầu 100%, 8000 tiếp 50%, sau đó 10%
+  daily-first-cap: 8000
+  daily-second-cap: 8000
+  daily-first-rate: 1.0
+  daily-second-rate: 0.5
+  daily-third-rate: 0.1
+
+pvp:
+  # Chênh lệch bậc tối đa cho phép PvP
+  max-rank-diff: 2
+  # Vùng an toàn luôn chặn PvP
+  safe-zone-blocks-pvp: true
+
+safe-zone:
+  region: tntd_spawn
+
+migration:
+  # File JSON cũ giữ nguyên, không sửa
+  source-file: "plugins/TntdRpgBridge/tntd_bridge_players.json"
+  # Tổng đã biết lúc 24/12/2026 (đối chiếu lại trước khi áp dụng)
+  expected-profiles: 27
+  expected-with-xp: 9
+  expected-total-xp: 41

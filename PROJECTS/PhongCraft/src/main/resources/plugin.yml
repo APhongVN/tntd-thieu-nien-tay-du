@@ -1,0 +1,29 @@
+name: PhongCraft
+version: 1.0.0
+main: vn.tntd.craft.PhongCraftPlugin
+api-version: '1.21'
+description: Module che tao va cuong hoa THIEU NIEN TAY DU (A_PhongVN) - 5 hai dao, 42 vat pham 3 tang, PDC item uuid
+author: A_PhongVN
+website: local
+depend: [PhongCore, PhongEconomy]
+softdepend: [PhongSkills]
+
+commands:
+  craft:
+    description: "Mo GUI che tao 54 o (3 tang: nhom, danh sach, cong thuc)"
+    usage: /craft
+    aliases: [chetao]
+    permission: phong.craft.use
+  enhance:
+    description: "Mo GUI cuong hoa +0..+12 (54 o, pity, Bua Ho Khi)"
+    usage: /enhance
+    aliases: [cuonghoa]
+    permission: phong.craft.use
+
+permissions:
+  phong.craft.use:
+    description: Dung che tao va cuong hoa
+    default: true
+  phong.craft.admin:
+    description: Quan tri che tao
+    default: op

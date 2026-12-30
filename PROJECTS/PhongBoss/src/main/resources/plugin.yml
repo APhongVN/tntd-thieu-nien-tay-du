@@ -1,0 +1,27 @@
+name: PhongBoss
+version: 1.0.0
+main: vn.tntd.boss.PhongBossPlugin
+api-version: '1.21'
+description: Module boss THIEU NIEN TAY DU (A_PhongVN) - lich tuan, pha 70/35%, thuong theo dong gop
+author: A_PhongVN
+website: local
+depend: [PhongCore, PhongRpg]
+softdepend: [PhongSkills, MythicMobs, PhongEconomy, PhongCraft]
+
+commands:
+  boss:
+    description: Xem lich boss trong tuan
+    usage: /boss
+    permission: phong.boss.join
+  warp:
+    description: Dich chuyen nhanh toi dau truong boss (/warp dungeon)
+    usage: /warp dungeon
+    permission: phong.boss.join
+
+permissions:
+  phong.boss.join:
+    description: Dung /boss va tham gia
+    default: true
+  phong.boss.admin:
+    description: Quan tri boss (/phongadmin boss spawn|stop)
+    default: op

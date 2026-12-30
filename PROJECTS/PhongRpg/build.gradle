@@ -1,0 +1,38 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'vn.aphongvn.phong'
+version = '2.0.0'
+
+repositories {
+    mavenCentral()
+    maven { url = uri('https://repo.papermc.io/repository/maven-public/') }
+}
+
+dependencies {
+    // API chung từ PhongCore 2.0 (các interface trong core-api jar)
+    compileOnly files('../PhongCore/core-api/build/libs/core-api-2.0.0.jar')
+    compileOnly 'com.destroystokyo.paper:paper-api:1.16.5-R0.1-SNAPSHOT'
+    compileOnly files('../PhongCore/build/libs/PhongCore-2.0.0.jar')
+    compileOnly files('../../SERVER_PAPER/plugins/PlaceholderAPI-2.12.3.jar')
+    // MythicMobs dùng reflection nên không cần compileOnly
+    testImplementation 'com.destroystokyo.paper:paper-api:1.16.5-R0.1-SNAPSHOT'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 16
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+jar {
+    archiveBaseName = 'PhongRpg'
+    archiveVersion = '2.0.0'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

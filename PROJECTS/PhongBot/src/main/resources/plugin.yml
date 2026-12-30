@@ -1,0 +1,33 @@
+name: PhongBot
+version: 1.0.0
+main: vn.tntd.bot.PhongBotPlugin
+api-version: '1.21'
+description: Module AI quan tri + Discord THIEU NIEN TAY DU (A_PhongVN) - Action Registry an toan
+author: A_PhongVN
+website: local
+depend: [PhongCore]
+softdepend: [PhongRpg, PhongEconomy, PhongBoss, PhongOps, AuthMe, PlaceholderAPI]
+
+commands:
+  ask:
+    description: Hoi Bot AI (hoac FAQ tu khoa khi khong co AI)
+    usage: /ask <cau hoi>
+    aliases: [hoi]
+    permission: phong.bot.use
+  link:
+    description: Lay ma lien ket Discord mot lan (10 phut, sau dang nhap AuthMe)
+    usage: /link
+    aliases: [lienket]
+    permission: phong.bot.use
+  bot:
+    description: Quan tri AI bot (/bot keys health)
+    usage: /bot keys health
+    permission: phong.bot.admin
+
+permissions:
+  phong.bot.use:
+    description: Dung /hoi va /lienket
+    default: true
+  phong.bot.admin:
+    description: Quan tri PhongBot
+    default: op

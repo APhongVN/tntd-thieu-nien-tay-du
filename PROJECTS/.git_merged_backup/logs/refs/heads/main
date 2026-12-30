@@ -1,0 +1,17 @@
+0000000000000000000000000000000000000000 b80636a6adcbcf8e1ae6377a568ac77335a7b6c3 TNTD-Agent <agent@local> 1798176144 +0700	commit (initial): baseline: pre-sprint-p0 (ISSUE-001..020 audit 34.5/100)
+b80636a6adcbcf8e1ae6377a568ac77335a7b6c3 943ee3b0089ae94d6683d871295b8e5dd9696a26 Thanh Phong <ASUS@ThanhPhong.(none)> 1798176982 +0700	merge sprint-p0/S1-database-thread-safety: Fast-forward
+943ee3b0089ae94d6683d871295b8e5dd9696a26 56c6099525d94ed87e42f2c3aea404bfdebe5a11 Thanh Phong <ASUS@ThanhPhong.(none)> 1798177239 +0700	merge sprint-p0/S2-trade-escrow: Fast-forward
+56c6099525d94ed87e42f2c3aea404bfdebe5a11 3f7cb3c7d196e7ba743f6a8f719f71ca39a046d5 Thanh Phong <ASUS@ThanhPhong.(none)> 1798177383 +0700	merge sprint-p0/S3-rollback-idempotent: Fast-forward
+3f7cb3c7d196e7ba743f6a8f719f71ca39a046d5 8ffba424b4370618d79751832a490d8aba2956dc Thanh Phong <ASUS@ThanhPhong.(none)> 1798177509 +0700	merge sprint-p0/S4-rpg-xp-carry: Fast-forward
+8ffba424b4370618d79751832a490d8aba2956dc 0835b087cc0498527bec9abda96e02eef5d1aab8 Thanh Phong <ASUS@ThanhPhong.(none)> 1798177766 +0700	merge sprint-p0/S5-heroitems-rpggui: Fast-forward
+0835b087cc0498527bec9abda96e02eef5d1aab8 e9398d2aa86120f0177faf8cbeb16090876c3d7b Thanh Phong <ASUS@ThanhPhong.(none)> 1798177948 +0700	merge sprint-p0/S6-weaponmode-hotbar: Fast-forward
+e9398d2aa86120f0177faf8cbeb16090876c3d7b c35a065279cd84045fd0fc2de58f6db9f17b3ed4 Thanh Phong <ASUS@ThanhPhong.(none)> 1798178041 +0700	merge sprint-p0/S7-quest-claim-lock: Fast-forward
+c35a065279cd84045fd0fc2de58f6db9f17b3ed4 e0625ce7d1bd112eb3d9e9d3e4165a438ef2f532 Thanh Phong <ASUS@ThanhPhong.(none)> 1798178146 +0700	merge sprint-p0/S8-resource-node-interaction: Fast-forward
+e0625ce7d1bd112eb3d9e9d3e4165a438ef2f532 3cd0da4935de879a4dc0cc6bb2cdebcb4ae42c64 Thanh Phong <ASUS@ThanhPhong.(none)> 1798178429 +0700	merge sprint-p0/S9-phongops-backup: Fast-forward
+3cd0da4935de879a4dc0cc6bb2cdebcb4ae42c64 8470fcbdd21580990d0acccae723ff719889a4e1 Thanh Phong <ASUS@ThanhPhong.(none)> 1798178557 +0700	merge sprint-p0/S10-phongbot-softdepend-confirmgui: Fast-forward
+8470fcbdd21580990d0acccae723ff719889a4e1 511c4457d036a975c6c1c1960a36e88ce1e17c6e Thanh Phong <ASUS@ThanhPhong.(none)> 1798178619 +0700	merge sprint-p0/S11-resourcepack-market-textstyle: Fast-forward
+511c4457d036a975c6c1c1960a36e88ce1e17c6e 89eb53c7854357e3a48cfe2fd3080ae1658e5110 Thanh Phong <ASUS@ThanhPhong.(none)> 1798179092 +0700	merge sprint-p0/S12-textstyle-bold: Fast-forward
+89eb53c7854357e3a48cfe2fd3080ae1658e5110 fd9f0668d0001858c231bfc946617e19119077bd Thanh Phong <ASUS@ThanhPhong.(none)> 1798179181 +0700	merge sprint-p0/S13-phongbot-ai-safety: Fast-forward
+fd9f0668d0001858c231bfc946617e19119077bd d19a9f24d13027c696dfa5369f285344e4fcd183 Thanh Phong <ASUS@ThanhPhong.(none)> 1798179300 +0700	merge sprint-p0/S14-phongcraft-plugincraft: Fast-forward
+d19a9f24d13027c696dfa5369f285344e4fcd183 c4b34cbfc6ab5020d5e9c484e21754497b4aa0e6 Thanh Phong <ASUS@ThanhPhong.(none)> 1798179811 +0700	merge sprint-p0/S15-phongguard-lockdown-bom: Fast-forward
+c4b34cbfc6ab5020d5e9c484e21754497b4aa0e6 7299c1c3985eba2a9a9d4f0ed46226ef0f0360ad Thanh Phong <ASUS@ThanhPhong.(none)> 1798180567 +0700	merge sprint-p0/S16-reaudit-fixes: Fast-forward

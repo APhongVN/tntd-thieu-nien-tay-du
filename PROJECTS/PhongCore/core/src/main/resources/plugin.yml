@@ -1,0 +1,154 @@
+name: PhongCore
+version: 2.0.0
+main: vn.aphongvn.phong.core.PhongCore
+api-version: '1.21'
+description: Module lõi THIẾU NIÊN TÂY DU (A_PhongVN) - hồ sơ, kinh tế, menu, sidebar, quản trị
+author: A_PhongVN
+website: local
+softdepend: [Vault, PlaceholderAPI, AuthMe]
+libraries:
+  - org.xerial:sqlite-jdbc:3.49.1.0
+
+commands:
+  tntd:
+    description: Lệnh hệ thống Thiếu Niên Tây Du
+    usage: /tntd [status|actions|reload|help]
+    permission: phong.info
+  guide:
+    description: Mở GUI hướng dẫn 54 ô 12 mục (ẩn lệnh admin với người thường)
+    usage: /guide
+    aliases: [trogiup, help, commands]
+    permission: phong.info
+  hoso:
+    description: Mở hồ sơ nhân vật 54 ô (hạng, tộc, biệt hiệu, tướng, tu vi)
+    usage: /hoso [người chơi]
+    aliases: [profile]
+    permission: phong.profile
+  rank:
+    description: Mở bảng hạng thành viên & 15 cảnh giới tu tiên
+    usage: /rank
+    permission: phong.profile
+  nickname:
+    description: Mua & đeo 14 Biệt Hiệu Tây Du (đổi tên tự do chỉ Admin)
+    usage: /nickname [set|clear <tên>]
+    permission: phong.nickname.use
+  nick:
+    description: Đổi biệt danh nhanh (chỉ Quản Trị Viên)
+    usage: /nick [set|clear] [tên]
+    permission: phong.admin
+  thongbao:
+    description: Phát thông báo toàn máy chủ [TNTD]
+    usage: /thongbao <nội dung>
+    permission: phong.admin
+  kho:
+    description: Mở kho chứa cá nhân (tăng theo cảnh giới 1/5/10/20/30)
+    usage: /kho [số]
+    permission: phong.info
+  kit:
+    description: Nhận quà kit hằng ngày theo cảnh giới tu tiên
+    usage: /kit
+    permission: phong.info
+  fly:
+    description: Bật/tắt bay (từ Thần Du bậc 6; bay cả PvP ở Sáng Thế)
+    usage: /fly
+    permission: phong.info
+  heal:
+    description: Hồi đầy máu (từ Nhập Thánh bậc 8+)
+    usage: /heal
+    permission: phong.info
+  feed:
+    description: Hồi đầy đói (từ Thánh Vương bậc 9+)
+    usage: /feed
+    permission: phong.info
+  repair:
+    description: Sửa chữa độ bền vật phẩm đang cầm (từ Đế Tôn bậc 12+)
+    usage: /repair
+    permission: phong.info
+  buff:
+    description: Ban phúc Sức Mạnh & Kháng Lực 60 giây (từ Khai Thiên bậc 13+)
+    usage: /buff
+    permission: phong.info
+  thebai:
+    description: Rút thẻ bài phúc lợi 20 thẻ (1 lượt miễn phí mỗi ngày)
+    usage: /thebai [draw|free|info]
+    permission: phong.info
+  giatoc:
+    description: Quản lý Gia Tộc (create, join, leave, info, list)
+    usage: /giatoc <create|join|leave|info|list> [tên]
+    permission: phong.info
+  enchants:
+    description: Mở thư viện sách phù chú tiếng Việt 54 ô
+    usage: /enchants
+    permission: phong.info
+  menu:
+    description: Mở GUI chính của Thiếu Niên Tây Du
+    usage: /menu
+    permission: phong.menu
+  top:
+    description: Xem bảng xếp hạng tu tiên (/stats top)
+    usage: /top
+    aliases: [bxh, bangxephang]
+    permission: phong.info
+  settings:
+    description: Mở GUI cài đặt cá nhân (phím 4 chiêu, La Bàn, ẩn giáp)
+    usage: /settings
+    permission: phong.menu
+  report:
+    description: Báo lỗi hoặc nghi ngờ gian lận tới quản trị viên
+    usage: /report <lý do>
+    permission: phong.report
+  phongadmin:
+    description: Cổng quản trị các module Phong
+    usage: /phongadmin <status|reload|backup|migrate> [args]
+    permission: phong.admin
+
+permissions:
+  phong.info:
+    description: Dùng /tntd
+    default: true
+  phong.menu:
+    description: Dùng /menu
+    default: true
+  phong.profile:
+    description: Dùng /profile
+    default: true
+  phong.report:
+    description: Dùng /report
+    default: true
+  phong.profile.others:
+    description: Xem hồ sơ người khác
+    default: op
+  phong.nickname.use:
+    description: Dùng /nickname đổi biệt danh
+    default: true
+  phong.nickname.color:
+    description: Đổi màu biệt danh (preset Đông Phương)
+    default: true
+  phong.admin:
+    description: Dùng /phongadmin
+    default: op
+  tntd.command:
+    description: Tương thích tên quyền cũ
+    default: true
+    children:
+      phong.info: true
+  tntd.hoso:
+    description: Tương thích tên quyền cũ
+    default: true
+    children:
+      phong.profile: true
+  tntd.menu:
+    description: Tương thích tên quyền cũ
+    default: true
+    children:
+      phong.menu: true
+  tntd.admin:
+    description: Tương thích tên quyền cũ
+    default: op
+    children:
+      phong.admin: true
+  tntd.owner:
+    description: Tương thích tên quyền cũ
+    default: op
+    children:
+      phong.admin: true

@@ -1,0 +1,44 @@
+name: PhongEconomy
+version: 1.0.0
+main: vn.tntd.economy.PhongEconomyPlugin
+api-version: '1.21'
+description: Module kinh te THIEU NIEN TAY DU (A_PhongVN) - giao dich an toan, cho, shop, hop thu
+author: A_PhongVN
+website: local
+depend: [PhongCore, Vault]
+
+commands:
+  trade:
+    description: Giao dich truc tiep voi nguoi choi gan (<= 10 khoi)
+    usage: /trade <nguoi choi>
+    aliases: [giaodich]
+    permission: phong.eco.trade
+  worth:
+    description: Xem gia ban vat pham dang cam tai cua hang server
+    usage: /worth
+    permission: phong.eco.market
+  mail:
+    description: Hop thu nhan vat pham/tien tra ve va tien ban hang (54 o)
+    usage: /mail
+    aliases: [hopthu, mailbox]
+    permission: phong.eco.market
+  lock:
+    description: Khoa/mo khoa vat pham dang cam (IDEA-0718)
+    usage: /lock
+    aliases: [khoa]
+    permission: phong.eco.market
+  ecoadmin:
+    description: Quan tri kinh te /ecoadmin freeze|report|trace|reconcile
+    usage: /ecoadmin <freeze on|off|report|trace <tx>|reconcile>
+    permission: phong.eco.admin
+
+permissions:
+  phong.eco.trade:
+    description: Dung /giaodich
+    default: true
+  phong.eco.market:
+    description: Dung /cho /shop /hopthu
+    default: true
+  phong.eco.admin:
+    description: Quan tri kinh te (/phongadmin economy)
+    default: op

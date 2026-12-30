@@ -1,0 +1,43 @@
+# PhongEconomy 1.0.0 - cau hinh (A_PhongVN)
+currency:
+  display-name: "Linh Thạch"
+
+faucets:
+  # 3 nhiem vu ngay x 100 Linh Thach (API cho PhongWorld goi)
+  daily-quest-reward: 100
+  daily-quest-count: 3
+  # NPC thu mua nguyen lieu toi da 2000/nguoi/ngay
+  npc-sell-daily-cap: 2000
+
+market:
+  fee-percent: 5.0
+  expire-hours: 48
+  max-listings-per-player: 10
+  min-price: 1
+  max-price: 1000000
+
+trade:
+  max-distance: 10.0
+  confirm-delay-seconds: 3
+
+shop:
+  # Ten hien thi -> material; gia mua (buy) phai > gia ban (sell) de khong the mua-ban kiem loi
+  items:
+    APPLE:
+      buy: 20
+      sell: 8
+    BREAD:
+      buy: 30
+      sell: 12
+    WHEAT:
+      buy: 10
+      sell: 4
+    IRON_INGOT:
+      buy: 120
+      sell: 50
+    GOLD_INGOT:
+      buy: 300
+      sell: 120
+    DIAMOND:
+      buy: 1500
+      sell: 600

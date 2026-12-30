@@ -1,0 +1,108 @@
+# PhongWorld 1.0.0 - cau hinh the gioi (A_PhongVN)
+# Toa do (x, z; y chon theo dia hinh); hub 0,0 giu spawn 0 142 0
+realms:
+  hub:
+    display: "Trung Tâm"
+    x: 0
+    z: 0
+    y: 142
+    min-rank: 1
+    world: "world"
+    safe: true
+  hoaquason:
+    display: "Hoa Quả Sơn"
+    x: -600
+    z: -600
+    min-rank: 1
+    world: "world"
+    arena-radius: 40
+  longcung:
+    display: "Long Cung"
+    x: 600
+    z: -600
+    min-rank: 3
+    world: "world"
+    arena-radius: 40
+  diaphu:
+    display: "Địa Phủ"
+    x: -600
+    z: 600
+    min-rank: 5
+    world: "world"
+    arena-radius: 40
+  thiendinh:
+    display: "Thiên Đình"
+    x: 600
+    z: 600
+    min-rank: 7
+    world: "world"
+    arena-radius: 40
+  taythien:
+    display: "Tây Thiên"
+    x: 0
+    z: -1400
+    min-rank: 9
+    world: "world"
+    arena-radius: 40
+
+travel:
+  # 3 giay dung yen truoc khi dich chuyen; huy neu bi danh hoac di chuyen
+  warmup-seconds: 3
+  # khoang cach di chuyen toi da de coi la "dung yen" (khoi)
+  still-tolerance: 0.3
+  # Chan dich chuyen/khu vuc khi chua dang nhap AuthMe
+  require-auth: true
+
+nodes:
+  # Mỗi điểm nguyên liệu hồi sinh 5–15 phút; tọa độ tương đối quanh tâm cõi, lưu cooldown DB
+  respawn-min-seconds: 300
+  respawn-max-seconds: 900
+  cooldown-stored-in-db: true
+  # Số điểm nguyên liệu vật lý hiển thị quanh mỗi cõi (ItemDisplay/ArmorStand) và bán kính vòng tròn
+  points-per-realm: 5
+  radius: 14
+  items-per-coi:
+    hoaquason: [DaoTien, LinhMoc, HauMao, ThachNhu, LinhTuyen]
+    longcung: [LongLan, TranChau, SanHoHuyet, HaiTamThiet, GiaoTieu]
+    diaphu: [MinhThiet, HonHoa, BiNganHoa, UMinhThach, VongXuyenThuy]
+    thiendinh: [TinhThanSa, VanCam, LoiTinh, TienNgoc, CuuThienThiet]
+    taythien: [BoDeTu, KimLienTu, XaLoi, PhanDiep, PhatQuangSa]
+
+mobs:
+  # Bảng quái theo cõi: chỉ spawn khi có người chơi trong cõi, không spawn trong hub
+  enabled: true
+  interval-seconds: 20
+  # Số quái tối đa mỗi người chơi trong cõi
+  max-per-player: 4
+  hoaquason:
+    max: 6
+    types: [ZOMBIE, SKELETON, SPIDER]
+  longcung:
+    max: 6
+    types: [DROWNED, GUARDIAN, SQUID]
+  diaphu:
+    max: 6
+    types: [WITHER_SKELETON, ZOMBIE, STRAY]
+  thiendinh:
+    max: 6
+    types: [PILLAGER, VINDICATOR, BLAZE]
+  taythien:
+    max: 6
+    types: [HUSK, STRAY, PHANTOM]
+
+ambient:
+  # Âm thanh môi trường nhẹ theo cõi cho người chơi đã đăng nhập
+  enabled: true
+  interval-seconds: 45
+
+quests:
+  # 5 nhiệm vụ chuỗi chính mỗi cõi + 3 nhiệm vụ ngày xoay vòng; thưởng qua lệnh PhongCore `/tntd reward`
+  chain-per-realm: 5
+  daily-rotating: 3
+  daily-reward: 100
+  # Tiền tố ID quest để không trùng mẫu (Quests 5.3.2)
+  prefix: "TNTD_"
+
+gate:
+  # Chặn TẤT CẢ cách vào cõi khi không đủ bậc / chưa mở bảng (teleport, /tpa, /home, portal)
+  block-unauthorized-entry: true

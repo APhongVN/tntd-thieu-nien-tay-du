@@ -1,0 +1,245 @@
+package vn.aphongvn.phong.core.gui;
+
+import net.kyori.adventure.text.Component;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.SkullMeta;
+import vn.aphongvn.phong.api.CultivationService;
+import vn.aphongvn.phong.api.EconomyService;
+import vn.aphongvn.phong.api.MenuService;
+import vn.aphongvn.phong.api.ScreenLayout;
+import vn.aphongvn.phong.api.TextStyle;
+import vn.aphongvn.phong.core.PhongCore;
+import vn.aphongvn.phong.core.RankCatalog;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
+
+/**
+ * ProfileGui (/profile) — Hồ sơ nhân vật 54 ô (6×9), chỉ hiển thị dữ liệu thật:
+ * tên, biệt danh, rank, tộc, tướng, cảnh giới, tu vi, tài sản, tiến trình, thống kê.
+ * Không tạo dữ liệu giả; không phủ kính kín khung.
+ */
+public final class ProfileGui {
+
+    public static final int SIZE = 54;
+    public static final int HEADER_SLOT = 4;
+    public static final int RANK_SLOT = 20;
+    public static final int RACE_SLOT = 22;
+    public static final int NICK_SLOT = 24;
+    public static final int HERO_SLOT = 28;
+    public static final int CULTIVATION_SLOT = 30;
+    public static final int ASSET_SLOT = 32;
+    public static final int PROGRESS_SLOT = 38;
+    public static final int STATS_SLOT = 40;
+    public static final int TIME_SLOT = 42;
+    public static final int BACK_SLOT = ScreenLayout.SLOT_PREV;
+    public static final int SETTINGS_SLOT = 47;
+    public static final int CLOSE_SLOT = ScreenLayout.SLOT_CLOSE;
+
+    private final PhongCore plugin;
+    private final BaseScreen base;
+
+    public ProfileGui(PhongCore plugin) {
+        this.plugin = plugin;
+        this.base = new BaseScreen(plugin.menus());
+    }
+
+    public void open(Player viewer, Player target) {
+        if (viewer == null) return;
+        Player t = target == null ? viewer : target;
+        String plainNick = plugin.nicknamePlain(t.getUniqueId(), t.getName());
+        String displayNick = plugin.nicknameDisplay(t);
+        String group = plugin.groupOf(t);
+        RankCatalog.RankDef rankDef = RankCatalog.resolve(group);
+        String race = plugin.raceOf(t);
+        String hero = plugin.heroOf(t);
+        int rank = plugin.rankOf(t);
+        int stage = plugin.stageOf(t);
+        int step = plugin.stepOf(t);
+        long xp = plugin.tuviXp(t);
+        double bal = plugin.economy() == null ? 0.0 : plugin.economy().getBalance(t.getUniqueId());
+        String merit = meritOf(t.getUniqueId());
+        String quest = plugin.questOf(t);
+        String event = plugin.eventOf(t);
+
+        MenuService.Menu menu = base.create("Hồ sơ · " + t.getName(), SIZE);
+
+        ItemStack head = headOf(t, "§6✦ " + plainNick + " §8· §f" + t.getName(), List.of(
+                "§7Rank: " + rankDef.legacy + rankDef.badge + " §f" + rankDef.display + " §8(" + group + ")",
+                "§7Biệt danh: " + displayNick,
+                "§7Tộc: §d" + race,
+                "§7Tướng: §f" + (hero.isEmpty() ? "chưa chọn" : hero),
+                "§7Cảnh giới: §f" + plugin.rankName(rank) + " §8· Tầng " + stage + "/9 §8· Bước " + step + "/81",
+                "§e▸ Bấm để xem /hero hoặc dùng các nút bên dưới"));
+        menu.getInventory().setItem(HEADER_SLOT, head);
+
+        menu.getInventory().setItem(RANK_SLOT, icon(Material.NAME_TAG, "§6Rank · " + rankDef.display,
+                List.of("§7Nhóm: §f" + group + " §8· §7Thứ bậc: §f" + rankDef.weight,
+                        "§7Huy hiệu: " + rankDef.legacy + rankDef.badge,
+                        "§7Mô tả: §f" + rankDef.description,
+                        "§e▸ Bấm để mở bảng Rank (/rank)")));
+        base.buttonNoDebounce(menu, RANK_SLOT, menu.getInventory().getItem(RANK_SLOT), p -> {
+            p.closeInventory(); p.performCommand("rank");
+        });
+
+        menu.getInventory().setItem(RACE_SLOT, icon(Material.DRAGON_BREATH, "§dTộc · " + race,
+                List.of("§7Tộc hiện tại: §d" + race,
+                        "§7Tộc độc lập với tướng đang dùng (lưu vĩnh viễn)",
+                        "§7Chọn hoặc đổi tộc trong /race",
+                        "§e▸ Bấm để mở GUI chọn Tộc")));
+        base.buttonNoDebounce(menu, RACE_SLOT, menu.getInventory().getItem(RACE_SLOT), p -> {
+            p.closeInventory(); p.performCommand("race");
+        });
+
+        menu.getInventory().setItem(NICK_SLOT, icon(Material.OAK_SIGN, "§6Biệt danh · " + displayNick,
+                List.of("§7Biệt danh: " + displayNick,
+                        "§7Tên gốc hiển thị chat/TAB: §f" + plainNick,
+                        "§7Màu: §f" + NicknameServiceLabel.of(plugin, t.getUniqueId()) + " §8(" + plugin.nicknameColorKey(t.getUniqueId()) + ")",
+                        "§e▸ Bấm để mở GUI Biệt danh (/nickname)")));
+        base.buttonNoDebounce(menu, NICK_SLOT, menu.getInventory().getItem(NICK_SLOT), p -> {
+            p.closeInventory(); p.performCommand("nickname");
+        });
+
+        menu.getInventory().setItem(HERO_SLOT, icon(Material.GOLDEN_HOE, "§6Tướng · " + (hero.isEmpty() ? "chưa chọn" : hero),
+                List.of("§7Tướng hiện tại: §f" + (hero.isEmpty() ? "chưa chọn" : hero),
+                        "§7Sở hữu: §a" + ownedCount(t) + " §7tướng",
+                        "§e▸ Bấm để mở /hero")));
+        base.buttonNoDebounce(menu, HERO_SLOT, menu.getInventory().getItem(HERO_SLOT), p -> {
+            p.closeInventory(); p.performCommand("hero");
+        });
+
+        menu.getInventory().setItem(CULTIVATION_SLOT, icon(Material.EXPERIENCE_BOTTLE, "§6Tu vi · " + plugin.rankName(rank) + " " + stage + "/9",
+                List.of("§7Cảnh giới: §f" + plugin.rankName(rank) + " §8(Bậc " + rank + "/9 · Tầng " + stage + "/9)",
+                        "§7Tiến độ: §f" + step + "/81 bước §8· §7XP: §f" + xp,
+                        "§7Nhiệm vụ: §f" + quest,
+                        "§e▸ Bấm để mở bảng Tu vi (/stats)")));
+        base.buttonNoDebounce(menu, CULTIVATION_SLOT, menu.getInventory().getItem(CULTIVATION_SLOT), p -> {
+            p.closeInventory(); p.performCommand("stats");
+        });
+
+        menu.getInventory().setItem(ASSET_SLOT, icon(Material.GOLD_INGOT, "§6Tài sản",
+                List.of("§7Linh Thạch: §e" + String.format(Locale.ROOT, "%,.0f", bal) + " LT",
+                        "§7Công Đức: §b" + merit,
+                        "§e▸ Bấm để mở Hộp thư (/mail)")));
+        base.buttonNoDebounce(menu, ASSET_SLOT, menu.getInventory().getItem(ASSET_SLOT), p -> {
+            p.closeInventory(); p.performCommand("mail");
+        });
+
+        List<String> prog = new ArrayList<>();
+        prog.add("§7Hành trình: §f" + step + "/81 bước");
+        prog.add("§7Cảnh giới: §f" + plugin.rankName(rank) + " §8(Bậc " + rank + ")");
+        prog.add("§7Sự kiện: §e" + event);
+        prog.add("§7Số liệu lấy trực tiếp từ hồ sơ PhongCore/PhongRpg");
+        menu.getInventory().setItem(PROGRESS_SLOT, icon(Material.COMPASS, "§6Tiến trình chơi", prog));
+
+        double maxHp = maxHealthOf(t);
+        List<String> stats = new ArrayList<>();
+        stats.add("§7Máu hiện tại: §c" + String.format(Locale.ROOT, "%.1f", t.getHealth()) + "§7/§c" + String.format(Locale.ROOT, "%.1f", maxHp));
+        stats.add("§7Cấp độ Minecraft: §f" + t.getLevel());
+        stats.add("§7Chơi liên tục (thống kê gốc): §f" + playTimeOf(t));
+        stats.add("§7Thế giới: §f" + (t.getWorld() == null ? "?" : t.getWorld().getName()));
+        menu.getInventory().setItem(STATS_SLOT, icon(Material.IRON_SWORD, "§6Chỉ số", stats));
+
+        List<String> timeLore = new ArrayList<>();
+        timeLore.add("§7Tham gia: §f" + dateOf(t.getFirstPlayed()));
+        timeLore.add("§7Lần cuối: §f" + dateOf(t.getLastSeen() == 0 ? t.getLastPlayed() : t.getLastSeen()));
+        timeLore.add("§7Tên tài khoản gốc: §f" + t.getName());
+        menu.getInventory().setItem(TIME_SLOT, icon(Material.CLOCK, "§6Thời gian", timeLore));
+
+        base.buttonNoDebounce(menu, BACK_SLOT, icon(Material.COMPASS, "§6Về Đại Sảnh",
+                List.of("§7Mở /tntd — Đại Sảnh Menu 54 ô")), p -> {
+            p.closeInventory(); p.performCommand("tntd");
+        });
+        if (viewer.equals(t)) {
+            base.buttonNoDebounce(menu, SETTINGS_SLOT, icon(Material.REDSTONE_TORCH, "§6Cài đặt cá nhân",
+                    List.of("§7Bảng điểm, hiệu ứng, nhạc, giao dịch", "§e▸ Bấm để mở /settings")), p -> {
+                p.closeInventory(); p.performCommand("settings");
+            });
+        }
+        base.setCloseAt(menu, CLOSE_SLOT);
+        plugin.menus().open(viewer, menu);
+    }
+
+    private static String meritOf(UUID id) {
+        try {
+            var eco = org.bukkit.Bukkit.getPluginManager().getPlugin("PhongEconomy");
+            if (eco == null) return "0 CĐ";
+            Object v = eco.getClass().getMethod("meritPlain", UUID.class).invoke(eco, id);
+            return v == null ? "0 CĐ" : String.valueOf(v);
+        } catch (Throwable ignored) { return "0 CĐ"; }
+    }
+
+    private static int ownedCount(Player t) {
+        try {
+            var rpg = org.bukkit.Bukkit.getPluginManager().getPlugin("PhongRpg");
+            if (rpg == null) return 0;
+            Object svc = rpg.getClass().getMethod("rpg").invoke(rpg);
+            Object pr = svc.getClass().getMethod("get", Player.class).invoke(svc, t);
+            @SuppressWarnings("unchecked")
+            List<String> owned = (List<String>) pr.getClass().getField("ownedHeroes").get(pr);
+            return owned == null ? 0 : owned.size();
+        } catch (Throwable ignored) { return 0; }
+    }
+
+    private static double maxHealthOf(Player t) {
+        try {
+            var core = PhongCore.get();
+            return core == null || core.adapter() == null ? 20.0 : core.adapter().getMaxHealthBase(t);
+        } catch (Throwable ignored) { return 20.0; }
+    }
+
+    private static String playTimeOf(Player t) {
+        try {
+            long ticks = t.getStatistic(org.bukkit.Statistic.PLAY_ONE_MINUTE);
+            long sec = ticks / 20L;
+            long h = sec / 3600, m = (sec % 3600) / 60;
+            return h + " giờ " + m + " phút";
+        } catch (Throwable ignored) { return "0 giờ 0 phút"; }
+    }
+
+    private static String dateOf(long ms) {
+        if (ms <= 0) return "chưa có";
+        return new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date(ms));
+    }
+
+    private static ItemStack headOf(Player t, String name, List<String> loreLines) {
+        ItemStack it = new ItemStack(Material.PLAYER_HEAD);
+        ItemMeta meta = it.getItemMeta();
+        if (meta != null) {
+            if (meta instanceof SkullMeta skull) {
+                try { skull.setOwningPlayer(t); } catch (Throwable ignored) { }
+            }
+            meta.displayName(TextStyle.legacy(name));
+            List<Component> lore = new ArrayList<>();
+            for (String s : loreLines) lore.add(TextStyle.legacy(s));
+            vn.aphongvn.phong.api.TextStyle.setWrappedLore(meta, lore);
+            it.setItemMeta(meta);
+        }
+        return it;
+    }
+
+    private static ItemStack icon(Material mat, String name, List<String> loreLines) {
+        ItemStack it = new ItemStack(mat);
+        ItemMeta meta = it.getItemMeta();
+        if (meta != null) {
+            meta.displayName(TextStyle.legacy(name));
+            List<Component> lore = new ArrayList<>();
+            for (String s : loreLines) lore.add(TextStyle.legacy(s));
+            vn.aphongvn.phong.api.TextStyle.setWrappedLore(meta, lore);
+            it.setItemMeta(meta);
+        }
+        return it;
+    }
+
+    private static final class NicknameServiceLabel {
+        static String of(PhongCore core, UUID id) {
+            var c = vn.aphongvn.phong.core.NicknameService.colorOf(core.nicknameColorKey(id));
+            return c.label;
+        }
+    }
+}

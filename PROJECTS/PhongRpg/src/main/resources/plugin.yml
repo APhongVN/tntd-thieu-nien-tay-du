@@ -1,0 +1,68 @@
+name: PhongRpg
+version: 2.0.0
+main: vn.tntd.rpg.PhongRpgPlugin
+api-version: '1.21'
+description: Module tu luyện THIẾU NIÊN TÂY DU (A_PhongVN) - 30 tướng, 9 bậc x 9 tầng, đột phá, XP
+author: A_PhongVN
+website: local
+depend: [PhongCore]
+softdepend: [Vault, LuckPerms, WorldGuard, WorldEdit, MythicMobs, PlaceholderAPI, AuthMe]
+
+commands:
+  stats:
+    description: Mở bảng tu vi 54 ô (cảnh giới, tầng, tỉ lệ đột phá) hoặc xếp hạng top
+    usage: /stats [top]
+    aliases: [tuvi, cultivation]
+    permission: phong.rpg.use
+  hero:
+    description: Mở GUI chọn 1 trong 30 tướng Tây Du đã sở hữu (5 chỉ số + 4 chiêu)
+    usage: /hero [số|tên]
+    aliases: [chontuong]
+    permission: phong.rpg.use
+  race:
+    description: Mở GUI chọn Tộc Tây Du độc lập với tướng (7 tộc)
+    usage: /race
+    aliases: [toc, chontoc, tribe]
+    permission: phong.rpg.use
+  heroshop:
+    description: Mở cửa hàng Lệnh Bài Tướng 54 ô (30 tướng, mua vĩnh viễn)
+    usage: /heroshop [info|buy <tên|số>]
+    aliases: [shophero]
+    permission: phong.rpg.use
+  dotpha:
+    description: Đột phá từ tầng 9 lên bậc kế tiếp
+    usage: /dotpha
+    aliases: [breakthrough]
+    permission: phong.rpg.use
+  uitest:
+    description: Kiểm tra dấu tiếng Việt / UI cho Visual QA (IDEA-0722)
+    usage: /uitest diacritics
+    permission: phong.rpg.admin
+
+permissions:
+  phong.rpg.use:
+    description: Dùng các lệnh RPG cơ bản
+    default: true
+  phong.rpg.admin:
+    description: Quản trị tu vi (/phongadmin rpg)
+    default: op
+  tntd.tuvi:
+    description: Tương thích tên quyền cũ
+    default: true
+    children:
+      phong.rpg.use: true
+  tntd.chontuong:
+    description: Tương thích tên quyền cũ
+    default: true
+    children:
+      phong.rpg.use: true
+  tntd.chieu:
+    description: Tương thích tên quyền cũ
+    default: true
+    children:
+      phong.rpg.use: true
+  tntd.tuvi.set:
+    description: Tương thích tên quyền cũ
+    default: op
+    children:
+      phong.rpg.admin: true

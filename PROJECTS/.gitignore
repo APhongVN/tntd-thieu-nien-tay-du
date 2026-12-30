@@ -1,0 +1,6 @@
+﻿.gradle/
+**/build/
+ThieuNienTayDu/
+TntdBackup/
+*.class
+*.log

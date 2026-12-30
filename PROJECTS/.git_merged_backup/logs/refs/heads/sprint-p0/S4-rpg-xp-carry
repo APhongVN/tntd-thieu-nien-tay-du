@@ -1,0 +1,2 @@
+0000000000000000000000000000000000000000 3f7cb3c7d196e7ba743f6a8f719f71ca39a046d5 Thanh Phong <ASUS@ThanhPhong.(none)> 1798177383 +0700	branch: Created from HEAD
+3f7cb3c7d196e7ba743f6a8f719f71ca39a046d5 8ffba424b4370618d79751832a490d8aba2956dc TNTD-Agent <agent@local> 1798177508 +0700	commit: fix(ISSUE-004): XpCarryLogic no double carry, canTake=req-xp, XpEventHook returns effective amount (IDEA-0041,0050)

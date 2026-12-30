@@ -1,0 +1,24 @@
+name: PhongSkills
+version: 1.0.0
+main: vn.tntd.skills.PhongSkillsPlugin
+api-version: '1.21'
+description: Module ky nang THIEU NIEN TAY DU (A_PhongVN) - 40 chieu, noi tai, vu khi, VFX
+author: A_PhongVN
+website: local
+depend: [PhongCore, PhongRpg]
+softdepend: [MythicMobs, WorldGuard, PlaceholderAPI]
+
+commands:
+  skills:
+    description: Mo GUI ky nang 54 o (4 chieu + noi tai, sat thuong, hoi chieu, phim tuy chinh)
+    usage: /skills
+    aliases: [kynang]
+    permission: phong.skill.use
+
+permissions:
+  phong.skill.use:
+    description: Dung chieu va GUI ky nang
+    default: true
+  phong.skill.admin:
+    description: Quan tri ky nang
+    default: op

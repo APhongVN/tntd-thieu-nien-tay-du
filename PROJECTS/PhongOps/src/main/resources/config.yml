@@ -1,0 +1,37 @@
+# PhongOps 1.0.0 — cấu hình vận hành: sao lưu, sức khỏe, resource pack (A_PhongVN)
+backup:
+  # Mỗi 6 giờ
+  interval-hours: 6
+  # Giữ 4 bản gần nhất, 7 bản ngày, 4 bản tuần
+  keep-recent: 4
+  keep-daily: 7
+  keep-weekly: 4
+  # Bỏ qua và cảnh báo nếu ổ đĩa trống < 5 GB
+  min-free-gb: 5
+  # Thư mục backup (tương đối với SERVER_PAPER)
+  folder: "PHONGOPS_BACKUPS"
+  # Các thư mục dữ liệu cần sao lưu (tương đối với SERVER_PAPER)
+  include-worlds: ["world", "world_hub", "world_nether", "world_the_end"]
+  include-dirs: ["plugins", "config"]
+  # Bỏ qua file lớn trong plugins (jar) để giảm thời gian
+  skip-plugin-jars: false
+
+health:
+  tps-warn: 18.0
+  mspt-warn: 40.0
+  heap-warn: 0.85
+  disk-warn-gb: 5.0
+  alert-cooldown-minutes: 15
+
+resourcepack:
+  # Gói tài nguyên gốc tùy chọn (icon bảo vật, vũ khí); không bắt buộc, game vanilla vẫn chơi được
+  enabled: true
+  zip-name: "tntd_resourcepack.zip"
+  # Chỉ phục vụ trong LAN — IP máy chủ và cổng HTTP
+  lan-only: true
+  host: "127.0.0.1"
+  # Địa chỉ bind HTTP (0.0.0.0 để mọi máy LAN truy cập được)
+  bind-host: "0.0.0.0"
+  port: 8123
+  # Thư mục nguồn ảnh gốc hoặc file zip gói Full đã dựng (tương đối với thư mục cha của SERVER_PAPER)
+  assets-dir: "STAGING/P27_TEST_READY/PACK_DIST/tntd_pack_full.zip"

@@ -1,0 +1,20 @@
+plugins { id 'java-library' }
+group = 'vn.aphongvn.phong'
+version = '1.0.0'
+repositories {
+    mavenCentral()
+    maven { url = uri('https://repo.papermc.io/repository/maven-public/') }
+}
+dependencies {
+    compileOnly files('../PhongCore/build/libs/PhongCore-2.0.0.jar')
+    compileOnly 'com.destroystokyo.paper:paper-api:1.16.5-R0.1-SNAPSHOT'
+    testImplementation 'com.destroystokyo.paper:paper-api:1.16.5-R0.1-SNAPSHOT'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation files('../PhongCore/build/libs/PhongCore-2.0.0.jar')
+    testImplementation files('../../SERVER_PAPER/libraries/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar')
+    testImplementation files('../../SERVER_PAPER/libraries/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar')
+}
+tasks.withType(JavaCompile).configureEach { options.release = 16; options.encoding = 'UTF-8' }
+tasks.withType(Test).configureEach { useJUnitPlatform() }
+jar { archiveBaseName = 'PhongBoss'; archiveVersion = '1.0.0'; duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

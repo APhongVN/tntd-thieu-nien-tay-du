@@ -1,0 +1,2 @@
+0000000000000000000000000000000000000000 8470fcbdd21580990d0acccae723ff719889a4e1 Thanh Phong <ASUS@ThanhPhong.(none)> 1798178557 +0700	branch: Created from HEAD
+8470fcbdd21580990d0acccae723ff719889a4e1 511c4457d036a975c6c1c1960a36e88ce1e17c6e TNTD-Agent <agent@local> 1798178619 +0700	commit: fix(ISSUE-019): ResourcePackLogic pack_format 75 + min/max, tntd namespace, RAM cache zip, remove hardcoded LAN IP (IDEA-0761..0763,0783)

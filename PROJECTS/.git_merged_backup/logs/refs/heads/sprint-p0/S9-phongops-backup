@@ -1,0 +1,2 @@
+0000000000000000000000000000000000000000 e0625ce7d1bd112eb3d9e9d3e4165a438ef2f532 Thanh Phong <ASUS@ThanhPhong.(none)> 1798178146 +0700	branch: Created from HEAD
+e0625ce7d1bd112eb3d9e9d3e4165a438ef2f532 3cd0da4935de879a4dc0cc6bb2cdebcb4ae42c64 TNTD-Agent <agent@local> 1798178429 +0700	commit: fix(ISSUE-008): PhongOps backup entirely async, skip hot phong.db/*-wal/*-shm, VACUUM INTO via sqlite-jdbc, valid manifest guard (IDEA-0201,0202,0204)

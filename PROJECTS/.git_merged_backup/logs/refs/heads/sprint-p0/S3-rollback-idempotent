@@ -1,0 +1,2 @@
+0000000000000000000000000000000000000000 56c6099525d94ed87e42f2c3aea404bfdebe5a11 Thanh Phong <ASUS@ThanhPhong.(none)> 1798177239 +0700	branch: Created from HEAD
+56c6099525d94ed87e42f2c3aea404bfdebe5a11 3f7cb3c7d196e7ba743f6a8f719f71ca39a046d5 TNTD-Agent <agent@local> 1798177383 +0700	commit: fix(ISSUE-003): idempotent economy rollback via ledger rollback_<tx> check (IDEA-0682)

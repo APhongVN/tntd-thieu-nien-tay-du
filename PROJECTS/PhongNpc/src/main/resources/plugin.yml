@@ -1,0 +1,26 @@
+name: PhongNpc
+version: 1.0.0
+main: vn.tntd.npc.PhongNpcPlugin
+api-version: '1.21'
+description: NPC thông minh có hội thoại tiếng Việt, hoạt ảnh ItemDisplay/TextDisplay, bảo vệ NPC — Thiếu Niên Tây Du
+author: A_PhongVN
+website: local
+depend: [PhongCore]
+softdepend: [PhongRpg, PhongEconomy, PhongCraft, PhongSkills, WorldGuard, MythicMobs, BetterModel, AuthMe, Quests]
+
+commands:
+  npc:
+    description: Xem danh sách NPC và trò chuyện nhanh
+    usage: /npc [list|talk <id>]
+    permission: phong.npc.use
+
+permissions:
+  phong.npc.use:
+    description: Dùng lệnh /npc và trò chuyện với NPC
+    default: true
+  phong.npc.admin:
+    description: Quản trị NPC (/phongadmin npc ...)
+    default: op
+  phong.npc.bypass:
+    description: Bỏ qua bảo vệ NPC khi đánh
+    default: op

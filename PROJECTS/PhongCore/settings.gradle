@@ -1,0 +1,2 @@
+rootProject.name = 'PhongCore'
+include 'core-api', 'core', 'adapter-legacy', 'adapter-modern'

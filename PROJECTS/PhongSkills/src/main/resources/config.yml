@@ -1,0 +1,60 @@
+# PhongSkills 1.0.0 - cấu hình kỹ năng (A_PhongVN)
+damage:
+  # DAMAGE = max(floor, targetMaxHp * p) * (1 + bonus)
+  # slots 1-4: p = 4%, 6%, 8%, 15%; floor = 3, 5, 7, 12
+  percent: [0.04, 0.06, 0.08, 0.15]
+  floor: [3.0, 5.0, 7.0, 12.0]
+  # cooldown 5, 10, 18, 60 giây
+  cooldown-seconds: [5, 10, 18, 60]
+  # bậc mở khóa: 1, 2, 4, 6
+  unlock-rank: [1, 2, 4, 6]
+  # bonus = rank bonus + weapon bonus, tối đa 40%
+  max-bonus: 0.40
+  rank-bonus-per-rank: 0.02
+  # chống boss: một đòn tối đa 1.5% máu tối đa
+  boss-hit-cap: 0.015
+  # PvP: x0.4 và áp luật chênh bậc (Phase 2 PhongRpg)
+  pvp-multiplier: 0.4
+  pvp-max-rank-diff: 2
+  # tầm đánh cơ bản (khối)
+  range: 6.0
+
+passives:
+  ton-ngo-khong:
+    dodge: 0.10
+  tru-bat-gioi:
+    max-health: 4.0
+  thai-thuong-lao-quan:
+    cooldown-reduction: 0.10
+  duong-ngoc-hoan:
+    heal-nearby: 1.0
+    heal-interval-seconds: 5
+    radius: 8.0
+  phi-thien:
+    no-fall-damage: true
+  hang-ma:
+    undead-bonus: 0.10
+  nhu-lai:
+    damage-reduction: 0.10
+  bach-cot-phu-nhan:
+    lifesteal: 0.05
+  luc-nhi-mi-hau:
+    speed-buff: 0.15
+    speed-duration-seconds: 3
+  duong-tam-tang:
+    ally-xp-bonus: 0.10
+    radius: 10.0
+
+vfx:
+  # Tối đa hạt mỗi tick cho một lần thi triển / toàn server
+  max-particles-per-tick-per-cast: 150
+  max-particles-per-tick-server: 600
+  view-distance: 32.0
+  windup-ticks: 6
+  phap-tuong-rank: 7
+
+skill-mode:
+  # Bấm Shift + F (đổi tay) để bật/tắt chế độ chiến đấu
+  enabled: true
+  # Phím tắt trong config (chỉ để tài liệu; client gửi SWAP_HAND)
+  toggle-key: "SHIFT+F"

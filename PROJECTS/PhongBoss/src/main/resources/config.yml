@@ -1,0 +1,78 @@
+# PhongBoss 1.0.0 - cau hinh (A_PhongVN)
+schedule:
+  # Gio server (24h)
+  hour: 20
+  minute: 0
+  # Canh bao truoc (phut)
+  warnings: [10, 5, 1]
+  # Boss bien mat sau bao nhieu phut
+  despawn-minutes: 20
+  # Reset neu khong con nguoi choi trong arena (giay)
+  empty-reset-seconds: 60
+  # Thoi diem co dinh he so HP sau khi spawn (giay)
+  hp-fix-seconds: 60
+
+bosses:
+  HonTheMaVuong:
+    display: "Hỗn Thế Ma Vương"
+    realm: "Hoa Quả Sơn"
+    day: "MON"
+    base-hp: 4000
+    arena: "world,-600,142,-600"
+    mob: "ZOMBIE"
+    color: "RED"
+  DaLong:
+    display: "Đà Long"
+    realm: "Long Cung"
+    day: "WED"
+    base-hp: 5000
+    arena: "world,600,142,-600"
+    mob: "DROWNED"
+    color: "BLUE"
+  HacBachVoThuong:
+    display: "Hắc Bạch Vô Thường"
+    realm: "Địa Phủ"
+    day: "FRI"
+    base-hp: 4500
+    arena: "world,-600,142,600"
+    mob: "WITHER_SKELETON"
+    color: "PURPLE"
+  CuLinhThan:
+    display: "Cự Linh Thần"
+    realm: "Thiên Đình"
+    day: "SAT"
+    base-hp: 6000
+    arena: "world,600,142,600"
+    mob: "IRON_GOLEM"
+    color: "YELLOW"
+  DaiBangKimSiDieu:
+    display: "Đại Bằng Kim Sí Điểu"
+    realm: "Tây Thiên"
+    day: "SUN"
+    base-hp: 5500
+    arena: "world,0,142,-1400"
+    mob: "PHANTOM"
+    color: "GREEN"
+
+combat:
+  # HP = base * (1 + 0.6 * (players - 1))
+  hp-per-player: 0.6
+  # Pha tai 70% va 35%
+  phase-percent: [70, 35]
+  # canh bao mat dat toi thieu 1.5 giay
+  ground-warning-seconds: 1.5
+  # Tam roi arena
+  arena-radius: 40
+
+rewards:
+  min-damage-share: 0.05
+  # XP share cua pool 100
+  xp-pool: 100
+  # Tien share cua pool 2000-5000 (random)
+  money-min: 2000
+  money-max: 5000
+  # Vat pham
+  yeu-dan-min: 1
+  yeu-dan-max: 2
+  chan-kinh-chance: 0.05
+  chan-kinh-pity: 20

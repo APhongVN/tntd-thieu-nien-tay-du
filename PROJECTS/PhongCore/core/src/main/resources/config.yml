@@ -1,0 +1,41 @@
+# PhongCore 2.0.0 - cấu hình (A_PhongVN)
+announce-on-start: true
+
+scoreboard:
+  enabled: true
+  # ĐẠI TU 100 ĐIỂM: sidebar đầy đủ 11 dòng thời gian thực (online/max, giờ, uptime, TPS, tướng, chủng tộc, cõi, nhiệm vụ, sự kiện, tiền...)
+  max-lines: 14
+  refresh-ticks: 20
+  title: "Thiếu Niên Tây Du"
+
+chat:
+  prefix-enabled: true
+
+database:
+  # Ghi dữ liệu bẩn mỗi bao nhiêu giây
+  flush-seconds: 60
+  # Chặn lưu hồ sơ nếu nạp thất bại (không bao giờ ghi đè bằng hồ sơ trống)
+  block-save-on-load-failure: true
+
+text:
+  # true: giữ nguyên nguyên âm có dấu khi smallCaps (dùng khi glyph dấu hiển thị lỗi trên client vanilla)
+  keep-accented-unchanged: true
+  # true: bỏ qua smallCaps hoàn toàn (chỉ dùng khi khẩn cấp)
+  force-plain: false
+
+backup:
+  folder: "backups"
+
+parallel:
+  enabled: true
+
+plugins:
+  # Module bổ sung (được nạp qua ServicesManager)
+  default-enabled: true
+
+# Bảo vệ tài khoản chủ (UUID đã xác minh) khỏi kick/ban nhầm từ AntiCheat/AntiBot.
+# Không dùng tên hiển thị; chỉ khớp đúng UUID offline của A_PhongVN.
+owner-protection:
+  enabled: true
+  uuid: "8c43efd2-3a09-39bc-877e-2293485f9c3f"
+  name: "A_PhongVN"

@@ -1,0 +1,235 @@
+﻿# PhongNpc 1.0.0 — NPC có hội thoại, hoạt ảnh, bảo vệ (A_PhongVN)
+# Tọa độ y: nếu <= 0 hoặc auto-ground: true thì tự chọn mặt đất cao nhất tại (x, z)
+settings:
+  face-radius: 15.0
+  # NPC dùng model người chơi A_PhongVN (Mannequin 1.21.9+, skin chính chủ tải sẵn trong jar)
+  # false hoặc server < 1.21.9: dùng dân làng làm phương án dự phòng
+  player-model: true
+  # Tự dựng lại NPC nếu bị mất (theo chu kỳ), xóa NPC sót sau restart
+  auto-respawn: true
+  respawn-interval-seconds: 8
+  # Tự chọn cao độ mặt đất tại (x, z)
+  auto-ground: true
+  # Khoảng cách tối đa để hiện hạt hiệu ứng quanh NPC (khối)
+  vfx-radius: 32.0
+  # Mỗi bao nhiêu tick phát 1 hạt hiệu ứng nhẹ quanh NPC (0 = tắt)
+  vfx-interval-ticks: 80
+
+# NPC mặc định: sứ giả tại Trung Tâm (hub) và các cõi
+npcs:
+  - id: hub_huongdan
+    name: "Quan Thế Âm"
+    title: "§eHướng Dẫn Nhập Môn · /help"
+    action: "help"
+    world: "world_hub"
+    x: 4
+    y: 0
+    z: 0
+    profession: "LIBRARIAN"
+    color: "YELLOW"
+  - id: hub_tudao
+    name: "Trấn Nguyên Tử"
+    title: "§6Tu Vi & Đột Phá · /stats"
+    action: "stats"
+    world: "world_hub"
+    x: -4
+    y: 0
+    z: 0
+    profession: "CLERIC"
+    color: "GOLD"
+  - id: hub_thuongnhan
+    name: "Trư Bát Giới"
+    title: "§aCửa Hàng · /shop"
+    action: "shop"
+    world: "world_hub"
+    x: 0
+    y: 0
+    z: 4
+    profession: "FARMER"
+    color: "GREEN"
+  - id: hub_renluyen
+    name: "Thái Tử Na Tra"
+    title: "§bXưởng Chế Tạo · /chetao"
+    action: "chetao"
+    world: "world_hub"
+    x: 0
+    y: 0
+    z: -4
+    profession: "WEAPONSMITH"
+    color: "AQUA"
+  - id: hub_sukien
+    name: "Sa Ngộ Tịnh"
+    title: "§cNhiệm Vụ Tây Du · /nhiemvu"
+    action: "nhiemvu"
+    world: "world_hub"
+    x: 4
+    y: 0
+    z: 4
+    profession: "NITWIT"
+    color: "RED"
+  - id: hub_dichchuyen
+    name: "Bạch Long Mã"
+    title: "§dBản Đồ 5 Cõi · /warps"
+    action: "warps"
+    world: "world_hub"
+    x: -4
+    y: 0
+    z: 4
+    profession: "ARMORER"
+    color: "LIGHT_PURPLE"
+  - id: hub_kynang
+    name: "Tôn Ngộ Không"
+    title: "§eKỹ Năng Tướng · /skills"
+    action: "skills"
+    world: "world_hub"
+    x: 4
+    y: 0
+    z: -4
+    profession: "BUTCHER"
+    color: "WHITE"
+  - id: hub_cholink
+    name: "Hồng Hài Nhi"
+    title: "§9Trợ Lý AI · /ask"
+    action: "ask"
+    world: "world_hub"
+    x: -4
+    y: 0
+    z: -4
+    profession: "CARTOGRAPHER"
+    color: "BLUE"
+  - id: hoaquason_su
+    name: "Sơn Thần Hoa Quả"
+    title: "§6Cõi Hoa Quả Sơn"
+    action: "coi"
+    realm: "hoaquason"
+    world: "world_hoa_qua_son"
+    x: -594
+    y: 151
+    z: -600
+    profession: "NITWIT"
+    color: "GOLD"
+  - id: longcung_su
+    name: "Long Cung Sứ Giả"
+    title: "§bCõi Long Cung"
+    action: "coi"
+    realm: "longcung"
+    world: "world_long_cung"
+    x: 606
+    y: 151
+    z: -600
+    profession: "CLERIC"
+    color: "AQUA"
+  - id: diaphu_su
+    name: "Âm Phủ Phán Quan"
+    title: "§5Cõi Địa Phủ"
+    action: "coi"
+    realm: "diaphu"
+    world: "world_dia_phu"
+    x: -606
+    y: 151
+    z: 600
+    profession: "CLERIC"
+    color: "DARK_PURPLE"
+  - id: thiendinh_su
+    name: "Thiên Đình Tiên Quan"
+    title: "§eCõi Thiên Đình"
+    action: "coi"
+    realm: "thiendinh"
+    world: "world_thien_dinh"
+    x: 606
+    y: 151
+    z: 600
+    profession: "LIBRARIAN"
+    color: "YELLOW"
+  - id: taythien_su
+    name: "Phật Tử Tây Thiên"
+    title: "§6Cõi Tây Thiên"
+    action: "coi"
+    realm: "taythien"
+    world: "world_tay_thien"
+    x: 6
+    y: 151
+    z: -1400
+    profession: "CLERIC"
+    color: "GOLD"
+  - id: hub_hero_shop
+    name: "Đường Tam Tạng"
+    title: "§6Cửa Hàng Tướng · /heroshop"
+    action: "heroshop"
+    world: "world_hub"
+    x: -28
+    y: 0
+    z: -10
+    profession: "LIBRARIAN"
+    color: "GOLD"
+  - id: hub_training
+    name: "Lý Thiên Vương"
+    title: "§eXếp hạng Tu Tiên · /rank"
+    action: "rank"
+    world: "world_hub"
+    x: 34
+    y: 0
+    z: -10
+    profession: "NITWIT"
+    color: "RED"
+  - id: hub_arena
+    name: "Nhị Lang Thần"
+    title: "§cRút Thẻ Bài Ngày · /thebai"
+    action: "thebai"
+    world: "world_hub"
+    x: 40
+    y: 0
+    z: -24
+    profession: "NITWIT"
+    color: "DARK_RED"
+  - id: hub_event
+    name: "Thái Bạch Kim Tinh"
+    title: "§dLịch sự kiện · /events"
+    action: "events"
+    world: "world_hub"
+    x: 0
+    y: 0
+    z: 30
+    profession: "CLERIC"
+    color: "LIGHT_PURPLE"
+  - id: hub_boss_portal
+    name: "Ngưu Ma Vương"
+    title: "§4Boss Thế Giới · /boss"
+    action: "boss"
+    world: "world_hub"
+    x: 0
+    y: 0
+    z: 46
+    profession: "ARMORER"
+    color: "RED"
+  - id: hub_secret
+    name: "Bồ Đề Tổ Sư"
+    title: "§5Thư Viện Phù Chú · /enchants"
+    action: "enchants"
+    world: "world_hub"
+    x: -44
+    y: 0
+    z: -124
+    profession: "LIBRARIAN"
+    color: "DARK_PURPLE"
+  - id: thuonghai_trade
+    name: "Long Vương Thương Gia"
+    title: "§bChợ Đấu Giá · /ah"
+    action: "ah"
+    world: "world_hub"
+    x: -20
+    y: 0
+    z: 16
+    profession: "FARMER"
+    color: "AQUA"
+  - id: taythien_craft
+    name: "Thái Thượng Lão Quân"
+    title: "§6Cường Hóa Vũ Khí · /enhance"
+    action: "enhance"
+    world: "world_hub"
+    x: 20
+    y: 0
+    z: 14
+    profession: "WEAPONSMITH"
+    color: "GOLD"
+

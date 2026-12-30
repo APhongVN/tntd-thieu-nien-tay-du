@@ -1,0 +1,2 @@
+0000000000000000000000000000000000000000 c4b34cbfc6ab5020d5e9c484e21754497b4aa0e6 Thanh Phong <ASUS@ThanhPhong.(none)> 1798180566 +0700	branch: Created from HEAD
+c4b34cbfc6ab5020d5e9c484e21754497b4aa0e6 7299c1c3985eba2a9a9d4f0ed46226ef0f0360ad TNTD-Agent <agent@local> 1798180567 +0700	commit: fix(ISSUE-017,ISSUE-001): CraftItems.makeMaterial no random KEY_UUID; TradeService always debit both sides including zero (reaudit regression)

@@ -1,0 +1,116 @@
+# PhongCraft 1.0.0 — 27 nguyên liệu, công thức chế tạo, cường hóa vũ khí +0..+12 (A_PhongVN)
+enhance:
+  max-level: 12
+  # Chi phí mỗi cấp: cost(L) = 100 * (L+1)^2 Linh Thạch
+  cost-base: 100
+  # Tỉ lệ: min(95, max(20, 100 - 7*L) + 8*số_lần_thất_bại), cấp 0 luôn 100%
+  base-chance: 100
+  per-level-penalty: 7
+  min-chance: 20
+  per-fail-bonus: 8
+  max-chance: 95
+  # Mỗi cấp +2% sát thương vũ khí (tối đa +24% ở +12)
+  bonus-per-level: 2.0
+  # Thất bại từ +7 trở lên tụt 1 cấp; không bao giờ phá hủy vật phẩm
+  drop-from-level: 7
+
+pills:
+  # Đan tăng tu vi: +20% XP trong 30 phút, không cộng dồn (dùng lại chỉ làm mới)
+  xp-bonus-percent: 20.0
+  duration-minutes: 30
+
+materials:
+  HoaQuaSon:
+    - DaoTien
+    - LinhMoc
+    - HauMao
+    - ThachNhu
+    - LinhTuyen
+  LongCung:
+    - LongLan
+    - TranChau
+    - SanHoHuyet
+    - HaiTamThiet
+    - GiaoTieu
+  DiaPhu:
+    - MinhThiet
+    - HonHoa
+    - BiNganHoa
+    - UMinhThach
+    - VongXuyenThuy
+  ThienDinh:
+    - TinhThanSa
+    - VanCam
+    - LoiTinh
+    - TienNgoc
+    - CuuThienThiet
+  TayThien:
+    - BoDeTu
+    - KimLienTu
+    - XaLoi
+    - PhanDiep
+    - PhatQuangSa
+  Boss:
+    - YeuDan
+    - ChanKinhTanPhien
+
+# Công thức đọc từ YAML: id, result (mã nguyên liệu PDC / XpPill), result-name, materials {mã: số lượng}
+recipes:
+  - id: tinh_dan
+    result: YeuDan
+    result-name: "Tinh Đan"
+    materials:
+      DaoTien: 3
+      LinhTuyen: 2
+  - id: chi_ton
+    result: YeuDan
+    result-name: "Chỉ Tôn Đan"
+    materials:
+      YeuDan: 2
+      XaLoi: 1
+      KimLienTu: 1
+  - id: linh_phu
+    result: ChanKinhTanPhien
+    result-name: "Linh Phù"
+    materials:
+      HauMao: 2
+      PhanDiep: 2
+      PhatQuangSa: 1
+  - id: khai_linh
+    result: ChanKinhTanPhien
+    result-name: "Khai Linh Ấn"
+    materials:
+      MinhThiet: 3
+      TinhThanSa: 2
+      BoDeTu: 1
+  - id: tang_tu_vi_dan
+    result: XpPill
+    result-name: "Tăng Tu Vi Đan"
+    materials:
+      DaoTien: 2
+      ThachNhu: 2
+      LinhTuyen: 1
+      TinhThanSa: 1
+  - id: tinh_thiet_an
+    result: XpPill
+    result-name: "Tinh Thiết Tăng Tu Đan"
+    materials:
+      CuuThienThiet: 1
+      LoiTinh: 2
+      VanCam: 2
+      HonHoa: 1
+  - id: cuu_chuyen_dan
+    result: XpPill
+    result-name: "Cửu Chuyển Hoàn Đan"
+    materials:
+      ChanKinhTanPhien: 1
+      BoDeTu: 2
+      XaLoi: 2
+      YeuDan: 1
+  - id: yeu_dan_luyen
+    result: YeuDan
+    result-name: "Yêu Đan Tinh Luyện"
+    materials:
+      UMinhThach: 2
+      VongXuyenThuy: 2
+      GiaoTieu: 1

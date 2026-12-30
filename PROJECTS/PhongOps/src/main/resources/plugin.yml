@@ -1,0 +1,14 @@
+name: PhongOps
+version: 1.0.0
+main: vn.tntd.ops.PhongOpsPlugin
+api-version: '1.21'
+description: Module van hanh THIEU NIEN TAY DU (A_PhongVN) - sao luu 6h, manifest SHA-256, health, resource pack
+author: A_PhongVN
+website: local
+depend: [PhongCore]
+softdepend: [PhongBot, PhongEconomy]
+
+permissions:
+  phong.ops.admin:
+    description: Quan tri van hanh (/phongadmin ops)
+    default: op
