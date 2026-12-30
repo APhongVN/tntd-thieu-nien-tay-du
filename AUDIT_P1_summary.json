@@ -1,0 +1,303 @@
+{
+  "repo": "APhongVN/tntd-thieu-nien-tay-du",
+  "branch": "main",
+  "commit": "dac1318a06e73878c2ac39ba2fc681c487388ff0",
+  "audit_time": "2026-12-30T20:29:00+07:00",
+  "scope": "P1 Core Kernel & Platform",
+  "score": 48,
+  "confidence": "HIGH",
+  "repo_access_verified": true,
+  "repository_visibility": "public",
+  "inventory": {
+    "tree_entries": 2977,
+    "blob_files": 2670,
+    "p1_scope_blob_files": 100,
+    "deep_primary_artifacts": 14,
+    "method": "Full GitHub tree inventory plus risk-based source/config/test sample; no local checkout or binary review."
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "name": "Module boundaries/dependency direction/API compatibility",
+      "score": 6,
+      "max": 10,
+      "verdict": "PARTIAL",
+      "evidence": [
+        {
+          "path": "PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/PhongCore.java",
+          "lines": "92-125",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/PhongCore.java#L92-L125"
+        },
+        {
+          "path": "PROJECTS/PhongCore/core/build.gradle",
+          "lines": "1-19",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/build.gradle#L1-L19"
+        }
+      ],
+      "risk": "Service contracts exist; Paper/Java targets diverge."
+    },
+    {
+      "id": 2,
+      "name": "Lifecycle/registration/reload/disable/error containment",
+      "score": 5,
+      "max": 10,
+      "verdict": "NEEDS_WORK",
+      "evidence": [
+        {
+          "path": "PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/PhongCore.java",
+          "lines": "205-220",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/PhongCore.java#L205-L220"
+        },
+        {
+          "path": "PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java",
+          "lines": "698-751",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java#L698-L751"
+        }
+      ],
+      "risk": "Shutdown/drain and late submission race."
+    },
+    {
+      "id": 3,
+      "name": "DB schema/migration/transaction/atomicity",
+      "score": 4,
+      "max": 10,
+      "verdict": "PARTIAL",
+      "evidence": [
+        {
+          "path": "PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java",
+          "lines": "35-90",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java#L35-L90"
+        },
+        {
+          "path": "PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java",
+          "lines": "136-180",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java#L136-L180"
+        }
+      ],
+      "risk": "Migration groups lack atomic transaction."
+    },
+    {
+      "id": 4,
+      "name": "Concurrency/thread safety/main-thread correctness",
+      "score": 3,
+      "max": 10,
+      "verdict": "FAILING_EVIDENCE",
+      "evidence": [
+        {
+          "path": "PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java",
+          "lines": "698-790",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java#L698-L790"
+        },
+        {
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/actions/runs/52735010113"
+        }
+      ],
+      "risk": "Commit-matched contention and shutdown tests fail."
+    },
+    {
+      "id": 5,
+      "name": "Persistence failure/backup recovery/data-loss resilience",
+      "score": 4,
+      "max": 10,
+      "verdict": "PARTIAL",
+      "evidence": [
+        {
+          "path": "PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java",
+          "lines": "162-180",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java#L162-L180"
+        }
+      ],
+      "risk": "Backup result lacks explicit artifact integrity status."
+    },
+    {
+      "id": 6,
+      "name": "Shared GUI/event/click safety",
+      "score": 8,
+      "max": 10,
+      "verdict": "STRONG_STATIC",
+      "evidence": [
+        {
+          "path": "PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/MenuServiceImpl.java",
+          "lines": "97-145",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/MenuServiceImpl.java#L97-L145"
+        }
+      ],
+      "risk": "No client proof tied to current SHA."
+    },
+    {
+      "id": 7,
+      "name": "Text/item/component abstraction/safe serialization",
+      "score": 7,
+      "max": 10,
+      "verdict": "GOOD_STATIC",
+      "evidence": [
+        {
+          "path": "PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/gui/BaseScreen.java",
+          "lines": "25-75",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/gui/BaseScreen.java#L25-L75"
+        }
+      ],
+      "risk": "Not every serializer deeply sampled."
+    },
+    {
+      "id": 8,
+      "name": "Command/event/service contracts and validation",
+      "score": 6,
+      "max": 10,
+      "verdict": "PARTIAL",
+      "evidence": [
+        {
+          "path": "PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/PhongCore.java",
+          "lines": "118-125",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/PhongCore.java#L118-L125"
+        }
+      ],
+      "risk": "Cross-module permission and invalid lifecycle tests incomplete."
+    },
+    {
+      "id": 9,
+      "name": "Unit/integration test quality and failure paths",
+      "score": 2,
+      "max": 10,
+      "verdict": "FAILING",
+      "evidence": [
+        {
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/actions/runs/52735010113"
+        },
+        {
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/actions/runs/52734881199"
+        }
+      ],
+      "risk": "12/42 tests fail on audited commit."
+    },
+    {
+      "id": 10,
+      "name": "Reproducible build/deploy/rollback/checksum/toolchain",
+      "score": 3,
+      "max": 10,
+      "verdict": "WEAK",
+      "evidence": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "lines": "1-30",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/.github/workflows/ci.yml#L1-L30"
+        },
+        {
+          "path": "SCRIPTS/build_and_deploy.ps1",
+          "lines": "12-70",
+          "url": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/SCRIPTS/build_and_deploy.ps1#L12-L70"
+        }
+      ],
+      "risk": "No wrapper; hard-coded paths and machine-local dependencies."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P1-F01",
+      "severity": "BLOCKER",
+      "confidence": "HIGH",
+      "title": "Commit-matched core CI has 12 failing tests",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/actions/runs/52735010113",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/actions/runs/52734881199"
+      ],
+      "impact": "Core persistence/ledger invariants are not verified; later module test loop is not reached.",
+      "reproduce": "Inspect both runs for the exact audit SHA and :core:test result."
+    },
+    {
+      "id": "P1-F02",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "Writer shutdown can exit before drain task is queued",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java#L698-L751"
+      ],
+      "impact": "Pending writes can remain stranded during disable/reload.",
+      "reproduce": "Race submit() against shutdown(); assert all accepted futures finish and pendingWrites reaches zero."
+    },
+    {
+      "id": "P1-F03",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "Build/toolchain targets diverge and build scripts are machine-specific",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/build.gradle#L1-L19",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/adapter-modern/build.gradle#L1-L16",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/.github/workflows/ci.yml#L1-L30",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/SCRIPTS/build_and_deploy.ps1#L12-L70"
+      ],
+      "impact": "Clean CI/developer checkouts may not reproduce the same build.",
+      "reproduce": "Build clean Windows and Linux checkouts using only committed wrapper/dependencies."
+    },
+    {
+      "id": "P1-F04",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "title": "Migration groups are not wrapped in a transaction",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java#L136-L160"
+      ],
+      "impact": "Crash during a multi-statement migration may leave partial schema.",
+      "reproduce": "Inject failure between DDL statements and restart."
+    },
+    {
+      "id": "P1-F05",
+      "severity": "MEDIUM",
+      "confidence": "MEDIUM",
+      "title": "Backup API does not expose a verified artifact result",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/Database.java#L162-L180"
+      ],
+      "impact": "Callback/file presence is not an integrity proof.",
+      "reproduce": "Inject VACUUM INTO failure and assert explicit FAILED result."
+    }
+  ],
+  "top_actions": [
+    {
+      "priority": "P0",
+      "action": "Fix all 12 current core test failures",
+      "owner_role": "Core maintainer",
+      "dependency": "Reproduce exact audit SHA",
+      "acceptance_test": "42/42 baseline tests plus new regressions pass on clean CI",
+      "estimate": "L"
+    },
+    {
+      "priority": "P0",
+      "action": "Add writer admission/drain state machine",
+      "owner_role": "Core maintainer",
+      "dependency": "P1-F02",
+      "acceptance_test": "10,000 concurrent submit/disable cycles with no stranded writes",
+      "estimate": "M"
+    },
+    {
+      "priority": "P1",
+      "action": "Make migrations transactional and failure-injection tested",
+      "owner_role": "DB owner",
+      "dependency": "Schema v10",
+      "acceptance_test": "Crash between statements yields complete old or complete new schema",
+      "estimate": "M"
+    },
+    {
+      "priority": "P1",
+      "action": "Pin toolchain and commit Gradle wrapper",
+      "owner_role": "Build engineer",
+      "dependency": "Owner target decision",
+      "acceptance_test": "Windows/Linux clean build and matching artifact hash",
+      "estimate": "L"
+    },
+    {
+      "priority": "P1",
+      "action": "Expose verified backup outcome",
+      "owner_role": "DB/Ops owner",
+      "dependency": "Database API",
+      "acceptance_test": "Integrity/hash checked before backup is marked complete",
+      "estimate": "M"
+    }
+  ],
+  "unknowns": [
+    "Production Java target (21 or 25) is not consistent across project documents/scripts.",
+    "Whether legacy Paper 1.16.5 is a supported core target or only a legacy adapter target is unclear.",
+    "No evidence all 10 plugin tests ran on the audited commit because core tests fail first.",
+    "No live server reload or release JAR byte comparison was performed."
+  ]
+}
