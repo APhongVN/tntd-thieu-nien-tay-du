@@ -41,7 +41,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class PhongSkillsPlugin extends JavaPlugin implements Listener, TabExecutor {
 
-    private static final String PREFIX = "§a[§bTNTD§a] §f";
+    private static final String PREFIX = "§8[§bTNTD§8] §f";
 
     private PhongCore core;
     private PlatformAdapter adapter;

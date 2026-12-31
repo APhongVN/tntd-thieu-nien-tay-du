@@ -54,7 +54,7 @@ import java.util.concurrent.atomic.AtomicLong;
  */
 public final class PhongCore extends JavaPlugin implements Listener {
 
-    public static final String PREFIX = "[TNTD] ";
+    public static final String PREFIX = "§8[§bTNTD§8] §f";
     public static final String BRAND = "Thiếu Niên Tây Du";
     public static final String AUTHOR = "A_PhongVN";
 
@@ -194,7 +194,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
         });
 
         if (getConfig().getBoolean("announce-on-start", true)) {
-            Bukkit.broadcast(TextStyle.plainStyle(Component.text(PREFIX + BRAND + " - " + AUTHOR
+            Bukkit.broadcast(TextStyle.plainStyle(Component.text(PREFIX + BRAND + " §7- §f" + AUTHOR
                     + " | PhongCore 2.0.0 sẵn sàng.").color(NamedTextColor.AQUA)));
         }
         getLogger().info("PhongCore 2.0.0 enabled — tác giả " + AUTHOR
@@ -280,8 +280,8 @@ public final class PhongCore extends JavaPlugin implements Listener {
                 out.add("§9│ §f" + TextStyle.smallCapsVi("Cảnh giới") + ": " + rHex + TextStyle.bold(RankCatalog.realmName(rank)));
                 out.add("§9│ §f" + TextStyle.smallCapsVi("Linh Thạch") + ": §6" + balanceOf(p));
                 out.add("§9│ §f" + TextStyle.smallCapsVi("Tộc") + ": §d" + raceOf(p));
-                out.add("§9│ §f" + TextStyle.smallCapsVi("Thẻ bài") + ": §e" + cardCountOf(p) + "§f/§e20");
-                out.add("§9│ §f" + TextStyle.smallCapsVi("Gia tộc") + ": §b" + clanOf(p));
+                out.add("§9│ §f" + TextStyle.smallCapsVi("Thẻ bài") + ": §e" + cardCountOf(p) + "§8/§e21");
+                out.add("§9│ §f" + TextStyle.smallCapsVi("Tông môn") + ": §b" + clanOf(p));
                 return out;
             }
         });
@@ -293,9 +293,12 @@ public final class PhongCore extends JavaPlugin implements Listener {
                 List<String> out = new ArrayList<>();
                 String nowStr = java.time.LocalDateTime.now(java.time.ZoneId.of("Asia/Ho_Chi_Minh"))
                         .format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss dd/MM"));
+                String dateStr = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Ho_Chi_Minh"))
+                        .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
                 out.add(TextStyle.bold("§e▸ §b" + TextStyle.smallCapsVi("SERVER")));
+                out.add("§9│ §f" + TextStyle.smallCapsVi("Ngày") + ": §a" + dateStr);
                 out.add("§9│ §f" + TextStyle.smallCapsVi("Giờ thực") + ": §d" + nowStr);
-                out.add("§9│ §f" + TextStyle.smallCapsVi("Online") + ": §a" + Bukkit.getOnlinePlayers().size() + "§f/§a" + maxPlayers());
+                out.add("§9│ §f" + TextStyle.smallCapsVi("Online") + ": §a" + Bukkit.getOnlinePlayers().size() + "§8/§7" + maxPlayers());
                 return out;
             }
         });
@@ -460,7 +463,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         Player p = e.getPlayer();
-        e.joinMessage(TextStyle.plainStyle(Component.text("§8[§bTNTD§8] §f" + p.getName() + " §7đã tham gia máy chủ.")));
+        e.joinMessage(TextStyle.plainStyle(Component.text("§8[§bTNTD§8] §a" + p.getName() + " §fđã tham gia máy chủ.")));
         PlayerProfile pr = database.getCached(p.getUniqueId());
         if (pr.isSaveBlocked()) {
             messageService.send(p, "admin.db-fail");
@@ -679,7 +682,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
             if (rep > 3) {
                 e.setCancelled(true);
                 Bukkit.getScheduler().runTask(this, () -> {
-                    if (p.isOnline()) msg(p, "§c✕ Bạn đã gửi lặp câu này quá 3 lần — tin nhắn bị ẩn!");
+                    if (p.isOnline()) msg(p, "§c✕ Bạn đã nhắn lặp lại tin nhắn này quá nhiều lần - vui lòng thử lại sau!");
                 });
                 return;
             }
@@ -756,7 +759,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
         if (messageService != null) {
             messageService.sendRaw(to, messageService.prefix() + text);
         } else {
-            to.sendMessage(TextStyle.plainStyle(Component.text("§a[§bTNTD§a] " + text)));
+            to.sendMessage(TextStyle.plainStyle(Component.text(PREFIX + text)));
         }
     }
 
@@ -988,6 +991,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
             case "repair": return rankPerks.handleRepair(sender);
             case "buff": return rankPerks.handleBuff(sender);
             case "thebai": return rankPerks.handleTheBai(sender, args);
+            case "tongmon":
             case "giatoc": return rankPerks.handleGiaToc(sender, args);
             case "nick": {
                 if (!sender.hasPermission("phong.admin") && !sender.isOp()) {
@@ -1006,7 +1010,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
         String prefix = args.length == 0 ? "" : args[args.length - 1].toLowerCase(Locale.ROOT);
         List<String> out = new ArrayList<>();
         switch (name) {
-            case "giatoc" -> {
+            case "tongmon", "giatoc" -> {
                 if (args.length == 1) {
                     for (String s : List.of("create", "join", "leave", "info", "list")) if (s.startsWith(prefix)) out.add(s);
                 } else if (args.length == 2 && "join".equalsIgnoreCase(args[0])) {

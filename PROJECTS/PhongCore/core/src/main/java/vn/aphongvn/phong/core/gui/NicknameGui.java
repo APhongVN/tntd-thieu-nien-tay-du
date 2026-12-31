@@ -155,11 +155,26 @@ public final class NicknameGui {
             });
         }
 
-        base.buttonNoDebounce(menu, UNEQUIP_TAG_SLOT, icon(Material.LEAD, "§eGỡ Biệt Hiệu Đang Đeo",
-                List.of("§8 · §fẨn hậu tố sau tên (không mất sở hữu)",
-                        "§e▸ Bấm để gỡ")), player -> {
-            ns.equipTag(player.getUniqueId(), "");
-            plugin.msg(player, "§aĐã gỡ biệt hiệu hiển thị sau tên.");
+        String activeTag = ns.activeTagId(p.getUniqueId());
+        boolean wearing = activeTag != null && !activeTag.isEmpty();
+        base.buttonNoDebounce(menu, UNEQUIP_TAG_SLOT, icon(wearing ? Material.RED_DYE : Material.LIME_DYE,
+                wearing ? "§eTắt Biệt Hiệu Đang Đeo" : "§aBật Lại Biệt Hiệu Đã Chọn",
+                List.of("§8 · §fBật/tắt hậu tố sau tên (không mất sở hữu)",
+                        "§8 · §fTrạng thái: " + (wearing ? "§aĐANG BẬT" : "§cĐANG TẮT"),
+                        wearing ? "§e▸ Bấm để tắt" : "§e▸ Bấm để bật")), player -> {
+            String cur = ns.activeTagId(player.getUniqueId());
+            if (cur != null && !cur.isEmpty()) {
+                ns.equipTag(player.getUniqueId(), "");
+                plugin.msg(player, "§aĐã tắt biệt hiệu hiển thị sau tên.");
+            } else {
+                String last = ns.lastOwnedTag(player.getUniqueId());
+                if (last == null || last.isEmpty()) {
+                    plugin.msg(player, "§cBạn chưa sở hữu biệt hiệu nào — hãy mua trước.");
+                } else {
+                    ns.equipTag(player.getUniqueId(), last);
+                    plugin.msg(player, "§aĐã bật lại biệt hiệu đang sở hữu.");
+                }
+            }
             open(player);
         });
 

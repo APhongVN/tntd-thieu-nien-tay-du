@@ -448,18 +448,15 @@ public final class RpgGui {
             String tex = cachedHeroTextures.get(hero);
             if (tex == null || tex.isEmpty()) return;
             java.util.UUID id = java.util.UUID.nameUUIDFromBytes(("tntd_hero_" + hero).getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            Object profile;
-            try {
-                profile = Bukkit.class.getMethod("createProfile", java.util.UUID.class, String.class)
-                        .invoke(null, id, "TNTDHero");
-            } catch (Throwable t1) {
-                profile = Bukkit.getServer().getClass().getMethod("createProfile", java.util.UUID.class, String.class)
-                        .invoke(Bukkit.getServer(), id, "TNTDHero");
-            }
-            Class<?> ppCls = Class.forName("com.destroystokyo.paper.profile.ProfileProperty");
-            Object prop = ppCls.getConstructor(String.class, String.class).newInstance("textures", tex);
-            profile.getClass().getMethod("setProperty", ppCls).invoke(profile, prop);
-            sm.getClass().getMethod("setPlayerProfile", Class.forName("com.destroystokyo.paper.profile.PlayerProfile"))
+            // P48: dùng interface công khai (PlayerProfile/SkullMeta) — lớp CraftMetaSkull không public
+            // nên reflection Method.invoke trên meta.getClass() bị IllegalAccessException trên Java 25.
+            Class<?> profileCls = Class.forName("com.destroystokyo.paper.profile.PlayerProfile");
+            Object profile = Bukkit.class.getMethod("createProfile", java.util.UUID.class, String.class)
+                    .invoke(null, id, "TNTDHero");
+            Class<?> propCls = Class.forName("com.destroystokyo.paper.profile.ProfileProperty");
+            Object prop = propCls.getConstructor(String.class, String.class).newInstance("textures", tex);
+            profileCls.getMethod("setProperty", propCls).invoke(profile, prop);
+            org.bukkit.inventory.meta.SkullMeta.class.getMethod("setPlayerProfile", profileCls)
                     .invoke(sm, profile);
         } catch (Throwable t) {
             vn.aphongvn.phong.api.Diag.debug("RpgGui.applyHeroSkullTexture", t);

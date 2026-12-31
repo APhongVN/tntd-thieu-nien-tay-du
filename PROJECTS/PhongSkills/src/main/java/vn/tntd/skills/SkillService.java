@@ -169,7 +169,7 @@ public final class SkillService {
         // P44: Thông báo thi triển chiêu qua tellraw (Adventure Component)
         try {
             p.sendMessage(vn.aphongvn.phong.api.TextStyle.legacy(
-                    "§b[TNTD] §f✦ Đã thi triển §e" + spec.label + " §8(§b-" + spec.mana + " Mana §8· §c" + Math.round(totalMs / 1000.0) + "s hồi§8)"));
+                    "§8[§bTNTD§8] §f✦ Đã thi triển §e" + spec.label + " §8(§b-" + spec.mana + " Mana §8· §c" + Math.round(totalMs / 1000.0) + "s hồi§8)"));
         } catch (Throwable ignored) { }
         notifyGuardExempt(p);
 

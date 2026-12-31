@@ -194,35 +194,67 @@ public final class HeroItems implements Listener {
 
     /** P46: Vũ khí mặc định hình CÂY CỜ cho tân thủ — độc lập hoàn toàn với tướng, không khóa. */
     public ItemStack makeStarterFlagWeapon(Player owner) {
-        ItemStack it = new ItemStack(Material.GOLDEN_SWORD);
+        // P48: vũ khí là BANNER (người chơi yêu cầu), tên là tên vũ khí (không gọi "Cờ"),
+        // ẩn hiệu ứng banner khi cầm tay bằng HIDE_ADDITIONAL_TOOLTIP + unbreakable.
+        Material bannerMat = Material.matchMaterial("BANNER");
+        if (bannerMat == null) bannerMat = Material.matchMaterial("WHITE_BANNER");
+        ItemStack it = new ItemStack(bannerMat == null ? Material.GOLDEN_SWORD : bannerMat);
+        try {
+            org.bukkit.block.banner.PatternType baseType;
+            try { baseType = org.bukkit.block.banner.PatternType.valueOf("BASE"); }
+            catch (Throwable t) { baseType = org.bukkit.block.banner.PatternType.STRIPE_BOTTOM; }
+            org.bukkit.block.banner.Pattern p0 = new org.bukkit.block.banner.Pattern(
+                    org.bukkit.DyeColor.RED, baseType);
+            org.bukkit.block.banner.Pattern p1 = new org.bukkit.block.banner.Pattern(
+                    org.bukkit.DyeColor.YELLOW, org.bukkit.block.banner.PatternType.STRIPE_MIDDLE);
+            org.bukkit.block.banner.Pattern p2 = new org.bukkit.block.banner.Pattern(
+                    org.bukkit.DyeColor.ORANGE, org.bukkit.block.banner.PatternType.CROSS);
+            var bmeta = (org.bukkit.inventory.meta.BannerMeta) it.getItemMeta();
+            if (bmeta != null) {
+                bmeta.addPattern(p0); bmeta.addPattern(p1); bmeta.addPattern(p2);
+                it.setItemMeta(bmeta);
+            }
+        } catch (Throwable ignored) { }
         ItemMeta meta = it.getItemMeta();
         if (meta != null) {
-            meta.displayName(TextStyle.legacyAllowBold(TextStyle.gradientHex("✦ Thương Thiên Chiến Kỳ ✦", "#FDE68A", "#F97316", true)));
+            meta.displayName(TextStyle.legacyAllowBold(TextStyle.gradientHex("✦ Thương Thiên Thần Đao ✦", "#FDE68A", "#F97316", true)));
             List<String> lore = List.of(
-                    LoreComposer.ornateSection("Thương Thiên Chiến Kỳ", "§6", "§e", 32),
-                    "§7Chiến kỳ khai thiên, dẫn lối hành giả bước vào Tây Du.",
+                    LoreComposer.ornateSection("Thương Thiên Thần Đao", "§6", "§e", 32),
+                    "§7Thần đao khai thiên, dẫn lối hành giả bước vào Tây Du.",
                     "",
                     LoreComposer.section("Chỉ Số", "§8", "§6", 32),
-                    "  §c⚔ Sát Thương: §f12 §c(+6 Dọn Quái)",
-                    "  §c⚔ Công Kích [PvE]: §a+12%",
-                    "  §c❤ Máu Tối Đa: §a+20",
+                    "§c⚔ Sát Thương: §f12 §8· §aDọn Quái +6",
+                    "§c⚔ PvE: §a+12% §8· §c❤ Máu: §a+20",
                     "",
                     LoreComposer.section("Cẩm Thuật", "§8", "§b", 32),
-                    "  §e⚡ Kích Hoạt: §fĐánh Thường §7(Tăng 5% ST mỗi đòn, tối đa 5 lớp)",
-                    "  §e⚡ Bị Động: §fThương Thiên Hộ Thể §7(+2 Giáp khi cầm tay)",
+                    "§e⚡ Kích Hoạt: §fĐánh Thường §7(Tăng 5% ST mỗi đòn, tối đa 5 lớp)",
+                    "§e⚡ Bị Động: §fThương Thiên Hộ Thể §7(+2 Giáp khi cầm tay)",
                     "",
                     LoreComposer.section("Ô Ngọc", "§8", "§d", 32),
-                    "  §8◈ §7Ô Ngọc [ATK] Trống",
-                    "  §8◈ §7Ô Ngọc [ATK] Trống",
-                    "  §8◈ §7Ô Ngọc [DEF] Trống",
-                    "  §8◈ §7Ô Ngọc [CRIT] Trống",
+                    "§8◈ §fÔ Ngọc [ATK] [Trống]",
+                    "§8◈ §fÔ Ngọc [ATK] [Trống]",
+                    "§8◈ §fÔ Ngọc [DEF] [Trống]",
+                    "§8◈ §fÔ Ngọc [CRIT] [Trống]",
                     "",
-                    "§6✦ Phẩm Chất: §ePhàm Khí §8· §fKhởi Đầu",
-                    "§8✦ TNTD ✦"
+                    "§8Cường Hóa: §e+0§8/§e12"
             );
             LoreComposer.apply(meta, lore);
             meta.getPersistentDataContainer().set(new NamespacedKey(plugin, "flag_weapon"), PersistentDataType.STRING, "starter");
             meta.setUnbreakable(true);
+            // Ẩn mọi dòng thuộc tính vanilla + hiệu ứng banner trên vũ khí khi cầm tay
+            try {
+                // P48: ẩn mọi dòng thuộc tính vanilla + hiệu ứng banner khi cầm tay (reflection an toàn 1.16-1.21)
+                Class<?> flagCls = Class.forName("org.bukkit.inventory.ItemFlag");
+                java.util.List<Object> flags = new java.util.ArrayList<>();
+                for (String fn : new String[]{"HIDE_ATTRIBUTES", "HIDE_UNBREAKABLE", "HIDE_ENCHANTS", "HIDE_ADDITIONAL_TOOLTIP", "HIDE_POTION_EFFECTS"}) {
+                    try { flags.add(flagCls.getField(fn).get(null)); } catch (Throwable ignored2) { }
+                }
+                if (!flags.isEmpty()) {
+                    Object arr = java.lang.reflect.Array.newInstance(flagCls, flags.size());
+                    for (int fi = 0; fi < flags.size(); fi++) java.lang.reflect.Array.set(arr, fi, flags.get(fi));
+                    org.bukkit.inventory.meta.ItemMeta.class.getMethod("addItemFlags", arr.getClass()).invoke(meta, arr);
+                }
+            } catch (Throwable ignored) { }
             it.setItemMeta(meta);
         }
         ItemModelUtil.apply(it, "flag_weapon_default");
@@ -363,8 +395,18 @@ public final class HeroItems implements Listener {
                 it.setItemMeta(fresh);
             }
         }
+        // P48: gắn model SAU khi đã setItemMeta để không bị ghi đè; icon 4 ô kỹ năng giờ có texture riêng
         ItemModelUtil.apply(it, SYSTEM_MODEL[Math.max(0, Math.min(3, idx))]);
         ItemModelUtil.applyCooldownGroup(it, "skill_cd_" + (idx + 1));
+        try {
+            ItemMeta dbg = it.getItemMeta();
+            if (dbg != null) {
+                Object model = dbg.getClass().getMethod("getItemModel").invoke(dbg);
+                if (Boolean.FALSE.equals(dbg.getClass().getMethod("hasItemModel").invoke(dbg))) {
+                    ItemModelUtil.apply(it, SYSTEM_MODEL[Math.max(0, Math.min(3, idx))]);
+                }
+            }
+        } catch (Throwable ignored) { }
         return it;
     }
 

@@ -8,9 +8,9 @@ public final class ChatFormatter {
 
     private ChatFormatter() {}
 
-    public static final String PREFIX_TNTD = "§a[§bTNTD§a] §f";
-    public static final String PREFIX_BOT_HELPER = "§a[§bBotHelper-TNTD§a] §f";
-    public static final String PREFIX_BOT_ADMIN = "§a[§bBotHelper-TNTD§a] §f";
+    public static final String PREFIX_TNTD = "§8[§bTNTD§8] §f";
+    public static final String PREFIX_BOT_HELPER = "§8[§bBotHelper-TNTD§8] §f";
+    public static final String PREFIX_BOT_ADMIN = "§8[§bBotHelper-TNTD§8] §f";
     public static final String PREFIX_STAFF = "§e[STAFF] §7";
 
     /** Tên hiển thị chat an toàn: escape + giới hạn 16 ký tự. */

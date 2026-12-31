@@ -72,9 +72,10 @@ commands:
     description: Rút thẻ bài phúc lợi 20 thẻ (1 lượt miễn phí mỗi ngày)
     usage: /thebai [draw|free|info]
     permission: phong.info
-  giatoc:
-    description: Quản lý Gia Tộc (create, join, leave, info, list)
-    usage: /giatoc <create|join|leave|info|list> [tên]
+  tongmon:
+    description: Quản lý Tông Môn (create, join, leave, info, list)
+    usage: /tongmon <create|join|leave|info|list> [tên]
+    aliases: [giatoc, tongmen]
     permission: phong.info
   enchants:
     description: Mở thư viện sách phù chú tiếng Việt 54 ô

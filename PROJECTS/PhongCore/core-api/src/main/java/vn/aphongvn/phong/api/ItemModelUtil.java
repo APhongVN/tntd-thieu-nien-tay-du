@@ -21,7 +21,10 @@ public final class ItemModelUtil {
         try {
             ItemMeta meta = item.getItemMeta();
             if (meta == null) return false;
-            meta.getClass().getMethod("setItemModel", NamespacedKey.class)
+            // Dùng interface công khai lúc chạy (Paper 1.21.4+) thay vì lớp implementation
+            // (CraftMetaItem không public → Method.invoke trên impl class thất bại trên Java 25).
+            Class<?> runtimeMeta = Class.forName("org.bukkit.inventory.meta.ItemMeta");
+            runtimeMeta.getMethod("setItemModel", NamespacedKey.class)
                     .invoke(meta, new NamespacedKey("tntd", modelId));
             item.setItemMeta(meta);
             return true;
@@ -115,13 +118,31 @@ public final class ItemModelUtil {
         try {
             ItemMeta meta = item.getItemMeta();
             if (meta == null) return false;
-            Object cd = meta.getClass().getMethod("getUseCooldown").invoke(meta);
-            if (cd != null) {
-                cd.getClass().getMethod("setCooldownGroup", NamespacedKey.class)
-                        .invoke(cd, new NamespacedKey("tntd", groupKey));
-                meta.getClass().getMethod("setUseCooldown", cd.getClass().getInterfaces()[0]).invoke(meta, cd);
+            // Paper 1.21.11: ItemMeta#getUseCooldown() trả org.bukkit.inventory.meta.components.UseCooldownComponent
+            Object comp;
+            try {
+                comp = org.bukkit.inventory.meta.ItemMeta.class.getMethod("getUseCooldown").invoke(meta);
+            } catch (Throwable t) { return false; }
+            if (comp == null) return false;
+            NamespacedKey key = new NamespacedKey("tntd", groupKey);
+            try {
+                comp.getClass().getMethod("setCooldownGroup", NamespacedKey.class).invoke(comp, key);
+                org.bukkit.inventory.meta.ItemMeta.class.getMethod("setUseCooldown",
+                        Class.forName("org.bukkit.inventory.meta.components.UseCooldownComponent")).invoke(meta, comp);
                 item.setItemMeta(meta);
                 return true;
+            } catch (Throwable t) {
+                // fallback: builder API UseCooldown.useCooldown(float).cooldownGroup(Key)
+                try {
+                    Class<?> cls = Class.forName("io.papermc.paper.datacomponent.item.UseCooldown");
+                    Object builder = cls.getMethod("useCooldown", float.class).invoke(null, 1.0f);
+                    builder.getClass().getMethod("cooldownGroup", net.kyori.adventure.key.Key.class)
+                            .invoke(builder, net.kyori.adventure.key.Key.key("tntd:" + groupKey));
+                    Object cd = builder.getClass().getMethod("build").invoke(builder);
+                    org.bukkit.inventory.meta.ItemMeta.class.getMethod("setUseCooldown", cls).invoke(meta, cd);
+                    item.setItemMeta(meta);
+                    return true;
+                } catch (Throwable t2) { return false; }
             }
         } catch (Throwable ignored) { }
         return false;

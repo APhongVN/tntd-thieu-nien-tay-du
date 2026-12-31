@@ -109,7 +109,7 @@ public final class SettingsGui {
                     } catch (Throwable ignored) { }
                 }
                 if (key.equals("hideArmor")) {
-                    player.sendMessage(TextStyle.legacy("§6[TNTD] §fĐã chuyển ẩn hiển thị giáp: "
+                    player.sendMessage(TextStyle.legacy("§8[§bTNTD§8] §fĐã chuyển ẩn hiển thị giáp: "
                             + (settings.get(player.getUniqueId()).hideArmor ? "§aBẬT" : "§cTẮT")));
                 }
                 open(player);

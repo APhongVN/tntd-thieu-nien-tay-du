@@ -630,7 +630,8 @@ public final class NpcService implements Listener {
                         .invoke(nameTag, enumValue("org.bukkit.entity.TextDisplay$TextAlignment", "CENTER")); } catch (Throwable ignored) { }
                 try { textDisplayCls.getMethod("setDefaultBackground", boolean.class).invoke(nameTag, false); } catch (Throwable ignored) { }
                 // P46 FIX: Paper 1.21.11 dùng TextDisplay.text(Component) (KHÔNG có setText(Component)!)
-                String displayStr = "§6✦ §f" + d.name + (d.title == null || d.title.isBlank() ? "" : "\n" + d.title);
+                // P48 (M1-13): chỉ hiện tên NPC phía trên đầu (không kèm danh hiệu/lệnh)
+                String displayStr = "§e" + (d.name == null || d.name.isBlank() ? d.id : d.name);
                 Component styled = vn.aphongvn.phong.api.TextStyle.plainStyle(vn.aphongvn.phong.api.TextStyle.legacy(displayStr));
                 boolean setOk = false;
                 try {

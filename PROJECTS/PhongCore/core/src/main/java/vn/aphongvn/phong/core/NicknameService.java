@@ -156,6 +156,12 @@ public final class NicknameService {
     }
 
     /** Hậu tố biệt hiệu đặt SAU tên người chơi (rỗng nếu chưa chọn). */
+    /** P48: biệt hiệu sở hữu gần nhất (để bật lại nhanh khi đang tắt). */
+    public String lastOwnedTag(UUID id) {
+        java.util.List<String> owned = ownedTags(id);
+        return owned.isEmpty() ? "" : owned.get(owned.size() - 1);
+    }
+
     public String activeTagSuffix(UUID id) {
         TitleTag t = tagById(activeTagId(id));
         return t == null ? "" : " " + t.colored();

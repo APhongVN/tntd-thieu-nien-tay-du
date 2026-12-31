@@ -12,7 +12,7 @@ commands:
   stats:
     description: Mở bảng tu vi 54 ô (cảnh giới, tầng, tỉ lệ đột phá) hoặc xếp hạng top
     usage: /stats [top]
-    aliases: [tuvi, cultivation]
+    aliases: [tuvi, cultivation, canhgioi, realm]
     permission: phong.rpg.use
   hero:
     description: Mở GUI chọn 1 trong 30 tướng Tây Du đã sở hữu (5 chỉ số + 4 chiêu)

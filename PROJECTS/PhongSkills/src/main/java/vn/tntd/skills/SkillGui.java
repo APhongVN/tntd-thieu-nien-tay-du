@@ -84,7 +84,7 @@ public final class SkillGui {
                         "  §fĐổi vị trí từng ô phím tùy ý trong §e/settings§f.")));
 
         menu.getInventory().setItem(WEAPON_SLOT, icon(Material.GOLDEN_SWORD, "§6Vũ Khí Độc Lập",
-                List.of("  §fSau khi bấm phím kỹ năng, tự động chuyển về ô §e5",
+                List.of("  §fSau khi bấm phím kỹ năng, tự động quay về ô vũ khí đang cầm trước đó",
                         "  §fVũ khí Thương Thiên Chiến Kỳ độc lập với tướng",
                         "  §fKỹ năng có biểu tượng riêng, không ảnh hưởng đào mỏ")));
 
@@ -153,12 +153,7 @@ public final class SkillGui {
             });
         }
 
-        // P47 (M5-01): đã bỏ 2 cuốn sách ghi chú tham khảo — chỉ giữ 4 kỹ năng và thông tin tướng
-        base.buttonNoDebounce(menu, BACK_SLOT, icon(Material.COMPASS, "§6Về Đại Sảnh",
-                List.of("§7Mở /tntd — Đại Sảnh Menu 54 ô")), player -> {
-            player.closeInventory();
-            player.performCommand("tntd");
-        });
+        // P48 (M5-01): chỉ 1 nút "Về Đại Sảnh" duy nhất (BaseScreen SLOT_LOBBY 48); bỏ nút trùng ở ô 45
         base.setCloseAt(menu, CLOSE_SLOT);
         plugin.core().menus().open(p, menu);
     }

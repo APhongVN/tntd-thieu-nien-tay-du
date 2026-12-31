@@ -266,7 +266,7 @@ public final class PhongBotEngine {
             if (li > 0 && sb.length() > 0) sb.append('\n');
             sb.append(hasColor ? wrapped : ("§f" + wrapped));
         }
-        return "§a[§bBotHelper-TNTD§a] §f" + sb.toString().trim();
+        return "§8[§bBotHelper-TNTD§8] §f" + sb.toString().trim();
     }
 
     /** Ngắt dòng dài ≤ maxChars, giữ nguyên mã màu § đang mở. */

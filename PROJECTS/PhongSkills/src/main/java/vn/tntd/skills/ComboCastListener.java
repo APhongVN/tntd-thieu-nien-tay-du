@@ -171,19 +171,9 @@ public final class ComboCastListener implements Listener {
             int configuredSlot = vn.tntd.rpg.HeroItems.resolveSkillHotbarSlot(p, slot - 1);
             if (ns != configuredSlot) return;
             castAndReport(p, slot);
-            // Tự động nhảy về ô vũ khí cờ (mặc định ô 5 = index 4, nếu ô 4 đang bị gán skill thì chọn ô trống kế tiếp)
-            int returnSlot = 4;
-            int[] custom = null;
-            try {
-                if (plugin.core() != null && plugin.core().settingsService() != null) {
-                    custom = plugin.core().settingsService().settings().get(p.getUniqueId()).skillHotbar;
-                }
-            } catch (Throwable ignored) { }
-            if (custom != null) {
-                for (int c : custom) {
-                    if (c == returnSlot) { returnSlot = e.getPreviousSlot(); break; }
-                }
-            }
+            // P48 (M3-07/M5-02): tự động quay về ĐÚNG ô người chơi đang cầm trước khi bấm phím chiêu
+            // (không cố định ô 5). event.getPreviousSlot() là ô đang cầm ngay trước khi đổi sang ô chiêu.
+            int returnSlot = e.getPreviousSlot();
             final int targetReturn = Math.max(0, Math.min(8, returnSlot));
             org.bukkit.Bukkit.getScheduler().runTask(plugin, () -> {
                 if (p.isOnline()) p.getInventory().setHeldItemSlot(targetReturn);

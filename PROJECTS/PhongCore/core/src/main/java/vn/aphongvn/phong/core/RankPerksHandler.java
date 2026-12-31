@@ -58,26 +58,30 @@ public final class RankPerksHandler implements Listener {
     }
 
     public static final CardDef[] CARDS = {
-            new CardDef("linh_thach", "Lộc Linh Thạch", "PHAM", "#FDE68A", "#F59E0B", "card_linh_thach", "Nhận 150 – 800 Linh Thạch ngẫu nhiên.", 18),
-            new CardDef("truong_tho", "Quả Trường Thọ", "PHAM", "#86EFAC", "#22C55E", "card_truong_tho", "Nhận 2 – 5 Táo Vàng phục hồi sinh lực.", 16),
-            new CardDef("phuc_lanh", "Phúc Lành", "PHAM", "#BBF7D0", "#10B981", "card_phuc_lanh", "Nhận 300 Linh Thạch và 16 Bánh Mì.", 16),
-            new CardDef("bao_ngoc", "Bảo Ngọc", "HIEM", "#7DD3FC", "#0284C7", "card_bao_ngoc", "Nhận 1 – 3 Kim Cương và 2 Ngọc Lục Bảo.", 12),
-            new CardDef("tu_vi", "Linh Khí Tu Vi", "HIEM", "#C4B5FD", "#7C3AED", "card_tu_vi", "Nhận 200 – 600 XP Tu Vi và 4 Lọ Kinh Nghiệm.", 12),
-            new CardDef("hoa_qua", "Tiên Đào Hoa Quả", "HIEM", "#FB923C", "#EA580C", "card_hoa_qua", "Nhận 1 Đào Tiên và 50% XP tu vi tăng thêm.", 10),
+            // ===== 7 THẺ CÙI (PHAM) =====
+            new CardDef("linh_thach", "Lộc Linh Thạch", "PHAM", "#D4D4D8", "#71717A", "card_linh_thach", "Nhận 150 – 600 Linh Thạch ngẫu nhiên.", 20),
+            new CardDef("truong_tho", "Quả Trường Thọ", "PHAM", "#86EFAC", "#22C55E", "card_truong_tho", "Nhận 2 – 4 Táo Vàng phục hồi sinh lực.", 18),
+            new CardDef("phuc_lanh", "Phúc Lành", "PHAM", "#A7F3D0", "#10B981", "card_phuc_lanh", "Nhận 250 Linh Thạch và 12 Bánh Mì.", 18),
+            new CardDef("khoang_thach", "Khoáng Thạch Tập Sự", "PHAM", "#CBD5E1", "#64748B", "card_truong_tho", "Nhận 4 Thỏi Sắt và 2 Than Đá.", 17),
+            new CardDef("linh_thao", "Linh Thảo Sơ Sinh", "PHAM", "#BBF7D0", "#16A34A", "card_linh_thach", "Nhận 2 Lọ Kinh Nghiệm nhỏ (+60 XP).", 17),
+            new CardDef("tam_phu", "Tấm Phù Cơ Bản", "PHAM", "#E2E8F0", "#94A3B8", "card_truong_tho", "Nhận 1 Bùa Chạy Nhanh 30 giây.", 16),
+            new CardDef("trung_ca", "Cá Khô Ven Sông", "PHAM", "#FED7AA", "#F59E0B", "card_phuc_lanh", "Nhận 8 Cá Nướng hồi đói nhanh.", 16),
+            // ===== 7 THẺ TRUNG (HIEM) =====
+            new CardDef("bao_ngoc", "Bảo Ngọc", "HIEM", "#7DD3FC", "#0284C7", "card_bao_ngoc", "Nhận 1 – 3 Kim Cương và 2 Ngọc Lục Bảo.", 10),
+            new CardDef("tu_vi", "Linh Khí Tu Vi", "HIEM", "#C4B5FD", "#7C3AED", "card_tu_vi", "Nhận 200 – 500 XP Tu Vi và 3 Lọ Kinh Nghiệm.", 10),
+            new CardDef("hoa_qua", "Tiên Đào Hoa Quả", "HIEM", "#FB923C", "#EA580C", "card_hoa_qua", "Nhận 2 Táo Vàng và +150 XP tu vi.", 9),
             new CardDef("long_cung", "Trân Châu Long Cung", "HIEM", "#67E8F9", "#0891B2", "card_long_cung", "Nhận 2 Trân Châu và 200 Linh Thạch.", 9),
-            new CardDef("dia_phu", "Hồn Hỏa Địa Phủ", "TUYET", "#A78BFA", "#6D28D9", "card_dia_phu", "Nhận 2 Hồn Hỏa và hiệu ứng Kháng Lửa 60 giây.", 7),
-            new CardDef("thien_dinh", "Tiên Ngọc Thiên Đình", "TUYET", "#FDE047", "#EAB308", "card_thien_dinh", "Nhận 1 Tiên Ngọc và 350 Linh Thạch.", 7),
-            new CardDef("tay_thien", "Xá Lợi Tây Thiên", "TUYET", "#FDE68A", "#F472B6", "card_tay_thien", "Nhận 2 Xá Lợi và 400 XP Tu Vi.", 6),
-            new CardDef("ngu_hanh", "Ngũ Hành Chân Khí", "TUYET", "#FCA5A5", "#EF4444", "card_ngu_hanh", "Nhận 2 Yêu Đan Đất và 250 Linh Thạch.", 6),
-            new CardDef("tu_dao", "Ngộ Đạo", "TUYET", "#93C5FD", "#2563EB", "card_tu_dao", "Nhận 500 XP Tu Vi và hồi đầy Mana.", 6),
-            new CardDef("tuyet_anh", "Tuyết Ảnh Hàn Băng", "TUYET", "#BAE6FD", "#38BDF8", "card_tuyet_anh", "Nhận 2 Hàn Băng Tinh Thể và hiệu ứng Kháng Băng.", 5),
-            new CardDef("hoa_diem", "Hỏa Diệm Chân Hỏa", "BAO", "#FB7185", "#BE123C", "card_hoa_diem", "Nhận 2 Hồn Hỏa và hiệu ứng Sức Mạnh II 60 giây.", 4),
-            new CardDef("dai_thanh", "Ấn Đại Thánh", "BAO", "#FACC15", "#F97316", "card_dai_thanh", "Mở 1 rương phúc lợi: 800 Linh Thạch + 2 Táo Vàng.", 4),
-            new CardDef("ngoc_de", "Ấn Ngọc Đế", "BAO", "#FDE047", "#FEF08A", "card_ngoc_de", "Nhận 1.000 Linh Thạch và 600 XP Tu Vi.", 4),
-            new CardDef("phat_quang", "Ấn Phật Quang", "BAO", "#FEF3C7", "#F59E0B", "card_phat_quang", "Nhận 2 Xá Lợi và hiệu ứng Hồi Phục II 60 giây.", 3),
-            new CardDef("hac_de", "Ấn Hắc Đế", "BAO", "#94A3B8", "#EF4444", "card_hac_de", "Nhận 1 U Minh Thạch và 250 Linh Thạch.", 3),
-            new CardDef("thanh_the", "Thẻ Sáng Thế", "THAN", "#FFD700", "#FFFFFF", "card_sang_the", "Vận may tối thượng: 1.500 Linh Thạch + 1 Yêu Đan.", 2),
-            new CardDef("sang_the", "Hỷ Vận Sáng Thế", "THAN", "#FFFFFF", "#FFD700", "card_hy_van", "Nhận 2.000 Linh Thạch + 1 Chân Kinh Tàn Phiến.", 1)
+            new CardDef("huyet_khi", "Huyết Khí Đan", "HIEM", "#FCA5A5", "#DC2626", "card_ngu_hanh", "Nhận +10% sát thương trong 3 phút.", 8),
+            new CardDef("thiet_giap", "Thiết Giáp Phù", "HIEM", "#A5B4FC", "#4F46E5", "card_bao_ngoc", "Nhận Kháng Lực I trong 3 phút.", 8),
+            new CardDef("thanh_phong", "Thanh Phong Ấn", "HIEM", "#A7F3D0", "#059669", "card_long_cung", "Nhận Tốc Độ II trong 2 phút.", 8),
+            // ===== 7 THẺ XỊN (TUYET / BAO / THAN) =====
+            new CardDef("dia_phu", "Hồn Hỏa Địa Phủ", "TUYET", "#A78BFA", "#6D28D9", "card_dia_phu", "Nhận 2 Hồn Hỏa và Kháng Lửa 60 giây.", 4),
+            new CardDef("thien_dinh", "Tiên Ngọc Thiên Đình", "TUYET", "#FDE047", "#EAB308", "card_thien_dinh", "Nhận 1 Tiên Ngọc và 350 Linh Thạch.", 4),
+            new CardDef("tay_thien", "Xá Lợi Tây Thiên", "TUYET", "#FDE68A", "#F472B6", "card_tay_thien", "Nhận 2 Xá Lợi và 400 XP Tu Vi.", 3),
+            new CardDef("tuyet_anh", "Tuyết Ảnh Hàn Băng", "TUYET", "#BAE6FD", "#38BDF8", "card_tuyet_anh", "Nhận Kháng Băng và 200 Linh Thạch.", 3),
+            new CardDef("hoa_diem", "Hỏa Diệm Chân Hỏa", "BAO", "#FB7185", "#BE123C", "card_hoa_diem", "Nhận Sức Mạnh II 60 giây và 300 Linh Thạch.", 2),
+            new CardDef("ngoc_de", "Ấn Ngọc Đế", "BAO", "#FDE047", "#FEF08A", "card_ngoc_de", "Nhận 1.000 Linh Thạch và 600 XP Tu Vi.", 2),
+            new CardDef("tai_sinh", "Thẻ Tái Sinh", "THAN", "#FFD700", "#FFFFFF", "card_sang_the", "Kỹ năng đặc biệt: hồi sinh ngay khi tử vong (hồi chiêu 7 phút).", 1)
     };
 
     private static final Map<String, CardDef> CARD_BY_ID = new LinkedHashMap<>();
@@ -113,7 +117,7 @@ public final class RankPerksHandler implements Listener {
         }
         String raw = String.join(" ", args);
         String clean = TextStyle.normalizeColorsKeepBold(raw);
-        Bukkit.broadcast(TextStyle.legacyAllowBold("§a[§bTNTD§a] §e" + clean));
+        Bukkit.broadcast(TextStyle.legacyAllowBold("§8[§bTNTD§8] §e" + clean));
         plugin.getLogger().info("[TNTD] [THONGBAO] " + sender.getName() + ": " + clean);
         return true;
     }
@@ -326,26 +330,25 @@ public final class RankPerksHandler implements Listener {
     private void openTheBaiGui(Player p, boolean freeAvailable, String today, int totalDrawn, int page) {
         vn.aphongvn.phong.core.gui.BaseScreen base = new vn.aphongvn.phong.core.gui.BaseScreen(plugin.menus());
         List<String> owned = collectedCards(plugin, p.getUniqueId());
-        int pages = 2;
-        int curPage = Math.max(0, Math.min(pages - 1, page));
-        vn.aphongvn.phong.api.MenuService.Menu menu = base.create("Thẻ Bài Phúc Lợi (" + (curPage + 1) + "/2) · " + owned.size() + "/20", 54);
+        vn.aphongvn.phong.api.MenuService.Menu menu = base.create("Thẻ Bài Phúc Lợi · " + owned.size() + "/21", 54);
         List<String> info = List.of(
                 vn.aphongvn.phong.api.LoreComposer.typeTag("phúc lợi", "#FACC15"),
                 vn.aphongvn.phong.api.LoreComposer.divider("§8", 30),
                 "§fLượt miễn phí hôm nay: " + (freeAvailable ? "§aCòn 1 lượt (reset 00:00)" : "§cĐã dùng hôm nay"),
                 "§fLượt rút thêm: §e" + EXTRA_DRAW_COST + " Linh Thạch §f/ lượt",
-                "§fBộ sưu tập: §b" + owned.size() + "§f/§e20 §fthẻ",
-                "§fTổng thẻ đã rút: §e" + totalDrawn + " thẻ",
-                vn.aphongvn.phong.api.LoreComposer.divider("§8", 30),
-                "§fMỗi thẻ phẩm chất cao đều có hiệu ứng nhấp nháy riêng!"
+                "§fBộ sưu tập: §b" + owned.size() + "§f/§e21 §fthẻ (7 cùi · 7 trung · 7 xịn)",
+                "§fTổng thẻ đã rút: §e" + totalDrawn + " thẻ"
         );
         menu.getInventory().setItem(4, makeGuiIcon(Material.NETHER_STAR, "§6✦ " + TextStyle.smallCapsVi("Bộ Sưu Tập Thẻ Bài"), info));
 
-        // 10 thẻ mỗi trang, điền vào 2 hàng 10..16, 19..25 (7+7 tương ứng) — dùng lưới 5x2 = 10 ô
-        int[] slots = {10, 11, 12, 13, 14, 19, 20, 21, 22, 23};
-        int start = curPage * 10;
-        for (int k = 0; k < 10 && start + k < CARDS.length; k++) {
-            CardDef c = CARDS[start + k];
+        // P48 (M1-07/M6-08): 21 thẻ hiện đủ trong 1 GUI — 3 hàng x 7 cột: 10..16, 19..25, 28..34
+        int[] slots = {
+                10, 11, 12, 13, 14, 15, 16,
+                19, 20, 21, 22, 23, 24, 25,
+                28, 29, 30, 31, 32, 33, 34
+        };
+        for (int k = 0; k < CARDS.length && k < slots.length; k++) {
+            CardDef c = CARDS[k];
             boolean has = owned.contains(c.id);
             List<String> lore = new ArrayList<>();
             lore.add("§8[" + TextStyle.hexTag(c.hex1) + TextStyle.smallCapsVi(c.rarity) + "§8]");
@@ -357,45 +360,102 @@ public final class RankPerksHandler implements Listener {
             vn.aphongvn.phong.api.ItemModelUtil.apply(it, c.model);
             menu.getInventory().setItem(slots[k], it);
         }
-        base.buttonNoDebounce(menu, 45, makeGuiIcon(Material.ARROW, "§e◀ Trang trước", List.of("§fThẻ 1 – 10")), player -> openTheBaiGui(player, freeAvailable, today, totalDrawn, 0));
-        base.buttonNoDebounce(menu, 46, makeGuiIcon(Material.ARROW, "§eTrang sau ▶", List.of("§fThẻ 11 – 20")), player -> openTheBaiGui(player, freeAvailable, today, totalDrawn, 1));
 
+        int streak = luckyStreak(p.getUniqueId());
         ItemStack freeBtn = makeGuiIcon(freeAvailable ? Material.LIME_CONCRETE : Material.GRAY_DYE,
                 freeAvailable ? "§a✦ Rút Miễn Phí (1/1)" : "§cĐã Dùng Lượt Miễn Phí",
-                List.of(freeAvailable ? "§fBấm để rút 1 thẻ ngẫu nhiên miễn phí!" : "§fQuay lại sau §e00:00 §fđêm (giờ Việt Nam)."));
+                List.of(freeAvailable ? "§fBấm để quay 1 thẻ ngẫu nhiên miễn phí!" : "§fQuay lại sau §e00:00 §fđêm (giờ Việt Nam).",
+                        "§fChuỗi may mắn: §e" + streak + "§f/§e10"));
         base.buttonNoDebounce(menu, 39, freeBtn, player -> {
-            player.closeInventory();
             performCardDraw(player, freeAvailable, today, totalDrawn);
         });
 
-        ItemStack paidBtn = makeGuiIcon(Material.GOLD_BLOCK, "§e✦ Rút Thêm (" + EXTRA_DRAW_COST + " Linh Thạch)",
-                List.of("§fTrả §e" + EXTRA_DRAW_COST + " Linh Thạch §fđể rút ngay 1 thẻ mới.",
-                        "§fKhông giới hạn số lượt rút mỗi ngày!"));
+        boolean luckyReady = streak >= 10;
+        ItemStack paidBtn = makeGuiIcon(luckyReady ? Material.NETHER_STAR : Material.GOLD_BLOCK,
+                luckyReady ? "§6✦ Quay May Mắn Xịn (Miễn Phí — Chuỗi 10!)" : "§e✦ Rút Thêm (" + EXTRA_DRAW_COST + " Linh Thạch)",
+                List.of(luckyReady ? "§fChuỗi may mắn 10/10: lần này §eMIỄN PHÍ§f và tăng 30% tỉ lệ thẻ xịn!"
+                                   : "§fTrả §e" + EXTRA_DRAW_COST + " Linh Thạch §fđể quay ngay 1 thẻ mới.",
+                        "§fChuỗi may mắn: §e" + streak + "§f/§e10 §8(đủ 10 → lượt xịn miễn phí)"));
         base.buttonNoDebounce(menu, 41, paidBtn, player -> {
-            player.closeInventory();
-            performCardDraw(player, false, today, totalDrawn);
+            performCardDraw(player, !luckyReady, today, totalDrawn);
         });
 
         base.setCloseAt(menu, 53);
         plugin.menus().open(p, menu);
     }
 
+    /** P48: chuỗi quay may mắn (0..10) — đủ 10 lần quay thì lượt kế tiếp là nút xịn miễn phí + boost 30% tỉ lệ thẻ xịn. */
+    private int luckyStreak(UUID id) {
+        try {
+            String raw = plugin.database().get(id, "thebai_lucky");
+            if (raw != null && !raw.isBlank()) return Math.max(0, Math.min(10, Integer.parseInt(raw.trim())));
+        } catch (Throwable ignored) { }
+        return 0;
+    }
+
+    private void setLuckyStreak(UUID id, int v) {
+        try { plugin.database().put(id, "thebai_lucky", String.valueOf(Math.max(0, Math.min(10, v)))); } catch (Throwable ignored) { }
+    }
+
+    /** P48: hiệu ứng quay — ẩn hết thẻ, hiện 1 ô giữa nhấp nháy random ~5 giây (100 ticks) rồi mới trao thẻ. */
+    private void playSpinAnimation(Player p, boolean useFree, String today, int totalDrawn, Runnable onDone) {
+        try {
+            vn.aphongvn.phong.api.MenuService.Menu spin = plugin.menus().createMenu(
+                    TextStyle.plainStyle(TextStyle.legacy("§6✦ Đang Quay Thẻ Bài ✦")), 27);
+            plugin.menus().open(p, spin);
+            final int[] tick = {0};
+            new org.bukkit.scheduler.BukkitRunnable() {
+                @Override public void run() {
+                    if (!p.isOnline() || tick[0] >= 100) {
+                        cancel();
+                        if (p.isOnline()) {
+                            p.closeInventory();
+                            onDone.run();
+                        }
+                        return;
+                    }
+                    CardDef rc = CARDS[java.util.concurrent.ThreadLocalRandom.current().nextInt(CARDS.length)];
+                    ItemStack it = makeGuiIcon(Material.PAPER, rc.styleName(),
+                            List.of("§fPhẩm chất: §e" + rc.rarity, "§7Đang quay..."));
+                    vn.aphongvn.phong.api.ItemModelUtil.apply(it, rc.model);
+                    spin.getInventory().setItem(13, it);
+                    try { plugin.adapter().playSound(p, "UI_BUTTON_CLICK", 0.4f, 1.0f + (tick[0] % 10) * 0.05f); } catch (Throwable ignored) { }
+                    tick[0] += 4;
+                }
+            }.runTaskTimer(plugin, 0L, 4L);
+        } catch (Throwable t) {
+            onDone.run();
+        }
+    }
+
     private CardDef rollCard() {
+        return rollCard(false);
+    }
+
+    private CardDef rollCard(boolean luckyBoost) {
         int total = 0;
-        for (CardDef c : CARDS) total += c.weight;
+        for (CardDef c : CARDS) total += effectiveWeight(c, luckyBoost);
         int r = RNG.nextInt(Math.max(1, total));
         int acc = 0;
         for (CardDef c : CARDS) {
-            acc += c.weight;
+            acc += effectiveWeight(c, luckyBoost);
             if (r < acc) return c;
         }
         return CARDS[0];
     }
 
+    private static int effectiveWeight(CardDef c, boolean luckyBoost) {
+        if (!luckyBoost || c.rarity == null) return c.weight;
+        String r = c.rarity.toUpperCase(Locale.ROOT);
+        if ("TUYET".equals(r) || "BAO".equals(r) || "THAN".equals(r)) return (int) Math.round(c.weight * 1.3 + 0.5);
+        return c.weight;
+    }
+
     private void performCardDraw(Player p, boolean useFree, String today, int totalDrawn) {
-        if (useFree) {
-            plugin.database().put(p.getUniqueId(), "thebai_free_day", today);
-        } else {
+        // P48: kiểm tra điều kiện trước, sau đó chạy hiệu ứng quay ~5 giây rồi mới trao thẻ
+        boolean luckyReady = luckyStreak(p.getUniqueId()) >= 10;
+        boolean actuallyFree = useFree || luckyReady;
+        if (!actuallyFree) {
             if (plugin.economy() == null || !plugin.economy().isVaultAvailable()) {
                 plugin.msg(p, "§cKinh tế chưa sẵn sàng.");
                 return;
@@ -405,10 +465,24 @@ public final class RankPerksHandler implements Listener {
                 plugin.msg(p, "§cKhông đủ §e" + EXTRA_DRAW_COST + " Linh Thạch §cđể rút thẻ bài!");
                 return;
             }
+        } else if (useFree && !luckyReady) {
+            plugin.database().put(p.getUniqueId(), "thebai_free_day", today);
+        }
+        final boolean finalFree = actuallyFree;
+        final boolean finalLucky = luckyReady;
+        playSpinAnimation(p, finalFree, today, totalDrawn, () -> completeCardDraw(p, finalFree, finalLucky, today, totalDrawn));
+    }
+
+    private void completeCardDraw(Player p, boolean useFree, boolean lucky, String today, int totalDrawn) {
+        if (useFree && lucky) {
+            setLuckyStreak(p.getUniqueId(), 0);
+        } else {
+            int st = luckyStreak(p.getUniqueId());
+            setLuckyStreak(p.getUniqueId(), st >= 10 ? 0 : st + 1);
         }
         int nextCount = totalDrawn + 1;
         plugin.database().put(p.getUniqueId(), "thebai_count", String.valueOf(nextCount));
-        CardDef c = rollCard();
+        CardDef c = rollCard(lucky);
         recordCard(p.getUniqueId(), c.id);
         String rewardMsg;
         int extraXp = 0;
@@ -556,6 +630,22 @@ public final class RankPerksHandler implements Listener {
             } catch (Throwable ignored) { }
         }
         plugin.adapter().playSound(p, "ENTITY_PLAYER_LEVELUP", 1.0f, 1.3f);
+        // P48: hiệu ứng âm thanh + title riêng theo phẩm chất thẻ và thông báo toàn server cho thẻ xịn
+        String rarU = c.rarity == null ? "PHAM" : c.rarity.toUpperCase(Locale.ROOT);
+        try {
+            if ("THAN".equals(rarU)) {
+                plugin.adapter().playSound(p, "UI_TOAST_CHALLENGE_COMPLETE", 1.0f, 1.0f);
+                plugin.adapter().sendTitle(p, "§6" + TextStyle.bold(c.styleName()), "§eThẻ Thần Phẩm xuất hiện!", 10, 60, 15);
+                Bukkit.broadcast(TextStyle.legacyAllowBold("§8[§bTNTD§8] §e✦ " + p.getName() + " §fvừa quay ra §6" + TextStyle.bold(c.styleName()) + " §f— chúc mừng toàn server!"));
+            } else if ("BAO".equals(rarU)) {
+                plugin.adapter().playSound(p, "ENTITY_ENDER_DRAGON_GROWL", 0.8f, 1.4f);
+                plugin.adapter().sendTitle(p, "§d" + TextStyle.bold(c.styleName()), "§fThẻ Bảo Phẩm!", 8, 45, 12);
+                Bukkit.broadcast(TextStyle.legacyAllowBold("§8[§bTNTD§8] §d✦ " + p.getName() + " §fvừa quay ra §d" + TextStyle.bold(c.styleName()) + "§f!"));
+            } else if ("TUYET".equals(rarU)) {
+                plugin.adapter().playSound(p, "ENTITY_PLAYER_LEVELUP", 1.0f, 1.5f);
+                plugin.adapter().sendTitle(p, "§b" + c.styleName(), "§7Thẻ Tuyệt Phẩm", 6, 35, 10);
+            }
+        } catch (Throwable ignored3) { }
         plugin.msg(p, (useFree ? "§a(Miễn phí) " : "§e(Trả phí) ") + "§fThẻ " + c.styleName() + "§f: " + rewardMsg);
         if (plugin.sidebar() != null) plugin.sidebar().refresh(p);
     }
@@ -576,7 +666,7 @@ public final class RankPerksHandler implements Listener {
         String uid = p.getUniqueId().toString();
         String cur = plugin.getConfig().getString("clans.members." + uid, "");
         if (args == null || args.length == 0 || "info".equalsIgnoreCase(args[0])) {
-            plugin.msg(p, "§fGia tộc hiện tại: " + (cur.isBlank() ? "§fChưa gia nhập" : "§b" + cur));
+            plugin.msg(p, "§fTông môn hiện tại: " + (cur.isBlank() ? "§fChưa gia nhập" : "§b" + cur));
             plugin.msg(p, "§fDùng: §e/giatoc create <tên> §8| §e/giatoc join <tên> §8| §e/giatoc leave §8| §e/giatoc list");
             return true;
         }
@@ -584,26 +674,26 @@ public final class RankPerksHandler implements Listener {
         if ("list".equals(sub)) {
             var sec = plugin.getConfig().getConfigurationSection("clans.list");
             if (sec == null || sec.getKeys(false).isEmpty()) {
-                plugin.msg(p, "§fChưa có gia tộc nào được lập. Dùng §e/giatoc create <tên>");
+                plugin.msg(p, "§fChưa có tông môn nào được lập. Dùng §e/giatoc create <tên>");
                 return true;
             }
             List<String> names = new ArrayList<>();
             for (String k : sec.getKeys(false)) names.add(sec.getString(k, k));
-            plugin.msg(p, "§fDanh sách gia tộc (" + names.size() + "): §b" + String.join("§8, §b", names));
+            plugin.msg(p, "§fDanh sách tông môn (" + names.size() + "): §b" + String.join("§8, §b", names));
             return true;
         }
         if ("leave".equals(sub)) {
             plugin.getConfig().set("clans.members." + uid, null);
             plugin.saveConfig();
             if (plugin.sidebar() != null) plugin.sidebar().refresh(p);
-            plugin.msg(p, "§eĐã rời gia tộc.");
+            plugin.msg(p, "§eĐã rời tông môn.");
             return true;
         }
         if ("create".equals(sub) || "join".equals(sub)) {
-            if (args.length < 2) { plugin.msg(p, "§cDùng: /giatoc " + sub + " <tên 2-12 ký tự>"); return true; }
+            if (args.length < 2) { plugin.msg(p, "§cDùng: /tongmon " + sub + " <tên 2-12 ký tự>"); return true; }
             String name = args[1].replaceAll("[^\\p{L}\\p{N}_-]", "");
             if (name.length() < 2 || name.length() > 12) {
-                plugin.msg(p, "§cTên gia tộc phải từ 2 đến 12 ký tự (chữ/số).");
+                plugin.msg(p, "§cTên tông môn phải từ 2 đến 12 ký tự (chữ/số).");
                 return true;
             }
             if ("create".equals(sub)) {
@@ -611,7 +701,7 @@ public final class RankPerksHandler implements Listener {
             } else {
                 String exists = plugin.getConfig().getString("clans.list." + name.toLowerCase(Locale.ROOT), "");
                 if (exists.isEmpty()) {
-                    plugin.msg(p, "§cKhông tìm thấy gia tộc: " + name + " §f(dùng /giatoc create " + name + ").");
+                    plugin.msg(p, "§cKhông tìm thấy tông môn: " + name + " §f(dùng /giatoc create " + name + ").");
                     return true;
                 }
                 name = exists;
@@ -619,7 +709,7 @@ public final class RankPerksHandler implements Listener {
             plugin.getConfig().set("clans.members." + uid, name);
             plugin.saveConfig();
             if (plugin.sidebar() != null) plugin.sidebar().refresh(p);
-            plugin.msg(p, "§a✔ Gia tộc hiện tại của bạn: §b" + name + " §f(đã đồng bộ lên Sidebar!).");
+            plugin.msg(p, "§a✔ Tông môn hiện tại của bạn: §b" + name + " §f(đã đồng bộ lên Sidebar!).");
             return true;
         }
         plugin.msg(p, "§fDùng: §e/giatoc create <tên> §8| §e/giatoc join <tên> §8| §e/giatoc leave §8| §e/giatoc list §8| §e/giatoc info");

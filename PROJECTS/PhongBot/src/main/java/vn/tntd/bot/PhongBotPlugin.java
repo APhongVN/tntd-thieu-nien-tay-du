@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public final class PhongBotPlugin extends JavaPlugin {
 
-    private static final String PREFIX = "§a[§bTNTD§a] §f";
+    private static final String PREFIX = "§8[§bTNTD§8] §f";
 
     private PhongCore core;
     private PlatformAdapter adapter;

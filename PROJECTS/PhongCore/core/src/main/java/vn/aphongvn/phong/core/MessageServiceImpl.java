@@ -27,7 +27,7 @@ public final class MessageServiceImpl implements MessageService {
     private final File file;
     private final Map<String, String> messages = new HashMap<>();
     private final Map<String, List<String>> lists = new HashMap<>();
-    private String prefix = "\u00A7a[\u00A7bTNTD\u00A7a] \u00A7f";
+    private String prefix = "\u00A78[\u00A7bTNTD\u00A78] \u00A7f";
 
     public MessageServiceImpl(PhongCore plugin, PlatformAdapter adapter, File dataFolder) {
         this.plugin = plugin;
@@ -64,7 +64,7 @@ public final class MessageServiceImpl implements MessageService {
             cfg = new YamlConfiguration();
             plugin.getLogger().warning("Không đọc được messages_vi.yml: " + t);
         }
-        this.prefix = cfg.getString("prefix", "\u00A7a[\u00A7bTNTD\u00A7a] \u00A7f");
+        this.prefix = cfg.getString("prefix", "\u00A78[\u00A7bTNTD\u00A78] \u00A7f");
         for (String key : cfg.getKeys(true)) {
             ConfigurationSection sec = cfg.getConfigurationSection(key);
             if (sec != null) continue;

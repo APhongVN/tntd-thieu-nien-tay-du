@@ -63,7 +63,7 @@ public final class PlayerSupportService implements Listener {
             if (Bukkit.getOnlinePlayers().isEmpty()) return;
             String tip = TIPS[tipCursor++ % TIPS.length];
             String msg = "\n§8§m────────────────────────────────\n"
-                    + "§b[TNTD] §f" + tip
+                    + "§8[§bTNTD§8] §f" + tip
                     + "\n§8§m────────────────────────────────\n";
             for (Player online : Bukkit.getOnlinePlayers()) {
                 if (remindersEnabled(online)) online.sendMessage(TextStyle.plainStyle(TextStyle.legacy(msg)));

@@ -29,6 +29,12 @@ public final class RpgPlaceholders extends PlaceholderExpansion {
         switch (key) {
             case "bac": return String.valueOf(pr.rank);
             case "bac_ten": return HeroCatalog.rankName(pr.rank);
+            case "bac_pixel": {
+                int r = Math.max(1, Math.min(15, pr.rank));
+                if (r >= 1 && r <= 9) return String.valueOf((char) (0xE110 + (r - 1)));
+                String[] stars = {"\u2739", "\u2738", "\u2737", "\u2736", "\u2735", "\u273A"};
+                return stars[Math.max(0, Math.min(5, r - 10))];
+            }
             case "xp": return String.valueOf(pr.totalXp);
             case "tuong": return pr.hero == null || pr.hero.isEmpty() ? "chưa chọn" : pr.hero;
             case "rong": return HeroCatalog.rankName(pr.rank) + " (Bậc " + pr.rank + ") · " + pr.totalXp + " XP";

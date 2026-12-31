@@ -95,9 +95,8 @@ public final class RankGui {
         int myRealm = Math.max(1, Math.min(RankCatalog.RANK_COUNT, plugin.rankOf(p)));
         String myRealmName = REALM_NAMES[myRealm - 1];
         int vaultLim = RankCatalog.vaultLimit(myRealm);
-        int curPage = page == 0 ? 0 : 1;
-
-        MenuService.Menu menu = base.create(curPage == 0 ? "Hạng Thành Viên · 15 Cảnh Giới (1/2)" : "Hạng Thành Viên · 15 Cảnh Giới (2/2)", SIZE);
+        // P48 (M6-03): hiển thị ĐỦ 15 cảnh giới trong 1 GUI duy nhất (không phân trang)
+        MenuService.Menu menu = base.create("Hạng Thành Viên · 15 Cảnh Giới", SIZE);
 
         List<String> hLore = new ArrayList<>();
         hLore.add("§8[" + TextStyle.hexTag(current.hex) + TextStyle.smallCapsVi("Hồ sơ hạng") + "§8]");
@@ -141,10 +140,10 @@ public final class RankGui {
             menu.getInventory().setItem(staffSlots[i], it);
         }
 
-        // Mỗi trang hiển thị 8 cảnh giới ở 2 hàng giữa (28..34 + 37..43); cộng thêm 1 ô tổng quan
-        int startRealm = curPage * 8;
-        int[] slots = {28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43};
-        for (int k = 0; k < 8; k++) {
+        // P48: 15 cảnh giới xếp 2 hàng giữa (18..25 = 8 ô, 28..34 = 7 ô)
+        int startRealm = 0;
+        int[] slots = {18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34};
+        for (int k = 0; k < 15; k++) {
             int i = startRealm + k;
             if (i >= REALM_NAMES.length) break;
             int realm = i + 1;
@@ -178,12 +177,6 @@ public final class RankGui {
                         "§fĐột phá khi đủ tu vi: §e/dotpha"
                 )));
 
-        if (curPage > 0) {
-            base.buttonNoDebounce(menu, PREV_SLOT, icon(Material.ARROW, "§e◀ Bậc 1 - 8", List.of()), player -> open(player, 0));
-        } else {
-            base.buttonNoDebounce(menu, NEXT_SLOT, icon(Material.ARROW, "§eBậc 9 - 15 ▶",
-                    List.of("§fBấm để xem các cảnh giới cao hơn")), player -> open(player, 1));
-        }
         base.buttonNoDebounce(menu, LOBBY_SLOT, icon(Material.COMPASS, "§6Về Đại Sảnh",
                 List.of("§fMở menu chính §e/tntd")), player -> { player.closeInventory(); player.performCommand("tntd"); });
         base.buttonNoDebounce(menu, STATS_SLOT, icon(Material.BLAZE_POWDER, "§dXem Tu Vi & Đột Phá",

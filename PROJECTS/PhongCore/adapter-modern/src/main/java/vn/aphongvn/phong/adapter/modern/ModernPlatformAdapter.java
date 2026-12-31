@@ -258,6 +258,7 @@ public final class ModernPlatformAdapter implements PlatformAdapter {
     public void setScoreLine(Objective objective, String entry, int score, Component component) {
         Score sc = objective.getScore(entry);
         sc.setScore(score);
-        sc.customName(TextStyle.plainStyle(component));
+        // Giữ nguyên bold cho tiêu đề mục sidebar (P48) — component đã được làm sạch italic ở call-site.
+        sc.customName(component);
     }
 }

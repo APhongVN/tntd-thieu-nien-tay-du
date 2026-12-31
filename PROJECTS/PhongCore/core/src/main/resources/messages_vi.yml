@@ -1,6 +1,6 @@
 # PhongCore 2.0 - văn bản tiếng Việt (A_PhongVN)
 # Sửa trực tiếp file này để đổi thông báo; hỗ trợ {ten} placeholder.
-prefix: "\u00A7a[\u00A7bTNTD\u00A7a] \u00A7f"
+prefix: "\u00A78[\u00A7bTNTD\u00A78] \u00A7f"
 
 join: "§b{player} §fđã tham gia máy chủ."
 quit: "§b{player} §fđã rời đi."
