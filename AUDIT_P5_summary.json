@@ -1,0 +1,394 @@
+{
+  "repo": "APhongVN/tntd-thieu-nien-tay-du",
+  "branch": "main",
+  "commit": "dac1318a06e73878c2ac39ba2fc681c487388ff0",
+  "audit_time": "2026-12-30T20:29:00+07:00",
+  "scope": "P5 Security, AI governance, operations, docs and release readiness",
+  "score": 43,
+  "confidence": "MEDIUM",
+  "repo_access_verified": true,
+  "repository_visibility": "public",
+  "visibility_matches_brief": false,
+  "inventory": {
+    "tree_entries": 2977,
+    "blob_files": 2670,
+    "p5_scope_blob_files": 810,
+    "deep_primary_artifacts": 17,
+    "phong_guard_source_present": false,
+    "phong_guard_test_source_files": 1,
+    "logs_inventory": {
+      "scripts_logs_tree_entries": 218,
+      "logs_tree_entries": 246
+    },
+    "method": "Full tree manifest plus risk-based source/config/test/docs sample. Selected historical logs only; no complete secret scan."
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "name": "Authentication/identity/offline-mode exposure",
+      "score": 3,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/AuthWelcomeService.java#L84-L96",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/java/vn/tntd/world/RealmService.java#L92-L103"
+      ],
+      "risk": "AuthMe absent/API error is treated as authenticated."
+    },
+    {
+      "id": 2,
+      "name": "Permission model/admin owner protection/least privilege",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBot/src/main/java/vn/tntd/bot/ActionRegistry.java#L20-L95",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBot/src/main/java/vn/tntd/bot/PhongBotPlugin.java#L84-L94"
+      ],
+      "risk": "Allowlist exists; confirmation checks generic permission rather than owner UUID."
+    },
+    {
+      "id": 3,
+      "name": "Prompt injection resistance/scope/safe output/FAQ",
+      "score": 6,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBot/src/main/java/vn/tntd/bot/PhongBotPlugin.java#L405-L455"
+      ],
+      "risk": "Keyword triggers do not prove semantic/multiturn injection resistance."
+    },
+    {
+      "id": 4,
+      "name": "AI action/tool governance/confirmation/idempotency/audit",
+      "score": 6,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBot/src/main/java/vn/tntd/bot/ActionRegistry.java#L75-L95",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBot/src/main/java/vn/tntd/bot/ConfirmGui.java#L28-L66"
+      ],
+      "risk": "Single-use consume exists but no TTL/cap/owner identity binding."
+    },
+    {
+      "id": 5,
+      "name": "Secrets/privacy/redaction/rate limits/abuse",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBot/src/main/java/vn/tntd/bot/PhongBotPlugin.java#L294-L311",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/SCRIPTS/validate_pack.py#L1-L20"
+      ],
+      "risk": "Rate limiting exists; repo visibility and full secret scan remain unresolved."
+    },
+    {
+      "id": 6,
+      "name": "PhongGuard/GrimAC integration/false-positive/escalation",
+      "score": 1,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongGuardTests/src/vn/tntd/guard/GuardLockdownLogicTest.java#L1-L20"
+      ],
+      "risk": "PhongGuard source absent; only one pure logic test."
+    },
+    {
+      "id": 7,
+      "name": "Backup consistency/retention/integrity/restore readiness",
+      "score": 4,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongOps/src/main/resources/config.yml#L1-L17",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongOps/src/main/java/vn/tntd/ops/BackupLogic.java#L20-L30",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/QA/P35_RESTORE_DRILL_RESULT.json#L1-L47"
+      ],
+      "risk": "Five realm worlds omitted; checksum not recomputed; restore drill covers only two worlds."
+    },
+    {
+      "id": 8,
+      "name": "Runtime operations/health/incident handling",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongOps/src/main/java/vn/tntd/ops/PhongOpsPlugin.java#L202-L270"
+      ],
+      "risk": "Backup orchestration exists; broader incident and five-world restore not verified."
+    },
+    {
+      "id": 9,
+      "name": "Documentation accuracy/governance/traceability",
+      "score": 5,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/10_QA_AND_TESTING/GO_LIVE_SECURITY_GATE.md#L1-L30",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/QA/P35_RESTORE_DRILL_RESULT.json#L1-L20"
+      ],
+      "risk": "Gate is stale relative to later limited restore pass; visibility claim conflict."
+    },
+    {
+      "id": 10,
+      "name": "QA/release readiness/current-commit evidence",
+      "score": 3,
+      "max": 10,
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/.github/workflows/ci.yml#L1-L30",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/SCRIPTS/validate_pack.py#L1-L20"
+      ],
+      "risk": "CI failure prevents Gitleaks; pack validator false-green risk."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P5-F01",
+      "severity": "CRITICAL",
+      "confidence": "HIGH",
+      "title": "AuthMe integration fails open on missing plugin or API error",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/AuthWelcomeService.java#L84-L96",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongWorld/src/main/java/vn/tntd/world/RealmService.java#L92-L103"
+      ],
+      "impact": "Protected operation may proceed even when authentication provider is unavailable.",
+      "reproduce": "Staging only: test AuthMe absent and API reflection failure; expected deny."
+    },
+    {
+      "id": "P5-F02",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "ConfirmGui authority uses generic permission, not pinned owner identity",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBot/src/main/java/vn/tntd/bot/PhongBotPlugin.java#L84-L94",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBot/src/main/java/vn/tntd/bot/ConfirmGui.java#L28-L66"
+      ],
+      "impact": "Any player incorrectly granted phong.bot.admin may approve owner-sensitive actions.",
+      "reproduce": "Staging accounts: owner/admin/non-admin; require configured owner UUID only."
+    },
+    {
+      "id": "P5-F03",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "Backup include-worlds omits five dedicated realm worlds",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongOps/src/main/resources/config.yml#L1-L17",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/QA/P35_RESTORE_DRILL_RESULT.json#L1-L47"
+      ],
+      "impact": "Realm terrain/builds may be absent after restore.",
+      "reproduce": "Backup and restore a disposable server with all five realm folders; compare hashes."
+    },
+    {
+      "id": "P5-F04",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "Backup validator does not verify ZIP or SHA-256 content",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongOps/src/main/java/vn/tntd/ops/BackupLogic.java#L20-L30",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongOps/src/test/java/vn/tntd/ops/BackupLogicTest.java#L25-L45"
+      ],
+      "impact": "Corrupt archive + arbitrary manifest can be labelled valid.",
+      "reproduce": "Corrupt/truncate zip or change manifest; validation must reject."
+    },
+    {
+      "id": "P5-F05",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "title": "Pack validator can return success on Linux when no pack ZIP exists",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/SCRIPTS/validate_pack.py#L1-L20",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/.github/workflows/ci.yml#L7-L27"
+      ],
+      "impact": "CI may pass without validating the resource pack.",
+      "reproduce": "Ubuntu CI with no pack ZIP; required artifact absence must fail the job."
+    },
+    {
+      "id": "P5-F06",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "title": "PhongGuard source is absent so anti-cheat behavior cannot be reviewed",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongGuardTests/src/vn/tntd/guard/GuardLockdownLogicTest.java#L1-L20"
+      ],
+      "impact": "GrimAC integration, false positives and exemptions are unproven.",
+      "reproduce": "Provide source/contract or testable staging integration."
+    },
+    {
+      "id": "P5-F07",
+      "severity": "MEDIUM",
+      "confidence": "HIGH_VISIBILITY_LOW_SECRET_SCAN",
+      "title": "Repo is public although brief states private; sampled indexed secret search is not comprehensive",
+      "evidence": [
+        "GitHub repository metadata reports visibility=public",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/actions/runs/52735010113"
+      ],
+      "impact": "Repository contents are publicly accessible; absence of indexed matches is not proof of secret absence.",
+      "reproduce": "Owner confirms intended visibility and complete full-history secret scan is run."
+    },
+    {
+      "id": "P5-F08",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "title": "Pending AI confirmations have no TTL or capacity limit",
+      "evidence": [
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBot/src/main/java/vn/tntd/bot/ActionRegistry.java#L24-L42",
+        "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongBot/src/main/java/vn/tntd/bot/ActionRegistry.java#L75-L90"
+      ],
+      "impact": "Stale confirmations remain actionable and pending map may grow without bound.",
+      "reproduce": "Generate expired/high-volume pending requests in staging and verify TTL/cap."
+    }
+  ],
+  "top_actions": [
+    {
+      "priority": "P0",
+      "action": "Make AuthMe integration fail closed",
+      "owner_role": "Auth/platform security owner",
+      "dependency": "Owner decides mandatory auth policy",
+      "acceptance_test": "Missing AuthMe or API exception denies protected operation",
+      "estimate": "M"
+    },
+    {
+      "priority": "P0",
+      "action": "Bind AI confirmation to configured owner UUID",
+      "owner_role": "Security owner",
+      "dependency": "Owner identity source",
+      "acceptance_test": "Only the configured owner UUID can approve privileged AI actions",
+      "estimate": "M"
+    },
+    {
+      "priority": "P0",
+      "action": "Include five realm folders in backup and restore drill",
+      "owner_role": "Ops owner",
+      "dependency": "Canonical world registry",
+      "acceptance_test": "Backup includes all five world IDs; restored hashes match",
+      "estimate": "M"
+    },
+    {
+      "priority": "P0",
+      "action": "Verify archive checksum, ZIP and SQLite integrity",
+      "owner_role": "Ops owner",
+      "dependency": "P5-F04",
+      "acceptance_test": "Corrupt ZIP or changed manifest is rejected; restored DB integrity_check=ok",
+      "estimate": "M"
+    },
+    {
+      "priority": "P1",
+      "action": "Make pack validator portable and fail closed",
+      "owner_role": "Build engineer",
+      "dependency": "CI artifact location",
+      "acceptance_test": "Ubuntu CI fails on missing required ZIP and validates exact artifact",
+      "estimate": "M"
+    },
+    {
+      "priority": "P1",
+      "action": "Add TTL/cap/owner binding/audit for confirmation tokens",
+      "owner_role": "Bot maintainer",
+      "dependency": "Owner identity contract",
+      "acceptance_test": "Expired/replayed token rejected, pending count bounded, actions recorded",
+      "estimate": "M"
+    },
+    {
+      "priority": "P1",
+      "action": "Provide PhongGuard source or testable integration contract",
+      "owner_role": "Security maintainer",
+      "dependency": "Source/vendor contract access",
+      "acceptance_test": "Join/chat/command/packet and false-positive test matrix passes",
+      "estimate": "L"
+    },
+    {
+      "priority": "P1",
+      "action": "Run full-history secret scanning",
+      "owner_role": "Repository owner",
+      "dependency": "Visibility decision",
+      "acceptance_test": "All history/log/release scans complete; confirmed secrets rotated",
+      "estimate": "M"
+    },
+    {
+      "priority": "P2",
+      "action": "Reconcile GO-LIVE status with P35 limited restore pass",
+      "owner_role": "Documentation owner",
+      "dependency": "Five-world restore drill",
+      "acceptance_test": "One SSOT gate distinguishes two-world PASS from five-world NOT TESTED",
+      "estimate": "S"
+    }
+  ],
+  "unknowns": [
+    "Repository visibility was public at audit time; owner intention is unknown.",
+    "Indexed code search returned no results for sampled common token patterns, but no complete full-history secret scan ran.",
+    "Gitleaks workflow step did not run on the audit SHA because earlier core tests failed.",
+    "Production server online-mode and AuthMe runtime state were not inspected.",
+    "No owner UUID was confirmed by the repo evidence inspected.",
+    "PhongGuard source is absent; no internal GrimAC integration claims can be verified.",
+    "P35 restore drill passed for database, world_hub and world only, not five new realms."
+  ],
+  "threat_model": [
+    {
+      "asset": "Player identity",
+      "actor": "Unauthenticated joiner",
+      "entrypoint": "AuthMe API integration",
+      "control": "isAuthMeAuthenticated/isAuthOk",
+      "residual_risk": "Fail-open on provider absence/API exception"
+    },
+    {
+      "asset": "Owner authority",
+      "actor": "Player with permissions",
+      "entrypoint": "ConfirmGui",
+      "control": "phong.bot.admin permission + single-use token",
+      "residual_risk": "No pinned owner UUID check"
+    },
+    {
+      "asset": "AI admin actions",
+      "actor": "Prompt attacker",
+      "entrypoint": "/ask action route",
+      "control": "ActionRegistry allowlist/permission and prompt keyword filter",
+      "residual_risk": "Keyword filter and multi-turn injection not comprehensively tested"
+    },
+    {
+      "asset": "Backup world data",
+      "actor": "Disk failure/operator error",
+      "entrypoint": "Scheduled PhongOps backup",
+      "control": "Save-off/flush/copy/manifest",
+      "residual_risk": "Five worlds omitted; hash isn't recomputed before valid"
+    },
+    {
+      "asset": "Repo secrets",
+      "actor": "Public reader",
+      "entrypoint": "GitHub public repository",
+      "control": "Sampled indexed code search",
+      "residual_risk": "Visibility public; full-history scan not run"
+    }
+  ],
+  "backup_restore_gates": [
+    {
+      "gate": "Backup includes five new realm worlds",
+      "status": "FAIL / NOT CONFIGURED",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongOps/src/main/resources/config.yml#L1-L17"
+    },
+    {
+      "gate": "SQLite online backup integration",
+      "status": "STATIC IMPLEMENTATION",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongOps/src/main/java/vn/tntd/ops/PhongOpsPlugin.java#L275-L300"
+    },
+    {
+      "gate": "SHA-256 manifest generation",
+      "status": "IMPLEMENTED STATIC",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongOps/src/main/java/vn/tntd/ops/PhongOpsPlugin.java#L240-L250"
+    },
+    {
+      "gate": "Recompute checksum and validate ZIP contents",
+      "status": "FAIL",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/PROJECTS/PhongOps/src/main/java/vn/tntd/ops/BackupLogic.java#L20-L30"
+    },
+    {
+      "gate": "Restore drill database + legacy world/hub",
+      "status": "PASS LIMITED",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/QA/P35_RESTORE_DRILL_RESULT.json#L1-L47"
+    },
+    {
+      "gate": "Restore five dedicated realms",
+      "status": "NOT TESTED",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/DOCUMENTATION/QA/P35_RESTORE_DRILL_RESULT.json#L1-L15"
+    },
+    {
+      "gate": "Audit-SHA Gitleaks",
+      "status": "NOT RUN",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/actions/runs/52735010113"
+    },
+    {
+      "gate": "Portable pack CI validation",
+      "status": "FALSE_GREEN RISK",
+      "evidence": "https://github.com/APhongVN/tntd-thieu-nien-tay-du/blob/dac1318a06e73878c2ac39ba2fc681c487388ff0/SCRIPTS/validate_pack.py#L1-L20"
+    }
+  ]
+}
