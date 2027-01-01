@@ -505,6 +505,16 @@ public final class PhongCore extends JavaPlugin implements Listener {
         if (pr.isSaveBlocked()) {
             messageService.send(p, "admin.db-fail");
         }
+        // P48: sảnh xác thực barrier — người chơi chưa đăng nhập đứng trên nền barrier, không block nào quanh người
+        try {
+            if (authWelcomeService != null && !authWelcomeService.isAuthMeAuthenticated(p)) {
+                Bukkit.getScheduler().runTaskLater(this, () -> {
+                    if (p.isOnline() && authWelcomeService != null && !authWelcomeService.isAuthMeAuthenticated(p)) {
+                        authWelcomeService.teleportToAuthLobby(p);
+                    }
+                }, 5L);
+            }
+        } catch (Throwable ignored) { }
         // Chào mừng sau khi AuthMe xác thực (tránh trùng lặp thông báo login/register); không có AuthMe thì chào ngay.
         if (authWelcomeService != null) authWelcomeService.scheduleAfterJoin(p);
         else Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isOnline()) sendWelcome(p); }, 10L);
@@ -648,9 +658,23 @@ public final class PhongCore extends JavaPlugin implements Listener {
         p.sendMessage(TextStyle.plainStyle(TextStyle.legacy("§6✦ §fThiếu Niên Tây Du §7— Chào " + p.getName() + "!")));
         p.sendMessage(TextStyle.plainStyle(TextStyle.legacy("§7Tướng: §f" + (heroOf(p).isEmpty() ? "chưa chọn (bấm /hero)" : heroOf(p))
                 + " §8· §7Trực tuyến: §a" + Bukkit.getOnlinePlayers().size() + "§7/§f" + maxPlayers())));
+        String loginTime = java.time.LocalDateTime.now(java.time.ZoneId.of("Asia/Ho_Chi_Minh"))
+                .format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss dd/MM/yyyy"));
+        p.sendMessage(TextStyle.plainStyle(TextStyle.legacy("§7Giờ đăng nhập: §f" + loginTime + " §8· §7Chơi liên tiếp: §a" + streakDaysOf(p) + " §7ngày")));
         p.sendMessage(TextStyle.plainStyle(TextStyle.legacy("§e▸ /tntd §7Menu · §e/hero §7Tướng · §e/heroshop §7Mua tướng · §e/help §7Hướng dẫn")));
         p.sendMessage(TextStyle.plainStyle(TextStyle.legacy("§8§m────────────────────────────────")));
     }
+    private int streakDaysOf(Player p) {
+        try {
+            String raw = database.get(p.getUniqueId(), "core_streak");
+            if (raw != null && raw.contains(":")) {
+                String[] kv = raw.split(":", 2);
+                return (int) Long.parseLong(kv[1].trim());
+            }
+        } catch (Throwable ignored) { }
+        return 1;
+    }
+
     public MessageService messages() { return messageService; }
     public MenuService menus() { return menuService; }
     public SidebarService sidebar() { return sidebarService; }

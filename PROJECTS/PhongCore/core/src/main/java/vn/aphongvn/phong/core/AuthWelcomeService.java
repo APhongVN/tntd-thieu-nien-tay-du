@@ -1,6 +1,8 @@
 package vn.aphongvn.phong.core;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventPriority;
@@ -100,6 +102,42 @@ public final class AuthWelcomeService {
         if (p == null || !p.isOnline()) return;
         if (Bukkit.isPrimaryThread()) welcomeOnce(p);
         else Bukkit.getScheduler().runTask(plugin, () -> { if (p.isOnline()) welcomeOnce(p); });
+        // P48: đưa người chơi về khu Đại Sảnh chính sau khi đăng nhập/đăng ký (rời sảnh xác thực barrier)
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (!p.isOnline()) return;
+            if (isInAuthLobby(p)) {
+                World hub = Bukkit.getWorld("world_hub");
+                if (hub != null) p.teleport(hub.getSpawnLocation().clone().add(0.5, 0.5, 0.5));
+            }
+        }, 5L);
+    }
+
+    /** P48: kiểm tra người chơi đang đứng trong sảnh xác thực barrier (world_auth hoặc vùng auth của world_hub). */
+    public boolean isInAuthLobby(Player p) {
+        if (p == null || p.getWorld() == null) return false;
+        if (p.getWorld().getName().equalsIgnoreCase("world_auth")) return true;
+        Location l = p.getLocation();
+        return "world_hub".equals(p.getWorld().getName()) && l.getY() >= 180 && Math.abs(l.getX()) <= 12 && Math.abs(l.getZ()) <= 12;
+    }
+
+    /** P48: đưa người chơi chưa đăng nhập vào sảnh xác thực barrier (trên trời, chỉ có nền barrier, không block nào). */
+    public void teleportToAuthLobby(Player p) {
+        if (p == null || !p.isOnline()) return;
+        World hub = Bukkit.getWorld("world_hub");
+        if (hub == null) return;
+        Location auth = new Location(hub, 0.5, 190.0, 0.5);
+        try { ensureAuthPad(hub, auth); } catch (Throwable ignored) { }
+        p.teleport(auth);
+    }
+
+    /** Dựng nền barrier 5x5 tại y-1 (chỉ 1 lần) và rào barrier xung quanh để người chơi không đi ra ngoài. */
+    public void ensureAuthPad(World hub, Location auth) {
+        if (hub == null || auth == null) return;
+        int bx = auth.getBlockX(), by = auth.getBlockY() - 1, bz = auth.getBlockZ();
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
+            var b = hub.getBlockAt(bx + x, by, bz + z);
+            if (b.getType() != org.bukkit.Material.BARRIER) b.setType(org.bukkit.Material.BARRIER, false);
+        }
     }
 
     public void scheduleAfterJoin(Player p) {
