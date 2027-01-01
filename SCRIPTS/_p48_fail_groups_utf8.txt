@@ -1,0 +1,189 @@
+
+## 0. Kết nối, Server, LAN World, Resource Pack & AI PhongBot (5%)
+M0-01 :: Server Paper 1.21.11 khởi động sạch: console hiện `Done (...)! For help, type "help".` || 
+M0-03 :: LAN World hiển thị lại trong Minecraft Multiplayer tab LAN (MOTD tiếng Việt có dấu, không ô vuông). || 
+M0-04 :: Resource pack đang dùng được client chấp nhận, tải đủ, hash/size/UUID/version khớp artifact đang deploy. || 
+M0-05 :: Pack có đủ icon mới: 4 model kỹ năng `skill_slot_1..4`, 6 model Cờ `flag_weapon_default|hoaquason|longcung|diaphu|thiendinh|taythien`, 5 icon Boss `boss_*`. || 
+M0-06 :: Pack 0 vanilla override (không đè item/block gốc) và ledger `DOCUMENTATION/ASSET_LICENSE_LEDGER.csv` đã cập nhật đủ. || 
+M0-07 :: Một máy khác trong mạng được phép (LAN hoặc Radmin) kết nối đúng địa chỉ hiện tại và tải được resource pack. || 
+M0-08 :: PhongBot nạp đủ 4 key Gemini từ biến môi trường User (`GEMINI_API_KEYS` / `GEMINI_API_KEY`) khi chạy server từ terminal Windows bình thường. || 
+M0-09 :: `/ask cách đột phá tu vi` trả lời tiếng Việt có dấu đầy đủ, không bị cắt giữa chừng (đã nâng `maxOutputTokens=1024`, `max-output-chars=1200`). || 
+M0-11 :: `/ask` đã gỡ sạch markdown (`**`, `*`, `__`, `#`, ```), chữ trắng sạch, có dòng kẻ + khoảng trắng trên/dưới. || 
+M0-13 :: FAQ offline & câu trả lời AI không còn câu cũ mâu thuẫn P46 (Tôn Ngộ Không miễn phí, combo Chuột Phải, tộc đổi miễn phí, /nickname chọn màu). || 
+M0-16 :: MOTD & server-icon hiển thị đẹp trong Multiplayer list: dấu tiếng Việt chuẩn, icon 64×64 nét. || 
+M0-17 :: Không còn cảnh báo lỗi data/YAML quan trọng khi khởi động: CrazyEnchantments 109 phù chú, BetterModel, Multiverse, WorldEdit, BlueMap (trừ accept-download false || 
+
+## 1. TAB, Sidebar, Chat, ActionBar & 21 NPC Đại Sảnh (4%)
+M1-02 :: TAB footer hiển thị Online, Ping, TPS, Giờ; không bị lệch/lỗi font khi đổi màu. || 
+M1-03 :: TAB & Chat không còn trùng lặp chữ `[Phàm Nhân]` / tên cảnh giới bên cạnh ký hiệu pixel `\uE110`. || 
+M1-06 :: Sidebar đủ 7 dòng `▸ ᴘʟᴀʏᴇʀ` + 2 dòng `▸ ꜱᴇʀᴠᴇʀ`; dòng tiền ghi đủ chữ `Linh Thạch`; `giờ thực` có giây `HH:mm:ss dd/MM`. || 
+M1-07 :: Sidebar cập nhật thời gian thực: số dư Linh Thạch, thẻ bài, gia tộc, tướng, cảnh giới, giờ giây đổi đều không cần relog; không giật/nháy. || 
+M1-11 :: Chat chống spam & khử mã màu: gõ `&l&cTest`, `&aHello` không sinh ký tự rác; spam cùng câu > 3 lần bị chặn kèm cảnh báo, không ban oan. || 
+M1-12 :: ActionBar hiển thị `HP ❤ · Mana` (và CD khi đang hồi), không còn `R/L/P/T`; thông báo tung chiêu nằm ở chat/tellraw, không trôi vào ActionBar. || 
+M1-13 :: NPC Đại Sảnh: TẤT CẢ 21 NPC hiện RÕ tên + danh hiệu `TextDisplay` phía trên đầu, không bị đè/ẩn/trắng (đã sửa `TextDisplay.setText` → `text` trên Paper 1.21.11) || 
+M1-15 :: NPC hub bấm vào mở THẲNG chức năng riêng (không mở chung bảng 8 nút): Quan Thế Âm→`/help`, Trấn Nguyên Tử→`/stats`, Trư Bát Giới→`/shop`, Thái Tử Na Tra→`/cheta || 
+M1-16 :: NPC hub (tiếp): Sa Ngộ Tịnh→`/nhiemvu`, Bạch Long Mã→`/warps`, Tôn Ngộ Không→`/skills`, Hồng Hài Nhi→`/ask`, Đường Tam Tạng→`/heroshop`. || 
+M1-17 :: NPC hub (tiếp): Lý Thiên Vương→`/rank`, Nhị Lang Thần→`/thebai`, Thái Bạch Kim Tinh→`/events`, Ngưu Ma Vương→`/boss`, Bồ Đề Tổ Sư→`/enchants`, Long Vương Thương || 
+M1-18 :: 5 NPC sứ giả tại 5 cõi độc lập (Sơn Thần Hoa Quả, Long Cung Sứ Giả, Âm Phủ Phán Quan, Thiên Đình Tiên Quan, Phật Tử Tây Thiên) hiện đủ tên + đứng đúng world cõi || 
+M1-19 :: Tên/danh hiệu NPC không bị cắt, không mất dấu tiếng Việt, không đè lên đầu NPC khác khi đứng khoảng cách 4 khối. || 
+
+## 2. Phù Chú & CrazyEnchantments (`/ce`, `/enchants`, `/gkitz`, `/tinker`, `/segui`) (4%)
+M2-01 :: `/ce` mở giao diện `✦ Phù Chú Tây Du ✦` hoàn toàn tiếng Việt, có viền kính đen gọn, không bị tường kính trắng rối. || 
+M2-02 :: `/enchants` mở Thư viện Phù Chú 54 ô CÓ viền kính đen (`BLACK_STAINED_GLASS_PANE`) cân đối, phân trang 6+ trang, lọc theo bậc & loại trang bị hoạt động. || 
+M2-03 :: Sách phù chú bậc cao (`Thần Phẩm`, `Bảo Phẩm`) có tên in đậm + màu rực + hiệu ứng nhấp nháy `§k`; mỗi sách có icon model `se_book_*` riêng. || 
+M2-06 :: 5 phù chú bậc cao mới đã nạp và hiển thị đúng: `Hạnh Phúc`, `Chớp Nhoáng`, `Trâu Thánh X` (max 10), `Túy Quyền · Cuồng Long`, `Túy Quyền · Phá Thiên`. || 
+M2-07 :: Ép thử sách bậc cao vào vũ khí cờ / trang bị tại `/ce` hoặc `/segui` → khối `Phù Chú` trong lore căn đều dải ngăn cách 2 bên, không vỡ dòng, không lỗi ngoặc vuô || 
+M2-08 :: Chức năng phù chú thực chiến hoạt động: `VeinMiner` (Đào Mạch Khoáng), `TreeFeller` (Đốn Mộc), `Blast`, `Furnace`, `Vampire`, `LifeSteal`. || 
+M2-12 :: Tổng quát: `/ce` không còn tường kính trắng rối mắt; menu `/tntd` > Phù Chú dẫn thẳng sang `/enchants` (không lỗi). || 
+
+## 3. Tướng, Đầu Tướng, Vũ Khí Cờ, La Bàn & Chế Tạo Cây Cờ (5%)
+M3-02 :: Tên tướng bậc cao in đậm + màu rực + `§k`; tướng hiếm có mô tả chi tiết dài hơn tướng yếu; mỗi chiêu tách tên 1 dòng + mô tả xuống dòng dưới rõ ràng. || 
+M3-04 :: Cả 30 tướng đều có giá > 0 (không còn tướng miễn phí); hiển thị đủ 30 đầu người `PLAYER_HEAD` skin Tây Du riêng biệt (0 `MHF_*`). || 
+M3-07 :: Vũ khí Cờ độc lập với tướng: người chơi mới nhận Cờ mặc định model `flag_weapon_default`, KHÔNG khóa ô 5 (có thể kéo sang ô khác, cất rương, bán `/ah`). || 
+M3-08 :: Lore vũ khí Cờ chỉ ghi thông tin chuẩn: Sát Thương chính xác, Dọn Quái +dame, khối Phù Chú, nguồn `/chetao` (không còn Thủ/HP/Độ khó/Tên chiêu tướng). || 
+M3-09 :: 4 vật phẩm kỹ năng dùng model riêng `skill_slot_1..4` (không dùng cuốc/kiếm/la bàn đào mỏ), có `use_cooldown` group riêng nên không ảnh hưởng tốc độ đào mỏ; 4 ô || 
+M3-11 :: `/settings` cho gán phím chiêu tùy chỉnh từng kỹ năng trong 1..9 (không trùng nhau); đổi xong áp dụng ngay vào 4 ô hotbar và lore hiển thị. || 
+M3-13 :: `/chetao` (và `/craft`) mở Xưởng Rèn 54 ô 3 tầng (chọn đảo/nhóm → danh sách → công thức); lore trắng, số nổi màu, dải ngăn cách cân đều, tab-complete chạy. || 
+M3-15 :: `/enhance` cường hóa vũ khí Cờ `+0..+12` hoạt động, có pity / Búa Hộ Khí; chữ số tăng sát thương nổi màu, không phá vỡ model Cờ. || 
+
+## 4. 7 Tộc Tây Du (`/toc`) & 12 Biệt Hiệu (`/nickname`) (3%)
+M4-01 :: `/toc` (alias `/race`) mở GUI 7 tộc: Nhân tộc, Yêu tộc, Tiên tộc, Phật tộc, Long tộc, Thần tộc, Quỷ tộc; mỗi tộc có giá mở khóa Linh Thạch rõ ràng (500 / 1.200  || 
+M4-04 :: `/nickname` mở GUI cho MỌI người chơi (không bị chặn), KHÔNG còn bảng chọn màu tên. || 
+M4-07 :: Nút đổi tên / gỡ tên chỉ hiện cho Admin (không mở cho Thần Cảnh 9/9); `/nickname set <tên>` bị chặn với người thường kèm thông báo rõ. || 
+
+## 5. Kỹ Năng, Phím Tùy Chỉnh, VFX Chiến Đấu & Tu Vi (`/skills`, `/cast`, `/stats`, `/dotpha`) (5%)
+M5-01 :: `/skills` mở GUI Kỹ Năng Tướng 54 ô có viền kính đen; hiển thị đúng phím tùy chỉnh đọc từ `/settings` và lore 4 chiêu sạch (không còn chữ `Chuột Phải` hay `Chiê || 
+M5-02 :: Bấm phím kỹ năng (mặc định 1–4 hoặc phím tùy chỉnh 1..9) tung chiêu rồi TỰ ĐỘNG QUAY VỀ ô 5 (vũ khí cờ). || 
+M5-05 :: Trần hạt VFX `220 hạt/cast` & `1200 hạt/tick server` vẫn giữ TPS 20 khi cast liên tục; `/settings` chỉnh mức VFX `HIGH / MEDIUM / LOW` có tác dụng giảm hạt. || 
+M5-08 :: Khi đủ điều kiện đột phá, chat tự động có dòng `tellraw` nhắc bấm gọi `/dotpha`; sau đột phá Sidebar/TAB/chat/rank cập nhật ngay cảnh giới mới. || 
+
+## 6. Cảnh Giới 9 Bậc, Kho `/kho`, Kit `/kit`, Bay `/fly`, `/heal` `/feed`, Thẻ Bài `/thebai`, `/giatoc`, `/thongbao` (4%)
+M6-03 :: Lore quyền lợi `/rank` đúng P46: `/fly` mở từ Hóa Thần (bậc 6); `/heal` & `/feed` mở từ Huyết Cảnh (bậc 7); Thần Cảnh bay được cả trong PvP; kho 1 → 5 (Hóa Thần || 
+M6-07 :: `/heal` & `/feed`: dưới Huyết Cảnh (bậc 7) bị từ chối đúng thông báo; từ bậc 7+ hồi đầy HP và độ đói ngay lập tức. || 
+M6-08 :: `/thebai` mở giao diện `Thẻ Bài Phúc Lợi Ngày` 54 ô, có 1 lượt MIỄN PHÍ/ngày (reset 00:00 giờ Việt Nam), rút thêm tốn `250 Linh Thạch`. || 
+M6-10 :: `/thongbao <nội dung>`: chỉ Admin/Op phát được thông báo toàn server tiền tố `[TNTD]` đẹp; người chơi thường bị chặn `không có quyền`. || 
+M6-12 :: `/tntd` Đại Sảnh Menu 54 ô viền kính đen: đủ các nút chính (Hồ sơ, Tướng, Cửa hàng tướng, Kỹ năng, Tộc, Bản đồ 5 cõi, Nhiệm vụ, Sự kiện, Boss, Chế tạo, Cường hó || 
+
+## 7. Shop, Chợ `/ah`, Nhiệm Vụ, 5 Cõi, Teleport VFX, Sự Kiện, Boss & BetterModel 3D (5%)
+M7-01 :: `/shop` (EconomyShopGUI) mở rộng đủ 6 danh mục: Thực Phẩm, Nông Sản, Khoáng Sản, Dược Phẩm, Khối Xây Dựng, Trang Trí & Nội Thất; tổng 140 món (30+25+25+20+20+20 || 
+M7-04 :: `/nhiemvu` (alias `/quests`) mở Sổ Nhiệm Vụ 54 ô viền kính đen: đủ 15 chặng cốt truyện + 3 nhiệm vụ ngày, 18 icon riêng biệt, ghi đầy đủ `Linh Thạch`. || 
+M7-05 :: `/warps` hiển thị đủ 5 cõi (Hoa Quả Sơn, Long Cung, Địa Phủ, Thiên Đình, Tây Thiên) + Khu Sinh Tồn `/rtp` + Về Đại Sảnh (chỉ 1 nút duy nhất) + Đóng; lore ngắn g || 
+M7-06 :: Teleport VFX mới: đứng yên 3 giây khóa di chuyển (di chuyển/bị đánh sẽ hủy), bay lên trời + luồng sáng `END_ROD` + tia sét visual (`strikeLightningEffect`) tại  || 
+M7-11 :: `/boss` làm mới hoàn toàn: tên Boss chữ thường in đậm (không smallcap), ghi `Linh Thạch` đầy đủ, lore rõ Khu vực / Lịch / HP / Giai đoạn 70%–35% / First-Kill /  || 
+
+## 9. Hiệu Năng, Ổn Định (Soak/Stress), Trải Nghiệm Tổng Thể & Thao Tác Thủ Công (4%)
+M9-10 :: Thao tác tay: cấp `DISCORD_BOT_TOKEN` và bật `discord.enabled: true` nếu muốn Discord bot; tải map PlanetMinecraft thủ công nếu muốn thay địa hình (Cloudflare c || 
+
+## 10. Danh mục 46 plugin JAR — kiểm từng plugin, từng dependency và hành vi thực tế (8%)
+PLG-03 :: [AuthMe-6.1.0-Spigot-1.21.jar] — Đăng ký và đăng nhập: xác minh tệp hiện diện, phiên bản, SHA-256 và trạng thái thực sự được Paper load. || 
+PLG-14 :: [GravesX-2026.4.9.3.jar] — Mộ khi người chơi chết: xác minh tệp hiện diện, phiên bản, SHA-256 và trạng thái thực sự được Paper load. || 
+PLG-19 :: [MythicMobs-5.14.0.jar] — Mob/boss/skill config: xác minh tệp hiện diện, phiên bản, SHA-256 và trạng thái thực sự được Paper load. || 
+PLG-21 :: [PhongBot-1.0.0.jar] — AI trợ lý/quản trị: xác minh tệp hiện diện, phiên bản, SHA-256 và trạng thái thực sự được Paper load. || 
+PLG-25 :: [PhongGuard-2.0.0.jar] — Anti-cheat TNTD: xác minh tệp hiện diện, phiên bản, SHA-256 và trạng thái thực sự được Paper load. || 
+PLG-29 :: [PhongSkills-1.0.0.jar] — Skill/combat/VFX: xác minh tệp hiện diện, phiên bản, SHA-256 và trạng thái thực sự được Paper load. || 
+PLG-33 :: [SkinsRestorer-15.12.7.jar] — Skin player/NPC: xác minh tệp hiện diện, phiên bản, SHA-256 và trạng thái thực sự được Paper load. || 
+PLG-47 :: Đối soát đủ 46 JAR + 1 resource pack ZIP trong lockfile; phát hiện JAR thừa/thiếu/trùng/khác hash so với staging/release/production. || 
+RELJAR-01 :: Artifact JAR ngoài lockfile: PhongGuard cũ 1.1.1 — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+RELJAR-02 :: Artifact JAR ngoài lockfile: ViaBackwards 5.13.3 SNAPSHOT — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+RELJAR-03 :: Artifact JAR ngoài lockfile: ViaVersion 5.13.3 SNAPSHOT — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+RELJAR-04 :: Artifact JAR ngoài lockfile: TNTD monolithic P13 NPC hardening — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+RELJAR-05 :: Artifact JAR ngoài lockfile: TNTD monolithic P13 stage1 — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+RELJAR-06 :: Artifact JAR ngoài lockfile: TNTD monolithic P13 unified RC1 — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+RELJAR-07 :: Artifact JAR ngoài lockfile: TNTD P13 candidate 2 — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+RELJAR-08 :: Artifact JAR ngoài lockfile: TNTD P13 candidate 3 — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+RELJAR-09 :: Artifact JAR ngoài lockfile: TNTD P13 candidate 4 — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+RELJAR-10 :: Artifact JAR ngoài lockfile: TntdBackup P1 — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+RELJAR-11 :: Artifact JAR ngoài lockfile: TntdBackup P2 — kiểm tra, phân loại và xác minh không bị nạp nhầm. || 
+
+## 11. 11 module Phong — source, JAR, API, cấu hình, test và tích hợp (8%)
+MOD-01 :: PhongCore: kiểm đủ source/artifact/config/test/commands, tích hợp và trải nghiệm người chơi. || 
+MOD-02 :: PhongRpg: kiểm đủ source/artifact/config/test/commands, tích hợp và trải nghiệm người chơi. || 
+MOD-03 :: PhongSkills: kiểm đủ source/artifact/config/test/commands, tích hợp và trải nghiệm người chơi. || 
+MOD-04 :: PhongEconomy: kiểm đủ source/artifact/config/test/commands, tích hợp và trải nghiệm người chơi. || 
+MOD-05 :: PhongCraft: kiểm đủ source/artifact/config/test/commands, tích hợp và trải nghiệm người chơi. || 
+MOD-06 :: PhongWorld: kiểm đủ source/artifact/config/test/commands, tích hợp và trải nghiệm người chơi. || 
+MOD-07 :: PhongNpc: kiểm đủ source/artifact/config/test/commands, tích hợp và trải nghiệm người chơi. || 
+MOD-08 :: PhongBoss: kiểm đủ source/artifact/config/test/commands, tích hợp và trải nghiệm người chơi. || 
+MOD-09 :: PhongBot: kiểm đủ source/artifact/config/test/commands, tích hợp và trải nghiệm người chơi. || 
+
+## 12. Codebase, architecture, database, CI, tests, dependency và governance (9%)
+SRC-01 :: Kiến trúc module có ranh giới rõ, dependency direction hợp lý, API tương thích; không có vòng phụ thuộc hoặc service lookup fail âm thầm. || 
+SRC-09 :: Mọi GUI click có server-side validation, debounce, stale-inventory protection và không tin item/cursor client. || 
+SRC-18 :: Dependency licenses, versions, vulnerability status và supply-chain provenance được theo dõi. || 
+SRC-19 :: Release artifacts reproducible và đúng source commit; JAR không bị lệch project source. || 
+SRC-20 :: Không còn docs/README/command guide mô tả sai trạng thái thực tế. || 
+SRC-21 :: Có test cho shutdown/restart/disable, world unload, player quit và plugin dependency missing. || 
+SRC-22 :: Dữ liệu người chơi được bảo vệ khi reset/test; owner/admin state không bị xóa nhầm. || 
+SRC-23 :: Các file scripts được phân loại: production tool, QA harness, one-off migration, archive; có guard và README. || 
+SRC-24 :: Không có tài liệu/archive/backup cũ bị coi nhầm thành trạng thái hiện tại. || 
+SRC-25 :: Có test tương thích khi thiếu optional plugin hoặc reflection API đổi version. || 
+
+## 13. Resource pack, 3D model, texture, font, sound, license và phân phối (7%)
+PACK-01 :: ZIP resource pack deploy là đúng bản source hiện tại, SHA-1/256 và pack UUID được ghi rõ. || 
+PACK-02 :: pack.mcmeta, item definitions, model JSON, custom item components và supported 1.21.11 client cùng version. || 
+PACK-03 :: Không có JSON syntax error, missing parent, missing texture, dangling model reference hoặc namespace sai. || 
+PACK-04 :: Icon 4 skill slots, 6 flag weapons, 5 boss icons, 30 hero items, 7 race icons và 5 realm icons hiển thị đúng. || 
+PACK-05 :: Texture sắc nét, palette nhất quán, silhouette khác biệt, không placeholder/giấy trắng/ô tím đen. || 
+PACK-06 :: Font glyph, Vietnamese diacritics, smallcaps, custom glyph và fallback hoạt động ổn định. || 
+PACK-07 :: Âm thanh và resource pack audio có volume/loop/trigger hợp lý; không gây khó chịu. || 
+PACK-08 :: Model Blockbench và BetterModel có animation, scale, pivot, bone, texture và hitbox phù hợp. || 
+PACK-09 :: Resource pack delivery có HTTP status, content-type, content length, cache, integrity và fallback. || 
+PACK-10 :: Asset License Ledger bao phủ tất cả tài sản bên thứ ba và các asset sửa đổi. || 
+PACK-11 :: Không sử dụng texture/model/music/map không rõ giấy phép hoặc asset crack/leak. || 
+PACK-12 :: Không có asset dư thừa, duplicate hoặc unused khiến pack phình to mà không có lý do. || 
+PACK-13 :: Tất cả 30 hero head/token, weapon progression, race/realm card, enchant books có icon distinct và mapping đúng. || 
+PACK-14 :: Resource pack không override vanilla ngoài phạm vi thiết kế đã được duyệt. || 
+PACK-15 :: Pack download size và reload time chấp nhận được cho máy người chơi bình thường. || 
+PACK-16 :: Phân loại và đối soát toàn bộ ZIP lịch sử/release, không nhầm archive với pack đang deploy. || 
+
+## 14. Website, cộng đồng, tài liệu, command reference và toàn bộ deliverables (6%)
+WEB-01 :: Website root/index hoạt động; tên server, logo, version, link và tiếng Việt chính xác. || 
+WEB-02 :: Các trang bắt đầu, nội quy, riêng tư, cam kết, sự kiện, ghi công, leaderboard, wiki đều có nội dung đúng. || 
+WEB-03 :: Events.ics và lịch sự kiện hiển thị đúng timezone Asia/Ho_Chi_Minh, ngày giờ và DST semantics. || 
+WEB-04 :: Leaderboard JSON đồng bộ dữ liệu được phép công khai, không lộ UUID/secret hoặc dữ liệu riêng tư. || 
+WEB-05 :: Website build/deploy reproducible, headers/security policy và link target không lỗi. || 
+DOC-01 :: MASTER_PROJECT_STATUS và CURRENT_PRIORITIES là trạng thái mới, đồng bộ code/branch/report mới nhất. || 
+DOC-02 :: NEXT_ACTION, RESUME_STATE, SESSION_RECOVERY, AUTONOMOUS_EXECUTION_STATE và blocker register thống nhất. || 
+DOC-03 :: Command reference bao quát tất cả lệnh player/admin/aliases/subcommands và quyền. || 
+DOC-04 :: Plugin inventory/lockfile/manifests có trạng thái current, version, hash, license và loaded/active distinction. || 
+DOC-05 :: Gameplay design specs đúng progression, hero, races, economy, quests, world access, boss rewards. || 
+DOC-06 :: Architecture and operations docs có diagram, runbook, permissions, network, backup/restore, incident handling. || 
+DOC-07 :: Báo cáo P30–P47 có provenance: commit, build, staging path, timestamps, test logs và client evidence. || 
+DOC-08 :: Archive không gây nhiễu: tài liệu cũ được phân loại rõ, không bị AI/player guide dùng làm tiêu chuẩn hiện tại. || 
+DOC-09 :: Có tài liệu người chơi mới dễ hiểu: account, resource pack, spawn, first quest, commands, progression, help/contact. || 
+DOC-10 :: Có tài liệu admin/owner: start/stop, updates, restart, logs, backups, recovery, permissions, incidents, Discord. || 
+DOC-11 :: Asset credits, license, attribution và third-party notices có đủ trong release bundle. || 
+DOC-12 :: Không chứa file private/temp/cache/dump/key/log có thông tin nhạy cảm ngoài ý muốn trong repository. || 
+
+## 15. Vận hành, hiệu năng, mạng, CI, backup/restore, bảo mật và release (9%)
+OPS-01 :: Startup/stop/restart deterministic; không tự restart loop hoặc còn zombie Java processes. || 
+OPS-02 :: Server lifecycle đúng host/runtime/port; không nhầm production và staging. || 
+OPS-03 :: 10–30 player target có load test minh bạch, không lấy bot unit test thay live players. || 
+OPS-04 :: TPS, MSPT, CPU, RAM, GC, entities, chunks, scheduler và DB latency được đo trước/sau. || 
+OPS-05 :: NPC/TextDisplay/ItemDisplay/model/VFX không tăng vô hạn và được cleanup khi unload/disable. || 
+OPS-06 :: Backup covers hub + five realms + databases + plugin configs + pack + server settings + identity/admin. || 
+OPS-07 :: SQLite backup dùng API/online backup hoặc checkpoint đúng; không copy DB không nhất quán khi writer đang chạy. || 
+OPS-08 :: Backup archive kiểm tra ZIP entries, manifest, SHA-256 từng file và path traversal. || 
+OPS-09 :: Có full restore drill trong isolated environment và xác minh world count/UUID/data totals. || 
+OPS-10 :: Retention/rotation/space alert không xóa bản backup tốt cuối cùng hoặc làm đầy ổ C. || 
+OPS-11 :: Watchdog/auto recovery không kill nhầm instance hoặc tạo restart storm. || 
+OPS-12 :: CI test matrix chạy đầy đủ và publish đúng evidence; secrets scan có thật. || 
+OPS-13 :: Release package có đủ JAR/config/resource pack/SHA256SUMS/manifest/release notes. || 
+OPS-14 :: Rollback có quy trình downgrade code/config/DB/world and compatibility warning. || 
+OPS-15 :: RCON, console, web admin, BlueMap, HTTP pack endpoint và firewall chỉ expose phần cần thiết. || 
+OPS-17 :: Monitoring and owner alerts useful, deduplicated, actionable; high-risk alert escalation policy. || 
+OPS-18 :: Incident runbooks cover database corruption, missing world, failed pack download, auth outage, economy freeze, crash. || 
+OPS-19 :: Build/test scripts have dry-run, explicit target path, process guard and destructive-operation guard. || 
+OPS-20 :: Load/performance tests and backup tests do not modify production world/player data. || 
+
+## 16. 20 vai người chơi — nhập vai thực tế để đánh giá end-to-end (10%)
+PLAYER-01 :: Người chơi mới chưa biết Tây Du hay hệ tu tiên: Join lần đầu, chấp nhận pack, tìm hướng dẫn, xác thực tài khoản, hiểu spawn và chọn việc đầu tiên. || 
+PLAYER-06 :: Người chơi không nạp tiền / chỉ chơi miễn phí: Mua hero/race/items bằng currency có được, không gặp paywall. || 
+PLAYER-11 :: Người chơi chơi cùng party/bạn bè: Đi boss, quest, travel, trade, PvP/PvE. || 
+PLAYER-12 :: Người chơi thích PvP: Bước vào/ra khu PvP, thử skill, fly, safe zone. || 
+PLAYER-13 :: Người chơi thích xây dựng/survival: Claim, xây, đào, trồng, dùng WorldEdit protection. || 
+PLAYER-14 :: Người chơi muốn khám phá năm cõi: Đi từ hub qua 5 realm, tìm NPC, quest, landmark, đường về. || 
+PLAYER-15 :: Người chơi thích sưu tầm hero/skin/model: Xem 30 hero, giá, độ hiếm, mua, kích hoạt, skill. || 
+PLAYER-16 :: Người chơi dùng giao diện tiếng Việt: Mở mọi GUI, tooltip, chat, TAB, help, shop, mail. || 
+PLAYER-17 :: Người chơi bị moderation flag nhầm: Tình huống skill/VFX/lag/creative/fly hợp lệ. || 
+PLAYER-18 :: Người chơi cần hỗ trợ khi bot/AI offline: Dùng FAQ, help, report và contact. || 

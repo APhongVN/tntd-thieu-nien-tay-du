@@ -128,12 +128,12 @@ public final class WorldHubGui {
             boolean done = cur >= max;
             String[] rewParts = rewardStr.split(" · ");
             List<String> lore = new ArrayList<>();
-            lore.add("§6✦ " + TextStyle.smallCapsVi("NHIỆM VỤ"));
-            lore.add("§8 • §fĐể hoàn thành nhiệm vụ này, bạn phải");
-            lore.add("§f   " + goal);
+            lore.add("§7✦ " + TextStyle.smallCapsVi("NHIỆM VỤ") + "§7");
+            lore.add("§8 • §7Để hoàn thành nhiệm vụ này, bạn phải");
+            lore.add("§7   " + goal);
             lore.add("");
-            lore.add("§6✦ " + TextStyle.smallCapsVi("PHẦN THƯỞNG"));
-            for (String rp : rewParts) lore.add("§8 • §f" + LoreComposer.highlightNumbers(rp, "§a"));
+            lore.add("§f✦ " + TextStyle.smallCapsVi("PHẦN THƯỞNG") + "§f");
+            for (String rp : rewParts) lore.add("§7 • §f" + LoreComposer.highlightNumbers(rp, "§a"));
             lore.add("");
             lore.add(done ? "§a✔ Đã hoàn thành chặng cõi này." : "§e▸ Chuột-trái §fđể bắt đầu nhiệm vụ này.");
             base.buttonNoDebounce(menu, QUEST_SLOTS[i], icon(mat, "§6✉ §8| §e" + title, lore), player -> {

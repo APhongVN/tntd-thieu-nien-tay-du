@@ -103,6 +103,17 @@ public final class NpcGui {
                 npcs.openDialogue(player, def);
             });
         }
+        // P48 (M1-15): Admin có thêm nút quản lý NPC (đổi tên / xóa / spawn lại toàn bộ)
+        if (p.hasPermission("phong.admin") || p.isOp()) {
+            base.buttonNoDebounce(menu, 49, icon(Material.ANVIL, "§c✦ Quản Lý NPC (Admin)",
+                    List.of("§7Bấm để xem hướng dẫn sửa tên / skin / xóa", "§7Lệnh: /phongadmin npc reload|respawn")),
+                    pl -> {
+                        pl.closeInventory();
+                        pl.performCommand("phongadmin npc reload");
+                        pl.sendMessage(vn.aphongvn.phong.api.TextStyle.legacy("§eSửa tên NPC tại file plugins/PhongNpc/config.yml → mục npcs: → name"));
+                        pl.sendMessage(vn.aphongvn.phong.api.TextStyle.legacy("§eĐổi skin tại plugins/PhongNpc/npc_skins.json rồi chạy /phongadmin npc reload"));
+                    });
+        }
         if (cur > 0) base.buttonNoDebounce(menu, 45, icon(Material.ARROW, "§e◀ Trang trước",
                 List.of("§fQuay lại trang " + cur)), pl -> openList(pl, cur - 1));
         if (cur + 1 < pages) base.buttonNoDebounce(menu, 46, icon(Material.ARROW, "§eTrang sau ▶",

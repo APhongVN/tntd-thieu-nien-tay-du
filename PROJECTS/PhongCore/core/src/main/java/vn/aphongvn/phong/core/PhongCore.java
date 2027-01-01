@@ -73,6 +73,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
     private NotifyService notifyService;
     private CombatHudTask combatHudTask;
     private ClearLagTask clearLagTask;
+    private SectService sectService;
     private NicknameService nicknameService;
     private AuthWelcomeService authWelcomeService;
     private EnchantLoreListener enchantLoreListener;
@@ -138,6 +139,8 @@ public final class PhongCore extends JavaPlugin implements Listener {
         this.combatHudTask = new CombatHudTask(this);
         this.clearLagTask = new ClearLagTask(this);
         this.clearLagTask.start();
+        this.sectService = new SectService(this);
+        this.sectService.start();
         this.enchantLoreListener = new EnchantLoreListener(this);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(this.enchantLoreListener, this);
@@ -509,6 +512,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
     // ===================== HELPERS CHO MODULE =====================
 
     public PlatformAdapter adapter() { return adapter; }
+    public SectService sects() { return sectService; }
     public Database database() { return database; }
     public EconomyService economy() { return economy; }
     public NicknameService nicknameService() { return nicknameService; }
@@ -994,8 +998,13 @@ public final class PhongCore extends JavaPlugin implements Listener {
             case "repair": return rankPerks.handleRepair(sender);
             case "buff": return rankPerks.handleBuff(sender);
             case "thebai": return rankPerks.handleTheBai(sender, args);
+            case "tyvo":
+            case "lydau": return handleTyVo(sender, args);
+            case "donate":
+            case "napcode":
+            case "napthe": return handleDonate(sender, args);
             case "tongmon":
-            case "giatoc": return rankPerks.handleGiaToc(sender, args);
+            case "giatoc": return handleTongMon(sender, args);
             case "nick": {
                 if (!sender.hasPermission("phong.admin") && !sender.isOp()) {
                     messageService.send(sender, "no-permission");
@@ -1015,7 +1024,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
         switch (name) {
             case "tongmon", "giatoc" -> {
                 if (args.length == 1) {
-                    for (String s : List.of("create", "join", "leave", "info", "list")) if (s.startsWith(prefix)) out.add(s);
+                    for (String s : List.of("create", "join", "leave", "info", "list", "linhmach", "congnap", "top")) if (s.startsWith(prefix)) out.add(s);
                 } else if (args.length == 2 && "join".equalsIgnoreCase(args[0])) {
                     var sec = getConfig().getConfigurationSection("clans.list");
                     if (sec != null) for (String k : sec.getKeys(false)) if (k.startsWith(prefix)) out.add(sec.getString(k, k));
@@ -1363,6 +1372,98 @@ public final class PhongCore extends JavaPlugin implements Listener {
         if (!(sender instanceof Player p)) { messageService.send(sender, "no-player"); return true; }
         if (!p.hasPermission("phong.info")) { messageService.send(sender, "no-permission"); return true; }
         new EnchantGuideGui(this).open(p);
+        return true;
+    }
+
+    private boolean handleTongMon(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player p)) return rankPerks.handleGiaToc(sender, args);
+        String sub = (args != null && args.length > 0) ? args[0].toLowerCase(Locale.ROOT) : "info";
+        if (sub.equals("linhmach") || sub.equals("lm") || sub.equals("gui")) {
+            if (sectService != null) sectService.openGui(p);
+            return true;
+        }
+        if (sub.equals("congnap") || sub.equals("cn") || sub.equals("nop")) {
+            if (sectService != null) sectService.patronize(p, args != null && args.length > 1 && args[1].equalsIgnoreCase("all"));
+            return true;
+        }
+        if (sub.equals("top") || sub.equals("bxh")) {
+            if (sectService != null) sectService.showTop(p);
+            return true;
+        }
+        return rankPerks.handleGiaToc(sender, args);
+    }
+
+    /** P48: Lôi Đài Tỷ Võ — đấu giao hữu 1v1: lưu đấu trường hiện tại, không rớt đồ, không mất độ bền. */
+    private final java.util.Map<UUID, String> tyvoChallenge = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private boolean handleTyVo(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player p)) { msg(sender, "§cChỉ người chơi dùng được /tyvo."); return true; }
+        if (args == null || args.length == 0) {
+            msg(p, "§6✦ Lôi Đài Tỷ Võ ✦ §fĐấu giao hữu 1v1 an toàn (không rớt đồ, không mất độ bền).");
+            msg(p, "§fDùng: §e/tyvo <người chơi> §fđể thách đấu · §e/tyvo accept §fđể đồng ý · §e/tyvo deny §fđể từ chối.");
+            return true;
+        }
+        String sub = args[0].toLowerCase(Locale.ROOT);
+        if (sub.equals("accept") || sub.equals("deny") || sub.equals("huy")) {
+            String challengerName = tyvoChallenge.remove(p.getUniqueId());
+            if (challengerName == null) { msg(p, "§cBạn không có lời thách đấu nào."); return true; }
+            Player c = Bukkit.getPlayerExact(challengerName);
+            if (c == null || !c.isOnline()) { msg(p, "§cNgười thách đấu đã offline."); return true; }
+            if (sub.equals("deny") || sub.equals("huy")) {
+                msg(p, "§7Đã từ chối lời thách đấu của §f" + c.getName());
+                msg(c, "§7" + p.getName() + " §cđã từ chối lời thách đấu của bạn.");
+                return true;
+            }
+            org.bukkit.World hub = Bukkit.getWorld("world_hub");
+            if (hub == null) { msg(p, "§cKhông tìm thấy khu Đại Sảnh."); return true; }
+            org.bukkit.Location arena = hub.getSpawnLocation();
+            try {
+                p.teleport(arena.clone().add(3, 0, 0));
+                c.teleport(arena.clone().add(-3, 0, 0));
+            } catch (Throwable ignored) { }
+            msg(p, "§a✔ Bắt đầu trận đấu giao hữu với §e" + c.getName() + "§a! Không rớt đồ, không mất độ bền.");
+            msg(c, "§a✔ Bắt đầu trận đấu giao hữu với §e" + p.getName() + "§a!");
+            c.setMetadata("tyvo_duel", new org.bukkit.metadata.FixedMetadataValue(this, p.getName()));
+            p.setMetadata("tyvo_duel", new org.bukkit.metadata.FixedMetadataValue(this, c.getName()));
+            return true;
+        }
+        Player target = Bukkit.getPlayerExact(args[0]);
+        if (target == null || target.equals(p)) { msg(p, "§cKhông tìm thấy người chơi: " + args[0]); return true; }
+        tyvoChallenge.put(target.getUniqueId(), p.getName());
+        msg(p, "§eĐã gửi lời thách đấu tới §f" + target.getName() + "§e. Họ cần gõ §a/tyvo accept §eđể đồng ý.");
+        msg(target, "§e⚔ " + p.getName() + " §fthách đấu bạn tại Lôi Đài! Gõ §a/tyvo accept §fhoặc §c/tyvo deny");
+        return true;
+    }
+
+    /** P48: Donate / nạp mã — quy đổi 1đ = 2 Linh Thạch Thượng Cổ (quy đổi hiện bằng mã code). */
+    private boolean handleDonate(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player p)) { msg(sender, "§cChỉ người chơi dùng được /donate."); return true; }
+        if (args == null || args.length == 0) {
+            msg(p, "§6✦ Donate Thiếu Niên Tây Du ✦");
+            msg(p, "§fNạp qua mã: §e/donate <mã> §f— 1đ = §e2 Linh Thạch Thượng Cổ§f.");
+            msg(p, "§fLiên hệ Admin để nhận mã · Shop donate: §e/donateshop §f(sắp mở).");
+            return true;
+        }
+        String code = args[0].trim().toUpperCase(Locale.ROOT);
+        var sec = getConfig().getConfigurationSection("donate.codes." + code);
+        if (sec == null) {
+            msg(p, "§cMã nạp không hợp lệ hoặc đã hết hạn.");
+            return true;
+        }
+        if (sec.getBoolean("used", false)) {
+            msg(p, "§cMã này đã được sử dụng.");
+            return true;
+        }
+        long value = sec.getLong("value", 0L);
+        long lingThach = value * 2L;
+        if (economy() != null && lingThach > 0) economy().deposit(p.getUniqueId(), lingThach, "donate_" + code);
+        if (sec.getBoolean("vip", false)) {
+            try { Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + p.getName() + " parent addtemp vip 30d"); } catch (Throwable ignored) { }
+        }
+        getConfig().set("donate.codes." + code + ".used", true);
+        getConfig().set("donate.codes." + code + ".usedBy", p.getName());
+        saveConfig();
+        broadcast("§e✦ " + p.getName() + " §fđã nạp ủng hộ máy chủ §6" + value + "đ §f— nhận §e" + lingThach + " Linh Thạch Thượng Cổ§f! Cảm ơn!");
         return true;
     }
 

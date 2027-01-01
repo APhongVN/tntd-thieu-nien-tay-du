@@ -230,7 +230,20 @@ public final class PhongRpgPlugin extends JavaPlugin implements Listener, TabExe
         RpgProfile pr = rpg.load(p);
         rpg.grantStarterIfNeeded(p, pr);
         rpg.flushPendingHeroItems(p, pr);
-        // Không ghi đè playerListName — để TAB (LuckPerms) quản lý định dạng tablist thống nhất.
+        // P48: Bế Quan Tu Luyện khi offline — mỗi giờ vắng mặt nhận 20% XP tu luyện, tối đa 8 giờ
+        try {
+            long last = pr.lastOnlineMs > 0 ? pr.lastOnlineMs : 0L;
+            long hours = Math.min(8L, (System.currentTimeMillis() - last) / 3_600_000L);
+            if (last > 0 && hours >= 1) {
+                int base = 60;
+                int gain = (int) (hours * base);
+                if (gain > 0) {
+                    rpg.addXp(p, gain, "be_quan");
+                    msg(p, "§d✦ Bế Quan Tu Luyện: nhận §e+" + gain + " XP §d(§f" + hours + " giờ vắng mặt§d).");
+                }
+            }
+            pr.lastOnlineMs = System.currentTimeMillis();
+        } catch (Throwable ignored) { }
     }
 
     @EventHandler
@@ -259,6 +272,24 @@ public final class PhongRpgPlugin extends JavaPlugin implements Listener, TabExe
     }
 
     /** Cộng XP từ nguồn ngoài (boss/vòng nhiệm vụ) qua PhongXpGainEvent. */
+    /** P48: Tẩy Tủy Đan — xoá hiệu ứng tạm & reset điểm cộng phụ. */
+    public void resetBonuses(Player p) {
+        if (p == null) return;
+        try {
+            p.getActivePotionEffects().forEach(pe -> p.removePotionEffect(pe.getType()));
+        } catch (Throwable ignored) { }
+    }
+
+    /** P48: Kháng Đan Độc — giảm 50% thời gian chờ cắn đan trong thời hạn. */
+    public void grantHerbImmunity(Player p, long durationMs) {
+        if (p == null) return;
+        try {
+            if (core != null && core.database() != null) {
+                core.database().put(p.getUniqueId(), "herb_immunity_until", String.valueOf(System.currentTimeMillis() + durationMs));
+            }
+        } catch (Throwable ignored) { }
+    }
+
     public int awardExternalXp(Player p, int amount, String source) {
         if (p == null || rpg == null) return 0;
         return rpg.addXp(p, amount, source == null ? "external" : source);

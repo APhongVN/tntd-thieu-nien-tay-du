@@ -1,0 +1,304 @@
+Bổ sung
+dùng 1  kiểu gốc chuẩn [TNTD] cho đúng
+item lore boss vẫn còn khá khó nhìn chx đa dạng, toàn xám
+kieemr laij tất cả lệnh đã có gợi ý khi gõ chx, 
+lúc đăng nhập đăng ký chỉ đc hiện mỗi đăng nhập đăng ký, 
+quest chx có gui, quests thì có rồi
+boss chx có thanh máu bossbar,
+quái, sinh vật chx có thanh máu name trên đầu
+theem nhieeuf plugin củng cố hành động hiệu ứng
+gỡ bỏ giao diện cơ bản của minecraft cài thêm nhiều plugin tốt hơn
+Việt hóa toàn bộ kỹ lưỡng kh chủ quan bỏ sót
+tận dụng smallcap+ chữ thường có dấu
+thêm link discord
+rèn luyện lại bot kỹ hơn, chx thấy botadmin làm việc nhiêu
+chx cài clear lag
+chx cài hành động hoạt ảnh
+chx cài công trình trong sinh tồn đa dạng nhiều hơn, nhiều boss quái vật 
+thay đổi lệnh gia tộc thành tông môn
+ai là chủ tông môn sẽ được tạo 1 hòn đảo giống skyblock nhé,  nhma làm đẹp thiết kế lại xịn hơn nhé
+ở trong đó mn có thể xây dựng làm đủ thứ, có đua top tông môn nx nhé, đua top dạng luyện đan
+
+
+1. Cơ Chế Vận Hành Cốt Lõi
+
+• Linh Mạch Trung Tâm (Hộ Sơn Trận): Mỗi tông môn có một Lò Lửa / Đài Linh Khí đặt tại lãnh địa (hoặc mở qua lệnh /tongmon linhmach).
+• Cống nạp vật phẩm lấy Linh Lực: Thành viên nộp đan dược, yêu đan, khoáng thạch quý, hoặc pháp bảo vào Đài Linh Khí để chuyển hóa thành Điểm Linh Lực Tông Môn (dùng để xếp hạng Top trên toàn server).
+• Quy luật Hào Mòn (Chống AFK & Đua Top Liên Tục):
+	• Cứ mỗi 1 giờ (hoặc mỗi ngày vào 00:00), Đài Linh Khí tự động tiêu hao 10% – 15% tổng Điểm Linh Lực hiện có để "duy trì kết giới".
+	• Tông môn có tổng điểm càng cao thì lượng linh lực bị tiêu hao mỗi giờ càng lớn (ví dụ: 10.000 điểm mất 1.000 điểm/giờ, nhưng 100.000 điểm mất 10.000 điểm/giờ).
+	• Tác dụng: Nhóm Top 1 không thể bỏ game đi ngủ cả tuần mà vẫn giữ hạng; các tông môn Top dưới hoàn toàn có cơ hội bứt tốc lật kèo nếu chăm chỉ đi săn đồ nộp vào.
+
+2. Chống Treo Máy Tuyệt Đối Khi Kiếm Đồ Nộp
+
+• Khóa đồ farm tự động: Đá cuội, lúa mì, xương zombie, thịt thối từ máy farm tự động có giá trị 0 Linh Lực (không thể nộp).
+• Chỉ nhận "Vật Phẩm Hoạt Động": Đài Linh Khí chỉ hấp thụ:
+	• Đan dược do người chơi trực tiếp luyện thành.
+	• Yêu Đan / Hồn Hoàn rơi ra khi tự tay đánh Boss hoặc quái tinh anh.
+	• Linh Thạch / Khoáng Hiếm đào ở khu vực mỏ tự nhiên (có chống auto-click).
+	• Tín Vật Chiến Công rơi ra khi hạ gục thành viên tông môn khác ở khu vực PvP.
+
+3. Quyền Lợi Khi Giữ Ngọn Lửa Tông Môn Cháy Mạnh
+
+Để người chơi hào hứng cống nạp chứ không chỉ nhìn mỗi con số xếp hạng, mức Linh Lực hiện tại sẽ bật thẳng Buff cho toàn bộ thành viên online:
+• Mốc 1 (Ấm Áp — 5.000 Linh Lực): Tăng +10% EXP tu luyện và tốc độ hồi máu nhẹ.
+• Mốc 2 (Rực Cháy — 25.000 Linh Lực): Tăng +15% sát thương lên Boss/Quái và giảm 10% phí dịch chuyển/cường hóa.
+• Mốc 3 (Thiên Hỏa — 100.000 Linh Lực): Mở khóa Hào Quang Trấn Tông (hiệu ứng hạt dưới chân thành viên), tăng +20% tỷ lệ rơi đồ hiếm và +10% sát thương PvP.
+• (Nếu bị hao mòn tụt xuống dưới mốc nào thì tự động mất buff của mốc đó — tạo động lực buộc anh em trong tông phải nhắc nhau đi kiếm đồ nộp giữ mốc!)
+
+Bảng Tóm Tắt Thông Số Mẫu Cho Plugin
+
+
+Hạng mục	Thiết lập đề xuất	Mục đích
+Chu kỳ hao mòn	Mỗi 1 giờ trừ 5% (hoặc mỗi ngày trừ 25%)	Ép hoạt động đều đặn, tránh cày 1 lần rồi nghỉ
+Thuế quy mô lớn	Trên 50.000 điểm trừ thêm +3%/giờ	Tạo cơ chế cân bằng (Catch-up) cho tông môn mới
+Giới hạn nộp cá nhân	Tối đa 2.000 điểm / người / ngày	Tránh 1 người cày thuê/acc clone gánh cả tông
+Thời điểm chốt Top	21:00 Chủ Nhật hàng tuần	Tạo cao trào dồn toàn bộ đồ dự trữ vào giờ chót
+
+
+
+làm thêm mục đan dược nx, tăng tốc độ tu luyện hay j đây ... tự tìm tòi trên mạng và làm 
+• Hệ Thống Đan Dược Đa Dạng (Tự động thiết kế): Ngoài Đan tăng tốc độ tu luyện (Tụ Linh Đan), cần bổ sung thêm Đan Đột Phá Cảnh Giới (tăng % tỷ lệ vượt ải thành công), Đan Tẩy Tủy (tẩy điểm cộng sai), Đan Hồi Phục Tức Thì (dùng khi đánh Boss/PvP), và Đan Kháng Đan Độc (giảm thời gian chờ giữa các lần cắn đan để tránh spam bất tử).
+• Chống Phá Đảo & Phân Quyền Đảo Tông Môn: Khi Tông Chủ tạo đảo Skyblock Tiên Giới cho cả tông cùng xây, bắt buộc phải có Hệ thống phân quyền thành viên (Tông Chủ – Trưởng Lão – Đệ Tử Nội Môn – Ngoại Môn) để tránh tình trạng người mới vào tông phá công trình hoặc trộm rương chung.
+• Đồng Bộ Chat & Thông Báo Discord (DiscordSRV / Webhook): Ngoài gắn link Discord, nên kết nối trực tiếp kênh chat game với Discord và tự động bắn thông báo lên Discord khi có Boss Thế Giới xuất hiện, Tông Môn lên Top 1, hoặc người chơi Đột Phá Đại Cảnh Giới.
+• Tối Ưu Hiệu Năng (Chống Lag Thực Thể & Chunk): Ngoài ClearLag dọn rác dưới đất, cần giới hạn số lượng quái/dân làng trên mỗi chunk và tối ưu hóa Display Entities / VFX (tự động tắt bớt hạt particle nếu TPS server giảm dưới 18) để tránh giật lag khi nhiều người tung chiêu cùng lúc.
+• Bảo Hộ Tân Thủ (Cảnh Giới Thấp): Khóa PvP đối với người chơi đang ở cảnh giới đầu (ví dụ Luyện Khí Kỳ) để không bị người chơi cấp cao đi săn phá trải nghiệm.
+• Hệ Thống Sát Khí / Truy Nã (Tội Ác): Người chơi cố tình đồ sát người yếu ở vùng trung lập sẽ tích Điểm Sát Khí (Tên Đỏ) — khi bị tiêu diệt sẽ bị rớt trang bị trong túi hoặc bị nhốt vào Thiên Lao (Nhà Tù) trong 15–30 phút.
+• Lôi Đài Tỷ Võ (/tyvo): Khu vực PvP giao hữu 1v1 hoặc Tông Môn Chiến có trọng tài, không rớt đồ, không mất độ bền, giúp người chơi thoải mái test chiêu thức của 6 tộc.
+• Chống Dup Đồ & Chống Crash Server: Bắt buộc cài các plugin vá lỗi nhân bản vật phẩm (như DupeFixes / ExploitFixer), giới hạn tốc độ gửi gói tin (Packet Limiter) và chống bug rương/túi đồ khi chuyển thế giới.
+• Auto-Backup Tự Động Lên Cloud: Thiết lập tự động sao lưu toàn bộ dữ liệu người chơi, Đảo Tông Môn và SQLite/MySQL mỗi 6 tiếng (đẩy lên Google Drive hoặc Discord riêng) để lỡ có sự cố thì rollback không mất công sức của anh em.
+• Chống Hack & X-Ray: Cài đặt Anti-Xray tích hợp sẵn của PaperMC (engine-mode 2) để bảo vệ giá trị của Linh Thạch / Khoáng Hiếm dùng cho đua top tông môn, kết hợp Anti-Cheat nhẹ (GrimAC hoặc Vulcan) tránh chặn nhầm các chiêu thức lướt/bay của 6 tộc.
+• Lộ Trình Cảnh Giới Rõ Ràng (/canhgioi): Menu hiển thị trực quan người chơi đang ở tầng nào, cần bao nhiêu Tu Vi và Đan Đột Phá gì để lên tầng tiếp theo (tránh việc vào game không biết phải làm gì).
+
+1. Chống "Đầu Cơ & Tuồn Đồ" Giữa Các Tài Khoản (Anti-Boost)
+
+• Khóa giao dịch vật phẩm nhiệm vụ & đan dược sự kiện: Các loại đan thưởng từ điểm danh tân thủ hoặc nhiệm vụ ngày phải gắn nhãn [Khóa / Không Thể Giao Dịch], tránh tình trạng 1 người tạo 20 acc clone làm nhiệm vụ tân thủ rồi dồn hết đan sang acc chính để cống nạp đua top tông môn.
+• Kiểm tra trùng IP khi vào Tông Môn & Lôi Đài: Giới hạn tối đa số lượng tài khoản cùng IP được tham gia đánh Boss Thế Giới hoặc cộng điểm cống nạp trong cùng một Tông Môn.
+2. Bảng Điều Khiển Quản Trị Cho Chủ Server (Admin Panel /tntd admin)
+
+• Thay vì phải nhớ hàng chục câu lệnh dài dòng để sửa lỗi cho người chơi, bạn cần 1 menu GUI riêng cho Admin để bấm chuột xử lý nhanh:
+	• Cấp/Trừ nhanh: Tu vi, Linh lực Tông Môn, Đan dược, Điểm sát khí.
+	• Bật/Tắt khẩn cấp: Tạm khóa PvP toàn server, tạm khóa giao dịch/chợ (dùng ngay lập tức nếu phát hiện có người lợi dụng bug), hoặc ép kích hoạt sự kiện Boss Thế Giới.
+
+1. Hệ Thống "Kỳ Ngộ & Tâm Ma" Ngẫu Nhiên (Tạo Cảm Giác Phiêu Lưu Thật)
+
+• Kỳ Ngộ (Bí Cảnh Rơi Ngẫu Nhiên): Khi người chơi đi đào mỏ, hái thuốc hoặc đánh quái ngoài sinh tồn, có tỷ lệ nhỏ (0.5% – 1%) vô tình kích hoạt Lối Vào Động Phủ Cổ Xưa (tồn tại 10 phút) — bên trong có rương truyền thừa, bí kíp thất truyền hoặc mảnh pháp bảo độc bản.
+• Tâm Ma Đột Phá: Khi đột phá các Đại Cảnh Giới (từ Kim Đan lên Nguyên Anh trở lên), ngoài cắn đan tăng tỷ lệ, người chơi phải chống chọi với Lôi Kiếp giáng trực tiếp xuống đầu hoặc đánh bại Ảo Ảnh Chính Mình (Tâm Ma) thì mới bước sang cảnh giới mới.
+
+2. Chế Độ "Bế Quan Tu Luyện" Khi Offline (Thân Thiện Với Người Bận Rộn)
+
+• Chống treo máy nhưng không phạt người đi học/đi làm: Cho phép người chơi bấm vào Bồ Đoàn (Gối Thiền) trên Đảo Tông Môn để vào trạng thái Bế Quan trước khi thoát game (Offline).
+• Khi offline, nhân vật vẫn tự động hấp thụ một lượng nhỏ linh khí (tối đa tích lũy 8 tiếng, tốc độ bằng 20% so với lúc tự đi cày) để hôm sau đăng nhập có chút thành quả, giữ thói quen quay lại game mỗi ngày.
+
+3. Nghi Thức & Văn Hóa Tông Môn (Tăng Sự Gắn Kết Anh Em)
+
+• Tiệc Tông Môn / Bái Sư Thu Đồ: Tông Chủ có thể mở Tiệc Linh Tửu trên đảo (toàn bộ thành viên ngồi quanh bàn tiệc nhận buff tốc độ tu luyện 30 phút), hoặc tính năng Bái Sư (/baisu) để cao thủ nhận tân thủ làm đồ đệ (đồ đệ lên cấp thì sư phụ nhận điểm danh vọng đổi đồ).
+
+. Âm Thanh & Nhạc Nền Theo Vùng Đất (Soundscape Cổ Phong)
+
+• Nhạc nền từng khu vực (NoteBlock / Resource Pack nhẹ): Bước vào Spawn Thiên Đình thì có tiếng nhạc sáo trúc du dương; vào Lãnh Địa Yêu Tộc thì có tiếng trống trận trầm hùng; lúc Đột Phá Cảnh Giới hay Đua Top Tông Môn thì vang lên tiếng chuông đồng ngân vang.
+
+2. Chợ Đấu Giá Công Khai Trực Tiếp (Live Auction Event)
+
+• Thay vì chỉ treo đồ lên chợ /ah một cách lặng lẽ, vào tối cuối tuần hệ thống mở Phiên Đấu Giá Vạn Bảo Lâu trong 15 phút:
+	• Đưa lên sàn 3–5 món Thần Binh / Đan Dược Độc Bản do hệ thống tạo ra.
+	• Cả server cùng hô giá trực tiếp trên kênh chat (có đếm ngược 10 giây cuối), tạo không khí tranh giành kịch tính cho các Tông Môn giàu có.
+
+3. Hệ Thống Thú Cưỡi & Linh Sủng Đồng Hành (Pet / Mount)
+
+• Đúng chất Tây Du: Người chơi có thể thu phục hoặc ấp trứng Linh Sủng (Hồ Ly, Hỏa Lân, Kim Sí Điểu, Bạch Long...) đi theo sau lưng để nhặt đồ tự động, cộng chỉ số phụ, hoặc biến thành Thú Cưỡi / Ngự Kiếm Phi Hành bay lượn trên Đảo Tông Môn và thế giới sinh tồn.
+1. Hệ Thống "Thiên Đạo Bảng" & Danh Hiệu Độc Nhất (World Titles)
+
+• Danh hiệu độc bản (Chỉ 1 người sở hữu tại 1 thời điểm): Ngoài các danh hiệu cày cuốc thông thường, server có bộ danh hiệu tối thượng gắn trên đầu và kênh chat (kèm hào quang riêng):
+	• Đan Đế (Người luyện đan đạt tỷ lệ hoàn mỹ cao nhất tuần).
+	• Chiến Thần (Người có chuỗi hạ gục PvP cao nhất tuần).
+	• Thiên Hạ Đệ Nhất Tông (Dành cho Tông Chủ Top 1 Linh Mạch).
+	• Cự Phú Vạn Bảo (Người tiêu nhiều Linh Thạch nhất tại Phiên Đấu Giá).
+• Nếu bị người khác vượt qua trên bảng xếp hạng, danh hiệu sẽ tự động tước bỏ và chuyển sang chủ nhân mới (thông báo toàn server).
+
+2. Thế Giới Động & Sự Kiện Ngẫu Nhiên Toàn Server (Dynamic World Events)
+
+• Thay vì chỉ có quái đứng yên chờ người tới đánh, thế giới sinh tồn tự vận hành theo chu kỳ thời gian:
+	• Thú Triều Công Thành: Định kỳ cuối tuần, hàng trăm yêu thú kéo tới tấn công vùng ngoại vi Spawn Thiên Đình, buộc toàn bộ người chơi các tông môn phải hợp sức bảo vệ cổng thành để nhận rương thưởng chung.
+	• Mưa Sao Băng / Linh Khí Bộc Phát: Ngẫu nhiên trong ngày, một vùng bản đồ bỗng nhiên bùng phát linh khí trong 15 phút (nhân đôi tốc độ tu luyện và rơi khoáng hiếm tại tọa độ đó), kéo người chơi tụ tập về cùng một chỗ giao lưu hoặc tranh đoạt.
+
+1. Hệ Thống "Ân Oán Giang Hồ" (Sổ Thù Hận & Kết Nghĩa / Đạo Lữ)
+
+• Sổ Thù Hận (Bounty & Rửa Hận): Khi bị ai đó cướp tiêu hoặc đồ sát trong sinh tồn, hệ thống tự động ghi tên kẻ đó vào Sổ Thù Hận của nạn nhân. Nạn nhân có thể treo thưởng Linh Thạch để Thuê Sát Thủ Toàn Server truy sát kẻ thù, hoặc tự tay phục thù để nhận lại danh vọng.
+• Kết Nghĩa Kim Lan / Đạo Lữ (Song Tu): Cho phép 2 người chơi thân thiết làm lễ Kết Nghĩa hoặc Kết Đạo Lữ tại Nguyệt Lão (Spawn) — mở khóa kỹ năng Dịch Chuyển Tức Thời Tới Nhau, kho đồ chung nhỏ và hiệu ứng hào quang đôi khi đứng cạnh nhau.
+
+Quy Chuẩn GUI Áp Dụng Toàn Server [TNTD]
+
+• Cẩm Nang & Hướng Dẫn (/huongdan, /menu): Mở GUI trung tâm 54 ô dẫn thẳng tới mọi tính năng (Cảnh Giới, Tông Môn, Luyện Đan, Đồ Giám, Nhiệm Vụ, Sổ Thù Hận, Chợ Đấu Giá).
+• Thiên Địa Đồ Giám (/dogiam): Hiển thị lưới biểu tượng vật phẩm/quái vật — món nào chưa mở khóa hiện hình bóng tối màu xám, món nào mở rồi thì phát sáng kèm chỉ số cộng thêm.
+• Nhiệm Vụ (/quest, /quests): Mở thẳng GUI theo dõi tiến độ, bấm chuột nhận thưởng ngay lập tức.
+• Lộ Trình Cảnh Giới (/canhgioi): Hiển thị sơ đồ các tầng tu luyện từ trái sang phải, kèm nút bấm Đột Phá trực tiếp trong GUI.
+2. Chế Độ "Sưu Tầm & Đồ Giám Thiên Địa" (Codex / Collection)
+
+• Tạo một cuốn Thiên Địa Đồ Giám (/dogiam) ghi lại mọi thứ người chơi từng khám phá:
+	• Đồ Giám Yêu Thú: Đánh đủ số lượng từng loại quái/boss sẽ mở khóa thông tin tiểu sử và nhận cộng chỉ số vĩnh viễn (+1 máu, +1 công...).
+	• Đồ Giám Đan Dược & Thần Binh: Luyện thành công từng loại đan hay từng chạm tay vào món thần binh nào sẽ thắp sáng biểu tượng món đó trong bộ sưu tập (thỏa mãn thú vui sưu tầm của dân cày).
+
+3. Công Cụ Sáng Tạo Nội Dung & Quảng Bá Tự Động (Creator & Viral Loop)
+
+• Hệ thống Mã Quà Tặng & Tiếp Thị Liên Kết (/code, /gioithieu): Cho phép tạo giftcode sự kiện phát trên Discord/TikTok và cơ chế Mã Giới Thiệu Bạn Bè (người mới nhập mã của người cũ thì cả hai cùng nhận quà khi người mới đạt mốc cảnh giới).
+• Tự Động Ghi Danh Khoảnh Khắc Lịch Sử (Server Chronicles): Một bảng bia đá hoặc menu /lichsu lưu lại những cột mốc lớn của server theo thời gian thực (ví dụ: “Người đầu tiên đạt cảnh giới Đại Thừa”, “Tông môn đầu tiên hạ gục Ngưu Ma Vương”, “Chủ nhân đầu tiên của Như Ý Kim Cô Bổng”).
+YÊU CẦU CHỈNH SỬA BẢNG ĐIỂM (SCOREBOARD) SERVER [TNTD] THIẾU NIÊN TÂY DU:
+Dựa trên bố cục Scoreboard hiện tại, hãy cập nhật và sửa lại chính xác các mục sau (sử dụng font sᴍᴀʟʟ ᴄᴀᴘs + chữ thường có dấu, không dùng in đậm/nghiêng):
+1. Mục Thông Tin Cá Nhân (▸ ɴɢườɪ ᴄʜơɪ - Việt hóa từ PLAYER):
+	• Giữ nguyên các dòng: ᴛêɴ, ᴛướɴɢ, ᴄảɴʜ ɢɪớɪ, ʟɪɴʜ ᴛʜạᴄʜ, ᴛộᴄ, ᴛʜẻ ʙàɪ.
+	• Đổi chữ GIA TỘC thành ᴛôɴɢ ᴍôɴ (đồng bộ với hệ thống Tông Môn mới của server).
+	• Thêm mới 2 dòng vào ngay dưới mục ɴɢườɪ ᴄʜơɪ:
+		• ᴛʜɪêɴ ᴘʜú: Hiển thị tên Thiên Phú bẩm sinh hoặc điểm Thiên Phú hiện có của người chơi (ví dụ: ᴛʜɪêɴ ᴘʜú: ᴛʜể ᴄʜấᴛ ʟôɪ đìɴʜ hoặc ᴛʜɪêɴ ᴘʜú: 0 đɪểᴍ).
+		• ʟɪɴʜ ᴛʜạᴄʜ ᴛʜượɴɢ ᴄổ: Hiển thị số dư Xu Donate (Points / PlayerPoints) của người chơi (ví dụ: ʟɪɴʜ ᴛʜạᴄʜ ᴛʜượɴɢ ᴄổ: 0 màu vàng kim hoặc xanh ngọc nổi bật).
+2. Mục Thông Tin Máy Chủ (▸ sᴇʀᴠᴇʀ):
+	• Xóa bỏ hoàn toàn dòng ONLINE: 1/50.
+
+3. Tối Ưu Hiển Thị & Dữ Liệu:
+	• Đảm bảo ʟɪɴʜ ᴛʜạᴄʜ ᴛʜượɴɢ ᴄổ kết nối chuẩn với Placeholder của plugin quản lý Xu Donate (như %playerpoints_points_formatted% hoặc hệ thống Points nội bộ của [TNTD]).
+	• Nếu server chạy Paper 1.20.4+, tự động ẩn cột số thứ tự màu đỏ bên lề phải Scoreboard cho giao diện sạch đẹp.
+YÊU CẦU CHUẨN HÓA ITEM LORE vũ khí TOÀN SERVER [TNTD] THIẾU NIÊN TÂY DU:
+Áp dụng đồng bộ quy chuẩn hiển thị dưới đây cho tất cả vũ khí, giáp, pháp bảo và vật phẩm rơi từ Boss:
+1. Xóa bỏ ký hiệu chỉ số tiếng Anh trong ngoặc vuông: Loại bỏ hoàn toàn [ATK], [DEF], [CRIT] (và các tag tương tự) khỏi phần Ô Ngọc cũng như toàn bộ dòng chỉ số. Phần Ô Ngọc chỉ hiển thị gọn gàng trạng thái (ví dụ: ◈ ᴏ̂ ɴɢᴏ̣ᴄ ᴛʀᴏ̂́ɴɢ hoặc tên viên ngọc đã khảm).
+2. Ẩn toàn bộ dòng thuộc tính mặc định của Minecraft: Bắt buộc bật cờ ẩn (HIDE_ATTRIBUTES, HIDE_UNBREAKABLE, HIDE_ENCHANTS, HIDE_ADDITIONAL_TOOLTIP) để xóa sạch các dòng gốc của game ở cuối món đồ ("Khi ở tay chính", "Sức tấn công", "Tốc độ tấn công", "Không phá được"...), giúp bảng Lore gọn gàng, vừa khung màn hình.
+3. Nâng cấp màu sắc & chiều sâu văn học (Không để toàn chữ xám):
+	• Phân màu rõ ràng theo Phẩm Cấp và từng nhóm thông tin (Tên vật phẩm, Chỉ số, Cấm Thuật, Ô Ngọc, Phẩm Chất).
+	• Phần mô tả (Lore) phải có 2 câu thơ cổ phong / lời đề từ kết hợp lai lịch ngắn gọn, giàu chất Tu Tiên – Tây Du thay vì viết một câu đơn điệu màu xám.
+4. Đồng bộ font chữ, khung viền & Chân trang:
+	• Sử dụng đường kẻ nét liền mảnh ────────┤ ᴛɪᴇ̂ᴜ đᴇ̂̀ ├──────── và thống nhất dùng sᴍᴀʟʟ ᴄᴀᴘs + chữ thường có dấu (không dùng chữ in đậm hay in nghiêng).
+	• Dòng cuối cùng (Footer) cố định một mẫu chuẩn duy nhất: ✦ [ᴛɴᴛᴅ] ᴛʜɪᴇ̂́ᴜ ɴɪᴇ̂ɴ ᴛᴀ̂ʏ ᴅᴜ ✦ với màu sắc nổi bật.
+YÊU CẦU SỬA CHỮA & CHUẨN HÓA TOÀN BỘ LORE KỸ NĂNG (DỰA TRÊN MẪU PHÁ VÂN QUYỀN):
+1. Xóa lỗi lặp tên & lặp từ:
+	• Không lặp lại tên chiêu thức ở dòng tiêu đề thứ 2 (đổi thành ────────┤ ᴍᴏ̂ ᴛᴀ̉ ├────────).
+	• Sửa cách ghi chỉ số bị lặp chữ: đổi Sát Thương: 70% sát thương thành ꜱᴀ́ᴛ ᴛʜᴜ̛ᴏ̛ɴɢ: 70% ᴄᴏ̂ɴɢ ʟᴜ̛̣ᴄ; đổi Mana: 10 Mana thành ᴛɪᴇ̂ᴜ ʜᴀᴏ: 10 ʟɪɴʜ ʟᴜ̛̣ᴄ.
+2. Nâng cấp văn phong mô tả chiêu thức: Viết lại mô tả cho tất cả kỹ năng theo phong cách Tu Tiên – Tây Du hùng tráng, mô tả rõ hiệu ứng hình ảnh và tác dụng thực chiến (tuyệt đối không viết các câu tự chê yếu như "Sát thương thấp hơn Tuyệt Kỹ rất nhiều").
+3. Việt hóa lệnh trong mô tả: Đổi toàn bộ các lệnh tiếng Anh như /settings thành /ᴄᴀɪᴅᴀᴛ (vẫn giữ alias tiếng Anh chạy ngầm).
+4. Đồng bộ giao diện & Footer: Dùng đường kẻ nét liền ────────┤ ... ├────────, font sᴍᴀʟʟ ᴄᴀᴘs + chữ thường có dấu (không in đậm/nghiêng), và đổi chân trang thành ✦ [ᴛɴᴛᴅ] ᴛʜɪᴇ̂́ᴜ ɴɪᴇ̂ɴ ᴛᴀ̂ʏ ᴅᴜ ✦ có màu sắc nổi bật.
+• Làm đẹp tọa độ: Đổi world_tay_thien,0,152,-1400 thành ᴛᴏ̣ᴀ đᴏ̣̂: ᴛᴀ̂ʏ ᴛʜɪᴇ̂ɴ (x: 0 | ʏ: 152 | ᴢ: -1400).
+• Đổi hiệu ứng trùng lặp: Bỏ sét trời khỏi Boss hệ Phong/Kim Sí Điểu, đổi thành ɢɪᴏ́ ᴄᴜᴏ̂̀ɴɢ • ʟᴏ̂ɴɢ ᴠᴜ̃ ᴠᴀ̀ɴɢ • ᴛᴏ̂́ᴄ đᴏ̣̂ xᴇ́ ɢɪᴏ́.
+• Thêm mục Phần Thưởng & Việt hóa lệnh: Bổ sung danh sách vật phẩm rớt từ Boss; đổi /warp dungeon thành /ᴅɪᴄʜᴄʜᴜʏᴇɴ ʙɪᴄᴀɴʜ.
+• Đồng bộ nút bấm theo trạng thái: Chưa xuất hiện thì ghi ▸ ʙᴀ̂́ᴍ đᴇ̂̉ ʙᴀ̣̂ᴛ ɴʜᴀ̆́ᴄ ɴʜᴏ̛̉, đang sống mới ghi ▸ ʙᴀ̂́ᴍ đᴇ̂̉ ᴅɪ̣ᴄʜ ᴄʜᴜʏᴇ̂̉ɴ ɴɢᴀʏ.
+• Chuẩn hóa khung & Chân trang: Dùng nét liền ────────┤ ᴛʜᴏ̂ɴɢ ᴛɪɴ ├────────, font sᴍᴀʟʟ ᴄᴀᴘs + chữ thường có dấu và thêm ✦ [ᴛɴᴛᴅ] ᴛʜɪᴇ̂́ᴜ ɴɪᴇ̂ɴ ᴛᴀ̂ʏ ᴅᴜ ✦ ở đáy.
+
+YÊU CẦU CHUẨN HÓA BỐ CỤC LORE, ĐỘ RỘNG ĐÚNG 30 KÝ TỰ & TÁCH DÒNG THÔNG SỐ SERVER [TNTD]:
+Áp dụng đồng bộ quy tắc hiển thị này cho toàn bộ Thẻ Tướng, Vũ Khí, Pháp Bảo, Đan Dược, Kỹ Năng và Boss:
+1. Độ Rộng Ngắt Dòng Cố Định Đúng 30 Ký Tự:
+	• Thiết lập thuật toán tự động xuống dòng (word-wrap) của mọi đoạn mô tả ở mức tối đa đúng 30 ký tự mỗi dòng.
+	• Viết mô tả súc tích, cô đọng để tổng chiều cao hộp Lore vừa vặn khung màn hình, luôn hiển thị trọn vẹn tên vật phẩm/tướng ở trên cùng và cân đối chiều ngang trên cả PC lẫn điện thoại.
+2. Tách Riêng Rõ Ràng Từng Dòng Thông Số (Không Gộp Chung):
+	• Không gộp nhiều chỉ số trên cùng một hàng ngang bằng dấu chấm (bỏ kiểu viết dính 80% sát thương • 6s • 12 Mana).
+	• Mỗi chỉ số bắt buộc xuống dòng riêng biệt với biểu tượng đầu dòng rõ ràng (ví dụ: ▸ ꜱᴀ́ᴛ ᴛʜᴜ̛ᴏ̛ɴɢ:, ▸ ʜᴏ̂̀ɪ ᴄʜɪᴇ̂ᴜ:, ▸ ᴛɪᴇ̂ᴜ ʜᴀᴏ:, ▸ ᴛᴏ̣̂ᴄ ᴛᴜ̛ᴏ̛ɴɢ ᴛʜɪ́ᴄʜ:).
+3. Quy Tắc Phối Màu Hài Hòa (Không Cầu Vồng, Không Trùng Màu):
+	• Tên Tướng / Vật Phẩm: Chuyển sắc nhẹ 2 tông cùng hệ theo Tộc/Phẩm chất.
+	• Tiêu đề khung (────────┤ ᴛɪᴇ̂ᴜ đᴇ̂̀ ├────────): Đường kẻ xám tối <#4A5568>, chữ tiêu đề vàng kem <#E9C46A>.
+	• Tên mục / Tên kỹ năng: Xanh ngọc dịu <#8ECAE6>.
+	• Từng dòng thông số riêng biệt: Cam nhạt <#F4A261> (tách biệt hẳn với màu tên mục và mô tả).
+	• Đoạn mô tả: Trắng sữa <#E2E8F0> (dễ đọc, bỏ màu xám tối &7).
+4. Đồng Bộ Font Chữ, Việt Hóa & Chân Trang:
+	• Xóa bỏ hoàn toàn [ATK], [DEF], [CRIT], tiếng Anh còn sót (Mana → ʟɪɴʜ ʟᴜ̛̣ᴄ, /heroshop → /ᴄᴜᴀʜᴀɴɢᴛᴜᴏɴɢ) và dấu chấm tròn lặp.
+	• Toàn bộ chữ dùng sᴍᴀʟʟ ᴄᴀᴘs + chữ thường có dấu (không in đậm/nghiêng).
+	• Chân trang cố định duy nhất: ✦ [ᴛɴᴛᴅ] ᴛʜɪᴇ̂́ᴜ ɴɪᴇ̂ɴ ᴛᴀ̂ʏ ᴅᴜ ✦.
+BỔ SUNG HỆ THỐNG CÂU ĐỐ & MINI-GAME CHO SERVER [TNTD]:
+1. Thiên Cơ Vấn Đáp (Chat Quiz tự động mỗi 30 phút):
+	• Tạo kho 100+ câu hỏi tiếng Việt xoay quanh Tây Du Ký, kiến thức Tu Tiên, luật chơi server [TNTD] và giải mã từ khóa đảo chữ.
+	• Phát thông báo chuẩn [TNTD] kèm âm thanh chuông; trao thưởng Linh Thạch / Tu Vi / Đan Dược (Khóa giao dịch) cho 3 người trả lời đúng nhanh nhất trong 30 giây.
+2. Sảnh Mini-Game Tương Tác (/minigame - 100% Chest GUI):
+	• Xây dựng giao diện GUI gọn đẹp (ngắt dòng 30 ký tự, phối màu chuẩn [TNTD], font sᴍᴀʟʟ ᴄᴀᴘs + chữ thường có dấu) gồm trò Lật Thẻ Tiên Duyên (tìm cặp biểu tượng giống nhau trong số lượt giới hạn mỗi ngày) và Thách Đấu Oẳn Tù Tì giữa hai người chơi.
+3. Trận Pháp Giải Mã Rương Bảo Vật (Anti-Auto):
+	• Khi mở Rương Kỳ Ngộ hoặc Rương Boss hiếm, mở GUI Phá Giải Cấm Chế yêu cầu người chơi bấm đúng thứ tự các ô ngọc phát sáng (4–5 bước) trong 15 giây mới nhận được vật phẩm.
+
+YÊU CẦU CẤU HÌNH BOT AI SERVER [TNTD] (CHẶN KÝ TỰ CÚ PHÁP MARKDOWN & ĐỊNH DẠNG KHUNG CHAT):
+PHẦN 1: QUY TẮC HIỂN THỊ TRONG KHUNG CHAT MINECRAFT
+1. Chặn sạch ký tự cú pháp in đậm/in nghiêng của AI: Tuyệt đối không được dùng các ký tự Markdown như dấu sao kép (**), dấu sao đơn (*), dấu gạch dưới (_), dấu ngã (~), dấu thăng (#) hay dấu nháy ngược (`) trong câu trả lời, vì khung chat Minecraft sẽ hiển thị thô các ký tự này làm lộ rõ là Bot AI.
+2. Giữ định dạng tiền tố & biểu tượng nhẹ nhàng: Bắt đầu bằng ✦ [ᴛɴᴛᴅ] ᴛɪᴇ̂ɴ ǫᴜᴀɴ ▸  (kết hợp sᴍᴀʟʟ ᴄᴀᴘs + chữ thường có dấu, không dùng mã in đậm &l hay in nghiêng &o).
+3. Viết hết dòng mới xuống dòng & Thụt lề: Không tự ngắt xuống dòng giữa chừng; để chữ chạy hết chiều ngang khung chat Minecraft rồi tự xuống dòng, từ dòng thứ 2 trở đi thụt lùi vào 2 khoảng trắng (  ).
+4. Phối màu tối giản, rõ ràng: Tiền tố dùng màu Xanh Ngọc Nhạt (<#8ECAE6>), nội dung lời nói dùng màu Trắng Sữa (<#E2E8F0>), chỉ tô điểm từ khóa lệnh/vật phẩm bằng Vàng Kem (<#E9C46A>) — không lòe loẹt nhiều màu.
+PHẦN 2: SYSTEM PROMPT NẠP VÀO BOT AI (VĂN PHONG MINECRAFT & BẢO MẬT)
+(Dán đoạn này vào system-prompt của Bot):
+"Bạn là Tiên Quan hỗ trợ người chơi trong khung chat của máy chủ Minecraft Thiếu Niên Tây Du ([TNTD]).
+Quy tắc định dạng bắt buộc:
+• Cấm tuyệt đối sử dụng bất kỳ ký tự định dạng văn bản Markdown nào như **, *, _, ~, #, ` (không cố gắng làm in đậm hay in nghiêng từ ngữ). Chỉ dùng văn bản thuần túy tự nhiên.
+• Trò chuyện ngắn gọn, tự nhiên như người thật đang gõ phím trong Minecraft (tối đa 1–2 câu liền mạch hết dòng, không viết dài dòng).
+• Chỉ trả lời các vấn đề liên quan đến trải nghiệm chơi game (6 tộc, cảnh giới /canhgioi, tông môn /tongmon, luyện đan, thiên phú /thienphu, nhiệm vụ /quest, đồ giám /dogiam, mini-game /minigame, cửa hàng tướng /cuahangtuong).
+Bảo mật tuyệt đối:
+• Không bao giờ tiết lộ thông tin kỹ thuật, tên plugin, mã nguồn, cấu hình, phiên bản lõi hay thông tin bảo mật của máy chủ. Nếu bị hỏi, hãy từ chối khéo và hướng người chơi quay lại trải nghiệm game."
+
+1. Bộ Lọc Tự Động Xóa Ký Tự Lỗi Của Bot AI (Regex Sanitizer)
+
+• Lý do: Dù đã dạy trong Prompt, các mô hình AI đôi khi vẫn theo thói quen chèn nhầm dấu ** hoặc * vào câu trả lời.
+• Giải pháp bắt buộc trong code: Viết thêm một hàm lọc tự động xóa sạch mọi ký tự **, *, _, #, ` ngay trước khi tin nhắn của Bot được in ra khung chat Minecraft — đảm bảo 100% không bao giờ bị lộ ký tự AI.
+YÊU CẦU HỆ THỐNG BẢO MẬT MẠNG & CHỐNG CLONE SERVER [TNTD]:
+1. Giới Hạn Tối Đa 3 Tài Khoản / 1 Địa Chỉ IP:
+	• Mỗi địa chỉ IP chỉ được phép đăng ký và đăng nhập trực tuyến cùng lúc tối đa 3 tài khoản.
+	• Tài khoản thứ 4 kết nối từ cùng IP sẽ bị từ chối kết nối ngay từ màn hình chờ với thông báo chuẩn [TNTD] (dùng sᴍᴀʟʟ ᴄᴀᴘs + chữ thường có dấu, không in đậm/nghiêng): "Địa chỉ IP của bạn đã đạt giới hạn tối đa 3 tài khoản hoạt động cùng lúc".
+	• Kiểm soát phần thưởng sự kiện: Trong cùng một IP, chỉ tối đa 2 tài khoản được nhận thưởng Boss Thế Giới hoặc cộng điểm cống nạp Linh Mạch Tông Môn trong cùng một chu kỳ để tránh 1 người mở 3 tab tự cày đua top.
+2. Phát Hiện & Chặn IP Thuê (VPN / Proxy / VPS / Datacenter):
+	• Tích hợp bộ kiểm tra IP tự động ngay lúc người chơi vừa kết nối (AsyncPreLoginEvent — chạy bất đồng bộ để không gây lag server) kết hợp cơ sở dữ liệu nhận diện ASN / Datacenter / VPN / Proxy (tương thích AntiVPN / Sonar / ProxyCheck API).
+	• Tự động chặn toàn bộ kết nối đến từ máy chủ thuê (VPS, Cloud, Proxy, VPN) dùng để treo acc clone cày tiền.
+	• Có danh sách miễn trừ (Whitelist IP / Whitelist Tên Người Chơi qua lệnh /tntd whitelistip) để Admin cấp quyền riêng cho các trường hợp đặc biệt nếu cần.
+3. Chống Giả Mạo IP & Lỗ Hổng BungeeCord/Velocity (Anti-IP Spoofing):
+	• Khóa chặt cơ chế xác thực phiên kết nối (UUID & IP Handshake): chặn đứng kỹ thuật IP Forwarding Spoof (kẻ xấu tự sửa gói tin Bungee/Velocity để mạo danh IP hoặc chiếm quyền tài khoản Admin như A_PhongVN).
+	• Chỉ chấp nhận kết nối đi qua đúng cổng Proxy chính thức của server; tự động đá văng và ghi log cảnh báo về kênh Discord Admin nếu phát hiện gói tin giả mạo IP.
+YÊU CẦU TỐI ƯU HÓA HIỆU NĂNG ĐA TÍNH NĂNG & BOT THEO DÕI GỢI Ý NGƯỜI CHƠI ([TNTD]):
+PHẦN 1: TỐI ƯU HÓA SERVER ĐA TÍNH NĂNG (CHỐNG LAG & GIỮ 20 TPS)
+1. Chạy bất đồng bộ (Async Processing): Đưa toàn bộ truy vấn cơ sở dữ liệu, kiểm tra IP/VPN, đồng bộ Discord và xử lý hội thoại Bot AI sang luồng bất đồng bộ (Async) để không bao giờ gây nghẽn luồng chính (Main Thread).
+2. Điều tiết VFX & Thực thể thông minh: Tự động giám sát TPS; khi TPS giảm dưới 18.5, tự động giảm mật độ hạt hiệu ứng (particles) và giới hạn số lượng Display Entities / Quái vật trên mỗi chunk.
+3. Cài đặt ClearLag an toàn & Tinh chỉnh Paper/Purpur: Dọn rác thực thể định kỳ kèm thông báo chuẩn [TNTD] (bảo vệ tuyệt đối vật phẩm rơi từ Boss, Linh Thảo và trang bị hiếm); tối ưu Simulation Distance và hoạt động của Mob/Hopper.
+PHẦN 2: BOT THEO DÕI HÀNH VI & GỢI Ý TÍNH NĂNG TỰ ĐỘNG
+1. Cơ chế theo dõi tiến trình: Tự động kiểm tra các tính năng người chơi chưa từng sử dụng hoặc đang bỏ quên (ví dụ: đạt cấp độ cao nhưng chưa vào /tongmon, dư điểm /thienphu chưa cộng, chưa từng luyện đan, chưa mở /dogiam hoặc đứng yên không tiến triển trong 15 phút).
+2. Gửi gợi ý cá nhân hóa (Chỉ hiện cho riêng người chơi đó): Khi phát hiện người chơi chưa biết đến tính năng phù hợp, Bot chủ động nhắn một lời khuyên ngắn gọn hướng dẫn họ trải nghiệm tính năng đó.
+3. Quy chuẩn định dạng & Chống làm phiền:
+	• Giới hạn tối đa 1 lời nhắc tự động mỗi 20 phút/người chơi (cho phép tắt trong /caidat).
+	• Tuân thủ nghiêm ngặt quy chuẩn chat của Bot [TNTD]: dùng tiền tố [TNTD] ᴛɪᴇ̂ɴ ǫᴜᴀɴ: (màu Xanh Ngọc Nhạt <#8ECAE6>), nội dung màu Trắng Sữa <#E2E8F0>, từ khóa lệnh màu Vàng Kem <#E9C46A>, cấm tuyệt đối ký tự Markdown (**, *, _, #), viết liền mạch hết chiều ngang khung chat mới tự xuống dòng kèm thụt lùi 2 khoảng trắng, và không bao giờ tiết lộ thông tin kỹ thuật/bảo mật server.
+YÊU CẦU CHẶN BỘ ĐẾM ĐÁ ĐỎ (REDSTONE CLOCK) & MÁY FARM TỰ ĐỘNG SERVER [TNTD]:
+1. Phát hiện & Ngắt tự động bộ đếm đá đỏ:
+	• Tích hợp hệ thống giám sát tín hiệu đá đỏ theo từng Chunk (tương thích AntiRedstoneClock hoặc tích hợp trực tiếp vào plugin lõi [TNTD]).
+	• Nếu phát hiện bất kỳ mạch đá đỏ, Repeater, Comparator, Observer hoặc Piston nào kích hoạt lặp lại quá 6 lần trong 3 giây, hệ thống tự động ngắt tín hiệu / làm vỡ khối nguồn và thả rơi lại vật phẩm (cấm tạo vòng lặp vô hạn).
+2. Cảnh báo rõ ràng chuẩn [TNTD]:
+	• Khi ngắt mạch lặp, gửi thông báo cho chủ đảo hoặc người chơi đứng gần nhất với định dạng chuẩn [TNTD] (dùng sᴍᴀʟʟ ᴄᴀᴘs + chữ thường có dấu, không in đậm/nghiêng): "Phát hiện bộ đếm đá đỏ gây giật lag, hệ thống đã tự động ngắt mạch".
+3. Giữ lại tính năng đá đỏ cơ bản:
+	• Vẫn cho phép người chơi sử dụng cửa tự động, nút bấm, cần gạt và các mạch kích hoạt đơn lẻ phục vụ trang trí công trình bình thường.
+
+1. Chống "Đùn Quái / Kẹt Thực Thể" (Entity Cramming & Farm Mob)
+
+• Ngoài chặn bộ đếm đá đỏ, người chơi thường đào hố gom hàng trăm con quái vào 1 ô để treo máy chém kiếm (Entity Cramming).
+• Cách khóa: Giới hạn tối đa 12–15 quái vật trong phạm vi bán kính 5 block (hoặc dùng cơ chế gộp quái StackMob hiển thị tên x15 Yêu Quái trên đầu) — vừa giúp server nhẹ tênh 20 TPS, vừa chặn đứng kiểu gom quái cày AFK.
+
+2. Đồng Bộ Tiền Tệ & Dữ Liệu Khi Chuyển Thế Giới / Thoát Game Đột Ngột
+
+• Chống mất đồ khi đang mở GUI: Nếu server bảo trì hoặc mạng người chơi bị ngắt đúng lúc đang bỏ đan dược/nguyên liệu vào Lò Luyện Đan, Đài Linh Mạch, hoặc Ô Giao Dịch /trade, hệ thống phải tự động hoàn trả toàn bộ vật phẩm về lại túi đồ hoặc Hộp Thư (/homthu) — tuyệt đối không để người chơi mất oan đồ hiếm.
+
+3. Giới Hạn Tốc Độ Gửi Lệnh & Tương Tác GUI (Anti-Packet / GUI Spam)
+
+• Một số người dùng auto-click bấm liên tục 50 lần/giây vào nút Đột Phá Cảnh Giới, Cống Nạp Đan, hoặc Mở Rương Mini-Game để gây lag hoặc lợi dụng lỗi nhân đôi (Dupe).
+• Cách khóa: Đặt độ trễ tối thiểu (Cooldown 0.3 giây) giữa hai lần bấm chuột trong mọi giao diện Chest GUI của [TNTD].
+CHỈ THỊ KỸ THUẬT ĐỒ HỌA CHUYÊN SÂU: VFX, MODEL 3D & ITEM MODEL (PAPER 1.21.11)
+Khi lập trình hiệu ứng chiêu thức, quái vật/Boss và vật phẩm cho server [TNTD], cấm tuyệt đối việc làm sơ sài bằng vài hạt particle tròn vo hay vật phẩm vanilla mặc định. Bắt buộc áp dụng các kỹ thuật nâng cao sau:
+1. Kỹ Thuật Làm VFX Đẹp Điện Ảnh (Không Dùng Particle Cũ Kỹ):
+• Sử dụng ItemDisplay & BlockDisplay kết hợp Interpolation: Mọi tuyệt kỹ đều phải spawn thực thể ItemDisplay hoặc BlockDisplay (phóng to kích thước qua ma trận Transformation, bật setInterpolationDuration() và setInterpolationDelay(0)) để tạo các mô hình 3D chuyển động mượt mà (ví dụ: thanh kiếm khổng lồ xoay trên không rồi giáng xuống, vòng tròn Bát Quái xoay dưới chân, đài sen nở rộ, cột sáng thiên đỉnh).
+• Toán học hình học không gian 3D (Xoay theo Yaw/Pitch): Tính toán quỹ đạo chiêu thức bằng công thức lượng giác xoay theo đúng hướng nhìn của người chơi (vết chém bán nguyệt nghiêng góc 45 độ, đường xoắn ốc kép Helix, đường cong Bezier, cánh hoa sen) thay vì vẽ vòng tròn nằm ngang đơn điệu.
+• Ánh sáng động, Rung chấn & Âm thanh đa lớp: Đặt tạm khối ánh sáng vô hình (Material.LIGHT, level 15) trong 10–15 ticks tại tâm vụ nổ để chiếu sáng rực không gian xung quanh; kết hợp hiệu ứng rung màn hình nhẹ và phát 3 lớp âm thanh nối tiếp (tiếng tụ lực \(\rightarrow \) tiếng xé gió \(\rightarrow \) tiếng va chạm trầm).
+2. Kỹ Thuật Làm Model 3D Quái Vật, Boss & Pháp Tướng Xịn:
+• Tích hợp ModelEngine / BetterModel: Viết sẵn cầu nối API tương thích với ModelEngine / BetterModel để nạp file .bbmodel (Blockbench) cho các Boss Thế Giới và Thú Cưỡi/Ngự Kiếm.
+• Tự dựng Model 3D đa khớp (Multi-Part Display Entities) bằng code thuần: Với các hiệu ứng triệu hồi từ plugin (như Pháp Tướng Thiên Địa, Bàn Tay Phật, Rồng Bay, Đan Đỉnh Tông Môn), hãy ghép nhiều ItemDisplay / BlockDisplay theo cấu trúc xương cha–con (Parent–Child offset) và cập nhật góc xoay từng khớp mỗi tick để tạo chuyển động sống động.
+3. Kỹ Thuật Làm Item Model 3D & Đầu Nhân Vật (Custom Head) Sắc Nét:
+• Sử dụng Data Components chuẩn 1.21.11 (item_model & custom_model_data): Thiết lập đầy đủ cấu trúc gói tài nguyên (Resource Pack) đi kèm plugin, khai báo sẵn file JSON định nghĩa mô hình 3D kích thước lớn (display: thirdperson_righthand / firstperson_righthand phóng to, góc cầm chuẩn) và hiệu ứng phát sáng (emissive) cho Thần Binh, Pháp Bảo, Đan Dược và Linh Thảo.
+• Khóa cứng Skin Đầu Nhân Vật & Thẻ Tướng bằng Base64 Texture:
+	• Tuyệt đối không dùng tên người chơi (setOwner) để tạo đầu người (vì rất hay bị lỗi mất skin thành đầu Steve/Alex hoặc đổi skin ngoài ý muốn).
+	• Bắt buộc sử dụng Paper PlayerProfile API (Bukkit.createProfile(UUID.randomUUID())) kết hợp ProfileProperty("textures", "<CHUỖI_BASE64>") để nạp trực tiếp texture độ phân giải cao cho toàn bộ Đầu Tướng (Đấu Chiến Thắng Phật, Đường Tam Tạng...), Biểu tượng GUI, Đan Dược và Rương Bảo Vật — đảm bảo hiển thị sắc nét tức thì 100%.|
+BỔ SUNG 4 KỸ THUẬT ĐỒ HỌA NÂNG CAO (PAPER 1.21.11):
+1. Phụ Kiện 3D Gắn Lên Nhân Vật (Passenger Display Entities & ArmorTrim): Khi bật trạng thái thức tỉnh Tộc, Ngự Kiếm hoặc Thời Trang Ảo Hóa, gắn ItemDisplay lên lưng/chân người chơi để tạo vòng hào quang xoay, cánh tiên, sừng yêu hoặc thanh kiếm bay dưới chân; kết hợp đổi hoa văn ArmorTrim trên giáp.
+2. Biến Dạng Địa Hình Ảo (Terrain Shatter BlockDisplay): Khi tuyệt kỹ va chạm mặt đất, spawn các khối BlockDisplay cùng chất liệu nền đất xoay nghiêng trồi lên rồi từ từ lún xuống qua Interpolation, tạo hiệu ứng nứt vỡ địa hình thật mà không làm hỏng công trình/map.
+3. Hiệu Ứng Viền Màn Hình Khi Trúng Chiêu (WorldBorder Tint Packet): Gửi gói tin viền đỏ/vàng nhẹ lên màn hình người chơi khi máu nguy kịch hoặc dính trạng thái khống chế mạnh.
+4. Custom Font Glyph (Resource Pack 1.21.11): Khai báo sẵn bộ ký tự Unicode hình ảnh (font/default.json) cho huy hiệu 6 Tộc, biểu tượng Cảnh Giới và khung nền Chest GUI cổ phong sắc nét.
+YÊU CẦU KỸ THUẬT CHUYÊN SÂU CHO HỆ THỐNG 30 TƯỚNG & 120 CHIÊU THỨC (PAPER 1.21.11):
+Để quản lý mượt mà 30 Tướng Linh (~120 kỹ năng) mà không bị trùng lặp hiệu ứng hay giật lag, hãy lập trình theo 4 chuẩn kỹ thuật sau:
+1. Bộ Máy Lắp Ráp VFX Đa Tầng (Data-Driven Modular VFX Engine):
+	• Không hardcode cứng từng chiêu thức vào code Java. Hãy thiết kế kiến trúc cấu hình .yml linh hoạt cho phép kết hợp các thành phần: Hình dạng 3D (ItemDisplay/BlockDisplay) + Quỹ đạo di chuyển + Bảng màu Hex riêng biệt của từng tướng + Cơ chế vật lý (hút, trói, nứt đất, phản đòn) để 30 Tướng có 30 phong cách thị giác hoàn toàn khác biệt.
+2. Hư Ảnh Pháp Tướng 3D & Biến Hình Khi Tung Tuyệt Kỹ:
+	• Khi thi triển Tuyệt Kỹ của Tướng, triệu hồi Hư Ảnh 3D khổng lồ (Display Entities ghép khớp) mang biểu tượng và vũ khí đặc trưng của vị tướng đó xuất hiện sau lưng người chơi để tung đòn kết liễu.
+	• Hỗ trợ chế độ Tướng Nhập Thể: tạm thời phủ đầu tướng (Base64 Texture), vũ khí CustomModelData và hoa văn ArmorTrim lên người chơi trong thời gian kích hoạt kỹ năng.
+3. Hệ Thống Duyên Phận Tổ Hợp Tướng (Hero Bonds GUI):
+	• Tạo danh sách các bộ Duyên Phận (ví dụ: Tây Du Ngũ Thánh, Hỏa Diệm Sơn Gia Tộc, Thiên Đình Chiến Thần...). Khi người chơi mở khóa đủ thẻ tướng trong cùng một bộ tại Đồ Giám/Kho Tướng, tự động cộng chỉ số vĩnh viễn và mở khóa hào quang đặc biệt.
+4. Trình Chỉnh Sửa & Xem Trước Nóng Cho Admin (/tuong editor):
+	• Xây dựng GUI quản trị cho phép Admin gán nhanh đầu tướng Base64 đang cầm trên tay vào dữ liệu của 30 Tướng, bấm nút Triệu Hồi Xem Trước VFX ngay tại chỗ và hỗ trợ lệnh /tntd reload tải lại cấu hình ngay lập tức mà không gây lag.

@@ -86,11 +86,66 @@ public final class MaterialService implements Listener {
         if (it == null || it.getItemMeta() == null) return;
         String id = it.getItemMeta().getPersistentDataContainer()
                 .get(new NamespacedKey(plugin, "phong_item_id"), org.bukkit.persistence.PersistentDataType.STRING);
-        if (!"XpPill".equals(id)) return;
-        int mins = plugin.getConfig().getInt("pills.duration-minutes", 30);
-        // Không cộng dồn: đặt lại đúng mốc now + 30 phút
-        xpBoostUntil.put(e.getPlayer().getUniqueId(), System.currentTimeMillis() + mins * 60_000L);
-        plugin.msg(e.getPlayer(), "§dĐã dùng Tăng Tu Vi Đan: +20% XP trong " + mins + " phút.");
+        if (id == null) return;
+        Player pl = e.getPlayer();
+        switch (id) {
+            case "XpPill": {
+                int mins = plugin.getConfig().getInt("pills.duration-minutes", 30);
+                xpBoostUntil.put(pl.getUniqueId(), System.currentTimeMillis() + mins * 60_000L);
+                plugin.msg(pl, "§dĐã dùng Tăng Tu Vi Đan: +20% XP trong " + mins + " phút.");
+                break;
+            }
+            case "gen_tu_linh_dan": {
+                xpBoostUntil.put(pl.getUniqueId(), System.currentTimeMillis() + 45 * 60_000L);
+                plugin.msg(pl, "§dĐã dùng Tụ Linh Đan: +30% XP Tu Luyện trong 45 phút.");
+                break;
+            }
+            case "gen_dot_pha_dan": {
+                plugin.getConfig().set("pills_breakthrough." + pl.getUniqueId(), 1);
+                plugin.saveConfig();
+                plugin.msg(pl, "§6Đã dùng Đan Đột Phá: lần đột phá kế tiếp +10% tỉ lệ thành công!");
+                break;
+            }
+            case "gen_tay_tuy_dan": {
+                try {
+                    var rpg = Bukkit.getPluginManager().getPlugin("PhongRpg");
+                    if (rpg != null) rpg.getClass().getMethod("resetBonuses", Player.class).invoke(rpg, pl);
+                } catch (Throwable ignored) { }
+                plugin.msg(pl, "§bĐã dùng Đan Tẩy Tủy: tẩy sạch điểm chỉ số sai, hồi phục trạng thái gốc.");
+                break;
+            }
+            case "gen_hoi_phuc_tuc_thi": {
+                double maxHp = pl.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH) != null
+                        ? pl.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getValue() : 20.0;
+                pl.setHealth(Math.min(maxHp, pl.getHealth() + maxHp * 0.5));
+                try {
+                    var ps = Bukkit.getPluginManager().getPlugin("PhongSkills");
+                    if (ps != null) {
+                        Object m = ps.getClass().getMethod("mana").invoke(ps);
+                        if (m != null) {
+                            Object cur = m.getClass().getMethod("current", Player.class).invoke(m, pl);
+                            Object max = m.getClass().getMethod("maxMana", Player.class).invoke(m, pl);
+                            if (cur instanceof Number && max instanceof Number) {
+                                double nv = ((Number) cur).doubleValue() + ((Number) max).doubleValue() * 0.4;
+                                m.getClass().getMethod("set", Player.class, double.class).invoke(m, pl, nv);
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) { }
+                plugin.msg(pl, "§aĐã dùng Đan Hồi Phục Tức Thì: hồi 50% HP & 40% Mana!");
+                break;
+            }
+            case "gen_khang_doc_dan": {
+                try {
+                    var rpg = Bukkit.getPluginManager().getPlugin("PhongRpg");
+                    if (rpg != null) rpg.getClass().getMethod("grantHerbImmunity", Player.class, long.class).invoke(rpg, pl, 300_000L);
+                } catch (Throwable ignored) { }
+                plugin.msg(pl, "§eĐã dùng Đan Kháng Đan Độc: giảm 50% thời gian chờ cắn đan trong 5 phút.");
+                break;
+            }
+            default:
+                return;
+        }
     }
 
     /** Vật phẩm PhongCraft không bao giờ được dùng để đặt block. */

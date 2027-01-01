@@ -66,6 +66,9 @@ public final class RpgService implements CultivationService {
 
     public RpgProfile get(Player p) { return get(p.getUniqueId()); }
 
+    /** P48: lấy profile hiện có của người chơi (không tạo mới hồ sơ trống). */
+    public RpgProfile getOrCreate(Player p) { return load(p); }
+
     public RpgProfile load(Player p) {
         UUID id = p.getUniqueId();
         String json = data.get(id, MODULE);

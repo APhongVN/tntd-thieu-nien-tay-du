@@ -18,6 +18,8 @@ public final class RpgProfile {
     public int fails = 0;
     /** Thời điểm đổi tướng gần nhất (ms) — giữ để tương thích dữ liệu cũ. */
     public long lastHeroChange = 0L;
+    /** P48: mốc online lần cuối — dùng cho Bế Quan Tu Luyện offline. */
+    public long lastOnlineMs = 0L;
     /** Số tầng đã đột phá thành công. */
     public int breakthroughs = 0;
     /** XP quái đã nhận hôm nay (để áp trần 8000/8000). */
@@ -76,7 +78,7 @@ public final class RpgProfile {
     public RpgProfile copy() {
         RpgProfile p = new RpgProfile();
         p.hero = hero; p.rank = rank; p.stage = stage; p.xp = xp; p.totalXp = totalXp;
-        p.fails = fails; p.lastHeroChange = lastHeroChange; p.breakthroughs = breakthroughs;
+        p.fails = fails; p.lastHeroChange = lastHeroChange; p.lastOnlineMs = lastOnlineMs; p.breakthroughs = breakthroughs;
         p.dailyMobXp = dailyMobXp; p.dailyDate = dailyDate;
         p.ownedHeroes = ownedHeroes == null ? new ArrayList<>() : new ArrayList<>(ownedHeroes);
         p.pendingHeroItems = pendingHeroItems == null ? new ArrayList<>() : new ArrayList<>(pendingHeroItems);

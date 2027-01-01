@@ -72,6 +72,16 @@ commands:
     description: Rút thẻ bài phúc lợi 20 thẻ (1 lượt miễn phí mỗi ngày)
     usage: /thebai [draw|free|info]
     permission: phong.info
+  tyvo:
+    description: Lôi Đài Tỷ Võ — đấu giao hữu 1v1 không rớt đồ
+    usage: /tyvo <người chơi> | /tyvo accept | /tyvo deny
+    aliases: [lydau]
+    permission: phong.info
+  donate:
+    description: Nạp mã donate quy đổi Linh Thạch Thượng Cổ (1đ = 2 LTTC)
+    usage: /donate <mã>
+    aliases: [napcode, napthe]
+    permission: phong.info
   tongmon:
     description: Quản lý Tông Môn (create, join, leave, info, list)
     usage: /tongmon <create|join|leave|info|list> [tên]

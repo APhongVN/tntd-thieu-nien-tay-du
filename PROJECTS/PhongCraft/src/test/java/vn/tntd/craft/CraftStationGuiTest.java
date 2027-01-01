@@ -52,9 +52,9 @@ class CraftStationGuiTest {
                 assertFalse(d.materials.isEmpty(), "mỗi món có công thức: " + d.id);
             }
         }
-        assertEquals(8, CraftCatalog.inGroup(CraftCatalog.GROUP_GENERAL).size(), "Tổng Hợp 8 món");
+        assertEquals(13, CraftCatalog.inGroup(CraftCatalog.GROUP_GENERAL).size(), "Tổng Hợp 13 món (8 gốc + 5 đan dược mới)");
         assertEquals(4, CraftCatalog.inGroup(CraftCatalog.GROUP_EVENT).size(), "Sự Kiện 4 món");
-        assertEquals(42, CraftCatalog.all().size(), "Tổng 8 + 30 + 4 = 42 món");
+        assertEquals(47, CraftCatalog.all().size(), "Tổng 13 + 30 + 4 = 47 món");
         // ID mẫu yêu cầu bởi 22_
         assertNotNull(CraftCatalog.find("nhs_sword"));
         assertNotNull(CraftCatalog.find("lhc_trident"));

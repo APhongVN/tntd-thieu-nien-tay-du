@@ -146,6 +146,28 @@ public final class CraftCatalog {
                 .drop("Nguồn: chế tạo tại Tổng Hợp")
                 .need("VN:RED_MUSHROOM", 3).need("VN:GLASS_BOTTLE", 1));
 
+        // ===== P48: 5 ĐAN DƯỢC NÂNG CAO (đa dạng hiệu ứng) =====
+        reg(m, new ItemDef("gen_tu_linh_dan", "Tụ Linh Đan", EasternPalette.Rarity.UNCOMMON, "Đan dược", GROUP_GENERAL, Material.GLOWSTONE_DUST)
+                .stat("✦ +30% XP Tu Luyện trong 45 phút")
+                .drop("Nguồn: chế tạo tại Tổng Hợp")
+                .need("VN:GLASS_BOTTLE", 2).need("VN:GLOWSTONE_DUST", 2).need("VN:RED_MUSHROOM", 3));
+        reg(m, new ItemDef("gen_dot_pha_dan", "Đan Đột Phá", EasternPalette.Rarity.RARE, "Đan dược", GROUP_GENERAL, Material.MAGMA_CREAM)
+                .stat("✦ +10% tỉ lệ đột phá cảnh giới (1 lần)")
+                .drop("Nguồn: chế tạo tại Tổng Hợp")
+                .need("VN:GLASS_BOTTLE", 2).need("VN:BLAZE_POWDER", 4).need("VN:QUARTZ", 6));
+        reg(m, new ItemDef("gen_tay_tuy_dan", "Đan Tẩy Tủy", EasternPalette.Rarity.RARE, "Đan dược", GROUP_GENERAL, Material.PRISMARINE_CRYSTALS)
+                .stat("✦ Tẩy điểm cộng sai (đặt lại chỉ số cảnh giới)")
+                .drop("Nguồn: chế tạo tại Tổng Hợp")
+                .need("VN:GLASS_BOTTLE", 2).need("VN:PRISMARINE_SHARD", 4).need("VN:EMERALD", 2));
+        reg(m, new ItemDef("gen_hoi_phuc_tuc_thi", "Đan Hồi Phục Tức Thì", EasternPalette.Rarity.UNCOMMON, "Đan dược", GROUP_GENERAL, Material.SPLASH_POTION)
+                .stat("❤ Hồi ngay 50% HP & 40% Mana")
+                .drop("Nguồn: chế tạo tại Tổng Hợp")
+                .need("VN:GLASS_BOTTLE", 2).need("VN:RED_MUSHROOM", 4).need("VN:SUGAR", 2));
+        reg(m, new ItemDef("gen_khang_doc_dan", "Đan Kháng Đan Độc", EasternPalette.Rarity.UNCOMMON, "Đan dược", GROUP_GENERAL, Material.SPIDER_EYE)
+                .stat("✦ Giảm 50% thời gian chờ giữa các lần cắn đan")
+                .drop("Nguồn: chế tạo tại Tổng Hợp")
+                .need("VN:GLASS_BOTTLE", 2).need("VN:SPIDER_EYE", 3).need("VN:ROTTEN_FLESH", 2));
+
         // ===== BÍ CẢNH #1: NGŨ HÀNH SƠN (6 món — vũ khí là CÂY CỜ ải 1, chỉ dùng nguyên liệu ải 1, KHÔNG dùng cờ tân thủ) =====
         reg(m, new ItemDef("nhs_sword", "Ngũ Hành Sơn Chiến Kỳ", EasternPalette.Rarity.RARE, "Vũ khí", NGU_HANH_SON.id, Material.GOLDEN_SWORD)
                 .stat("Sát Thương: 24 dame").stat("Dọn Quái: +14 dame")
