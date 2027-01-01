@@ -288,6 +288,8 @@ public final class PhongCore extends JavaPlugin implements Listener {
                 out.add("§9│ §f" + TextStyle.smallCapsVi("Tộc") + ": §d" + raceOf(p));
                 out.add("§9│ §f" + TextStyle.smallCapsVi("Thẻ bài") + ": §e" + cardCountOf(p) + "§8/§e21");
                 out.add("§9│ §f" + TextStyle.smallCapsVi("Tông môn") + ": §b" + clanOf(p));
+                out.add("§9│ §f" + TextStyle.smallCapsVi("Thiên phú") + ": §d" + talentOf(p));
+                out.add("§9│ §f" + TextStyle.smallCapsVi("Linh Thạch Thượng Cổ") + ": §6" + lttcOf(p));
                 return out;
             }
         });
@@ -308,6 +310,33 @@ public final class PhongCore extends JavaPlugin implements Listener {
                 return out;
             }
         });
+    }
+
+    /** P48: dòng Thiên Phú trên Sidebar (lấy theo Tộc hiện tại, mặc định 0 điểm). */
+    private String talentOf(Player p) {
+        if (p == null) return "0 điểm";
+        try {
+            var rpg = Bukkit.getPluginManager().getPlugin("PhongRpg");
+            if (rpg != null) {
+                Object v = rpg.getClass().getMethod("talentSummary", Player.class).invoke(rpg, p);
+                if (v != null && !String.valueOf(v).isBlank()) return String.valueOf(v);
+            }
+        } catch (Throwable ignored) { }
+        return "0 điểm";
+    }
+
+    /** P48: số dư Linh Thạch Thượng Cổ (PX Donate) — lưu config donate.balance.<uuid>. */
+    public long lttcOf(Player p) {
+        if (p == null) return 0L;
+        return getConfig().getLong("donate.balance." + p.getUniqueId(), 0L);
+    }
+
+    public long addLttc(Player p, long amount) {
+        if (p == null || amount == 0) return 0L;
+        long next = Math.max(0L, lttcOf(p) + amount);
+        getConfig().set("donate.balance." + p.getUniqueId(), next);
+        saveConfig();
+        return next;
     }
 
     /** Tên tướng trên Sidebar: màu theo phẩm chất + hiệu ứng nhấp nháy 2 trạng thái như lúc mua mới. */
@@ -1003,6 +1032,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
             case "donate":
             case "napcode":
             case "napthe": return handleDonate(sender, args);
+            case "donateshop": return handleDonateShop(sender);
             case "tongmon":
             case "giatoc": return handleTongMon(sender, args);
             case "nick": {
@@ -1464,6 +1494,63 @@ public final class PhongCore extends JavaPlugin implements Listener {
         getConfig().set("donate.codes." + code + ".usedBy", p.getName());
         saveConfig();
         broadcast("§e✦ " + p.getName() + " §fđã nạp ủng hộ máy chủ §6" + value + "đ §f— nhận §e" + lingThach + " Linh Thạch Thượng Cổ§f! Cảm ơn!");
+        return true;
+    }
+
+    /** P48: /donateshop — cửa hàng Linh Thạch Thượng Cổ đổi vật phẩm quý bằng LTTC. */
+    private boolean handleDonateShop(CommandSender sender) {
+        if (!(sender instanceof Player p)) { msg(sender, "§cChỉ người chơi dùng được /donateshop."); return true; }
+        var menus = menus();
+        if (menus == null) { msg(sender, "§cMenuService chưa sẵn sàng."); return true; }
+        var base = new vn.aphongvn.phong.core.gui.BaseScreen(menus);
+        var menu = base.create("Cửa Hàng Donate · LTTC", 54);
+        String[][] offers = {
+                {TextStyle.bold("§bTúi Linh Thạch Nhỏ"), "§750 LTTC", "§720", "§a50 LTTC"},
+                {TextStyle.bold("§eTúi Linh Thạch Lớn"), "§f200 LTTC", "§780", "§a200 LTTC"},
+                {TextStyle.bold("§dRương Đan Dược Cao Cấp"), "§f150 LTTC", "§7150", "§d3 Đan ngẫu nhiên"},
+                {TextStyle.bold("§6Thẻ Tướng Hiếm"), "§f500 LTTC", "§7500", "§63 Thẻ Tướng ngẫu nhiên"},
+                {TextStyle.bold("§cThú Cưỡi Hỏa Kỳ Lân"), "§f800 LTTC", "§7800", "§cThú cưỡi vĩnh viễn"}
+        };
+        int[] slots = {19, 21, 23, 25, 31};
+        for (int i = 0; i < offers.length && i < slots.length; i++) {
+            final String name = offers[i][0];
+            final long cost = Long.parseLong(offers[i][2].replace("§7", "").replace("§a", "").replace("§6", "").replace("§d", "").replace("§c", "").replace("§f", ""));
+            ItemStack icon = new ItemStack(i == 0 || i == 1 ? Material.EMERALD : (i == 2 ? Material.EXPERIENCE_BOTTLE : (i == 3 ? Material.NAME_TAG : Material.SADDLE)));
+            var meta = icon.getItemMeta();
+            if (meta != null) {
+                meta.displayName(TextStyle.legacyAllowBold(name));
+                meta.setLore(java.util.Arrays.asList("§7Giá: §6" + cost + " LTTC", "§7" + offers[i][3], "", "§e▸ Bấm để mua"));
+                icon.setItemMeta(meta);
+            }
+            base.buttonNoDebounce(menu, slots[i], icon, pl -> {
+                if (lttcOf(pl) < cost) { pl.closeInventory(); msg(pl, "§cKhông đủ Linh Thạch Thượng Cổ (cần §e" + cost + " LTTC§c)."); return; }
+                addLttc(pl, -cost);
+                // trao quà đơn giản: Linh Thạch cho túi; các gói khác cộng item
+                if (name.contains("Linh Thạch")) {
+                    long gems = name.contains("Lớn") ? 20000L : 8000L;
+                    if (economy() != null) economy().deposit(pl.getUniqueId(), gems, "donateshop");
+                    msg(pl, "§aĐã mua " + name + " §7— nhận §e" + gems + " Linh Thạch.");
+                } else if (name.contains("Rương")) {
+                    try { Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "chetao give " + pl.getName()); } catch (Throwable ignored) { }
+                    msg(pl, "§aĐã mua " + name + " §7— kiểm tra túi đồ.");
+                } else if (name.contains("Thẻ Tướng")) {
+                    try { Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "thebai give " + pl.getName() + " 3"); } catch (Throwable ignored) { }
+                    msg(pl, "§aĐã mua " + name + " §7— nhận 3 lượt Thẻ Bài.");
+                }
+                msg(pl, "§7Số dư LTTC còn lại: §6" + lttcOf(pl));
+            });
+        }
+        // Thông tin số dư
+        ItemStack info = new ItemStack(Material.GOLD_INGOT);
+        var im = info.getItemMeta();
+        if (im != null) {
+            im.displayName(TextStyle.legacyAllowBold("§6✦ Ví Linh Thạch Thượng Cổ ✦"));
+            im.setLore(java.util.Arrays.asList("§fSố dư: §6" + lttcOf(p) + " LTTC", "§7Nạp mã: §e/donate <mã>", "§71đ = 2 LTTC"));
+            info.setItemMeta(im);
+        }
+        menu.getInventory().setItem(13, info);
+        base.setCloseAt(menu, 53);
+        menus.open(p, menu);
         return true;
     }
 

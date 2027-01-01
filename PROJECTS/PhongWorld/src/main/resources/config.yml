@@ -106,3 +106,8 @@ quests:
 gate:
   # Chặn TẤT CẢ cách vào cõi khi không đủ bậc / chưa mở bảng (teleport, /tpa, /home, portal)
   block-unauthorized-entry: true
+kyngo:
+  enabled: true
+  chance-mine: 0.008
+  chance-herb: 0.004
+  ttl-seconds: 600

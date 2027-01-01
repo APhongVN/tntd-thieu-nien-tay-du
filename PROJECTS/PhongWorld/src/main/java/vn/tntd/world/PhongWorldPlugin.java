@@ -40,6 +40,7 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
     private EventCalendarService calendar;
     private EventBossBarService eventBossBar;
     private WorldIntegrityCheck integrity;
+    private KyNgoService kyNgo;
 
     private static final java.util.Map<String, String> MATERIAL_NAMES = new java.util.LinkedHashMap<>();
     static {
@@ -106,6 +107,8 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
         getServer().getPluginManager().registerEvents(eventBossBar, this);
         eventBossBar.start();
         integrity = new WorldIntegrityCheck(this);
+        kyNgo = new KyNgoService(this);
+        getServer().getPluginManager().registerEvents(kyNgo, this);
         Bukkit.getScheduler().runTaskLater(this, integrity, 100L);
         // Mỗi 30 giây kiểm tra sự kiện tới giờ (giờ VN) + cảnh báo tellraw trước 10 phút / 3 phút
         Bukkit.getScheduler().runTaskTimer(this, () -> {

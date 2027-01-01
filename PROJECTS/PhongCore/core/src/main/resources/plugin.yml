@@ -82,6 +82,11 @@ commands:
     usage: /donate <mã>
     aliases: [napcode, napthe]
     permission: phong.info
+  donateshop:
+    description: Cửa hàng đổi Linh Thạch Thượng Cổ (LTTC)
+    usage: /donateshop
+    aliases: [shopdonate, cuahangdonate]
+    permission: phong.info
   tongmon:
     description: Quản lý Tông Môn (create, join, leave, info, list)
     usage: /tongmon <create|join|leave|info|list> [tên]

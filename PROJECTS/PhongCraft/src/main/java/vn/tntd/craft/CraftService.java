@@ -292,6 +292,11 @@ public final class CraftService implements Listener {
             int pity = CraftItems.enhancePity(plugin, held);
             if (!EnhanceMath.canEnhanceFurther(level)) return "§cĐã đạt cấp tối đa +12.";
             int cost = EnhanceMath.cost(level);
+            try {
+                if (core != null && core.sects() != null) {
+                    cost = (int) Math.max(1L, Math.round(cost * core.sects().feeDiscount(p)));
+                }
+            } catch (Throwable ignored) { }
             // Fail-closed: chỉ cho phép khi Vault sẵn sàng (0 mất đồ/tiền)
             if (!CraftLogic.canStartEnhanceAction(core.economy() != null && core.economy().isVaultAvailable(), true, true)) {
                 return "§cKinh tế (Vault) chưa sẵn sàng — chưa trừ bất kỳ nguyên liệu hay tiền nào.";

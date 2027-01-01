@@ -71,6 +71,15 @@ public final class PassiveService implements Listener {
             double bonus = plugin.getConfig().getDouble("passives.hao-thien-khuyen.monster-bonus", 0.08);
             e.setDamage(e.getDamage() * (1.0 + bonus));
         }
+        try {
+            if (plugin.core() != null && plugin.core().sects() != null) {
+                if (e.getEntity() instanceof org.bukkit.entity.Player) {
+                    e.setDamage(e.getDamage() * plugin.core().sects().pvpDamageMultiplier(attacker));
+                } else if (e.getEntity() instanceof org.bukkit.entity.Monster || e.getEntity() instanceof org.bukkit.entity.Boss) {
+                    e.setDamage(e.getDamage() * plugin.core().sects().bossDamageMultiplier(attacker));
+                }
+            }
+        } catch (Throwable ignored) { }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

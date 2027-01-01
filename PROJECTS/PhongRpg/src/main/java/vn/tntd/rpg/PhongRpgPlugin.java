@@ -54,6 +54,16 @@ public final class PhongRpgPlugin extends JavaPlugin implements Listener, TabExe
     private RaceGui raceGui;
     private final AtomicBoolean papiRegistered = new AtomicBoolean(false);
 
+    /** P48: tóm tắt Thiên Phú theo Tộc hiện tại cho Sidebar. */
+    public String talentSummary(Player p) {
+        if (p == null || rpg == null) return "0 điểm";
+        try {
+            RaceCatalog.RaceType r = rpg.raceTypeOf(p.getUniqueId());
+            if (r == null) return "0 điểm";
+            return r.display + " · " + r.theme;
+        } catch (Throwable ignored) { return "0 điểm"; }
+    }
+
     public PhongCore core() { return core; }
     public PlatformAdapter adapter() { return adapter; }
     public RpgService rpg() { return rpg; }

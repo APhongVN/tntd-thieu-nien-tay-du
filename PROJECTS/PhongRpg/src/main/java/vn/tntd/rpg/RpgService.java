@@ -283,6 +283,11 @@ public final class RpgService implements CultivationService {
                 if (v instanceof Number) mult *= (1.0 + ((Number) v).doubleValue());
             }
         } catch (Throwable ignored) { }
+        try {
+            if (plugin != null && plugin.core() != null && plugin.core().sects() != null) {
+                mult *= plugin.core().sects().xpMultiplier(p);
+            }
+        } catch (Throwable ignored) { }
         return (int) Math.max(1L, Math.round(rawAmount * mult));
     }
 
