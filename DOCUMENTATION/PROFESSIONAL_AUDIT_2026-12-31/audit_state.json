@@ -1,0 +1,139 @@
+{
+  "audit_time": "2026-12-31",
+  "repo": "APhongVN/tntd-thieu-nien-tay-du",
+  "branch": "main",
+  "actual_remote_head": "5e9d2b64fc50cdcee4c09c6f69d43417a692d29e",
+  "local_baseline_commit": "dac1318a06e73878c2ac39ba2fc681c487388ff0",
+  "source_identical_between_hashes": true,
+  "workspace": "C:\\Users\\ASUS\\Desktop\\TNTD_WORKSPACE",
+  "working_branch": "work/tntd-professional-remediation-20261231",
+  "score": 27,
+  "confidence": "medium-high for source/config/static checks; low for live visual/runtime performance",
+  "code_modified": false,
+  "remote_changed": false,
+  "findings_count": 33,
+  "sev": {
+    "BLOCKER": 2,
+    "CRITICAL": 3,
+    "HIGH": 17,
+    "MEDIUM": 11,
+    "LOW": 0
+  },
+  "scores": {
+    "architecture_code_quality": 4,
+    "data_integrity_economy": 2,
+    "rpg_gameplay_combat": 4,
+    "world_design_navigation": 2,
+    "npc_boss_interaction": 3,
+    "gui_ux_onboarding": 3,
+    "resource_pack_visual_quality": 3,
+    "performance_stability": 3,
+    "security_moderation": 2,
+    "backup_docs_release": 2
+  },
+  "evidence_classes": {
+    "code": "inspected direct source/config",
+    "tests": "fresh JDK21 and JDK25 Gradle unit matrix passed locally; remote CI run failed 12/42",
+    "client_visual": "historical Dec18-19 screenshots viewed, NOT current HEAD; live visual BLOCKED",
+    "live_operational": "no Paper startup/load/restore/live-client run; filesystem+latest.log inspection only"
+  },
+  "release_gate": "NO-GO",
+  "test_totals": {
+    "core_core": 42,
+    "core_core_api": 35,
+    "PhongEconomy": 34,
+    "PhongRpg": 29,
+    "PhongSkills": 23,
+    "PhongWorld": 23,
+    "PhongOps": 12,
+    "PhongBot": 34,
+    "PhongCraft": 17,
+    "PhongBoss": 12
+  },
+  "blockers": [
+    "Remote CI failed 12 core tests on main 5e9d2b",
+    "Auth fail-open and owner permission identity",
+    "Escrow/rollback non-durable and tautological true",
+    "World topology five dedicated realms absent/misconfigured",
+    "Backup missing five realms and shallow validation",
+    "Fresh client visual/live runtime proof unavailable; no server processes active"
+  ],
+  "handover_branch_note": "Branch work/tntd-professional-remediation-20261231 created locally; no code fix applied in this audit pass. Remote unchanged.",
+  "backup": {
+    "path": "BACKUPS/PROFESSIONAL_PRE_REMEDIATION_20261231-001528",
+    "manifest_files_recorded": 1510,
+    "verified_hash_mismatch_note": "live phong.db copied using SQLite backup API so manifest hash of copied snapshot differs from source; snapshot is integrity_ok; all copied files match manifest except source-vs-snapshot intentional comparison note.",
+    "restore_drill": "NOT TESTED during this pass"
+  },
+  "test_totals_jdk21_after_partial_fixes": {
+    "PhongCore/core": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PhongCore/core-api": {
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PhongEconomy": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PhongRpg": {
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PhongSkills": {
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PhongWorld": {
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PhongOps": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PhongBot": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PhongCraft": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PhongBoss": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "partial_remediations_applied": [
+    "SCRIPTS/validate_pack.py portable fail-closed + ZIP/JSON checks",
+    "PhongWorld config realm->dedicated worlds + new RealmWorldConfigTest",
+    "PhongBoss config boss arenas->dedicated worlds",
+    "PhongOps backup include-worlds adds 5 dedicated realms",
+    "AuthMe checks fail-closed via local AuthGateDecision in RealmService/AuthWelcomeService/PhongBot",
+    "PhongWorld and Bot and Core tests rerun green after partial changes"
+  ],
+  "score_note": "27/100 pre-remediation baseline snapshot; partial low-risk fixes applied, unresolved P0 prevent material readiness improvement"
+}

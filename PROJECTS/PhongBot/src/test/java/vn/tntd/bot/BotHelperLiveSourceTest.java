@@ -23,6 +23,6 @@ class BotHelperLiveSourceTest {
         assertFalse(staticAns.contains(BotHelper.LIVE_TAG));
         BotHelper noLive = new BotHelper(faq, List.of("hero"));
         assertNull(noLive.answerLive("trang thai server"));
-        assertEquals("[BotHelper-TNTD]", BotHelper.PREFIX.replaceAll("§.", "").trim());
+        assertEquals("[TNTD]", BotHelper.PREFIX.replaceAll("§.", "").trim());
     }
 }

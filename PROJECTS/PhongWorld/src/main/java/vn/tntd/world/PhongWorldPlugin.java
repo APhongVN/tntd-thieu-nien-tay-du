@@ -42,6 +42,7 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
     private WorldIntegrityCheck integrity;
     private KyNgoService kyNgo;
     private WorldExtraService extra;
+    private MobHealthTagTask mobHealthTag;
 
     private static final java.util.Map<String, String> MATERIAL_NAMES = new java.util.LinkedHashMap<>();
     static {
@@ -112,6 +113,8 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
         getServer().getPluginManager().registerEvents(kyNgo, this);
         extra = new WorldExtraService(this);
         getServer().getPluginManager().registerEvents(extra, this);
+        mobHealthTag = new MobHealthTagTask(this);
+        mobHealthTag.start();
         Bukkit.getScheduler().runTaskLater(this, integrity, 100L);
         // Mỗi 30 giây kiểm tra sự kiện tới giờ (giờ VN) + cảnh báo tellraw trước 10 phút / 3 phút
         Bukkit.getScheduler().runTaskTimer(this, () -> {
@@ -140,6 +143,7 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
     @Override
     public void onDisable() {
         if (eventBossBar != null) eventBossBar.stop();
+        if (mobHealthTag != null) mobHealthTag.stop();
         if (worldService != null) worldService.stop();
         getLogger().info("PhongWorld 1.0.0 tắt.");
     }

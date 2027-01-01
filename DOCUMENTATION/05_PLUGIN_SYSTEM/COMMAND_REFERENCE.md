@@ -45,3 +45,23 @@ Phiên bản: P22 (23/12/2026). Trạng thái: **P21_BASELINE_AUDIT** — plugin
 - Không chạy lệnh xóa/đặt lại (`/co rollback`, `/rg remove`, `deop`) mà chưa backup.
 - Không cấp `luckperms.*` cho helper; helper chỉ `/help`, `/rules`, `/kit`.
 - Module Phong sau này: mọi lệnh đều đăng ký Action Registry (§15.3), không cho AI chạy lệnh tự do.
+
+## 6. LỆNH P48 BỔ SUNG (PhongCore/PhongRpg/PhongWorld/PhongNpc/PhongBot)
+| Lệnh | Nguồn | Mô tả |
+|---|---|---|
+| `/tongmon` (alias `/giatoc`) | PhongCore | Tông môn: create/join/leave/info/list, `/tongmon linhmach` (GUI Linh Mạch), `/tongmon congnap [all]`, `/tongmon top`, `/tongmon taodao`, `/tongmon daolanh`, `/tongmon nangcapdao` |
+| `/tyvo <người chơi>\|accept\|deny` | PhongCore | Lôi Đài Tỷ Võ 1v1 an toàn |
+| `/donate <mã>` | PhongCore | Nạp mã donate 1đ = 2 Linh Thạch Thượng Cổ (LTTC) |
+| `/donateshop` | PhongCore | Cửa hàng LTTC (túi linh thạch, đan, thú cưỡi) |
+| `/tntd admin` | PhongCore | Bảng quản trị GUI (cấp tu vi/linh thạch, spawn boss, PvP, VFX, đóng băng kinh tế) |
+| `/tntd whitelistip add\|remove\|list` | PhongCore | Whitelist IP giới hạn kết nối |
+| `/hoantien <tướng>` (alias `/refund`) | PhongRpg | Hoàn tiền Đầu Tướng chưa kích hoạt trong túi |
+| `/code <mã>` | PhongWorld | Giftcode (`WELCOME2027`, `NEWBIETAYDU` mẫu trong config) |
+| `/lichsu` | PhongWorld | Biên niên sử server |
+| `/dogiam` | PhongWorld | Thiên Địa Đồ Giám |
+| `/bp` | PhongWorld | Battle Pass tuần |
+| `/bounty <người chơi> <linh thạch>` | PhongWorld | Sổ Thù Hận treo thưởng |
+| `/phongthuy` | PhongWorld | Phong Thuỷ +2% EXP vĩnh viễn |
+| `/baoquan` | PhongWorld | Bật/tắt Bế Quan offline |
+| `/npc tp\|rename\|skin ...` | PhongNpc | Admin quản lý NPC (cần `phong.npc.admin`) |
+| `/bot` hoặc `/bot keys health` | PhongBot | Mở GUI xem trạng thái key Gemini |

@@ -17,7 +17,7 @@ import java.util.function.Function;
  */
 public final class BotHelper {
 
-    public static final String PREFIX = "§8[§bBotHelper-TNTD§8] §f";
+    public static final String PREFIX = "§8[§bTNTD§8] §f";
     public static final String LIVE_TAG = "§a[Dữ liệu thực server] ";
     public static final String FAQ_TAG = "§7[FAQ tĩnh — không phải AI] ";
 

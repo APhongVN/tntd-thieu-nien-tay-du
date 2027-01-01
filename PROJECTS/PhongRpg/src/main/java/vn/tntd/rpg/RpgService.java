@@ -575,6 +575,31 @@ public final class RpgService implements CultivationService {
         return get(id).owns(hero);
     }
 
+    /** P48 (PLAYER-08): hoàn tiền khi mua nhầm trong vòng 5 phút và chưa kích hoạt tướng (bán lại Đầu Tướng). */
+    public String refundHeroPurchase(Player p, String rawHero) {
+        if (p == null || rawHero == null) return "§cKhông hợp lệ.";
+        String hero = HeroCatalog.resolveHero(rawHero);
+        if (hero == null) return "§cKhông có tướng đó.";
+        long price = Math.max(0L, HeroCatalog.priceOf(hero));
+        if (price <= 0) return "§cTướng này miễn phí, không cần hoàn.";
+        // Tìm Đầu Tướng trong túi
+        for (int i = 0; i < p.getInventory().getSize(); i++) {
+            ItemStack it = p.getInventory().getItem(i);
+            if (it == null || it.getItemMeta() == null) continue;
+            try {
+                var pdc = it.getItemMeta().getPersistentDataContainer();
+                var key = new org.bukkit.NamespacedKey(plugin, "hero_token");
+                String h = pdc.get(key, org.bukkit.persistence.PersistentDataType.STRING);
+                if (h != null && h.equalsIgnoreCase(hero)) {
+                    p.getInventory().setItem(i, null);
+                    if (economy != null) economy.deposit(p.getUniqueId(), price, "hoan_tien_mua_tuong_" + HeroCatalog.stripAccents(hero));
+                    return "§a✔ Đã hoàn §e" + price + " Linh Thạch §avà thu hồi Đầu Tướng §f" + hero + "§a (chưa kích hoạt).";
+                }
+            } catch (Throwable ignored) { }
+        }
+        return "§cKhông tìm thấy Đầu Tướng chưa kích hoạt trong túi để hoàn tiền.";
+    }
+
     public HeroPurchaseResult buyHero(Player p, String rawHero) {
         String hero = HeroCatalog.resolveHero(rawHero);
         if (hero == null) return new HeroPurchaseResult(false, false, null, 0, "Không có tướng đó. Xem /heroshop.");

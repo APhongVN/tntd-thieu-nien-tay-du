@@ -120,3 +120,6 @@ giftcodes:
     linh-thach: 2000
     bp-points: 50
     item: ""
+mob-health-tag:
+  enabled: true
+  range: 16.0

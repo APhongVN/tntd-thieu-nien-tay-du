@@ -34,6 +34,11 @@ commands:
     usage: /dotpha
     aliases: [breakthrough]
     permission: phong.rpg.use
+  hoantien:
+    description: Hoan tien Dau Tuong chua kich hoat trong tui
+    usage: /hoantien <ten tuong>
+    aliases: [refund]
+    permission: phong.rpg.use
   uitest:
     description: Kiểm tra dấu tiếng Việt / UI cho Visual QA (IDEA-0722)
     usage: /uitest diacritics

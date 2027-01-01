@@ -426,6 +426,14 @@ public final class PhongRpgPlugin extends JavaPlugin implements Listener, TabExe
             case "shophero": return handleHeroShop(sender, args);
             case "breakthrough":
             case "dotpha": return handleDotPha(sender);
+            case "hoantien":
+            case "refund": {
+                if (!(sender instanceof Player p)) { msg(sender, "§cChỉ người chơi dùng được lệnh này."); return true; }
+                String hero = args.length >= 1 ? String.join(" ", args) : "";
+                if (hero.isBlank()) { msg(p, "§eDùng: /hoantien <tên tướng> — hoàn tiền Đầu Tướng chưa kích hoạt (trong túi)."); return true; }
+                msg(p, rpg.refundHeroPurchase(p, hero));
+                return true;
+            }
             case "uitest":
                 if (!sender.hasPermission("phong.rpg.admin")) { msg(sender, "§cBạn không có quyền."); return true; }
                 UiTestCommand.send(sender);
