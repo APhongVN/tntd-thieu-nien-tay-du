@@ -38,6 +38,35 @@ public final class PlayerHeadUtil {
         return it;
     }
 
+    /**
+     * Tạo đầu người chơi (PLAYER_HEAD) cố định từ chuỗi texture Base64 bằng Paper PlayerProfile API.
+     * Tuyệt đối không dùng setOwner(name) để tránh lỗi mất skin thành Steve/Alex.
+     */
+    public static ItemStack headFromBase64(String base64, String name, List<String> loreLines) {
+        ItemStack it = new ItemStack(Material.PLAYER_HEAD);
+        ItemMeta meta = it.getItemMeta();
+        if (meta == null) return it;
+        if (base64 != null && !base64.isBlank()) {
+            try {
+                Class<?> bukkitCls = org.bukkit.Bukkit.class;
+                Object profile = bukkitCls.getMethod("createProfile", java.util.UUID.class)
+                        .invoke(null, java.util.UUID.randomUUID());
+                Class<?> propCls = Class.forName("com.destroystokyo.paper.profile.ProfileProperty");
+                Object prop = propCls.getConstructor(String.class, String.class)
+                        .newInstance("textures", base64.trim());
+                profile.getClass().getMethod("setProperty", propCls).invoke(profile, prop);
+                Class<?> profCls = Class.forName("org.bukkit.profile.PlayerProfile");
+                meta.getClass().getMethod("setPlayerProfile", profCls).invoke(meta, profile);
+            } catch (Throwable ignored) { /* fallback nếu server không hỗ trợ Paper profile API */ }
+        }
+        meta.displayName(TextStyle.legacy(name));
+        List<Component> lore = new ArrayList<>();
+        if (loreLines != null) for (String s : loreLines) if (s != null) lore.add(TextStyle.legacy(s));
+        vn.aphongvn.phong.api.TextStyle.setWrappedLore(meta, lore);
+        it.setItemMeta(meta);
+        return it;
+    }
+
     private static ItemStack headFromProfile(Object profile, String name, List<String> loreLines) {
         ItemStack it = new ItemStack(Material.PLAYER_HEAD);
         ItemMeta meta = it.getItemMeta();

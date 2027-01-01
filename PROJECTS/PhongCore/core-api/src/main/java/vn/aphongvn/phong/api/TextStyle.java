@@ -397,8 +397,62 @@ public final class TextStyle {
         return comps;
     }
 
+    /** Chân trang chuẩn P49 áp dụng thống nhất toàn server [TNTD]. */
+    public static final String TNTD_FOOTER = "§8✦ §6[ᴛɴᴛᴅ] ᴛʜɪᴇ̂́ᴜ ɴɪᴇ̂ɴ ᴛᴀ̂ʏ ᴅᴜ §8✦";
+
+    /** Bảng màu phân tầng P49 (không cầu vồng, không trùng màu). */
+    public static final String P49_DIVIDER = "#4A5568";
+    public static final String P49_SECTION = "#E9C46A";
+    public static final String P49_TITLE   = "#8ECAE6";
+    public static final String P49_STAT    = "#F4A261";
+    public static final String P49_DESC    = "#E2E8F0";
+
     /** Đường phân cách vàng kim (chỉ dùng khi gọi tường minh, không tự chèn rác vào mọi item). */
     public static final String LORE_SEPARATOR = "§6────────────────────────";
+
+    /**
+     * Ngắt dòng tự động (word-wrap) ở độ rộng tối đa đúng 30 ký tự hiển thị mỗi dòng
+     * (bỏ qua mã màu § để giữ đều chiều ngang trên cả PC và điện thoại).
+     */
+    public static List<String> wrap30(String text) {
+        return wrapWidth(text, 30);
+    }
+
+    public static List<String> wrapWidth(String text, int maxVisible) {
+        List<String> out = new ArrayList<>();
+        if (text == null || text.isEmpty()) {
+            out.add("");
+            return out;
+        }
+        String lastColor = "";
+        StringBuilder line = new StringBuilder();
+        int visible = 0;
+        for (String word : text.split(" ")) {
+            String plain = word.replaceAll("§x(§[0-9a-fA-F]){6}|§[0-9a-fk-orA-FK-OR]", "");
+            int wLen = plain.length();
+            if (visible > 0 && visible + 1 + wLen > maxVisible) {
+                out.add(line.toString());
+                line.setLength(0);
+                if (!lastColor.isEmpty()) line.append(lastColor);
+                visible = 0;
+            }
+            if (visible > 0) {
+                line.append(' ');
+                visible++;
+            }
+            line.append(word);
+            visible += wLen;
+            // Ghi nhận mã màu cuối cùng để giữ màu cho dòng kế tiếp
+            java.util.regex.Matcher m = java.util.regex.Pattern
+                    .compile("§x(?:§[0-9a-fA-F]){6}|§[0-9a-fk-orA-FK-OR]").matcher(word);
+            while (m.find()) {
+                String code = m.group();
+                lastColor = code.equalsIgnoreCase("§r") ? "" : code;
+            }
+        }
+        if (line.length() > 0) out.add(line.toString());
+        return out;
+    }
 
     /**
      * Áp lore lên ItemMeta qua {@link LoreComposer}:

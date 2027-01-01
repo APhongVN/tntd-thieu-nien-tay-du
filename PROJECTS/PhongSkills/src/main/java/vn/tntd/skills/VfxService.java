@@ -1093,7 +1093,13 @@ public final class VfxService {
         if (ult) {
             playHeroUltSignature(caster, spec, t, rgb, outerR, b);
         } else if (spec.slot == 3) {
-            try { target.getWorld().strikeLightningEffect(t); } catch (Throwable ignored) { }
+            // P49: thay sét đánh mặc định lặp lại bằng vòng xung kích năng lượng theo màu nguyên tố tướng
+            for (int i = 0; i < 16; i++) {
+                double ang = Math.PI * 2 * i / 16;
+                Location ringPt = t.clone().add(Math.cos(ang) * 2.4, 0.35 + (i % 3) * 0.45, Math.sin(ang) * 2.4);
+                emitOne(ringPt, rgb, 0, b, "END_ROD", 0.18);
+            }
+            emit(t.clone().add(0, 1.0, 0), elemExtra, 14, rgb, 0.85, 0.08, b);
         }
         risingSpiralPillar(t, rgb, elemExtra, ult ? 3.2 : 2.0, ult ? 8.0 : 4.2, ult ? 3 : 2, b);
         emit(t.clone().add(0, 0.8, 0), "FLASH", ult ? 6 : 2, rgb, 0.0, 0.0, b);

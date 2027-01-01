@@ -217,26 +217,30 @@ public final class HeroItems implements Listener {
         } catch (Throwable ignored) { }
         ItemMeta meta = it.getItemMeta();
         if (meta != null) {
-            meta.displayName(TextStyle.legacyAllowBold(TextStyle.gradientHex("✦ Thương Thiên Thần Đao ✦", "#FDE68A", "#F97316", true)));
+            meta.displayName(TextStyle.legacy(TextStyle.gradientHex("✦ " + TextStyle.smallCapsVi("Thương Thiên Thần Đao") + " ✦", "#FDE68A", "#F97316", false)));
             List<String> lore = List.of(
-                    LoreComposer.ornateSection("Thương Thiên Thần Đao", "§6", "§e", 32),
-                    "§7Thần đao khai thiên, dẫn lối hành giả bước vào Tây Du.",
+                    LoreComposer.section(TextStyle.smallCapsVi("Mô Tả"), TextStyle.hexTag(TextStyle.P49_DIVIDER), TextStyle.hexTag(TextStyle.P49_SECTION), 30),
+                    TextStyle.hexTag(TextStyle.P49_DESC) + "Đao rèn giữa mây trời vạn dặm,",
+                    TextStyle.hexTag(TextStyle.P49_DESC) + "Soi bước hành giả nhập Tây Du.",
                     "",
-                    LoreComposer.section("Chỉ Số", "§8", "§6", 32),
-                    "§c⚔ Sát Thương: §f12 §8· §aDọn Quái +6",
-                    "§c⚔ PvE: §a+12% §8· §c❤ Máu: §a+20",
+                    LoreComposer.section(TextStyle.smallCapsVi("Chỉ Số"), TextStyle.hexTag(TextStyle.P49_DIVIDER), TextStyle.hexTag(TextStyle.P49_SECTION), 30),
+                    TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + TextStyle.smallCapsVi("Sát Thương") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "12",
+                    TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + TextStyle.smallCapsVi("Dọn Quái") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "+6",
+                    TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + TextStyle.smallCapsVi("Công Kích PvE") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "+12%",
+                    TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + TextStyle.smallCapsVi("Máu Tối Đa") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "+20",
                     "",
-                    LoreComposer.section("Cẩm Thuật", "§8", "§b", 32),
-                    "§e⚡ Kích Hoạt: §fĐánh Thường §7(Tăng 5% ST mỗi đòn, tối đa 5 lớp)",
-                    "§e⚡ Bị Động: §fThương Thiên Hộ Thể §7(+2 Giáp khi cầm tay)",
+                    LoreComposer.section(TextStyle.smallCapsVi("Cấm Thuật"), TextStyle.hexTag(TextStyle.P49_DIVIDER), TextStyle.hexTag(TextStyle.P49_SECTION), 30),
+                    TextStyle.hexTag(TextStyle.P49_TITLE) + "▸ " + TextStyle.smallCapsVi("Kích Hoạt") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "+5% ST/đòn (5 lớp)",
+                    TextStyle.hexTag(TextStyle.P49_TITLE) + "▸ " + TextStyle.smallCapsVi("Hộ Thể") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "+2 giáp khi cầm tay",
                     "",
-                    LoreComposer.section("Ô Ngọc", "§8", "§d", 32),
-                    "§8◈ §fÔ Ngọc [ATK] [Trống]",
-                    "§8◈ §fÔ Ngọc [ATK] [Trống]",
-                    "§8◈ §fÔ Ngọc [DEF] [Trống]",
-                    "§8◈ §fÔ Ngọc [CRIT] [Trống]",
+                    LoreComposer.section(TextStyle.smallCapsVi("Ô Ngọc"), TextStyle.hexTag(TextStyle.P49_DIVIDER), TextStyle.hexTag(TextStyle.P49_SECTION), 30),
+                    TextStyle.hexTag(TextStyle.P49_DIVIDER) + "◈ " + TextStyle.hexTag(TextStyle.P49_DESC) + TextStyle.smallCapsVi("Ô Ngọc Trống"),
+                    TextStyle.hexTag(TextStyle.P49_DIVIDER) + "◈ " + TextStyle.hexTag(TextStyle.P49_DESC) + TextStyle.smallCapsVi("Ô Ngọc Trống"),
+                    TextStyle.hexTag(TextStyle.P49_DIVIDER) + "◈ " + TextStyle.hexTag(TextStyle.P49_DESC) + TextStyle.smallCapsVi("Ô Ngọc Trống"),
+                    TextStyle.hexTag(TextStyle.P49_DIVIDER) + "◈ " + TextStyle.hexTag(TextStyle.P49_DESC) + TextStyle.smallCapsVi("Ô Ngọc Trống"),
                     "",
-                    "§8Cường Hóa: §e+0§8/§e12"
+                    TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + TextStyle.smallCapsVi("Cường Hóa") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "+0/12",
+                    TextStyle.TNTD_FOOTER
             );
             LoreComposer.apply(meta, lore);
             meta.getPersistentDataContainer().set(new NamespacedKey(plugin, "flag_weapon"), PersistentDataType.STRING, "starter");

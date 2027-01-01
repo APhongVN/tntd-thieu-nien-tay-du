@@ -172,43 +172,56 @@ public final class CraftItems {
             lore.add(LoreComposer.ornateSection(isWeapon ? def.name : typeTag(def.type), "§6", TextStyle.hexTag(rarHex), 32));
             lore.add("§7" + (def.extraLine.isBlank() ? "Bảo vật rèn tại Xưởng Tây Du mang linh khí ngũ cõi." : def.extraLine));
             lore.add("");
-            lore.add(LoreComposer.section("Chỉ Số", "§8", "§6", 32));
+            lore.add(LoreComposer.section(TextStyle.smallCapsVi("Chỉ Số"), TextStyle.hexTag(TextStyle.P49_DIVIDER), TextStyle.hexTag(TextStyle.P49_SECTION), 30));
             if (!def.stats.isEmpty()) {
-                for (String s : def.stats) lore.add("§c⚔ §f" + LoreComposer.highlightNumbers(s, "§c"));
+                for (String s : def.stats) lore.add(TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + LoreComposer.highlightNumbers(s, TextStyle.hexTag(TextStyle.P49_TITLE)));
             }
-            lore.add("§c⚔ §fCông Kích [PvE]: §a+" + (isWeapon ? "25%" : "0%"));
-            lore.add("§c❤ §fMáu Tối Đa: §a+" + (isWeapon ? "40" : "60"));
+            lore.add(TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + TextStyle.smallCapsVi("Công Kích PvE") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "+" + (isWeapon ? "25%" : "0%"));
+            lore.add(TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + TextStyle.smallCapsVi("Máu Tối Đa") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "+" + (isWeapon ? "40" : "60"));
             if (isWeapon) {
                 lore.add("");
-                lore.add(LoreComposer.section("Cẩm Thuật", "§8", "§b", 32));
-                lore.add("§e⚡ §fKích Hoạt: §7" + (def.id.contains("hds") ? "Đánh Thường §7(Thiêu đốt 3% HP mỗi giây)"
-                        : def.id.contains("lhc") ? "Đánh Thường §7(Hồi 2% Mana, tăng 5% ST)"
-                        : def.id.contains("hbc") ? "Đánh Thường §7(Choáng nhẹ 0.4s)"
-                        : def.id.contains("ump") ? "Đánh Thường §7(Bắn tia sáng xuyên 4m)"
-                        : "Đánh Thường §7(Tăng 4% sát thương mỗi đòn)"));
-                lore.add("§e⚡ §fBị Động: §7Chiến Kỳ Hộ Thể §7(+2 Giáp, +8% kháng đẩy lùi)");
+                lore.add(LoreComposer.section(TextStyle.smallCapsVi("Cấm Thuật"), TextStyle.hexTag(TextStyle.P49_DIVIDER), TextStyle.hexTag(TextStyle.P49_SECTION), 30));
+                String act = def.id.contains("hds") ? "Thiêu đốt 3% HP mỗi giây"
+                        : def.id.contains("lhc") ? "Hồi 2% linh lực, tăng 5% sát thương"
+                        : def.id.contains("hbc") ? "Choáng nhẹ mục tiêu 0.4 giây"
+                        : def.id.contains("ump") ? "Bắn tia sáng xuyên thấu 4m"
+                        : "Tăng 4% sát thương mỗi đòn đánh";
+                for (String line : TextStyle.wrap30(TextStyle.hexTag(TextStyle.P49_DESC) + act)) lore.add(line);
+                lore.add(TextStyle.hexTag(TextStyle.P49_TITLE) + "▸ " + TextStyle.smallCapsVi("Chiến Kỳ Hộ Thể") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "+2 giáp, +8% kháng đẩy lùi");
                 lore.add("");
-                lore.add(LoreComposer.section("Ô Ngọc", "§8", "§d", 32));
-                lore.add("§8◈ §fÔ Ngọc [ATK] Trống");
-                lore.add("§8◈ §fÔ Ngọc [ATK] Trống");
-                lore.add("§8◈ §fÔ Ngọc [DEF] Trống");
-                lore.add("§8◈ §fÔ Ngọc [CRIT] Trống");
+                lore.add(LoreComposer.section(TextStyle.smallCapsVi("Ô Ngọc"), TextStyle.hexTag(TextStyle.P49_DIVIDER), TextStyle.hexTag(TextStyle.P49_SECTION), 30));
+                for (int i = 0; i < 4; i++) {
+                    lore.add(TextStyle.hexTag(TextStyle.P49_DIVIDER) + "◈ " + TextStyle.hexTag(TextStyle.P49_DESC) + TextStyle.smallCapsVi("Ô Ngọc Trống"));
+                }
             }
             if (!def.setBonus.isEmpty() && !isWeapon) {
                 lore.add("");
-                lore.add(LoreComposer.section("Bộ Trang Bị", "§8", "§b", 32));
-                for (String s : def.setBonus) lore.add("§b✦ §f" + LoreComposer.highlightNumbers(s, "§b"));
+                lore.add(LoreComposer.section(TextStyle.smallCapsVi("Bộ Trang Bị"), TextStyle.hexTag(TextStyle.P49_DIVIDER), TextStyle.hexTag(TextStyle.P49_SECTION), 30));
+                for (String s : def.setBonus) lore.add(TextStyle.hexTag(TextStyle.P49_TITLE) + "▸ " + LoreComposer.highlightNumbers(s, TextStyle.hexTag(TextStyle.P49_STAT)));
             }
             if (!def.drops.isEmpty()) {
                 lore.add("");
-                lore.add(LoreComposer.section("Nguồn", "§8", "§d", 32));
-                for (String s : def.drops) lore.add("§d• §7" + s);
+                lore.add(LoreComposer.section(TextStyle.smallCapsVi("Nguồn Gốc"), TextStyle.hexTag(TextStyle.P49_DIVIDER), TextStyle.hexTag(TextStyle.P49_SECTION), 30));
+                for (String s : def.drops) lore.add(TextStyle.hexTag(TextStyle.P49_DESC) + "▸ " + s);
             }
             lore.add("");
-            lore.add("§6✦ Phẩm Chất: " + TextStyle.hexTag(rarHex) + def.rarityLabel() + " §8· §fCường Hóa §e+0§f/§e12");
-            if (isWeapon) lore.add("§7✦ Nhấn §e/enhance §7để cường hóa · §e/ce §7ép phù chú");
-            lore.add("§8✦ CUSTOM ✦ §8· §7TNTD");
+            lore.add(TextStyle.hexTag(TextStyle.P49_SECTION) + "▸ " + TextStyle.smallCapsVi("Phẩm Chất") + ": " + TextStyle.hexTag(rarHex) + def.rarityLabel());
+            lore.add(TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + TextStyle.smallCapsVi("Cường Hóa") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + "+0/12");
+            if (isWeapon) lore.add(TextStyle.hexTag(TextStyle.P49_DESC) + "▸ " + TextStyle.smallCapsVi("Dùng /enhance hoặc /ce"));
+            lore.add(TextStyle.TNTD_FOOTER);
             LoreComposer.apply(meta, lore);
+            try {
+                Class<?> flagCls = Class.forName("org.bukkit.inventory.ItemFlag");
+                java.util.List<Object> flags = new java.util.ArrayList<>();
+                for (String fn : new String[]{"HIDE_ATTRIBUTES", "HIDE_UNBREAKABLE", "HIDE_ENCHANTS", "HIDE_ADDITIONAL_TOOLTIP", "HIDE_POTION_EFFECTS"}) {
+                    try { flags.add(flagCls.getField(fn).get(null)); } catch (Throwable ignored2) { }
+                }
+                if (!flags.isEmpty()) {
+                    Object arr = java.lang.reflect.Array.newInstance(flagCls, flags.size());
+                    for (int fi = 0; fi < flags.size(); fi++) java.lang.reflect.Array.set(arr, fi, flags.get(fi));
+                    org.bukkit.inventory.meta.ItemMeta.class.getMethod("addItemFlags", arr.getClass()).invoke(meta, arr);
+                }
+            } catch (Throwable ignored) { }
             it.setItemMeta(meta);
         }
         if (isWeapon) {

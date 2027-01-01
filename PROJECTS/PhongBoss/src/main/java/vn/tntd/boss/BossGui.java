@@ -79,6 +79,21 @@ public final class BossGui {
         }
     }
 
+    private static String formatCoordsVn(String raw) {
+        if (raw == null || raw.isBlank()) return "ᴄʜᴜ̛ᴀ ʀᴏ̃";
+        String[] parts = raw.split(",");
+        if (parts.length < 4) return raw;
+        String w = switch (parts[0].trim().toLowerCase(Locale.ROOT)) {
+            case "world_tay_thien" -> "ᴛᴀ̂ʏ ᴛʜɪᴇ̂ɴ";
+            case "world_hoa_qua_son" -> "ʜᴏᴀ ǫᴜᴀ̉ ꜱᴏ̛ɴ";
+            case "world_long_cung" -> "ʟᴏɴɢ ᴄᴜɴɢ";
+            case "world_dia_phu" -> "đɪ̣ᴀ ᴘʜᴜ̉";
+            case "world_thien_dinh" -> "ᴛʜɪᴇ̂ɴ đɪ̀ɴʜ";
+            default -> parts[0].trim();
+        };
+        return w + " (x: " + parts[1].trim() + " | ʏ: " + parts[2].trim() + " | ᴢ: " + parts[3].trim() + ")";
+    }
+
     private static Material bossIcon(String id) {
         if (id == null) return Material.MAGMA_CREAM;
         String k = id.toLowerCase(Locale.ROOT);
@@ -122,7 +137,7 @@ public final class BossGui {
             lore.add(LoreComposer.section("Thông Tin", "§8", "§6", 28));
             lore.add("§8 · §f" + TextStyle.smallCapsVi("Khu vực") + ": §b" + d.realm);
             lore.add("§8 · §f" + TextStyle.smallCapsVi("Thời gian") + ": §e" + dayVn(d.day) + " " + time);
-            lore.add("§8 · §f" + TextStyle.smallCapsVi("Tọa độ") + ": §e" + String.format(Locale.ROOT, "%s", d.arena));
+            lore.add(TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + TextStyle.smallCapsVi("Tọa Độ") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + formatCoordsVn(d.arena));
             lore.add("§8 · §f" + TextStyle.smallCapsVi("Sinh lực") + ": §c" + String.format(Locale.ROOT, "%,.0f HP", d.baseHp));
             lore.add("§8 · §f" + TextStyle.smallCapsVi("Giai đoạn") + ": §e70% §8· §c35% §f(cuồng nộ)");
             lore.add("§8 · §f" + TextStyle.smallCapsVi("Hiệu ứng") + ": " + bossEffectLine(id));
@@ -140,8 +155,9 @@ public final class BossGui {
             }
             lore.add(LoreComposer.divider("§8", 28));
             lore.add(ab != null && !ab.dead
-                    ? "  §e▸ Chuột trái tới ngay đấu trường"
-                    : "  §fChờ đến lịch sự kiện tuần · dùng §e/warp dungeon§f");
+                    ? TextStyle.hexTag(TextStyle.P49_SECTION) + "▸ " + TextStyle.smallCapsVi("Bấm để dịch chuyển ngay")
+                    : TextStyle.hexTag(TextStyle.P49_TITLE) + "▸ " + TextStyle.smallCapsVi("Bấm để bật nhắc nhở"));
+            lore.add(TextStyle.TNTD_FOOTER);
 
             ItemStack card = iconBold(bossIcon(id), TextStyle.blinkGradient(displayName, bossHex, "#FFFFFF"), lore);
             String shortName = d.modelId == null ? "" : d.modelId.replace("tntd_boss_", "");

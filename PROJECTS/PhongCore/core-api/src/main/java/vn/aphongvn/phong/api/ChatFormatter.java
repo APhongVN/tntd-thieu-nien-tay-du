@@ -56,7 +56,7 @@ public final class ChatFormatter {
         addEntry(out, isAdmin, "nickname", "Mua và đeo 12 biệt hiệu NAME_TAG", false);
         addEntry(out, isAdmin, "thebai", "Rút thẻ bài ngẫu nhiên mỗi ngày (1 lượt miễn phí)", false);
         addEntry(out, isAdmin, "kho", "Mở kho chứa cá nhân (tăng theo cảnh giới)", false);
-        addEntry(out, isAdmin, "giatoc <create|join|leave|info|list>", "Quản lý gia tộc", false);
+        addEntry(out, isAdmin, "tongmon <create|join|leave|info|list>", "Quản lý tông môn (alias: /giatoc)", false);
         addEntry(out, isAdmin, "enchants", "Thư viện phù chú tiếng Việt & mở bàn /ce", false);
         addEntry(out, isAdmin, "hero", "Xem chi tiết 30 tướng Tây Du và 4 kỹ năng", false);
         addEntry(out, isAdmin, "heroshop", "Cửa hàng đầu tướng 54 ô — sắp xếp theo giá tăng dần", false);

@@ -284,7 +284,7 @@ public final class BossService implements Listener {
             for (BossDef d : defs.values()) if (d.day.equals(today)) { anyScheduledToday = true; break; }
             if (anyScheduledToday && min - schedMin <= 30) {
                 lastAlertMinute = minuteKey;
-                core.broadcast("§6[Boss] §eBoss hôm nay đã sẵn sàng trên đấu trường — dùng §b/warp dungeon §eđể tới ngay!");
+                core.broadcast("§8[§6ᴛɴᴛᴅ§8] §eʙᴏss hôm nay đã sẵn sàng tại đấu trường — dùng §b/dichchuyen bicanh §ehoặc §b/boss §eđể tới ngay!");
             }
         }
         for (ActiveBoss ab : new ArrayList<>(active.values())) {
@@ -332,7 +332,7 @@ public final class BossService implements Listener {
                 String nm = BossGui.bossDisplayName(alertAb.defId, d);
                 String place = d == null || d.arena == null ? "đấu trường" : d.arena;
                 if (alertAb.secondsAlive % 60 < 5) {
-                    core.broadcast("§6[Boss] §e" + nm + " §fđang xuất hiện tại §e" + place + " §f— dùng §b/warp dungeon §fhoặc mở §e/boss§f!");
+                    core.broadcast("§8[§6ᴛɴᴛᴅ§8] §e" + nm + " §fđang xuất hiện tại §e" + place + " §f— dùng §b/dichchuyen bicanh §fhoặc mở §e/boss§f!");
                 }
             }
         }

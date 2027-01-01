@@ -60,7 +60,7 @@ public final class SkillGui {
         int rank = pr.rank;
         SkillCatalog.Skill[] skills = SkillCatalog.skillsOf(hero);
         List<String> heroLore = new ArrayList<>();
-        heroLore.add("§fTướng: §e" + (hero.isEmpty() ? "Chưa chọn — dùng /heroshop" : hero));
+        heroLore.add("§fTướng: §e" + (hero.isEmpty() ? "Chưa chọn — dùng /cuahangtuong" : hero));
         heroLore.add("§fVai trò: §b" + (hero.isEmpty() ? "?" : HeroCatalog.roleOf(hero)));
         heroLore.add("§fCảnh giới: §d" + HeroCatalog.rankName(rank) + " §8(bậc §e" + rank + "/15§8)");
         heroLore.add("§fNội tại: §a" + (hero.isEmpty() ? "—" : passiveDescription(hero)));
@@ -73,7 +73,7 @@ public final class SkillGui {
         double manaMax = plugin.mana() == null ? 0 : plugin.mana().maxMana(p);
         menu.getInventory().setItem(COMBO_SLOT, icon(Material.CLOCK, "§6Hệ Thống Phím Kỹ Năng",
                 List.of(
-                        vn.aphongvn.phong.api.LoreComposer.kv("Mana hiện tại",
+                        vn.aphongvn.phong.api.LoreComposer.kv(TextStyle.smallCapsVi("Linh Lực"),
                                 String.format(java.util.Locale.ROOT, "%.0f/%.0f", manaNow, manaMax), "§f", "§b"),
                         vn.aphongvn.phong.api.LoreComposer.section("Phím Hiện Tại", "§8", "§e", 34),
                         "  §ePhím " + (vn.tntd.rpg.HeroItems.resolveSkillHotbarSlot(p, 0) + 1) + ": §fChiêu 1",
@@ -81,7 +81,8 @@ public final class SkillGui {
                         "  §ePhím " + (vn.tntd.rpg.HeroItems.resolveSkillHotbarSlot(p, 2) + 1) + ": §fChiêu 3",
                         "  §ePhím " + (vn.tntd.rpg.HeroItems.resolveSkillHotbarSlot(p, 3) + 1) + ": §fTuyệt Kỹ",
                         vn.aphongvn.phong.api.LoreComposer.divider("§8", 34),
-                        "  §fĐổi vị trí từng ô phím tùy ý trong §e/settings§f.")));
+                        "  §fĐổi vị trí từng ô phím trong §e/caidat§f.",
+                        TextStyle.TNTD_FOOTER)));
 
         menu.getInventory().setItem(WEAPON_SLOT, icon(Material.GOLDEN_SWORD, "§6Vũ Khí Độc Lập",
                 List.of("  §fSau khi bấm phím kỹ năng, tự động quay về ô vũ khí đang cầm trước đó",
@@ -121,7 +122,7 @@ public final class SkillGui {
             lore.add("");
             lore.add(vn.aphongvn.phong.api.LoreComposer.section("Chỉ Số", "§8", "§6", 32));
             lore.add("  §c⚔ Sát Thương: §f" + vn.aphongvn.phong.api.LoreComposer.highlightNumbers(dmgLine, "§c"));
-            lore.add("  §b✦ Mana: §f" + manaCost + " Mana");
+            lore.add(TextStyle.hexTag(TextStyle.P49_STAT) + "▸ " + TextStyle.smallCapsVi("Tiêu Hao") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + manaCost + " ʟɪɴʜ ʟᴜ̛̣ᴄ");
             lore.add("  §e⌛ Hồi Chiêu: §f" + cdSec + " giây");
             String rangeStr = (spec == null || spec.range <= 0 ? "Tự thân" : String.format(java.util.Locale.ROOT, "%.0fm", spec.range))
                     + (spec != null && spec.radius > 0 ? " · nổ " + String.format(java.util.Locale.ROOT, "%.1fm", spec.radius) : "")
@@ -135,7 +136,8 @@ public final class SkillGui {
             lore.add("  §a• Thưởng tu vi: §f+" + String.format(java.util.Locale.ROOT, "%.0f%%", bonus * 100.0));
             lore.add("");
             lore.add(vn.aphongvn.phong.api.LoreComposer.section("Thi Triển", "§8", "§a", 32));
-            lore.add("  §ePhím: §f" + customKey + " §8(đổi tại §e/settings§8)");
+            lore.add(TextStyle.hexTag(TextStyle.P49_TITLE) + "▸ " + TextStyle.smallCapsVi("Phím") + ": " + TextStyle.hexTag(TextStyle.P49_DESC) + customKey + " §8(/ᴄᴀɪᴅᴀᴛ)");
+            lore.add(TextStyle.TNTD_FOOTER);
             if (leftMs > 0) {
                 lore.add("  §c⌛ Đang hồi " + String.format(java.util.Locale.ROOT, "%.1f giây", leftMs / 1000.0));
             } else {
@@ -184,7 +186,7 @@ public final class SkillGui {
             case "Bạch Cốt Phu Nhân": return "Hút máu 5% sát thương gây ra";
             case "Lục Nhĩ Mĩ Hầu": return "+15% tốc độ trong 3 giây sau khi bị đánh";
             case "Đường Tam Tạng": return "+10% XP cho đồng minh gần (không tự thưởng)";
-            case "Dao Trì Kim Mẫu": return "Hồi phục sinh mệnh vượt trội, hồi Mana nhẹ khi đứng yên";
+            case "Dao Trì Kim Mẫu": return "Hồi phục sinh mệnh vượt trội, hồi linh lực nhẹ khi đứng yên";
             case "Đấu Chiến Thắng Phật": return "Tuyệt kỹ Vạn Quyền mở rộng tới 20m theo bậc";
             case "Quan Âm Bồ Tát": return "Khiên bảo hộ đồng đội, giảm sát thương nhận 8%";
             case "Na Tra": return "Lướt nhanh, tăng tốc sau mỗi lần thi triển kỹ năng";

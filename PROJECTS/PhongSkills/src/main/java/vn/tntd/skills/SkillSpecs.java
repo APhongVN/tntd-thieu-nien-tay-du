@@ -109,7 +109,7 @@ public final class SkillSpecs {
         public String comboWords() { return comboWordsOf(slot); }
         /** Dòng mô tả ngắn dùng trong GUI/lore: tiếng Việt rõ ràng, không dùng R/L/P/T. */
         public String shortCost() {
-            return comboShortOf(slot) + " · " + mana + " Mana · " + cooldownSec + " giây";
+            return comboShortOf(slot) + " · " + mana + " linh lực · " + cooldownSec + " giây";
         }
     }
 
@@ -205,7 +205,7 @@ public final class SkillSpecs {
                 0, 40, false, false, 0.0, 0, 6);
         add("Thái Thượng Lão Quân", 3, "TNTD_LaoQuan_KimDanHoThe", "Kim Đan Hộ Thể", 20, 20, 0.0, 0.0, 0.0, "buff", "shield_orb",
                 "BLOCK_AMETHYST_BLOCK_CHIME", "BLOCK_BEACON_ACTIVATE", "+Khiên 25%",
-                "Tạo Kim Đan hộ thể hấp thụ 25% HP tối đa trong 5s và hồi 1% Mana mỗi giây.",
+                "Tạo Kim Đan hộ thể hấp thụ 25% HP tối đa trong 5s và hồi 1% linh lực mỗi giây.",
                 0, 30, false, false, 0.0, 0, 1);
         add("Thái Thượng Lão Quân", 4, "TNTD_LaoQuan_ThienHoaLuyenDan", "Thiên Hỏa Luyện Đan", 42, 55, 2.4, 12.0, 12.0, "aoe", "fire_storm",
                 "ENTITY_WITHER_SHOOT", "ENTITY_GENERIC_EXPLODE", "Thiêu Đốt",
@@ -340,8 +340,8 @@ public final class SkillSpecs {
 
         // ============ 11. DAO TRÌ KIM MẪU — SUPPORT ============
         add("Dao Trì Kim Mẫu", 1, "TNTD_KimMau_SuongSenHoiSinh", "Sương Sen Hồi Sinh", 6, 14, 0.8, 12.0, 5.0, "heal", "lotus_dew",
-                "BLOCK_NOTE_BLOCK_CHIME", "ENTITY_PLAYER_LEVELUP", "+Hồi HP/Mana",
-                "Rải sương sen 12m hồi 8% HP, thanh tẩy độc và hồi 8% Mana cho đồng đội.",
+                "BLOCK_NOTE_BLOCK_CHIME", "ENTITY_PLAYER_LEVELUP", "+Hồi HP/Linh Lực",
+                "Rải sương sen 12m hồi 8% HP, thanh tẩy độc và hồi 8% linh lực cho đồng đội.",
                 0, 25, true, false, 0.0, 0, 6);
         extra("TNTD_KimMau_SuongSenHoiSinh", 1, 0, 0.0, 0.0, 0.08, 0.0, 0.0, 0.0, 0.08, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, true, false);
         add("Dao Trì Kim Mẫu", 2, "TNTD_KimMau_DaoTienBatLao", "Đào Tiên Bất Lão", 12, 20, 0.0, 0.0, 8.0, "buff", "peach_aura",
@@ -350,20 +350,20 @@ public final class SkillSpecs {
                 0, 30, true, false, 0.0, 0, 8);
         extra("TNTD_KimMau_DaoTienBatLao", 1, 0, 0.0, 0.0, 0.15, 0.0, 0.0, 5.0, 0.15, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, false, false);
         add("Dao Trì Kim Mẫu", 3, "TNTD_KimMau_HoanMenhCanKhon", "Hoán Mệnh Càn Khôn", 18, 22, 0.9, 10.0, 4.0, "cc", "yin_yang_swap",
-                "BLOCK_AMETHYST_BLOCK_CHIME", "BLOCK_BELL_RESONATE", "Hoán HP↔Mana",
-                "Hoán 20% HP hiện tại thành Mana rồi chuyển hóa Mana thành HP cho đồng đội 10m; làm choáng địch 1.2s (hồi tối đa 25% HP/10s).",
+                "BLOCK_AMETHYST_BLOCK_CHIME", "BLOCK_BELL_RESONATE", "Hoán HP↔Linh Lực",
+                "Hoán 20% HP hiện tại thành linh lực rồi chuyển hóa linh lực thành HP cho đồng đội 10m; làm choáng địch 1.2s (hồi tối đa 25% HP/10s).",
                 0, 30, false, false, 0.0, 0, 6);
         extra("TNTD_KimMau_HoanMenhCanKhon", 1, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.2, 0.2, 1.2, 0, 0.0, 0.0, 0.0, false, false);
         add("Dao Trì Kim Mẫu", 4, "TNTD_KimMau_VanHoaThanhMau", "Vạn Hoa Thánh Mẫu", 44, 55, 1.4, 14.0, 14.0, "heal", "empress_bloom",
                 "BLOCK_BEACON_ACTIVATE", "ENTITY_LIGHTNING_BOLT_THUNDER", "Thánh Mẫu 6s",
-                "Hiện thân Vạn Hoa Thánh Mẫu: hồi 30% HP nhóm 14m, khiên 16% HP, hồi 25% Mana, thanh tẩy trạng thái xấu; khóa khống chế kẻ địch 1.5s (tối đa 1 lần/4s). Báo trước 0.7s.",
+                "Hiện thân Vạn Hoa Thánh Mẫu: hồi 30% HP nhóm 14m, khiên 16% HP, hồi 25% linh lực, thanh tẩy trạng thái xấu; khóa khống chế kẻ địch 1.5s (tối đa 1 lần/4s). Báo trước 0.7s.",
                 14, 70, true, false, 0.0, 0, 10);
         extra("TNTD_KimMau_VanHoaThanhMau", 1, 0, 0.0, 0.0, 0.3, 0.16, 0.0, 0.0, 0.25, 0.0, 0.0, 1.5, 4, 0.0, 0.0, 0.0, true, false);
 
         // ============ 12. ĐẤU CHIẾN THẮNG PHẬT — DPS ============
         add("Đấu Chiến Thắng Phật", 1, "TNTD_DauChien_PhaVanQuyen", "Phá Vân Quyền", 5, 10, 0.7, 5.0, 3.0, "single", "victory_fist",
                 "ENTITY_PLAYER_ATTACK_SWEEP", "ENTITY_PLAYER_ATTACK_CRIT", "Đẩy Lùi",
-                "2 cú quyền liên hoàn phá vân 5m, đẩy lùi nhẹ. Sát thương thấp hơn Tuyệt Kỹ rất nhiều.",
+                "Tung song quyền phá toạc tầng mây trước mặt 5m, kình phong đẩy lùi địch và tạo áp lực áp sát.",
                 0, 10, false, false, 0.0, 0, 2);
         extra("TNTD_DauChien_PhaVanQuyen", 2, 2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, false, false);
         add("Đấu Chiến Thắng Phật", 2, "TNTD_DauChien_BoChienVan", "Bộ Chiến Vân", 8, 14, 0.65, 8.0, 4.0, "single", "war_step",
@@ -378,7 +378,7 @@ public final class SkillSpecs {
         extra("TNTD_DauChien_ThangPhatAn", 1, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8, 0, 0.0, 0.0, 0.0, false, false);
         add("Đấu Chiến Thắng Phật", 4, "TNTD_DauChien_DaiChienPhatThien", "Đại Chiến Thắng Phật Thiên", 48, 75, 2.6, 14.0, 10.0, "aoe", "hundred_fists",
                 "ENTITY_GENERIC_ROAR", "ENTITY_LIGHTNING_BOLT_THUNDER", "Vạn Quyền",
-                "Hóa thân Đấu Chiến Thắng Phật: 12 luồng quyền quang tốc độ cao trong 2.4s; bán kính tăng theo bậc tới tối đa 20m, tiêu hao Mana rất lớn, hồi lâu, tối đa 20 mục tiêu. Báo trước 0.8s.",
+                "Hóa thân Đấu Chiến Thắng Phật: 12 luồng quyền quang tốc độ cao trong 2.4s; bán kính tăng theo bậc tới tối đa 20m, tiêu hao linh lực rất lớn, hồi lâu, tối đa 20 mục tiêu. Báo trước 0.8s.",
                 16, 70, false, false, 0.0, 0, 20);
         extra("TNTD_DauChien_DaiChienPhatThien", 12, 4, 20.0, 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 5, 0.0, 0.0, 0.0, false, false);
 
@@ -568,7 +568,7 @@ public final class SkillSpecs {
         extra("TNTD_BachLong_HoTongThanQuang", 1, 0, 0.0, 0.0, 0.0, 0.14, 0.2, 5.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.1, false, false);
         add("Bạch Long", 3, "TNTD_BachLong_ThanhLongCamLo", "Thanh Long Cam Lồ", 16, 22, 0.0, 10.0, 6.0, "heal", "dragon_rain",
                 "BLOCK_NOTE_BLOCK_CHIME", "ENTITY_PLAYER_LEVELUP", "Long Vũ",
-                "Mưa rồng cam lồ 10m: hồi 16% HP, thanh tẩy trạng thái xấu và hồi 10% Mana cho đồng đội.",
+                "Mưa rồng cam lồ 10m: hồi 16% HP, thanh tẩy trạng thái xấu và hồi 10% linh lực cho đồng đội.",
                 0, 25, true, false, 0.0, 0, 6);
         extra("TNTD_BachLong_ThanhLongCamLo", 1, 0, 0.0, 0.0, 0.16, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, true, false);
         add("Bạch Long", 4, "TNTD_BachLong_BachLongHangThe", "Bạch Long Hàng Thế", 44, 56, 1.8, 14.0, 14.0, "heal", "white_dragon_sky",
@@ -652,8 +652,8 @@ public final class SkillSpecs {
                 0, 25, true, false, 0.0, 0, 8);
         extra("TNTD_ThaiBach_LoDanTienQuang", 1, 0, 0.0, 0.0, 0.08, 0.0, 0.1, 4.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.2, false, false);
         add("Thái Bạch Kim Tinh", 3, "TNTD_ThaiBach_NgocChiDieuHoa", "Ngọc Chỉ Điều Hòa", 18, 22, 0.0, 10.0, 6.0, "heal", "jade_harmony",
-                "BLOCK_NOTE_BLOCK_CHIME", "ENTITY_PLAYER_LEVELUP", "+Hồi HP/Mana",
-                "Ngọc chỉ điều hòa 10m: hồi 16% HP, hồi 18% Mana và thanh tẩy trạng thái xấu cho đồng đội.",
+                "BLOCK_NOTE_BLOCK_CHIME", "ENTITY_PLAYER_LEVELUP", "+Hồi HP/Linh Lực",
+                "Ngọc chỉ điều hòa 10m: hồi 16% HP, hồi 18% linh lực và thanh tẩy trạng thái xấu cho đồng đội.",
                 0, 25, true, false, 0.0, 0, 6);
         extra("TNTD_ThaiBach_NgocChiDieuHoa", 1, 0, 0.0, 0.0, 0.16, 0.0, 0.0, 0.0, 0.18, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, true, false);
         add("Thái Bạch Kim Tinh", 4, "TNTD_ThaiBach_ThienDinhChieuLenh", "Thiên Đình Chiếu Lệnh", 42, 54, 1.6, 12.0, 12.0, "buff", "celestial_edict",
@@ -871,7 +871,7 @@ public final class SkillSpecs {
 
     /** Định dạng thông báo thiếu Mana theo 21_ §1.1. */
     public static String manaShortMessage(int need, double current) {
-        return "✖ Thiếu Mana (cần " + need + ", hiện " + (int) Math.floor(Math.max(0, current))
+        return "✖ Thiếu linh lực (cần " + need + ", hiện " + (int) Math.floor(Math.max(0, current))
                 + ") — Hồi: /skills hoặc đánh thường";
     }
 
@@ -900,7 +900,7 @@ public final class SkillSpecs {
     /** Dòng HUD khi kích hoạt thành công (tiếng Việt rõ ràng). */
     public static String hudCastLine(String label, int slot, int manaCost) {
         return "§6✦ §eKÍCH HOẠT: §f" + (label == null ? "Chiêu" : label)
-                + " §8(§b" + comboArrowsOf(slot) + "§8) §8| §bMana: " + manaCost;
+                + " §8(§b" + comboArrowsOf(slot) + "§8) §8| §bʟɪɴʜ ʟᴜ̛̣ᴄ: " + manaCost;
     }
 
     private static String charAtOr(String seq, int idx, String def) {

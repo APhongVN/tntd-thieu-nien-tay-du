@@ -15,13 +15,23 @@ public final class OutputSafetyFilter {
         return out;
     }
 
-    /** Chặn văn bản chứa mã màu bold hoặc thẻ MiniMessage thô để tránh giả mạo. */
+    /** Tiền tố chuẩn của Bot AI trong khung chat Minecraft [TNTD]. */
+    public static final String BOT_PREFIX = "✦ [ᴛɴᴛᴅ] ᴛɪᴇ̂ɴ ǫᴜᴀɴ ▸ ";
+
+    /** Chặn mã bold/italic, thẻ MiniMessage thô VÀ toàn bộ ký tự Markdown AI (**, *, _, ~, #, `). */
     public static String stripDangerousFormatting(String text) {
         if (text == null) return "";
         String out = TextStyle.stripBold(text);
         String amp = "&";
-        out = out.replace(amp + "l", "").replace(amp + "L", "");
+        out = out.replace(amp + "l", "").replace(amp + "L", "")
+                 .replace(amp + "o", "").replace(amp + "O", "");
         out = out.replaceAll("<[^>]+>", "");
-        return out;
+        out = out.replace("**", "")
+                 .replace("*", "")
+                 .replace("_", "")
+                 .replace("~", "")
+                 .replace("#", "")
+                 .replace("`", "");
+        return out.replaceAll("[ \t]{2,}", " ").trim();
     }
 }
