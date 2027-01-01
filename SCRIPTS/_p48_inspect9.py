@@ -1,0 +1,20 @@
+# -*- coding: utf-8 -*-
+import io, sys, re
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+
+print('=== PhongNpcPlugin methods ===')
+p = io.open('PROJECTS/PhongNpc/src/main/java/vn/tntd/npc/PhongNpcPlugin.java', encoding='utf-8', errors='replace').read()
+print('\n'.join([l for l in p.splitlines() if re.match(r'\s*public ', l)][:40]))
+print('=== NpcService public methods ===')
+s = io.open('PROJECTS/PhongNpc/src/main/java/vn/tntd/npc/NpcService.java', encoding='utf-8', errors='replace').read()
+print('\n'.join([l.strip() for l in s.splitlines() if re.match(r'\s*public ', l)][:60]))
+print('=== PhongNpc plugin.yml ===')
+print(io.open('PROJECTS/PhongNpc/src/main/resources/plugin.yml', encoding='utf-8', errors='replace').read()[:1500])
+print('=== PhongBot registerAdmin ===')
+b = io.open('PROJECTS/PhongBot/src/main/java/vn/tntd/bot/PhongBotPlugin.java', encoding='utf-8', errors='replace').read()
+i = b.find('registerAdmin')
+print(b[i:i+2200])
+print('=== PhongCore handleTntd switch ===')
+c = io.open('PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/PhongCore.java', encoding='utf-8', errors='replace').read()
+i = c.find('case "actions":')
+print(c[i-500:i+700])

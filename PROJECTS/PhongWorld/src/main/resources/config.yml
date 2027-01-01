@@ -111,3 +111,12 @@ kyngo:
   chance-mine: 0.008
   chance-herb: 0.004
   ttl-seconds: 600
+giftcodes:
+  WELCOME2027:
+    linh-thach: 5000
+    bp-points: 100
+    item: ""
+  NEWBIETAYDU:
+    linh-thach: 2000
+    bp-points: 50
+    item: ""

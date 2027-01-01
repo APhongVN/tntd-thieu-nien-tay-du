@@ -138,6 +138,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
         this.coreMenu = new CoreMenu(this);
         this.combatHudTask = new CombatHudTask(this);
         this.clearLagTask = new ClearLagTask(this);
+        getServer().getPluginManager().registerEvents(new UtilityCombatListener(this), this);
         this.clearLagTask.start();
         this.sectService = new SectService(this);
         this.sectService.start();
@@ -306,7 +307,8 @@ public final class PhongCore extends JavaPlugin implements Listener {
                 out.add(TextStyle.bold("§e▸ §b" + TextStyle.smallCapsVi("SERVER")));
                 out.add("§9│ §f" + TextStyle.smallCapsVi("Ngày") + ": §a" + dateStr);
                 out.add("§9│ §f" + TextStyle.smallCapsVi("Giờ thực") + ": §d" + nowStr);
-                out.add("§9│ §f" + TextStyle.smallCapsVi("Online") + ": §a" + Bukkit.getOnlinePlayers().size() + "§8/§7" + maxPlayers());
+                double tps = Math.min(20.0, Bukkit.getTPS()[0]);
+                out.add("§9│ §f" + TextStyle.smallCapsVi("TPS") + ": " + (tps >= 18.0 ? "§a" : "§c") + String.format(Locale.ROOT, "%.1f", tps));
                 return out;
             }
         });
@@ -1054,7 +1056,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
         switch (name) {
             case "tongmon", "giatoc" -> {
                 if (args.length == 1) {
-                    for (String s : List.of("create", "join", "leave", "info", "list", "linhmach", "congnap", "top")) if (s.startsWith(prefix)) out.add(s);
+                    for (String s : List.of("create", "join", "leave", "info", "list", "linhmach", "congnap", "top", "taodao", "daolanh", "nangcapdao")) if (s.startsWith(prefix)) out.add(s);
                 } else if (args.length == 2 && "join".equalsIgnoreCase(args[0])) {
                     var sec = getConfig().getConfigurationSection("clans.list");
                     if (sec != null) for (String k : sec.getKeys(false)) if (k.startsWith(prefix)) out.add(sec.getString(k, k));
@@ -1221,6 +1223,14 @@ public final class PhongCore extends JavaPlugin implements Listener {
             case "actions":
                 msg(sender, "Action đã đăng ký: " + String.join(", ", registeredActions()));
                 break;
+            case "admin":
+                if (!(sender instanceof Player p)) { msg(sender, "§cChỉ người chơi mở được bảng Admin."); return true; }
+                if (!p.hasPermission("phong.admin") && !p.isOp()) { messageService.send(sender, "no-permission"); return true; }
+                new vn.aphongvn.phong.core.gui.AdminPanelGui(this).open(p);
+                return true;
+            case "whitelistip":
+                if (!sender.hasPermission("phong.admin") && !sender.isOp()) { messageService.send(sender, "no-permission"); return true; }
+                return handleWhitelistIp(sender, args);
             case "reload":
                 if (!sender.hasPermission("phong.admin")) {
                     messageService.send(sender, "no-permission");
@@ -1420,6 +1430,18 @@ public final class PhongCore extends JavaPlugin implements Listener {
             if (sectService != null) sectService.showTop(p);
             return true;
         }
+        if (sub.equals("taodao") || sub.equals("createdao") || sub.equals("daotongmon")) {
+            if (sectService != null) sectService.createIsland(p);
+            return true;
+        }
+        if (sub.equals("daolanh") || sub.equals("daotm") || sub.equals("island")) {
+            if (sectService != null) sectService.teleportIsland(p);
+            return true;
+        }
+        if (sub.equals("nangcapdao") || sub.equals("updao")) {
+            if (sectService != null) sectService.upgradeIsland(p);
+            return true;
+        }
         return rankPerks.handleGiaToc(sender, args);
     }
 
@@ -1606,6 +1628,31 @@ public final class PhongCore extends JavaPlugin implements Listener {
         if (!r.ok) { msg(p, "§c✖ " + r.message); return; }
         if (nicknameService != null) nicknameService.set(p.getUniqueId(), r.clean, nicknameColorKey(p.getUniqueId()));
         msg(p, "§a✔ Đã đặt biệt danh: " + nicknameDisplay(p) + " §7(hiển thị ở chat, TAB và hồ sơ)");
+    }
+
+    /** /tntd whitelistip <add|remove|list> [ip] — quản lý danh sách IP được miễn giới hạn IP. */
+    private boolean handleWhitelistIp(CommandSender sender, String[] args) {
+        var list = new ArrayList<>(getConfig().getStringList("guard.ip-limit.whitelist-ips"));
+        String sub = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "list";
+        if (sub.equals("add") && args.length > 2) {
+            String ip = args[2].trim();
+            if (!list.contains(ip)) list.add(ip);
+            getConfig().set("guard.ip-limit.whitelist-ips", list);
+            saveConfig();
+            msg(sender, "§aĐã thêm IP vào whitelist: §e" + ip);
+        } else if (sub.equals("remove") || sub.equals("del")) {
+            if (args.length > 2) {
+                String ip = args[2].trim();
+                list.remove(ip);
+                getConfig().set("guard.ip-limit.whitelist-ips", list);
+                saveConfig();
+                msg(sender, "§eĐã xoá IP khỏi whitelist: §f" + ip);
+            }
+        } else {
+            msg(sender, "§6Whitelist IP (" + list.size() + "): §f" + (list.isEmpty() ? "trống" : String.join(", ", list)));
+            msg(sender, "§7Dùng: §e/tntd whitelistip add|remove <ip> §8| §e/tntd whitelistip list");
+        }
+        return true;
     }
 
     private boolean handleAdmin(CommandSender sender, String[] args) {

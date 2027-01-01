@@ -17,7 +17,7 @@ commands:
   quests:
     description: Mo GUI nhiem vu 54 o (chuoi chinh 5 coi + nhiem vu ngay)
     usage: /quests [claim <1-3>]
-    aliases: [nhiemvu, journal]
+    aliases: [nhiemvu, journal, quest]
     permission: phong.world.travel
   flag:
     description: Bat/tat co tinh nang (/flag list|enable|disable)
@@ -31,6 +31,35 @@ commands:
   rtp:
     description: Dich chuyen ngau nhien toi The Gioi Sinh Ton
     usage: /rtp
+    permission: phong.world.travel
+
+  code:
+    description: Doi ma qua giftcode
+    usage: /code <ma>
+    permission: phong.world.travel
+  lichsu:
+    description: Xem bien nien su server
+    usage: /lichsu
+    permission: phong.world.travel
+  dogiam:
+    description: Thien Dia Do Giam
+    usage: /dogiam
+    permission: phong.world.travel
+  bp:
+    description: Battle Pass tuan
+    usage: /bp
+    permission: phong.world.travel
+  bounty:
+    description: So Thu Han treo thuong
+    usage: /bounty <nguoi choi> <linh thach>
+    permission: phong.world.travel
+  phongthuy:
+    description: Cung Phong Thuy +2% EXP vinh vien
+    usage: /phongthuy
+    permission: phong.world.travel
+  baoquan:
+    description: Bat/tat Be Quan offline
+    usage: /baoquan
     permission: phong.world.travel
 
 permissions:

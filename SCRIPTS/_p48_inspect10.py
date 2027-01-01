@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+import io, sys, re
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+c = io.open('PROJECTS/PhongCore/core/src/main/java/vn/aphongvn/phong/core/PhongCore.java', encoding='utf-8', errors='replace').read()
+print('=== handleAdmin tail ===')
+i = c.find('private boolean handleAdmin(')
+print(c[i+2000:i+3800])
+print('=== isInSafeZone ===')
+x = io.open('PROJECTS/PhongRpg/src/main/java/vn/tntd/rpg/XpEngine.java', encoding='utf-8', errors='replace').read()
+j = x.find('boolean isInSafeZone')
+print(x[j-200:j+700])
+print('=== getConfig pvp ===')
+for line in io.open('STAGING/P38_SMOKE_TEST/plugins/PhongRpg/config.yml', encoding='utf-8', errors='replace').read().splitlines():
+    if 'pvp' in line or 'safe-zone' in line:
+        print(line)
+print('=== PhongRpgPlugin onDisable ===')
+r = io.open('PROJECTS/PhongRpg/src/main/java/vn/tntd/rpg/PhongRpgPlugin.java', encoding='utf-8', errors='replace').read()
+k = r.find('public void onDisable')
+print(r[k:k+600])
+print('=== RpgService save ===')
+s = io.open('PROJECTS/PhongRpg/src/main/java/vn/tntd/rpg/RpgService.java', encoding='utf-8', errors='replace').read()
+m = s.find('public void save(')
+print(s[m:m+500])
+print('=== XpEngine onQuit/playerDamage ===')
+print([l.strip() for l in x.splitlines() if 'EventHandler' in l or 'public void' in l][:30])

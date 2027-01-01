@@ -1060,6 +1060,84 @@ public final class NpcService implements Listener {
         }
     }
 
+    /** P48: admin đổi tọa độ NPC về chỗ người chơi đang đứng (lưu vào config npcs.<id>). */
+    public boolean adminTeleportToPlayer(String id, Player p) {
+        NpcDef d = defs.get(id);
+        if (d == null || p == null) return false;
+        d.world = p.getWorld().getName();
+        d.x = p.getLocation().getX();
+        d.y = p.getLocation().getY();
+        d.z = p.getLocation().getZ();
+        saveDefsToConfig();
+        return true;
+    }
+
+    /** P48: admin đổi tên NPC. */
+    public boolean adminRename(String id, String newName) {
+        NpcDef d = defs.get(id);
+        if (d == null || newName == null || newName.isBlank()) return false;
+        d.name = newName;
+        saveDefsToConfig();
+        return true;
+    }
+
+    /** P48: admin đổi skin NPC (lưu vào relic skins trong npc_skins.json). */
+    public boolean adminSetSkin(String id, String playerName) {
+        NpcDef d = defs.get(id);
+        if (d == null || playerName == null || playerName.isBlank()) return false;
+        try {
+            java.io.File f = new java.io.File(plugin.getDataFolder(), "npc_skins.json");
+            Map<String, SkinProfile> map = new java.util.LinkedHashMap<>();
+            if (f.isFile()) {
+                String json = java.nio.file.Files.readString(f.toPath(), java.nio.charset.StandardCharsets.UTF_8);
+                Map<String, SkinProfile> loaded = new Gson().fromJson(json, new TypeToken<Map<String, SkinProfile>>() {}.getType());
+                if (loaded != null) map.putAll(loaded);
+            }
+            SkinProfile sp = map.getOrDefault(id, new SkinProfile());
+            sp.name = playerName;
+            map.put(id, sp);
+            skinProfiles.put(id, sp);
+            String out = new Gson().toJson(map);
+            java.nio.file.Files.write(f.toPath(), out.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return true;
+        } catch (Throwable t) {
+            plugin.getLogger().warning("adminSetSkin lỗi: " + t.getMessage());
+            return false;
+        }
+    }
+
+    /** P48: admin lưu vị trí/tên NPC vào config làm mặc định. */
+    public void saveDefsToConfig() {
+        try {
+            List<java.util.Map<String, Object>> out = new ArrayList<>();
+            for (NpcDef d : defs.values()) {
+                java.util.Map<String, Object> m = new java.util.LinkedHashMap<>();
+                m.put("id", d.id);
+                m.put("name", d.name);
+                m.put("title", d.title);
+                m.put("action", d.action);
+                m.put("realm", d.realm);
+                m.put("world", d.world);
+                m.put("x", d.x);
+                m.put("y", d.y);
+                m.put("z", d.z);
+                m.put("profession", d.profession);
+                m.put("color", d.color);
+                out.add(m);
+            }
+            plugin.getConfig().set("npcs", out);
+            plugin.saveConfig();
+        } catch (Throwable t) {
+            plugin.getLogger().warning("saveDefsToConfig lỗi: " + t.getMessage());
+        }
+    }
+
+    public void classicReloadAndRespawn() {
+        cleanupOrphans();
+        loadDefs();
+        ensureAll();
+    }
+
     public String statusLine() {
         String model = mannequinActive ? "Mannequin TNTD" : ("dân làng dự phòng" + (profileErr.isEmpty() ? "" : " [" + profileErr + "]"));
         return "NPC định nghĩa: " + defs.size() + " | Đang sống: " + countAlive()

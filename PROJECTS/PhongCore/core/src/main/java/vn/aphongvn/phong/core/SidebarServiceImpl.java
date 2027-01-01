@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class SidebarServiceImpl implements SidebarService {
 
-    private static final int HARD_MAX_LINES = 13; // P44: 11 dòng theo mẫu PLAYER + SERVER
+    private static final int HARD_MAX_LINES = 15; // P48: 14 dòng (9 player + 5 server)
 
     private int maxLines() {
         int cfg = 12;

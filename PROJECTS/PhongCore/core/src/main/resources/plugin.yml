@@ -89,7 +89,7 @@ commands:
     permission: phong.info
   tongmon:
     description: Quản lý Tông Môn (create, join, leave, info, list)
-    usage: /tongmon <create|join|leave|info|list> [tên]
+    usage: /tongmon <create|join|leave|info|list|linhmach|congnap|top|taodao|daolanh|nangcapdao> [tên]
     aliases: [giatoc, tongmen]
     permission: phong.info
   enchants:

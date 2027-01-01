@@ -4,7 +4,7 @@ announce-on-start: true
 scoreboard:
   enabled: true
   # ĐẠI TU 100 ĐIỂM: sidebar đầy đủ 11 dòng thời gian thực (online/max, giờ, uptime, TPS, tướng, chủng tộc, cõi, nhiệm vụ, sự kiện, tiền...)
-  max-lines: 14
+  max-lines: 15
   refresh-ticks: 20
   title: "Thiếu Niên Tây Du"
 
@@ -47,3 +47,13 @@ clearlag:
   warn-seconds: 10
   keep-custom-items: true
   max-entities-warn: 2000
+guard:
+  anti-redstone-clock:
+    enabled: true
+    max-per-3s: 6
+  ip-limit:
+    enabled: false
+    max-accounts: 3
+    message: "&8[&bTNTD&8] &fĐịa chỉ IP của bạn đã đạt giới hạn tối đa 3 tài khoản hoạt động cùng lúc."
+    whitelist-players: []
+    whitelist-ips: []

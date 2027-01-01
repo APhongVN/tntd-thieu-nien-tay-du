@@ -2,7 +2,7 @@ name: PhongCraft
 version: 1.0.0
 main: vn.tntd.craft.PhongCraftPlugin
 api-version: '1.21'
-description: Module che tao va cuong hoa THIEU NIEN TAY DU (A_PhongVN) - 5 hai dao, 42 vat pham 3 tang, PDC item uuid
+description: Module che tao va cuong hoa THIEU NIEN TAY DU (A_PhongVN) - 5 hai dao, 47 vat pham 3 tang, PDC item uuid
 author: A_PhongVN
 website: local
 depend: [PhongCore, PhongEconomy]

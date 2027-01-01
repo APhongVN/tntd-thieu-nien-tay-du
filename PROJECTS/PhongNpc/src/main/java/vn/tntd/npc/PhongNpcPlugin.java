@@ -115,6 +115,28 @@ public final class PhongNpcPlugin extends JavaPlugin {
             msg(sender, "§7Dùng: §e/npc talk <id> §7để trò chuyện nhanh.");
             return true;
         }
+        if (args[0].equalsIgnoreCase("tp") && args.length >= 2) {
+            if (!sender.hasPermission("phong.npc.admin")) { msg(sender, "§cBạn không có quyền."); return true; }
+            if (!(sender instanceof Player p)) { msg(sender, "§cChỉ người chơi."); return true; }
+            if (!npcs.adminTeleportToPlayer(args[1], p)) { msg(sender, "§cKhông có NPC id " + args[1]); return true; }
+            npcs.classicReloadAndRespawn();
+            msg(sender, "§aĐã di chuyển NPC §e" + args[1] + " §ađến vị trí của bạn.");
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("rename") && args.length >= 3) {
+            if (!sender.hasPermission("phong.npc.admin")) { msg(sender, "§cBạn không có quyền."); return true; }
+            String nm = String.join(" ", java.util.Arrays.copyOfRange(args, 2, args.length));
+            if (!npcs.adminRename(args[1], nm)) { msg(sender, "§cKhông có NPC id " + args[1]); return true; }
+            npcs.classicReloadAndRespawn();
+            msg(sender, "§aĐã đổi tên NPC §e" + args[1] + " §athành §f" + nm);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("skin") && args.length >= 3) {
+            if (!sender.hasPermission("phong.npc.admin")) { msg(sender, "§cBạn không có quyền."); return true; }
+            if (!npcs.adminSetSkin(args[1], args[2])) { msg(sender, "§cKhông có NPC id " + args[1]); return true; }
+            msg(sender, "§aĐã đặt skin §f" + args[2] + " §acho NPC §e" + args[1] + " §a(lưu npc_skins.json).");
+            return true;
+        }
         if (args[0].equalsIgnoreCase("talk") && args.length >= 2) {
             if (!(sender instanceof Player p)) {
                 msg(sender, "§cChỉ người chơi dùng được /npc talk.");

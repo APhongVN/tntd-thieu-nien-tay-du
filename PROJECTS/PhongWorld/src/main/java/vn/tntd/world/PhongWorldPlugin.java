@@ -41,6 +41,7 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
     private EventBossBarService eventBossBar;
     private WorldIntegrityCheck integrity;
     private KyNgoService kyNgo;
+    private WorldExtraService extra;
 
     private static final java.util.Map<String, String> MATERIAL_NAMES = new java.util.LinkedHashMap<>();
     static {
@@ -109,6 +110,8 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
         integrity = new WorldIntegrityCheck(this);
         kyNgo = new KyNgoService(this);
         getServer().getPluginManager().registerEvents(kyNgo, this);
+        extra = new WorldExtraService(this);
+        getServer().getPluginManager().registerEvents(extra, this);
         Bukkit.getScheduler().runTaskLater(this, integrity, 100L);
         // Mỗi 30 giây kiểm tra sự kiện tới giờ (giờ VN) + cảnh báo tellraw trước 10 phút / 3 phút
         Bukkit.getScheduler().runTaskTimer(this, () -> {
@@ -125,7 +128,7 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
             }
         }, 200L, 600L);
 
-        for (String c : new String[]{"warps", "quests", "flag", "events", "rtp"}) {
+        for (String c : new String[]{"warps", "quests", "flag", "events", "rtp", "code", "lichsu", "dogiam", "bp", "bounty", "phongthuy", "baoquan"}) {
             var cmd = getCommand(c);
             if (cmd != null) { cmd.setExecutor(this); cmd.setTabCompleter(this); }
         }
