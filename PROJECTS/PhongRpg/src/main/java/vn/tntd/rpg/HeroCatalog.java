@@ -17,11 +17,11 @@ public final class HeroCatalog {
             "Tôn Ngộ Không", "Trư Bát Giới", "Thái Thượng Lão Quân", "Dương Ngọc Hoàn",
             "Phi Thiên", "Hàng Ma", "Như Lai", "Bạch Cốt Phu Nhân",
             "Lục Nhĩ Mĩ Hầu", "Đường Tam Tạng", "Dao Trì Kim Mẫu", "Đấu Chiến Thắng Phật",
-            "Quan Thế Âm Bồ Tát", "Na Tra", "Ngưu Ma Vương", "Cửu Thiên Thần Nữ",
-            "Sa Ngộ Tịnh", "Vạn Thánh Long Vương", "Vạn Thánh Công Chúa", "Nhị Lang Thần Dương Tiễn",
-            "Bạch Long Mã Tiểu Bạch", "Thiết Phiến Công Chúa", "Hồng Hài Nhi", "Trấn Nguyên Tử Đại Tiên",
-            "Thái Bạch Kim Tinh", "Ngọc Hoàng Đại Đế", "Thác Tháp Lý Thiên Vương", "Diêm La Vương",
-            "Địa Tạng Vương Bồ Tát", "Hạo Thiên Khuyển"
+            "Quan Âm Bồ Tát", "Na Tra", "Ngưu Ma Vương", "Cửu Thiên Thần Nữ",
+            "Sa Ngộ Tịnh", "Vạn Thánh Long Vương", "Vạn Thánh Công Chúa", "Dương Tiễn",
+            "Bạch Long", "Thiết Phiến Công Chúa", "Hồng Hài Nhi", "Trấn Nguyên Đại Tiên",
+            "Thái Bạch Kim Tinh", "Ngọc Hoàng Đại Đế", "Thác Tháp Thiên Vương", "Diêm La Vương",
+            "Địa Tạng Bồ Tát", "Hạo Thiên Khuyển"
     );
 
     public static final int HERO_COUNT = 30;
@@ -31,6 +31,16 @@ public final class HeroCatalog {
         if (raw == null) return "";
         String t = raw.trim();
         if (t.isEmpty()) return "";
+        // P48: tương thích tên cũ trước khi đổi tên hiển thị
+        switch (t) {
+            case "Nhị Lang Thần Dương Tiễn": return "Dương Tiễn";
+            case "Quan Thế Âm Bồ Tát": return "Quan Âm Bồ Tát";
+            case "Địa Tạng Vương Bồ Tát": return "Địa Tạng Bồ Tát";
+            case "Thác Tháp Lý Thiên Vương": return "Thác Tháp Thiên Vương";
+            case "Bạch Long Mã Tiểu Bạch": return "Bạch Long";
+            case "Trấn Nguyên Tử Đại Tiên": return "Trấn Nguyên Đại Tiên";
+            default: break;
+        }
         if (t.equalsIgnoreCase("Hằng Ma") || t.equalsIgnoreCase("Hang Ma")) return "Hàng Ma";
         if (t.equalsIgnoreCase("Lục Nhĩ") || t.equalsIgnoreCase("Luc Nhi")) return "Lục Nhĩ Mĩ Hầu";
         if (t.equalsIgnoreCase("Hạo Thiên") || t.equalsIgnoreCase("Hao Thien") || t.equalsIgnoreCase("Hạo Thiên Khuyển")
@@ -129,7 +139,7 @@ public final class HeroCatalog {
         SKILL_LABELS.put("TNTD_DauChien_BoChienVan", "Bộ Chiến Vân");
         SKILL_LABELS.put("TNTD_DauChien_ThangPhatAn", "Thắng Phật Ấn");
         SKILL_LABELS.put("TNTD_DauChien_DaiChienPhatThien", "Đại Chiến Thắng Phật Thiên");
-        SKILLS.put("Quan Thế Âm Bồ Tát", new String[]{
+        SKILLS.put("Quan Âm Bồ Tát", new String[]{
                 "TNTD_QuanAm_CamLoPhoTu", "TNTD_QuanAm_TinhBinhHoThe", "TNTD_QuanAm_LienHoaTranHon", "TNTD_QuanAm_ThienThuDoThe"});
         SKILL_LABELS.put("TNTD_QuanAm_CamLoPhoTu", "Cam Lồ Phổ Tứ");
         SKILL_LABELS.put("TNTD_QuanAm_TinhBinhHoThe", "Tịnh Bình Hộ Thế");
@@ -171,13 +181,13 @@ public final class HeroCatalog {
         SKILL_LABELS.put("TNTD_CongChua_ChienThuatDieuBinh", "Chiến Thuật Điều Binh");
         SKILL_LABELS.put("TNTD_CongChua_ThanQuyenCuuVien", "Thần Quyền Cứu Viện");
         SKILL_LABELS.put("TNTD_CongChua_VanThanhQuangMinhGioi", "Vạn Thánh Quang Minh Giới");
-        SKILLS.put("Nhị Lang Thần Dương Tiễn", new String[]{
+        SKILLS.put("Dương Tiễn", new String[]{
                 "TNTD_NhiLang_ThienNhanTram", "TNTD_NhiLang_KhieuThienKhuyen", "TNTD_NhiLang_PhucMaTamDao", "TNTD_NhiLang_PhapTuongNhiLang"});
         SKILL_LABELS.put("TNTD_NhiLang_ThienNhanTram", "Thiên Nhãn Trảm");
         SKILL_LABELS.put("TNTD_NhiLang_KhieuThienKhuyen", "Khiếu Thiên Khuyển");
         SKILL_LABELS.put("TNTD_NhiLang_PhucMaTamDao", "Phục Ma Tam Đao");
         SKILL_LABELS.put("TNTD_NhiLang_PhapTuongNhiLang", "Pháp Tướng Nhị Lang");
-        SKILLS.put("Bạch Long Mã Tiểu Bạch", new String[]{
+        SKILLS.put("Bạch Long", new String[]{
                 "TNTD_BachLong_LongVanDap", "TNTD_BachLong_HoTongThanQuang", "TNTD_BachLong_ThanhLongCamLo", "TNTD_BachLong_BachLongHangThe"});
         SKILL_LABELS.put("TNTD_BachLong_LongVanDap", "Long Vân Đạp");
         SKILL_LABELS.put("TNTD_BachLong_HoTongThanQuang", "Hộ Tống Thần Quang");
@@ -195,7 +205,7 @@ public final class HeroCatalog {
         SKILL_LABELS.put("TNTD_HongHai_HoaXaLuot", "Hỏa Xa Lướt");
         SKILL_LABELS.put("TNTD_HongHai_TamMuoiChanHoaAn", "Tam Muội Chân Hỏa Ấn");
         SKILL_LABELS.put("TNTD_HongHai_TamMuoiLuyenNguc", "Tam Muội Luyện Ngục");
-        SKILLS.put("Trấn Nguyên Tử Đại Tiên", new String[]{
+        SKILLS.put("Trấn Nguyên Đại Tiên", new String[]{
                 "TNTD_TranNguyen_DiaTienTranTho", "TNTD_TranNguyen_CanKhonTuLy", "TNTD_TranNguyen_NhanSamQuaHoMenh", "TNTD_TranNguyen_DiaTienTranSon"});
         SKILL_LABELS.put("TNTD_TranNguyen_DiaTienTranTho", "Địa Tiên Trấn Thổ");
         SKILL_LABELS.put("TNTD_TranNguyen_CanKhonTuLy", "Càn Khôn Tụ Lý");
@@ -213,7 +223,7 @@ public final class HeroCatalog {
         SKILL_LABELS.put("TNTD_NgocHoang_ThienDinhPhapLenh", "Thiên Đình Pháp Lệnh");
         SKILL_LABELS.put("TNTD_NgocHoang_VanTienTrieuBai", "Vạn Tiên Triều Bái");
         SKILL_LABELS.put("TNTD_NgocHoang_ThienDeGiangLam", "Thiên Đế Giáng Lâm");
-        SKILLS.put("Thác Tháp Lý Thiên Vương", new String[]{
+        SKILLS.put("Thác Tháp Thiên Vương", new String[]{
                 "TNTD_LyThienVuong_ThapTran", "TNTD_LyThienVuong_KimLungHoSThan", "TNTD_LyThienVuong_ThatBaoTranYeu", "TNTD_LyThienVuong_ThienVuongHangMa"});
         SKILL_LABELS.put("TNTD_LyThienVuong_ThapTran", "Tháp Trấn");
         SKILL_LABELS.put("TNTD_LyThienVuong_KimLungHoSThan", "Kim Lung Hộ Thân");
@@ -225,7 +235,7 @@ public final class HeroCatalog {
         SKILL_LABELS.put("TNTD_DiemLa_SoSinhTu", "Sổ Sinh Tử");
         SKILL_LABELS.put("TNTD_DiemLa_HonXich", "Hồn Xích");
         SKILL_LABELS.put("TNTD_DiemLa_UminhThamPhan", "U Minh Thẩm Phán");
-        SKILLS.put("Địa Tạng Vương Bồ Tát", new String[]{
+        SKILLS.put("Địa Tạng Bồ Tát", new String[]{
                 "TNTD_DiaTang_MinhChauChieuDuong", "TNTD_DiaTang_DiaNgucBatKhong", "TNTD_DiaTang_DoHonLien", "TNTD_DiaTang_DiaTangDoThe"});
         SKILL_LABELS.put("TNTD_DiaTang_MinhChauChieuDuong", "Minh Châu Chiếu Đường");
         SKILL_LABELS.put("TNTD_DiaTang_DiaNgucBatKhong", "Địa Ngục Bất Không");
@@ -423,18 +433,18 @@ public final class HeroCatalog {
         WEAPON_MODEL.put("Đấu Chiến Thắng Phật", "wpn_buu_xu");
         WEAPON_MATERIAL.put("Đấu Chiến Thắng Phật", "NETHERITE_AXE");
         COLOR.put("Đấu Chiến Thắng Phật", 0xFFB347);
-        STATS.put("Quan Thế Âm Bồ Tát", new Stats(2, 5, 5, 3, 3));
-        ROLE.put("Quan Thế Âm Bồ Tát", "Bồ tát hộ thế");
-        ROLE_CODE.put("Quan Thế Âm Bồ Tát", "SUPPORT");
-        RACE.put("Quan Thế Âm Bồ Tát", "Phật tộc");
-        TITLE.put("Quan Thế Âm Bồ Tát", "Bồ tát hộ thế");
-        RARITY.put("Quan Thế Âm Bồ Tát", "TUYET");
-        PRICE.put("Quan Thế Âm Bồ Tát", 7000);
-        LORE.put("Quan Thế Âm Bồ Tát", "Đại sĩ Quan Thế Âm nghe tiếng khổ của chúng sinh, lấy cành dương nhỏ cam lồ. Tịnh bình hộ thế, thiên thủ thiên nhãn trấn yêu.");
-        WEAPON_NAME.put("Quan Thế Âm Bồ Tát", "Dương Chi Ngọc Tịnh Bình");
-        WEAPON_MODEL.put("Quan Thế Âm Bồ Tát", "wpn_duong_chi");
-        WEAPON_MATERIAL.put("Quan Thế Âm Bồ Tát", "GLASS_BOTTLE");
-        COLOR.put("Quan Thế Âm Bồ Tát", 0xA8F0E0);
+        STATS.put("Quan Âm Bồ Tát", new Stats(2, 5, 5, 3, 3));
+        ROLE.put("Quan Âm Bồ Tát", "Bồ tát hộ thế");
+        ROLE_CODE.put("Quan Âm Bồ Tát", "SUPPORT");
+        RACE.put("Quan Âm Bồ Tát", "Phật tộc");
+        TITLE.put("Quan Âm Bồ Tát", "Bồ tát hộ thế");
+        RARITY.put("Quan Âm Bồ Tát", "TUYET");
+        PRICE.put("Quan Âm Bồ Tát", 7000);
+        LORE.put("Quan Âm Bồ Tát", "Đại sĩ Quan Thế Âm nghe tiếng khổ của chúng sinh, lấy cành dương nhỏ cam lồ. Tịnh bình hộ thế, thiên thủ thiên nhãn trấn yêu.");
+        WEAPON_NAME.put("Quan Âm Bồ Tát", "Dương Chi Ngọc Tịnh Bình");
+        WEAPON_MODEL.put("Quan Âm Bồ Tát", "wpn_duong_chi");
+        WEAPON_MATERIAL.put("Quan Âm Bồ Tát", "GLASS_BOTTLE");
+        COLOR.put("Quan Âm Bồ Tát", 0xA8F0E0);
         STATS.put("Na Tra", new Stats(5, 3, 3, 4, 4));
         ROLE.put("Na Tra", "Chiến sĩ cơ động");
         ROLE_CODE.put("Na Tra", "DPS");
@@ -507,30 +517,30 @@ public final class HeroCatalog {
         WEAPON_MODEL.put("Vạn Thánh Công Chúa", "wpn_thanh_quang");
         WEAPON_MATERIAL.put("Vạn Thánh Công Chúa", "END_ROD");
         COLOR.put("Vạn Thánh Công Chúa", 0xFFE9A8);
-        STATS.put("Nhị Lang Thần Dương Tiễn", new Stats(5, 4, 3, 4, 4));
-        ROLE.put("Nhị Lang Thần Dương Tiễn", "Chiến thần truy kích");
-        ROLE_CODE.put("Nhị Lang Thần Dương Tiễn", "DPS");
-        RACE.put("Nhị Lang Thần Dương Tiễn", "Thần tộc");
-        TITLE.put("Nhị Lang Thần Dương Tiễn", "Chiến thần truy kích");
-        RARITY.put("Nhị Lang Thần Dương Tiễn", "TUYET");
-        PRICE.put("Nhị Lang Thần Dương Tiễn", 5000);
-        LORE.put("Nhị Lang Thần Dương Tiễn", "Hiển Thánh Nhị Lang Chân Quân, mở Thiên Nhãn nhìn thấu yêu ma, mang Khiếu Thiên Khuyển truy kích. Đao pháp sắc bén, truy sát không tha.");
-        WEAPON_NAME.put("Nhị Lang Thần Dương Tiễn", "Tam Tiêm Lưỡng Nhận Đao");
-        WEAPON_MODEL.put("Nhị Lang Thần Dương Tiễn", "wpn_tam_tiem_dao");
-        WEAPON_MATERIAL.put("Nhị Lang Thần Dương Tiễn", "IRON_SWORD");
-        COLOR.put("Nhị Lang Thần Dương Tiễn", 0xE0F4FF);
-        STATS.put("Bạch Long Mã Tiểu Bạch", new Stats(3, 4, 3, 3, 2));
-        ROLE.put("Bạch Long Mã Tiểu Bạch", "Long mã hộ tống");
-        ROLE_CODE.put("Bạch Long Mã Tiểu Bạch", "SUPPORT");
-        RACE.put("Bạch Long Mã Tiểu Bạch", "Long tộc");
-        TITLE.put("Bạch Long Mã Tiểu Bạch", "Long mã hộ tống");
-        RARITY.put("Bạch Long Mã Tiểu Bạch", "TUYET");
-        PRICE.put("Bạch Long Mã Tiểu Bạch", 3500);
-        LORE.put("Bạch Long Mã Tiểu Bạch", "Tam thái tử Tây Hải Long Cung hóa Bạch Long Mã cõng Tam Tạng. Nhanh nhẹn hộ tống, tăng tốc và hồi phục cho cả đội.");
-        WEAPON_NAME.put("Bạch Long Mã Tiểu Bạch", "Bạch Long Ngọc Kỵ");
-        WEAPON_MODEL.put("Bạch Long Mã Tiểu Bạch", "wpn_bach_long_ky");
-        WEAPON_MATERIAL.put("Bạch Long Mã Tiểu Bạch", "WHITE_BANNER");
-        COLOR.put("Bạch Long Mã Tiểu Bạch", 0xF0F8FF);
+        STATS.put("Dương Tiễn", new Stats(5, 4, 3, 4, 4));
+        ROLE.put("Dương Tiễn", "Chiến thần truy kích");
+        ROLE_CODE.put("Dương Tiễn", "DPS");
+        RACE.put("Dương Tiễn", "Thần tộc");
+        TITLE.put("Dương Tiễn", "Chiến thần truy kích");
+        RARITY.put("Dương Tiễn", "TUYET");
+        PRICE.put("Dương Tiễn", 5000);
+        LORE.put("Dương Tiễn", "Hiển Thánh Nhị Lang Chân Quân, mở Thiên Nhãn nhìn thấu yêu ma, mang Khiếu Thiên Khuyển truy kích. Đao pháp sắc bén, truy sát không tha.");
+        WEAPON_NAME.put("Dương Tiễn", "Tam Tiêm Lưỡng Nhận Đao");
+        WEAPON_MODEL.put("Dương Tiễn", "wpn_tam_tiem_dao");
+        WEAPON_MATERIAL.put("Dương Tiễn", "IRON_SWORD");
+        COLOR.put("Dương Tiễn", 0xE0F4FF);
+        STATS.put("Bạch Long", new Stats(3, 4, 3, 3, 2));
+        ROLE.put("Bạch Long", "Long mã hộ tống");
+        ROLE_CODE.put("Bạch Long", "SUPPORT");
+        RACE.put("Bạch Long", "Long tộc");
+        TITLE.put("Bạch Long", "Long mã hộ tống");
+        RARITY.put("Bạch Long", "TUYET");
+        PRICE.put("Bạch Long", 3500);
+        LORE.put("Bạch Long", "Tam thái tử Tây Hải Long Cung hóa Bạch Long Mã cõng Tam Tạng. Nhanh nhẹn hộ tống, tăng tốc và hồi phục cho cả đội.");
+        WEAPON_NAME.put("Bạch Long", "Bạch Long Ngọc Kỵ");
+        WEAPON_MODEL.put("Bạch Long", "wpn_bach_long_ky");
+        WEAPON_MATERIAL.put("Bạch Long", "WHITE_BANNER");
+        COLOR.put("Bạch Long", 0xF0F8FF);
         STATS.put("Thiết Phiến Công Chúa", new Stats(5, 2, 4, 4, 4));
         ROLE.put("Thiết Phiến Công Chúa", "Hỏa phong càn quét");
         ROLE_CODE.put("Thiết Phiến Công Chúa", "MAGE");
@@ -555,18 +565,18 @@ public final class HeroCatalog {
         WEAPON_MODEL.put("Hồng Hài Nhi", "wpn_hong_hai_thuong");
         WEAPON_MATERIAL.put("Hồng Hài Nhi", "BLAZE_ROD");
         COLOR.put("Hồng Hài Nhi", 0xFF4D4D);
-        STATS.put("Trấn Nguyên Tử Đại Tiên", new Stats(3, 5, 5, 4, 4));
-        ROLE.put("Trấn Nguyên Tử Đại Tiên", "Địa tiên trấn núi");
-        ROLE_CODE.put("Trấn Nguyên Tử Đại Tiên", "TANK");
-        RACE.put("Trấn Nguyên Tử Đại Tiên", "Tiên tộc");
-        TITLE.put("Trấn Nguyên Tử Đại Tiên", "Địa tiên trấn núi");
-        RARITY.put("Trấn Nguyên Tử Đại Tiên", "TUYET");
-        PRICE.put("Trấn Nguyên Tử Đại Tiên", 5000);
-        LORE.put("Trấn Nguyên Tử Đại Tiên", "Đại tiên Ngũ Trang Quan, tổ sư Địa Tiên, bạn thân Thái Thượng Lão Quân. Tay áo Càn Khôn thu vạn vật, Nhân Sâm Quả hộ mệnh bất hoại.");
-        WEAPON_NAME.put("Trấn Nguyên Tử Đại Tiên", "Phất Trần Địa Tiên");
-        WEAPON_MODEL.put("Trấn Nguyên Tử Đại Tiên", "wpn_phat_tran_dia_tien");
-        WEAPON_MATERIAL.put("Trấn Nguyên Tử Đại Tiên", "STICK");
-        COLOR.put("Trấn Nguyên Tử Đại Tiên", 0xD8C48A);
+        STATS.put("Trấn Nguyên Đại Tiên", new Stats(3, 5, 5, 4, 4));
+        ROLE.put("Trấn Nguyên Đại Tiên", "Địa tiên trấn núi");
+        ROLE_CODE.put("Trấn Nguyên Đại Tiên", "TANK");
+        RACE.put("Trấn Nguyên Đại Tiên", "Tiên tộc");
+        TITLE.put("Trấn Nguyên Đại Tiên", "Địa tiên trấn núi");
+        RARITY.put("Trấn Nguyên Đại Tiên", "TUYET");
+        PRICE.put("Trấn Nguyên Đại Tiên", 5000);
+        LORE.put("Trấn Nguyên Đại Tiên", "Đại tiên Ngũ Trang Quan, tổ sư Địa Tiên, bạn thân Thái Thượng Lão Quân. Tay áo Càn Khôn thu vạn vật, Nhân Sâm Quả hộ mệnh bất hoại.");
+        WEAPON_NAME.put("Trấn Nguyên Đại Tiên", "Phất Trần Địa Tiên");
+        WEAPON_MODEL.put("Trấn Nguyên Đại Tiên", "wpn_phat_tran_dia_tien");
+        WEAPON_MATERIAL.put("Trấn Nguyên Đại Tiên", "STICK");
+        COLOR.put("Trấn Nguyên Đại Tiên", 0xD8C48A);
         STATS.put("Thái Bạch Kim Tinh", new Stats(2, 3, 5, 2, 3));
         ROLE.put("Thái Bạch Kim Tinh", "Tiên sứ điều phối");
         ROLE_CODE.put("Thái Bạch Kim Tinh", "SUPPORT");
@@ -591,18 +601,18 @@ public final class HeroCatalog {
         WEAPON_MODEL.put("Ngọc Hoàng Đại Đế", "wpn_ngoc_khue");
         WEAPON_MATERIAL.put("Ngọc Hoàng Đại Đế", "GOLD_HOE");
         COLOR.put("Ngọc Hoàng Đại Đế", 0xFFD700);
-        STATS.put("Thác Tháp Lý Thiên Vương", new Stats(3, 5, 5, 3, 3));
-        ROLE.put("Thác Tháp Lý Thiên Vương", "Thiên vương trấn tháp");
-        ROLE_CODE.put("Thác Tháp Lý Thiên Vương", "TANK");
-        RACE.put("Thác Tháp Lý Thiên Vương", "Thần tộc");
-        TITLE.put("Thác Tháp Lý Thiên Vương", "Thiên vương trấn tháp");
-        RARITY.put("Thác Tháp Lý Thiên Vương", "TUYET");
-        PRICE.put("Thác Tháp Lý Thiên Vương", 4500);
-        LORE.put("Thác Tháp Lý Thiên Vương", "Lý Tịnh, Thiên Vương trấn giữ Thiên Môn, cha của Na Tra. Thất Bảo Kim Lung Tháp vừa che chở vừa trấn áp vạn yêu.");
-        WEAPON_NAME.put("Thác Tháp Lý Thiên Vương", "Thất Bảo Kim Lung Tháp");
-        WEAPON_MODEL.put("Thác Tháp Lý Thiên Vương", "wpn_kim_lung_thap");
-        WEAPON_MATERIAL.put("Thác Tháp Lý Thiên Vương", "IRON_BLOCK");
-        COLOR.put("Thác Tháp Lý Thiên Vương", 0xC8A24A);
+        STATS.put("Thác Tháp Thiên Vương", new Stats(3, 5, 5, 3, 3));
+        ROLE.put("Thác Tháp Thiên Vương", "Thiên vương trấn tháp");
+        ROLE_CODE.put("Thác Tháp Thiên Vương", "TANK");
+        RACE.put("Thác Tháp Thiên Vương", "Thần tộc");
+        TITLE.put("Thác Tháp Thiên Vương", "Thiên vương trấn tháp");
+        RARITY.put("Thác Tháp Thiên Vương", "TUYET");
+        PRICE.put("Thác Tháp Thiên Vương", 4500);
+        LORE.put("Thác Tháp Thiên Vương", "Lý Tịnh, Thiên Vương trấn giữ Thiên Môn, cha của Na Tra. Thất Bảo Kim Lung Tháp vừa che chở vừa trấn áp vạn yêu.");
+        WEAPON_NAME.put("Thác Tháp Thiên Vương", "Thất Bảo Kim Lung Tháp");
+        WEAPON_MODEL.put("Thác Tháp Thiên Vương", "wpn_kim_lung_thap");
+        WEAPON_MATERIAL.put("Thác Tháp Thiên Vương", "IRON_BLOCK");
+        COLOR.put("Thác Tháp Thiên Vương", 0xC8A24A);
         STATS.put("Diêm La Vương", new Stats(5, 2, 5, 4, 5));
         ROLE.put("Diêm La Vương", "U minh phán quan");
         ROLE_CODE.put("Diêm La Vương", "MAGE");
@@ -615,18 +625,18 @@ public final class HeroCatalog {
         WEAPON_MODEL.put("Diêm La Vương", "wpn_phan_quan_but");
         WEAPON_MATERIAL.put("Diêm La Vương", "BLACK_DYE");
         COLOR.put("Diêm La Vương", 0x7A4DB8);
-        STATS.put("Địa Tạng Vương Bồ Tát", new Stats(2, 5, 5, 3, 4));
-        ROLE.put("Địa Tạng Vương Bồ Tát", "Địa tạng độ thế");
-        ROLE_CODE.put("Địa Tạng Vương Bồ Tát", "SUPPORT");
-        RACE.put("Địa Tạng Vương Bồ Tát", "Phật tộc");
-        TITLE.put("Địa Tạng Vương Bồ Tát", "Địa tạng độ thế");
-        RARITY.put("Địa Tạng Vương Bồ Tát", "TUYET");
-        PRICE.put("Địa Tạng Vương Bồ Tát", 8500);
-        LORE.put("Địa Tạng Vương Bồ Tát", "Đại nguyện \"Địa ngục bất không, thệ bất thành Phật\". Minh châu chiếu đường, độ hồn và hộ trì chúng sinh giữa u minh.");
-        WEAPON_NAME.put("Địa Tạng Vương Bồ Tát", "Tích Trượng Minh Châu");
-        WEAPON_MODEL.put("Địa Tạng Vương Bồ Tát", "wpn_minh_chau_truong");
-        WEAPON_MATERIAL.put("Địa Tạng Vương Bồ Tát", "SEA_LANTERN");
-        COLOR.put("Địa Tạng Vương Bồ Tát", 0xFFD27A);
+        STATS.put("Địa Tạng Bồ Tát", new Stats(2, 5, 5, 3, 4));
+        ROLE.put("Địa Tạng Bồ Tát", "Địa tạng độ thế");
+        ROLE_CODE.put("Địa Tạng Bồ Tát", "SUPPORT");
+        RACE.put("Địa Tạng Bồ Tát", "Phật tộc");
+        TITLE.put("Địa Tạng Bồ Tát", "Địa tạng độ thế");
+        RARITY.put("Địa Tạng Bồ Tát", "TUYET");
+        PRICE.put("Địa Tạng Bồ Tát", 8500);
+        LORE.put("Địa Tạng Bồ Tát", "Đại nguyện \"Địa ngục bất không, thệ bất thành Phật\". Minh châu chiếu đường, độ hồn và hộ trì chúng sinh giữa u minh.");
+        WEAPON_NAME.put("Địa Tạng Bồ Tát", "Tích Trượng Minh Châu");
+        WEAPON_MODEL.put("Địa Tạng Bồ Tát", "wpn_minh_chau_truong");
+        WEAPON_MATERIAL.put("Địa Tạng Bồ Tát", "SEA_LANTERN");
+        COLOR.put("Địa Tạng Bồ Tát", 0xFFD27A);
         STATS.put("Hạo Thiên Khuyển", new Stats(5, 2, 4, 5, 3));
         ROLE.put("Hạo Thiên Khuyển", "Thần khuyển truy kích");
         ROLE_CODE.put("Hạo Thiên Khuyển", "DPS");
@@ -739,23 +749,23 @@ public final class HeroCatalog {
         POEM.put("Đường Tam Tạng", "§7‹ §dKim Thiền chuyển thế vạn dặm Tây · §dTích Trượng kim quang dẫn bước đường §7›");
         POEM.put("Dao Trì Kim Mẫu", "§7‹ §dDao Trì vườn đào thắm quanh năm · §dSương sen cam lồ cứu vạn hoa §7›");
         POEM.put("Đấu Chiến Thắng Phật", "§7‹ §dChiến ý làm gốc chẳng quay đầu · §dBảy Phật tôn danh Đấu Chiến Vương §7›");
-        POEM.put("Quan Thế Âm Bồ Tát", "§7‹ §dCành dương nhỏ nước cam lồ thơm · §dNghe tiếng khổ mà cứu khắp nhân gian §7›");
+        POEM.put("Quan Âm Bồ Tát", "§7‹ §dCành dương nhỏ nước cam lồ thơm · §dNghe tiếng khổ mà cứu khắp nhân gian §7›");
         POEM.put("Na Tra", "§7‹ §dSen vàng nở giữa Trần Đường Quan · §dPhong Hỏa Luân xoay rực thiên nhai §7›");
         POEM.put("Ngưu Ma Vương", "§7‹ §dBình Thiên Đại Thánh chấn non sông · §dCự Phủ gầm vang cả động trời §7›");
         POEM.put("Cửu Thiên Thần Nữ", "§7‹ §dChín tầng trời vọng tiếng tiên âm · §dHuyền Vũ trận pháp khóa vạn quân §7›");
         POEM.put("Sa Ngộ Tịnh", "§7‹ §dLưu Sa Hà sâu chở nặng tình · §dHàng Yêu Trượng chắc đỡ đường Tây §7›");
         POEM.put("Vạn Thánh Long Vương", "§7‹ §dLong Nha gọi mưa động vạn hải · §dThủy triều cuồn cuộn phủ Đông Hải §7›");
         POEM.put("Vạn Thánh Công Chúa", "§7‹ §dQuyền trượng thánh quang chỉ chiến trường · §dKết giới mở rộng giữ quân vương §7›");
-        POEM.put("Nhị Lang Thần Dương Tiễn", "§7‹ §dThiên Nhãn mở soi thấu yêu ma · §dTam Tiêm Đao thề trấn Tam Sơn §7›");
-        POEM.put("Bạch Long Mã Tiểu Bạch", "§7‹ §dTây Hải long vương hóa thánh câu · §dCõng Tam Tạng vượt ải Tây Thiên §7›");
+        POEM.put("Dương Tiễn", "§7‹ §dThiên Nhãn mở soi thấu yêu ma · §dTam Tiêm Đao thề trấn Tam Sơn §7›");
+        POEM.put("Bạch Long", "§7‹ §dTây Hải long vương hóa thánh câu · §dCõng Tam Tạng vượt ải Tây Thiên §7›");
         POEM.put("Thiết Phiến Công Chúa", "§7‹ §dBa Tiêu Phiến quạt lửa Hỏa Diệm · §dCông chúa La Sát giữ gia nghiêm §7›");
         POEM.put("Hồng Hài Nhi", "§7‹ §dThánh Anh Đại Vương tung lửa hồng · §dTam Muội Chân Hỏa thiêu càn khôn §7›");
-        POEM.put("Trấn Nguyên Tử Đại Tiên", "§7‹ §dNgũ Trang Quan tay áo Càn Khôn · §dMột cây Nhân Sâm thắng vạn binh §7›");
+        POEM.put("Trấn Nguyên Đại Tiên", "§7‹ §dNgũ Trang Quan tay áo Càn Khôn · §dMột cây Nhân Sâm thắng vạn binh §7›");
         POEM.put("Thái Bạch Kim Tinh", "§7‹ §dSứ giả hòa giải giữa Trời cao · §dThái Bạch Kim Tinh lòng hanh thông §7›");
         POEM.put("Ngọc Hoàng Đại Đế", "§7‹ §dTam Thập Tam Thiên chúa tể ngôi · §dThiên Uy Chưởng lệnh trấn vạn tiên §7›");
-        POEM.put("Thác Tháp Lý Thiên Vương", "§7‹ §dKim Lung Tháp giữ trấn Thiên Môn · §dLý Tịnh uy danh thất bảo trầm §7›");
+        POEM.put("Thác Tháp Thiên Vương", "§7‹ §dKim Lung Tháp giữ trấn Thiên Môn · §dLý Tịnh uy danh thất bảo trầm §7›");
         POEM.put("Diêm La Vương", "§7‹ §dSổ Sinh Tử phán rõ ân oan · §dU Minh Điện ngọn lửa soi hồn §7›");
-        POEM.put("Địa Tạng Vương Bồ Tát", "§7‹ §dĐịa ngục chưa không thề chưa Thành Phật · §dMinh Châu soi đường độ vạn hồn §7›");
+        POEM.put("Địa Tạng Bồ Tát", "§7‹ §dĐịa ngục chưa không thề chưa Thành Phật · §dMinh Châu soi đường độ vạn hồn §7›");
         POEM.put("Hạo Thiên Khuyển", "§7‹ §dNanh thần xé gió đuổi tà ma · §dThần khuyển trung thành giữ Nhị Lang §7›");
     }
     public static String poemOf(String hero) { return POEM.getOrDefault(normalizeHero(hero), ""); }

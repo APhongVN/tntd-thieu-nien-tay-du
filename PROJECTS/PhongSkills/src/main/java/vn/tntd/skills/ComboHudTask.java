@@ -3,35 +3,38 @@ package vn.tntd.skills;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
-import vn.aphongvn.phong.api.ItemModelUtil;
 import vn.aphongvn.phong.api.TextStyle;
 import vn.tntd.rpg.HeroCatalog;
 import vn.tntd.rpg.RpgProfile;
 
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * ComboHudTask (P47): ActionBar dạng 3 thanh chữ nhật:
- *  - Thanh Máu [█] đỏ, Thanh Mana [█] xanh lam, Thanh Tu Vi [█] xanh lá.
- *  - Không hiện số máu/mana.
- *  - Thanh Tu Vi đầy: nhấp nháy vàng-trắng chạy liên tục.
- *  - Hiện cooldown chiêu [1:3s] gọn phía sau; flash thông báo đẩy sang chat/tellraw.
+ * ComboHudTask (P48):
+ *  - ActionBar CHỈ hiển thị tu vi: cảnh giới + bậc hiện tại (X/15) + tầng (Y/9) + thanh tiến độ LIỀN (▬).
+ *  - Không hiện HP/Mana trên ActionBar (máu/mana hiển thị qua thanh HUD riêng của client).
+ *  - Khi đủ tu vi chờ đột phá: nhấp nháy dòng nhắc /dotpha trên ActionBar.
+ *  - Vẫn giữ cooldown chiêu [phím:giây] gọn phía sau.
+ *  - Tướng đặc biệt (Tôn Ngộ Không, Na Tra, Dương Tiễn...) tự được phép bay (không cần lệnh).
  */
 public final class ComboHudTask {
 
     public static final long HUD_ACTIVE_MS = 4000L;
-    public static final int BAR_LEN = 10;
-    private static final long REFRESH_TICKS = 2L;
+    public static final int BAR_LEN = 14;
+    private static final long REFRESH_TICKS = 4L;
+
+    private static final String[] FLY_HEROES = {
+            "Tôn Ngộ Không", "Na Tra", "Dương Tiễn", "Nhị Lang Thần", "Đấu Chiến Thắng Phật",
+            "Hồng Hài Nhi", "Bạch Long", "Thiết Phiến Công Chúa", "Vạn Thánh Long Vương",
+            "Phi Thiên", "Cửu Thiên Thần Nữ", "Quan Âm Bồ Tát", "Như Lai", "Ngọc Hoàng Đại Đế"
+    };
 
     private final PhongSkillsPlugin plugin;
     private final Map<UUID, Long> lastActive = new ConcurrentHashMap<>();
-    private final Map<UUID, String> flash = new ConcurrentHashMap<>();
-    private final Map<UUID, Long> flashUntil = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastFlyGrant = new ConcurrentHashMap<>();
     private BukkitTask task;
 
     public ComboHudTask(PhongSkillsPlugin plugin) {
@@ -43,7 +46,7 @@ public final class ComboHudTask {
         lastActive.put(p.getUniqueId(), System.currentTimeMillis());
     }
 
-    /** P47: thông báo lỗi/kích hoạt chuyển sang chat để ActionBar chỉ giữ 3 thanh HUD. */
+    /** Thông báo lỗi/kích hoạt đẩy sang chat để ActionBar chỉ giữ thông tin tu vi. */
     public void flashMessage(Player p, String message, long holdMs) {
         if (p == null || message == null || message.isEmpty()) return;
         try {
@@ -70,52 +73,69 @@ public final class ComboHudTask {
     public void stop() {
         if (task != null) { try { task.cancel(); } catch (Throwable ignored) { } task = null; }
         lastActive.clear();
-        flash.clear();
-        flashUntil.clear();
+        lastFlyGrant.clear();
     }
 
-    /** Xây chuỗi ActionBar 3 thanh hình chữ nhật cho mỗi người chơi. */
-    public String buildHud(Player p) {
-        double hp = Math.max(0.0, p.getHealth());
-        double maxHp = 20.0;
-        try {
-            if (p.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH) != null) {
-                maxHp = Math.max(1.0, p.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getValue());
-            }
-        } catch (Throwable ignored) { }
-        double mana = 0, maxMana = 1;
-        if (plugin.mana() != null) {
-            mana = plugin.mana().current(p);
-            maxMana = Math.max(1, plugin.mana().maxMana(p));
+    public static boolean isFlyHero(String hero) {
+        if (hero == null) return false;
+        for (String h : FLY_HEROES) {
+            if (h.equalsIgnoreCase(hero) || hero.contains(h)) return true;
         }
-        double xpRatio = 0.0;
+        return false;
+    }
+
+    /** Xây chuỗi ActionBar CHỈ hiển thị tu vi (cảnh giới, bậc, tầng, thanh liền) + cooldown. */
+    public String buildHud(Player p) {
+        int rank = 1;
+        int stage = 1;
+        long xp = 0, req = 1;
+        boolean waiting = false;
+        String hero = "";
         try {
             RpgProfile pr = plugin.rpg().get(p);
-            long req = pr.requiredXp();
-            xpRatio = req <= 0 ? 1.0 : Math.max(0.0, Math.min(1.0, (double) pr.xp / req));
-            if (pr.atMaxStep()) xpRatio = 1.0;
+            rank = Math.max(1, Math.min(15, pr.rank));
+            stage = Math.max(1, Math.min(9, pr.stage));
+            xp = Math.max(0, pr.xp);
+            req = Math.max(1, pr.requiredXp());
+            waiting = pr.waitingBreakthrough() && xp >= req;
+            hero = pr.hero == null ? "" : pr.hero;
         } catch (Throwable ignored) { }
+        double ratio = Math.max(0.0, Math.min(1.0, (double) xp / req));
+        String rankName = HeroCatalog.rankName(rank);
+        String rankHex = rankHex(rank);
+        boolean full = ratio >= 0.999;
 
-        String hpBar = bar(hp / maxHp, "#EF4444", "#3F1D1D");
-        String manaBar = bar(mana / maxMana, "#38BDF8", "#1E293B");
-        boolean full = xpRatio >= 0.999;
-        String xpBar;
+        String bar;
         if (full) {
-            long phase = (System.currentTimeMillis() / 150L) % 2;
+            long phase = (System.currentTimeMillis() / 200L) % 2;
             String c1 = phase == 0 ? "#FFD700" : "#FFFFFF";
             String c2 = phase == 0 ? "#F59E0B" : "#FFD700";
-            xpBar = TextStyle.hexTag(c1) + "█".repeat(BAR_LEN) + TextStyle.hexTag(c2) + "▌";
+            bar = TextStyle.hexTag(c1) + "▬".repeat(BAR_LEN) + TextStyle.hexTag(c2) + "▬";
         } else {
-            xpBar = bar(xpRatio, "#22C55E", "#0F2E1B");
+            int filled = (int) Math.round(ratio * BAR_LEN);
+            bar = TextStyle.hexTag("#22C55E") + "▬".repeat(filled)
+                    + TextStyle.hexTag("#1E293B") + "▬".repeat(BAR_LEN - filled);
         }
-        String actions = actionsLine(p);
-        return "§c❤ " + hpBar + " §b✦ " + manaBar + " §a❈ " + xpBar + actions;
+        StringBuilder sb = new StringBuilder();
+        sb.append(TextStyle.hexTag(rankHex)).append(rankName)
+          .append(" §8· §fBậc §e").append(rank).append("§8/§7").append(15)
+          .append(" §8· §fTầng §e").append(stage).append("§8/§7").append(9)
+          .append(" §8[").append(bar).append("§8]");
+        if (waiting) {
+            long phase = (System.currentTimeMillis() / 300L) % 2;
+            sb.append(phase == 0 ? " §6" + TextStyle.bold("✦ /dotpha") : " §e✦ /dotpha");
+        }
+        sb.append(actionsLine(p));
+        return sb.toString();
     }
 
-    private static String bar(double ratio, String fillHex, String emptyHex) {
-        int filled = (int) Math.round(Math.max(0.0, Math.min(1.0, ratio)) * BAR_LEN);
-        return TextStyle.hexTag(fillHex) + "█".repeat(filled)
-                + TextStyle.hexTag(emptyHex) + "█".repeat(BAR_LEN - filled);
+    private static String rankHex(int rank) {
+        String[] hex = {
+                "#94A3B8", "#38BDF8", "#22D3EE", "#34D399", "#A3E635",
+                "#60A5FA", "#C084FC", "#E879F9", "#FB923C", "#F87171",
+                "#2DD4BF", "#FACC15", "#FDE047", "#FDE68A", "#FFD700"
+        };
+        return hex[Math.max(0, Math.min(hex.length - 1, rank - 1))];
     }
 
     private String actionsLine(Player p) {
@@ -142,18 +162,36 @@ public final class ComboHudTask {
     }
 
     private void tick() {
+        long now = System.currentTimeMillis();
         for (Player p : Bukkit.getOnlinePlayers()) {
             try {
-                String line = buildHud(p);
-                sendBar(p, line);
+                p.sendActionBar(TextStyle.legacyAllowBold(buildHud(p)));
+                grantFlyIfSpecialHero(p, now);
             } catch (Throwable ignored) { }
         }
+    }
+
+    /** P48: tướng đặc biệt được bay sẵn (không cần lệnh). */
+    private void grantFlyIfSpecialHero(Player p, long now) {
+        try {
+            RpgProfile pr = plugin.rpg().get(p);
+            if (pr == null || !isFlyHero(pr.hero)) return;
+            if (p.getGameMode() == org.bukkit.GameMode.SURVIVAL || p.getGameMode() == org.bukkit.GameMode.ADVENTURE) {
+                if (!p.getAllowFlight()) {
+                    Long last = lastFlyGrant.get(p.getUniqueId());
+                    if (last == null || now - last > 5000L) {
+                        p.setAllowFlight(true);
+                        lastFlyGrant.put(p.getUniqueId(), now);
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
     }
 
     public void sendBar(Player p, String text) {
         try {
             Component c = TextStyle.legacyAllowBold(text == null ? "" : text);
-            try { p.getClass().getMethod("sendActionBar", Component.class).invoke(p, c); }
+            try { p.sendActionBar(c); }
             catch (Throwable t) {
                 p.spigot().sendMessage(net.md_5.bungee.api.ChatMessageType.ACTION_BAR,
                         net.md_5.bungee.api.chat.TextComponent.fromLegacyText(text));
@@ -161,7 +199,6 @@ public final class ComboHudTask {
         } catch (Throwable ignored) {}
     }
 
-    public void clear(UUID uuid) { statesRemove(uuid); }
-    public void clearAll() { lastActive.clear(); flash.clear(); flashUntil.clear(); }
-    private void statesRemove(UUID uuid) { lastActive.remove(uuid); flash.remove(uuid); flashUntil.remove(uuid); }
+    public void clear(UUID uuid) { lastActive.remove(uuid); lastFlyGrant.remove(uuid); }
+    public void clearAll() { lastActive.clear(); lastFlyGrant.clear(); }
 }

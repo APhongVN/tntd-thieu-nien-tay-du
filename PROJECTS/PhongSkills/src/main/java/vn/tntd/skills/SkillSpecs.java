@@ -383,22 +383,22 @@ public final class SkillSpecs {
         extra("TNTD_DauChien_DaiChienPhatThien", 12, 4, 20.0, 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 5, 0.0, 0.0, 0.0, false, false);
 
         // ============ 13. QUAN THẾ ÂM BỒ TÁT — SUPPORT ============
-        add("Quan Thế Âm Bồ Tát", 1, "TNTD_QuanAm_CamLoPhoTu", "Cam Lồ Phổ Tứ", 6, 14, 0.75, 10.0, 6.0, "heal", "willow_dew",
+        add("Quan Âm Bồ Tát", 1, "TNTD_QuanAm_CamLoPhoTu", "Cam Lồ Phổ Tứ", 6, 14, 0.75, 10.0, 6.0, "heal", "willow_dew",
                 "BLOCK_NOTE_BLOCK_CHIME", "ENTITY_PLAYER_LEVELUP", "+Hồi Máu",
                 "Nhỏ giọt cam lồ 10m: hồi 10% HP, tạo khiên 6% HP và thanh tẩy trạng thái xấu cho đồng đội.",
                 0, 22, true, false, 0.0, 0, 6);
         extra("TNTD_QuanAm_CamLoPhoTu", 1, 0, 0.0, 0.0, 0.1, 0.06, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, true, false);
-        add("Quan Thế Âm Bồ Tát", 2, "TNTD_QuanAm_TinhBinhHoThe", "Tịnh Bình Hộ Thế", 14, 22, 0.0, 0.0, 10.0, "buff", "vase_shield",
+        add("Quan Âm Bồ Tát", 2, "TNTD_QuanAm_TinhBinhHoThe", "Tịnh Bình Hộ Thế", 14, 22, 0.0, 0.0, 10.0, "buff", "vase_shield",
                 "BLOCK_BEACON_ACTIVATE", "BLOCK_BEACON_POWER_SELECT", "Khiên Tịnh Bình",
                 "Tịnh bình hóa khiên 22% HP, giảm 20% sát thương nhận trong 5s cho đồng đội 10m.",
                 0, 30, false, false, 0.0, 0, 8);
         extra("TNTD_QuanAm_TinhBinhHoThe", 1, 0, 0.0, 0.0, 0.0, 0.22, 0.2, 5.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, false, false);
-        add("Quan Thế Âm Bồ Tát", 3, "TNTD_QuanAm_LienHoaTranHon", "Liên Hoa Trấn Hồn", 16, 24, 1.1, 10.0, 5.0, "cc", "lotus_seal",
+        add("Quan Âm Bồ Tát", 3, "TNTD_QuanAm_LienHoaTranHon", "Liên Hoa Trấn Hồn", 16, 24, 1.1, 10.0, 5.0, "cc", "lotus_seal",
                 "BLOCK_BELL_USE", "BLOCK_ANVIL_LAND", "Trấn Hồn 1.6s",
                 "Hóa sen vàng khóa kẻ địch 10m trong 1.6s và kéo nhẹ vào tâm (mỗi mục tiêu tối đa 1 lần/5s).",
                 0, 30, false, false, 0.0, 0, 6);
         extra("TNTD_QuanAm_LienHoaTranHon", 1, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.6, 5, 0.0, 0.0, 0.0, false, true);
-        add("Quan Thế Âm Bồ Tát", 4, "TNTD_QuanAm_ThienThuDoThe", "Thiên Thủ Thiên Nhãn Độ Thế", 46, 60, 1.8, 14.0, 14.0, "heal", "thousand_hands",
+        add("Quan Âm Bồ Tát", 4, "TNTD_QuanAm_ThienThuDoThe", "Thiên Thủ Thiên Nhãn Độ Thế", 46, 60, 1.8, 14.0, 14.0, "heal", "thousand_hands",
                 "BLOCK_BEACON_ACTIVATE", "ENTITY_LIGHTNING_BOLT_THUNDER", "Thiên Thủ Hộ Trì",
                 "Thiên thủ hộ trì 14m: hồi 28% HP, khiên 18%, giảm 25% sát thương nhận 5s, thanh tẩy; địch bị khống chế 2s (tối đa 1 lần/6s). Báo trước 0.8s.",
                 16, 80, true, false, 0.0, 0, 10);
@@ -535,43 +535,43 @@ public final class SkillSpecs {
         extra("TNTD_CongChua_VanThanhQuangMinhGioi", 1, 0, 0.0, 0.0, 0.26, 0.2, 0.2, 5.0, 0.0, 0.0, 0.0, 1.5, 6, 0.0, 0.0, 0.15, true, false);
 
         // ============ 20. NHỊ LANG THẦN DƯƠNG TIỄN — DPS ============
-        add("Nhị Lang Thần Dương Tiễn", 1, "TNTD_NhiLang_ThienNhanTram", "Thiên Nhãn Trảm", 5, 10, 1.0, 6.0, 2.0, "single", "third_eye_slash",
+        add("Dương Tiễn", 1, "TNTD_NhiLang_ThienNhanTram", "Thiên Nhãn Trảm", 5, 10, 1.0, 6.0, 2.0, "single", "third_eye_slash",
                 "ENTITY_PLAYER_ATTACK_CRIT", "ENTITY_PLAYER_ATTACK_SWEEP", "Truy Kích",
                 "Chém dứt khoát 6m bằng đao quang Thiên Nhãn.",
                 0, 10, false, false, 0.0, 0, 1);
-        add("Nhị Lang Thần Dương Tiễn", 2, "TNTD_NhiLang_KhieuThienKhuyen", "Khiếu Thiên Khuyển", 12, 18, 0.9, 10.0, 3.0, "single", "hound_fang",
+        add("Dương Tiễn", 2, "TNTD_NhiLang_KhieuThienKhuyen", "Khiếu Thiên Khuyển", 12, 18, 0.9, 10.0, 3.0, "single", "hound_fang",
                 "ENTITY_WOLF_GROWL", "ENTITY_WOLF_ATTACK", "Khóa Mục Tiêu",
                 "Thả Khiếu Thiên Khuyển lao 10m cắn mục tiêu, choáng 0.8s.",
                 0, 15, false, false, 0.0, 0, 2);
         extra("TNTD_NhiLang_KhieuThienKhuyen", 1, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8, 0, 0.0, 0.0, 0.0, false, false);
-        add("Nhị Lang Thần Dương Tiễn", 3, "TNTD_NhiLang_PhucMaTamDao", "Phục Ma Tam Đao", 14, 22, 1.4, 12.0, 3.0, "aoe", "triple_blade",
+        add("Dương Tiễn", 3, "TNTD_NhiLang_PhucMaTamDao", "Phục Ma Tam Đao", 14, 22, 1.4, 12.0, 3.0, "aoe", "triple_blade",
                 "ENTITY_PLAYER_ATTACK_SWEEP", "ENTITY_PLAYER_ATTACK_CRIT", "Tam Đao",
                 "Ba đường đao quang 12m cắt ngang mục tiêu trong bán kính 3m.",
                 0, 20, false, false, 0.0, 0, 4);
         extra("TNTD_NhiLang_PhucMaTamDao", 3, 2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, false, false);
-        add("Nhị Lang Thần Dương Tiễn", 4, "TNTD_NhiLang_PhapTuongNhiLang", "Pháp Tướng Nhị Lang", 44, 56, 2.5, 14.0, 10.0, "aoe", "celestial_general",
+        add("Dương Tiễn", 4, "TNTD_NhiLang_PhapTuongNhiLang", "Pháp Tướng Nhị Lang", 44, 56, 2.5, 14.0, 10.0, "aoe", "celestial_general",
                 "ENTITY_GENERIC_ROAR", "ENTITY_LIGHTNING_BOLT_THUNDER", "Pháp Tướng",
                 "Hiện Pháp Tướng Nhị Lang 4 đợt đao quang 10m, khống chế 1s (tối đa 1 lần/5s). Báo trước 0.8s.",
                 16, 60, false, false, 0.0, 0, 10);
         extra("TNTD_NhiLang_PhapTuongNhiLang", 4, 6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5, 0.0, 0.0, 0.0, false, false);
 
         // ============ 21. BẠCH LONG MÃ TIỂU BẠCH — SUPPORT ============
-        add("Bạch Long Mã Tiểu Bạch", 1, "TNTD_BachLong_LongVanDap", "Long Vân Đạp", 6, 12, 1.0, 8.0, 3.0, "aoe", "white_dragon_dash",
+        add("Bạch Long", 1, "TNTD_BachLong_LongVanDap", "Long Vân Đạp", 6, 12, 1.0, 8.0, 3.0, "aoe", "white_dragon_dash",
                 "ITEM_TRIDENT_RIPTIDE_1", "ENTITY_GENERIC_SPLASH", "Tăng Tốc",
                 "Lướt 6m trên mây bạc gây 100% sát thương và tăng 20% tốc độ trong 3s.",
                 0, 12, false, true, 0.0, 0, 5);
         extra("TNTD_BachLong_LongVanDap", 1, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.2, false, false);
-        add("Bạch Long Mã Tiểu Bạch", 2, "TNTD_BachLong_HoTongThanQuang", "Hộ Tống Thần Quang", 14, 20, 0.0, 0.0, 10.0, "buff", "escort_light",
+        add("Bạch Long", 2, "TNTD_BachLong_HoTongThanQuang", "Hộ Tống Thần Quang", 14, 20, 0.0, 0.0, 10.0, "buff", "escort_light",
                 "BLOCK_BEACON_ACTIVATE", "BLOCK_BEACON_POWER_SELECT", "Hộ Tống 5s",
                 "Quang lộ hộ tống đồng đội 10m: khiên 14% HP, giảm 20% sát thương nhận, +10% tốc trong 5s.",
                 0, 25, false, false, 0.0, 0, 8);
         extra("TNTD_BachLong_HoTongThanQuang", 1, 0, 0.0, 0.0, 0.0, 0.14, 0.2, 5.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.1, false, false);
-        add("Bạch Long Mã Tiểu Bạch", 3, "TNTD_BachLong_ThanhLongCamLo", "Thanh Long Cam Lồ", 16, 22, 0.0, 10.0, 6.0, "heal", "dragon_rain",
+        add("Bạch Long", 3, "TNTD_BachLong_ThanhLongCamLo", "Thanh Long Cam Lồ", 16, 22, 0.0, 10.0, 6.0, "heal", "dragon_rain",
                 "BLOCK_NOTE_BLOCK_CHIME", "ENTITY_PLAYER_LEVELUP", "Long Vũ",
                 "Mưa rồng cam lồ 10m: hồi 16% HP, thanh tẩy trạng thái xấu và hồi 10% Mana cho đồng đội.",
                 0, 25, true, false, 0.0, 0, 6);
         extra("TNTD_BachLong_ThanhLongCamLo", 1, 0, 0.0, 0.0, 0.16, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, true, false);
-        add("Bạch Long Mã Tiểu Bạch", 4, "TNTD_BachLong_BachLongHangThe", "Bạch Long Hàng Thế", 44, 56, 1.8, 14.0, 14.0, "heal", "white_dragon_sky",
+        add("Bạch Long", 4, "TNTD_BachLong_BachLongHangThe", "Bạch Long Hàng Thế", 44, 56, 1.8, 14.0, 14.0, "heal", "white_dragon_sky",
                 "ENTITY_ENDER_DRAGON_GROWL", "ENTITY_LIGHTNING_BOLT_THUNDER", "Bạch Long",
                 "Bạch Long giáng thế 14m: hồi 24% HP, khiên 16%, giảm 20% sát thương nhận 5s, thanh tẩy; địch bị khống chế 1.2s (tối đa 1 lần/5s). Báo trước 0.8s.",
                 16, 70, true, false, 0.0, 0, 10);
@@ -619,22 +619,22 @@ public final class SkillSpecs {
         extra("TNTD_HongHai_TamMuoiLuyenNguc", 4, 8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, false, false);
 
         // ============ 24. TRẤN NGUYÊN TỬ ĐẠI TIÊN — TANK ============
-        add("Trấn Nguyên Tử Đại Tiên", 1, "TNTD_TranNguyen_DiaTienTranTho", "Địa Tiên Trấn Thổ", 5, 10, 0.8, 6.0, 5.0, "aoe", "earth_palm",
+        add("Trấn Nguyên Đại Tiên", 1, "TNTD_TranNguyen_DiaTienTranTho", "Địa Tiên Trấn Thổ", 5, 10, 0.8, 6.0, 5.0, "aoe", "earth_palm",
                 "BLOCK_STONE_BREAK", "ENTITY_GENERIC_EXPLODE", "Trấn Đất",
                 "Chưởng đất 6m gây 80% sát thương và choáng 0.6s.",
                 0, 12, false, false, 0.0, 0, 6);
         extra("TNTD_TranNguyen_DiaTienTranTho", 1, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6, 0, 0.0, 0.0, 0.0, false, false);
-        add("Trấn Nguyên Tử Đại Tiên", 2, "TNTD_TranNguyen_CanKhonTuLy", "Càn Khôn Tụ Lý", 16, 24, 0.7, 12.0, 5.0, "cc", "sleeve_gourd",
+        add("Trấn Nguyên Đại Tiên", 2, "TNTD_TranNguyen_CanKhonTuLy", "Càn Khôn Tụ Lý", 16, 24, 0.7, 12.0, 5.0, "cc", "sleeve_gourd",
                 "ENTITY_ENDERMAN_TELEPORT", "ENTITY_GENERIC_EXPLODE", "Thu Vật 1.8s",
                 "Tay áo Càn Khôn hút kẻ địch 12m vào tâm và giam giữ 1.8s (tối đa 1 lần/5s).",
                 0, 30, false, false, 0.0, 0, 6);
         extra("TNTD_TranNguyen_CanKhonTuLy", 1, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.8, 5, 0.0, 0.0, 0.0, false, true);
-        add("Trấn Nguyên Tử Đại Tiên", 3, "TNTD_TranNguyen_NhanSamQuaHoMenh", "Nhân Sâm Quả Hộ Mệnh", 20, 24, 0.0, 0.0, 8.0, "buff", "ginseng_bless",
+        add("Trấn Nguyên Đại Tiên", 3, "TNTD_TranNguyen_NhanSamQuaHoMenh", "Nhân Sâm Quả Hộ Mệnh", 20, 24, 0.0, 0.0, 8.0, "buff", "ginseng_bless",
                 "BLOCK_AZALEA_LEAVES_BREAK", "BLOCK_BEACON_ACTIVATE", "Hộ Mệnh 5s",
                 "Chia Nhân Sâm Quả cho đồng đội 8m: hồi 15% HP, khiên 20% HP, giảm 20% sát thương nhận trong 5s.",
                 0, 25, true, false, 0.0, 0, 8);
         extra("TNTD_TranNguyen_NhanSamQuaHoMenh", 1, 0, 0.0, 0.0, 0.15, 0.2, 0.2, 5.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, false, false);
-        add("Trấn Nguyên Tử Đại Tiên", 4, "TNTD_TranNguyen_DiaTienTranSon", "Địa Tiên Trấn Sơn", 45, 56, 2.1, 10.0, 10.0, "aoe", "mountain_press",
+        add("Trấn Nguyên Đại Tiên", 4, "TNTD_TranNguyen_DiaTienTranSon", "Địa Tiên Trấn Sơn", 45, 56, 2.1, 10.0, 10.0, "aoe", "mountain_press",
                 "ENTITY_WITHER_SPAWN", "ENTITY_GENERIC_EXPLODE", "Trấn Sơn 2s",
                 "Dời non trấn địa 10m: kéo quái, khống chế 2s (tối đa 1 lần/6s), giảm 30% sát thương nhận 5s. Báo trước 0.7s.",
                 14, 60, false, false, 0.0, 0, 12);
@@ -684,22 +684,22 @@ public final class SkillSpecs {
         extra("TNTD_NgocHoang_ThienDeGiangLam", 1, 0, 0.0, 0.0, 0.2, 0.18, 0.2, 6.0, 0.0, 0.0, 0.0, 1.8, 6, 0.0, 0.0, 0.0, false, false);
 
         // ============ 27. THÁC THÁP LÝ THIÊN VƯƠNG — TANK ============
-        add("Thác Tháp Lý Thiên Vương", 1, "TNTD_LyThienVuong_ThapTran", "Tháp Trấn", 5, 10, 0.8, 5.0, 4.0, "aoe", "pagoda_slam",
+        add("Thác Tháp Thiên Vương", 1, "TNTD_LyThienVuong_ThapTran", "Tháp Trấn", 5, 10, 0.8, 5.0, 4.0, "aoe", "pagoda_slam",
                 "BLOCK_ANVIL_LAND", "ENTITY_GENERIC_EXPLODE", "Tháp Trấn 0.7s",
                 "Giáng tháp 5m gây 80% sát thương và choáng 0.7s.",
                 0, 12, false, false, 0.0, 0, 5);
         extra("TNTD_LyThienVuong_ThapTran", 1, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 0, 0.0, 0.0, 0.0, false, false);
-        add("Thác Tháp Lý Thiên Vương", 2, "TNTD_LyThienVuong_KimLungHoSThan", "Kim Lung Hộ Thân", 16, 22, 0.0, 0.0, 8.0, "buff", "golden_pagoda",
+        add("Thác Tháp Thiên Vương", 2, "TNTD_LyThienVuong_KimLungHoSThan", "Kim Lung Hộ Thân", 16, 22, 0.0, 0.0, 8.0, "buff", "golden_pagoda",
                 "ITEM_ARMOR_EQUIP_GOLD", "BLOCK_BEACON_ACTIVATE", "Kim Lung 5s",
                 "Kim Lung Tháp hộ thân: khiên 25% HP, giảm 20% sát thương nhận trong 5s.",
                 0, 25, false, false, 0.0, 0, 6);
         extra("TNTD_LyThienVuong_KimLungHoSThan", 1, 0, 0.0, 0.0, 0.0, 0.25, 0.2, 5.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, false, false);
-        add("Thác Tháp Lý Thiên Vương", 3, "TNTD_LyThienVuong_ThatBaoTranYeu", "Thất Bảo Trấn Yêu", 16, 24, 1.0, 10.0, 5.0, "cc", "seven_treasure",
+        add("Thác Tháp Thiên Vương", 3, "TNTD_LyThienVuong_ThatBaoTranYeu", "Thất Bảo Trấn Yêu", 16, 24, 1.0, 10.0, 5.0, "cc", "seven_treasure",
                 "BLOCK_BEACON_ACTIVATE", "BLOCK_ANVIL_LAND", "Trấn Yêu 1.8s",
                 "Bảy bảo vật tỏa sáng 10m: hút quái vào tâm và giam giữ 1.8s (tối đa 1 lần/5s).",
                 0, 30, false, false, 0.0, 0, 6);
         extra("TNTD_LyThienVuong_ThatBaoTranYeu", 1, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.8, 5, 0.0, 0.0, 0.0, false, true);
-        add("Thác Tháp Lý Thiên Vương", 4, "TNTD_LyThienVuong_ThienVuongHangMa", "Thiên Vương Hàng Ma", 44, 56, 2.0, 10.0, 10.0, "aoe", "heavenly_king",
+        add("Thác Tháp Thiên Vương", 4, "TNTD_LyThienVuong_ThienVuongHangMa", "Thiên Vương Hàng Ma", 44, 56, 2.0, 10.0, 10.0, "aoe", "heavenly_king",
                 "ENTITY_ENDER_DRAGON_GROWL", "ENTITY_GENERIC_EXPLODE", "Thiên Vương 5s",
                 "Hiện thân Thiên Vương: kéo quái 4s, choáng 1.5s (tối đa 1 lần/5s), giảm 30% sát thương nhận 5s. Báo trước 0.7s.",
                 14, 60, false, false, 0.0, 0, 10);
@@ -726,22 +726,22 @@ public final class SkillSpecs {
         extra("TNTD_DiemLa_UminhThamPhan", 4, 8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.6, 6, 0.0, 0.0, 0.0, false, false);
 
         // ============ 29. ĐỊA TẠNG VƯƠNG BỒ TÁT — SUPPORT ============
-        add("Địa Tạng Vương Bồ Tát", 1, "TNTD_DiaTang_MinhChauChieuDuong", "Minh Châu Chiếu Đường", 6, 14, 0.9, 12.0, 5.0, "aoe", "lantern_glow",
+        add("Địa Tạng Bồ Tát", 1, "TNTD_DiaTang_MinhChauChieuDuong", "Minh Châu Chiếu Đường", 6, 14, 0.9, 12.0, 5.0, "aoe", "lantern_glow",
                 "BLOCK_LANTERN_PLACE", "BLOCK_NOTE_BLOCK_CHIME", "Chiếu Đường",
                 "Minh châu tỏa sáng 12m gây 90% sát thương cho địch, hồi 6% HP và thanh tẩy trạng thái xấu cho đồng đội.",
                 0, 22, true, false, 0.0, 0, 6);
         extra("TNTD_DiaTang_MinhChauChieuDuong", 1, 0, 0.0, 0.0, 0.06, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, true, false);
-        add("Địa Tạng Vương Bồ Tát", 2, "TNTD_DiaTang_DiaNgucBatKhong", "Địa Ngục Bất Không", 16, 24, 0.0, 0.0, 10.0, "buff", "vow_shield",
+        add("Địa Tạng Bồ Tát", 2, "TNTD_DiaTang_DiaNgucBatKhong", "Địa Ngục Bất Không", 16, 24, 0.0, 0.0, 10.0, "buff", "vow_shield",
                 "BLOCK_BEACON_ACTIVATE", "BLOCK_BELL_RESONATE", "Đại Nguyện 6s",
                 "Đại nguyện hộ thân 10m: khiên 24% HP, giảm 22% sát thương nhận trong 6s.",
                 0, 30, false, false, 0.0, 0, 8);
         extra("TNTD_DiaTang_DiaNgucBatKhong", 1, 0, 0.0, 0.0, 0.0, 0.24, 0.22, 6.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0, 0.0, false, false);
-        add("Địa Tạng Vương Bồ Tát", 3, "TNTD_DiaTang_DoHonLien", "Độ Hồn Liên", 16, 24, 0.9, 12.0, 6.0, "cc", "salvation_chain",
+        add("Địa Tạng Bồ Tát", 3, "TNTD_DiaTang_DoHonLien", "Độ Hồn Liên", 16, 24, 0.9, 12.0, 6.0, "cc", "salvation_chain",
                 "ENTITY_WITHER_AMBIENT", "BLOCK_BELL_RESONATE", "Siêu Độ 1.6s",
                 "Xích sen siêu độ 12m: khóa kẻ địch 1.6s (tối đa 1 lần/5s) và hồi 10% HP cho đồng đội.",
                 0, 30, false, false, 0.0, 0, 6);
         extra("TNTD_DiaTang_DoHonLien", 1, 0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.6, 5, 0.0, 0.0, 0.0, false, false);
-        add("Địa Tạng Vương Bồ Tát", 4, "TNTD_DiaTang_DiaTangDoThe", "Địa Tạng Độ Thế", 46, 60, 1.8, 14.0, 14.0, "heal", "ksitigarbha_vow",
+        add("Địa Tạng Bồ Tát", 4, "TNTD_DiaTang_DiaTangDoThe", "Địa Tạng Độ Thế", 46, 60, 1.8, 14.0, 14.0, "heal", "ksitigarbha_vow",
                 "BLOCK_BEACON_POWER_SELECT", "ENTITY_LIGHTNING_BOLT_THUNDER", "Độ Thế 6s",
                 "Địa Tạng độ thế 14m: hồi 30% HP, khiên 20%, giảm 20% sát thương nhận 6s, thanh tẩy; địch bị khống chế 1.8s (tối đa 1 lần/6s). Báo trước 0.9s.",
                 18, 80, true, false, 0.0, 0, 10);

@@ -72,6 +72,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
     private vn.aphongvn.phong.core.gui.SettingsService settingsService;
     private NotifyService notifyService;
     private CombatHudTask combatHudTask;
+    private ClearLagTask clearLagTask;
     private NicknameService nicknameService;
     private AuthWelcomeService authWelcomeService;
     private EnchantLoreListener enchantLoreListener;
@@ -135,6 +136,8 @@ public final class PhongCore extends JavaPlugin implements Listener {
         this.notifyService = new NotifyService(this);
         this.coreMenu = new CoreMenu(this);
         this.combatHudTask = new CombatHudTask(this);
+        this.clearLagTask = new ClearLagTask(this);
+        this.clearLagTask.start();
         this.enchantLoreListener = new EnchantLoreListener(this);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(this.enchantLoreListener, this);

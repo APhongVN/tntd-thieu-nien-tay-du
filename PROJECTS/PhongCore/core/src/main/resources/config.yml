@@ -39,3 +39,11 @@ owner-protection:
   enabled: true
   uuid: "8c43efd2-3a09-39bc-877e-2293485f9c3f"
   name: "A_PhongVN"
+
+# P48: ClearLag nội bộ (dọn vật phẩm rơi/mũi tên/orbs)
+clearlag:
+  enabled: true
+  interval-seconds: 600
+  warn-seconds: 10
+  keep-custom-items: true
+  max-entities-warn: 2000

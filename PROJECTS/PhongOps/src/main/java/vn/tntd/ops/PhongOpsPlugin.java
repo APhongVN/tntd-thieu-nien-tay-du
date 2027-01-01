@@ -537,7 +537,12 @@ public final class PhongOpsPlugin extends JavaPlugin {
                 }
             } catch (Throwable ignored) { }
         }
-        out.add(OpsAuditLogic.clearanceCheck(clPresent, clAuto, clInterval, clWarn, now));
+        // P48: PhongCore built-in ClearLagTask thay thế plugin ngoài
+        boolean builtinCl = false;
+        org.bukkit.plugin.Plugin pcPlug = Bukkit.getPluginManager().getPlugin("PhongCore");
+        if (pcPlug != null && pcPlug.getConfig().getBoolean("clearlag.enabled", false)) builtinCl = true;
+out.add(OpsAuditLogic.clearanceCheck(clPresent || builtinCl, clAuto || builtinCl,
+                builtinCl ? (int) Math.max(60L, pcPlug.getConfig().getLong("clearlag.interval-seconds", 600L)) : clInterval, clWarn || builtinCl, now));
 
         // 4) Backup — đọc thật từ thư mục PHONGOPS_BACKUPS
         File broot = new File(Bukkit.getWorldContainer(), getConfig().getString("backup.folder", "PHONGOPS_BACKUPS"));

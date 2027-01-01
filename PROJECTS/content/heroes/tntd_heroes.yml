@@ -169,7 +169,7 @@ heroes:
       - {id: "TNTD_DauChien_BoChienVan", label: "Bộ Chiến Vân", cd: 8, mana: 14, dmg: 0.65, range: 8.0, type: "single"}
       - {id: "TNTD_DauChien_ThangPhatAn", label: "Thắng Phật Ấn", cd: 14, mana: 22, dmg: 0.85, range: 10.0, type: "aoe"}
       - {id: "TNTD_DauChien_DaiChienPhatThien", label: "Đại Chiến Thắng Phật Thiên", cd: 48, mana: 75, dmg: 2.6, range: 14.0, type: "aoe"}
-  - name: "Quan Thế Âm Bồ Tát"
+  - name: "Quan Âm Bồ Tát"
     role: "SUPPORT"
     title: "Bồ tát hộ thế"
     race: "Phật tộc"
@@ -267,7 +267,7 @@ heroes:
       - {id: "TNTD_CongChua_ChienThuatDieuBinh", label: "Chiến Thuật Điều Binh", cd: 15, mana: 22, dmg: 0.0, range: 0.0, type: "buff"}
       - {id: "TNTD_CongChua_ThanQuyenCuuVien", label: "Thần Quyền Cứu Viện", cd: 18, mana: 24, dmg: 0.0, range: 0.0, type: "heal"}
       - {id: "TNTD_CongChua_VanThanhQuangMinhGioi", label: "Vạn Thánh Quang Minh Giới", cd: 45, mana: 58, dmg: 2.0, range: 14.0, type: "heal"}
-  - name: "Nhị Lang Thần Dương Tiễn"
+  - name: "Dương Tiễn"
     role: "DPS"
     title: "Chiến thần truy kích"
     race: "Thần tộc"
@@ -281,7 +281,7 @@ heroes:
       - {id: "TNTD_NhiLang_KhieuThienKhuyen", label: "Khiếu Thiên Khuyển", cd: 12, mana: 18, dmg: 0.9, range: 10.0, type: "single"}
       - {id: "TNTD_NhiLang_PhucMaTamDao", label: "Phục Ma Tam Đao", cd: 14, mana: 22, dmg: 1.4, range: 12.0, type: "aoe"}
       - {id: "TNTD_NhiLang_PhapTuongNhiLang", label: "Pháp Tướng Nhị Lang", cd: 44, mana: 56, dmg: 2.5, range: 14.0, type: "aoe"}
-  - name: "Bạch Long Mã Tiểu Bạch"
+  - name: "Bạch Long"
     role: "SUPPORT"
     title: "Long mã hộ tống"
     race: "Long tộc"
@@ -323,7 +323,7 @@ heroes:
       - {id: "TNTD_HongHai_HoaXaLuot", label: "Hỏa Xa Lướt", cd: 10, mana: 18, dmg: 0.9, range: 8.0, type: "aoe"}
       - {id: "TNTD_HongHai_TamMuoiChanHoaAn", label: "Tam Muội Chân Hỏa Ấn", cd: 16, mana: 25, dmg: 1.3, range: 10.0, type: "aoe"}
       - {id: "TNTD_HongHai_TamMuoiLuyenNguc", label: "Tam Muội Luyện Ngục", cd: 42, mana: 56, dmg: 2.4, range: 14.0, type: "aoe"}
-  - name: "Trấn Nguyên Tử Đại Tiên"
+  - name: "Trấn Nguyên Đại Tiên"
     role: "TANK"
     title: "Địa tiên trấn núi"
     race: "Tiên tộc"
@@ -365,7 +365,7 @@ heroes:
       - {id: "TNTD_NgocHoang_ThienDinhPhapLenh", label: "Thiên Đình Pháp Lệnh", cd: 16, mana: 24, dmg: 0.7, range: 12.0, type: "cc"}
       - {id: "TNTD_NgocHoang_VanTienTrieuBai", label: "Vạn Tiên Triều Bái", cd: 20, mana: 26, dmg: 0.0, range: 0.0, type: "buff"}
       - {id: "TNTD_NgocHoang_ThienDeGiangLam", label: "Thiên Đế Giáng Lâm", cd: 46, mana: 64, dmg: 2.0, range: 14.0, type: "aoe"}
-  - name: "Thác Tháp Lý Thiên Vương"
+  - name: "Thác Tháp Thiên Vương"
     role: "TANK"
     title: "Thiên vương trấn tháp"
     race: "Thần tộc"
@@ -393,7 +393,7 @@ heroes:
       - {id: "TNTD_DiemLa_SoSinhTu", label: "Sổ Sinh Tử", cd: 14, mana: 24, dmg: 1.3, range: 10.0, type: "dot"}
       - {id: "TNTD_DiemLa_HonXich", label: "Hồn Xích", cd: 16, mana: 24, dmg: 1.0, range: 10.0, type: "cc"}
       - {id: "TNTD_DiemLa_UminhThamPhan", label: "U Minh Thẩm Phán", cd: 46, mana: 60, dmg: 2.5, range: 12.0, type: "aoe"}
-  - name: "Địa Tạng Vương Bồ Tát"
+  - name: "Địa Tạng Bồ Tát"
     role: "SUPPORT"
     title: "Địa tạng độ thế"
     race: "Phật tộc"

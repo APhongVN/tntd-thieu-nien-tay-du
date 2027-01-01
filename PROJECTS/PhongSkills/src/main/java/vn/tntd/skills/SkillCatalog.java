@@ -23,11 +23,11 @@ public final class SkillCatalog {
             "Tôn Ngộ Không", "Trư Bát Giới", "Thái Thượng Lão Quân", "Dương Ngọc Hoàn",
             "Phi Thiên", "Hàng Ma", "Như Lai", "Bạch Cốt Phu Nhân",
             "Lục Nhĩ Mĩ Hầu", "Đường Tam Tạng", "Dao Trì Kim Mẫu", "Đấu Chiến Thắng Phật",
-            "Quan Thế Âm Bồ Tát", "Na Tra", "Ngưu Ma Vương", "Cửu Thiên Thần Nữ",
-            "Sa Ngộ Tịnh", "Vạn Thánh Long Vương", "Vạn Thánh Công Chúa", "Nhị Lang Thần Dương Tiễn",
-            "Bạch Long Mã Tiểu Bạch", "Thiết Phiến Công Chúa", "Hồng Hài Nhi", "Trấn Nguyên Tử Đại Tiên",
-            "Thái Bạch Kim Tinh", "Ngọc Hoàng Đại Đế", "Thác Tháp Lý Thiên Vương", "Diêm La Vương",
-            "Địa Tạng Vương Bồ Tát", "Hạo Thiên Khuyển"
+            "Quan Âm Bồ Tát", "Na Tra", "Ngưu Ma Vương", "Cửu Thiên Thần Nữ",
+            "Sa Ngộ Tịnh", "Vạn Thánh Long Vương", "Vạn Thánh Công Chúa", "Dương Tiễn",
+            "Bạch Long", "Thiết Phiến Công Chúa", "Hồng Hài Nhi", "Trấn Nguyên Đại Tiên",
+            "Thái Bạch Kim Tinh", "Ngọc Hoàng Đại Đế", "Thác Tháp Thiên Vương", "Diêm La Vương",
+            "Địa Tạng Bồ Tát", "Hạo Thiên Khuyển"
     };
 
     public static final String[] WEAPON_ORDER = {
@@ -200,23 +200,23 @@ public final class SkillCatalog {
         put("Đường Tam Tạng", "TNTD_TamTang_KimCoChu", "TNTD_TamTang_NiemKinhHoiSinh", "TNTD_TamTang_CaSaBaoHo", "TNTD_TamTang_PhatQuangDoThe");
         put("Dao Trì Kim Mẫu", "TNTD_KimMau_SuongSenHoiSinh", "TNTD_KimMau_DaoTienBatLao", "TNTD_KimMau_HoanMenhCanKhon", "TNTD_KimMau_VanHoaThanhMau");
         put("Đấu Chiến Thắng Phật", "TNTD_DauChien_PhaVanQuyen", "TNTD_DauChien_BoChienVan", "TNTD_DauChien_ThangPhatAn", "TNTD_DauChien_DaiChienPhatThien");
-        put("Quan Thế Âm Bồ Tát", "TNTD_QuanAm_CamLoPhoTu", "TNTD_QuanAm_TinhBinhHoThe", "TNTD_QuanAm_LienHoaTranHon", "TNTD_QuanAm_ThienThuDoThe");
+        put("Quan Âm Bồ Tát", "TNTD_QuanAm_CamLoPhoTu", "TNTD_QuanAm_TinhBinhHoThe", "TNTD_QuanAm_LienHoaTranHon", "TNTD_QuanAm_ThienThuDoThe");
         put("Na Tra", "TNTD_NaTra_PhongHoaThuong", "TNTD_NaTra_PhongHoaLuan", "TNTD_NaTra_CanKhonVong", "TNTD_NaTra_TamDauLucTy");
         put("Ngưu Ma Vương", "TNTD_NguuMa_CuPhuTranDia", "TNTD_NguuMa_MaNguuGam", "TNTD_NguuMa_BatDongMaThan", "TNTD_NguuMa_VanThuTrieuTay");
         put("Cửu Thiên Thần Nữ", "TNTD_CuuThien_TienAmKhuc", "TNTD_CuuThien_HuyenVuTran", "TNTD_CuuThien_ThanQuangHoThe", "TNTD_CuuThien_CuuThienNgocVuc");
         put("Sa Ngộ Tịnh", "TNTD_SaNgo_KhangYeuTruong", "TNTD_SaNgo_SaMacCanBuoc", "TNTD_SaNgo_ThuyGioiTinhTho", "TNTD_SaNgo_KimThanLaHan");
         put("Vạn Thánh Long Vương", "TNTD_LongVuong_LongTucThuyTrieu", "TNTD_LongVuong_BangGiapLongLan", "TNTD_LongVuong_LoiDienLongChau", "TNTD_LongVuong_VanThanhLongHai");
         put("Vạn Thánh Công Chúa", "TNTD_CongChua_ThanhAnChiHuy", "TNTD_CongChua_ChienThuatDieuBinh", "TNTD_CongChua_ThanQuyenCuuVien", "TNTD_CongChua_VanThanhQuangMinhGioi");
-        put("Nhị Lang Thần Dương Tiễn", "TNTD_NhiLang_ThienNhanTram", "TNTD_NhiLang_KhieuThienKhuyen", "TNTD_NhiLang_PhucMaTamDao", "TNTD_NhiLang_PhapTuongNhiLang");
-        put("Bạch Long Mã Tiểu Bạch", "TNTD_BachLong_LongVanDap", "TNTD_BachLong_HoTongThanQuang", "TNTD_BachLong_ThanhLongCamLo", "TNTD_BachLong_BachLongHangThe");
+        put("Dương Tiễn", "TNTD_NhiLang_ThienNhanTram", "TNTD_NhiLang_KhieuThienKhuyen", "TNTD_NhiLang_PhucMaTamDao", "TNTD_NhiLang_PhapTuongNhiLang");
+        put("Bạch Long", "TNTD_BachLong_LongVanDap", "TNTD_BachLong_HoTongThanQuang", "TNTD_BachLong_ThanhLongCamLo", "TNTD_BachLong_BachLongHangThe");
         put("Thiết Phiến Công Chúa", "TNTD_ThietPhien_PhienHoa", "TNTD_ThietPhien_CuongPhongPhien", "TNTD_ThietPhien_HoaDiemSonAn", "TNTD_ThietPhien_BaTieuHoaLongPhong");
         put("Hồng Hài Nhi", "TNTD_HongHai_TamMuoiHoaCau", "TNTD_HongHai_HoaXaLuot", "TNTD_HongHai_TamMuoiChanHoaAn", "TNTD_HongHai_TamMuoiLuyenNguc");
-        put("Trấn Nguyên Tử Đại Tiên", "TNTD_TranNguyen_DiaTienTranTho", "TNTD_TranNguyen_CanKhonTuLy", "TNTD_TranNguyen_NhanSamQuaHoMenh", "TNTD_TranNguyen_DiaTienTranSon");
+        put("Trấn Nguyên Đại Tiên", "TNTD_TranNguyen_DiaTienTranTho", "TNTD_TranNguyen_CanKhonTuLy", "TNTD_TranNguyen_NhanSamQuaHoMenh", "TNTD_TranNguyen_DiaTienTranSon");
         put("Thái Bạch Kim Tinh", "TNTD_ThaiBach_TienSuChieu", "TNTD_ThaiBach_LoDanTienQuang", "TNTD_ThaiBach_NgocChiDieuHoa", "TNTD_ThaiBach_ThienDinhChieuLenh");
         put("Ngọc Hoàng Đại Đế", "TNTD_NgocHoang_ThienUyChuong", "TNTD_NgocHoang_ThienDinhPhapLenh", "TNTD_NgocHoang_VanTienTrieuBai", "TNTD_NgocHoang_ThienDeGiangLam");
-        put("Thác Tháp Lý Thiên Vương", "TNTD_LyThienVuong_ThapTran", "TNTD_LyThienVuong_KimLungHoSThan", "TNTD_LyThienVuong_ThatBaoTranYeu", "TNTD_LyThienVuong_ThienVuongHangMa");
+        put("Thác Tháp Thiên Vương", "TNTD_LyThienVuong_ThapTran", "TNTD_LyThienVuong_KimLungHoSThan", "TNTD_LyThienVuong_ThatBaoTranYeu", "TNTD_LyThienVuong_ThienVuongHangMa");
         put("Diêm La Vương", "TNTD_DiemLa_DiemHoaChuong", "TNTD_DiemLa_SoSinhTu", "TNTD_DiemLa_HonXich", "TNTD_DiemLa_UminhThamPhan");
-        put("Địa Tạng Vương Bồ Tát", "TNTD_DiaTang_MinhChauChieuDuong", "TNTD_DiaTang_DiaNgucBatKhong", "TNTD_DiaTang_DoHonLien", "TNTD_DiaTang_DiaTangDoThe");
+        put("Địa Tạng Bồ Tát", "TNTD_DiaTang_MinhChauChieuDuong", "TNTD_DiaTang_DiaNgucBatKhong", "TNTD_DiaTang_DoHonLien", "TNTD_DiaTang_DiaTangDoThe");
         put("Hạo Thiên Khuyển", "TNTD_HaoThien_CanhGiacThienNha", "TNTD_HaoThien_KhaiThienTruyAn", "TNTD_HaoThien_ThienKhuyenPhongBao", "TNTD_HaoThien_HaoThienThienKhuyen");
         WEAPON_MODELS.put("Tôn Ngộ Không", "wpn_ruyi_jingu_bang");
         WEAPON_MODELS.put("Trư Bát Giới", "wpn_dinh_ba");
@@ -230,23 +230,23 @@ public final class SkillCatalog {
         WEAPON_MODELS.put("Đường Tam Tạng", "wpn_tich_truong");
         WEAPON_MODELS.put("Dao Trì Kim Mẫu", "wpn_ngoc_nhu_y");
         WEAPON_MODELS.put("Đấu Chiến Thắng Phật", "wpn_buu_xu");
-        WEAPON_MODELS.put("Quan Thế Âm Bồ Tát", "wpn_duong_chi");
+        WEAPON_MODELS.put("Quan Âm Bồ Tát", "wpn_duong_chi");
         WEAPON_MODELS.put("Na Tra", "wpn_hoa_tiem_thuong");
         WEAPON_MODELS.put("Ngưu Ma Vương", "wpn_hon_nguyen_con");
         WEAPON_MODELS.put("Cửu Thiên Thần Nữ", "wpn_cuu_tieu_cam");
         WEAPON_MODELS.put("Sa Ngộ Tịnh", "wpn_hang_yeu_truong");
         WEAPON_MODELS.put("Vạn Thánh Long Vương", "wpn_long_nha");
         WEAPON_MODELS.put("Vạn Thánh Công Chúa", "wpn_thanh_quang");
-        WEAPON_MODELS.put("Nhị Lang Thần Dương Tiễn", "wpn_tam_tiem_dao");
-        WEAPON_MODELS.put("Bạch Long Mã Tiểu Bạch", "wpn_bach_long_ky");
+        WEAPON_MODELS.put("Dương Tiễn", "wpn_tam_tiem_dao");
+        WEAPON_MODELS.put("Bạch Long", "wpn_bach_long_ky");
         WEAPON_MODELS.put("Thiết Phiến Công Chúa", "wpn_ba_tieu_quat");
         WEAPON_MODELS.put("Hồng Hài Nhi", "wpn_hong_hai_thuong");
-        WEAPON_MODELS.put("Trấn Nguyên Tử Đại Tiên", "wpn_phat_tran_dia_tien");
+        WEAPON_MODELS.put("Trấn Nguyên Đại Tiên", "wpn_phat_tran_dia_tien");
         WEAPON_MODELS.put("Thái Bạch Kim Tinh", "wpn_kim_bang");
         WEAPON_MODELS.put("Ngọc Hoàng Đại Đế", "wpn_ngoc_khue");
-        WEAPON_MODELS.put("Thác Tháp Lý Thiên Vương", "wpn_kim_lung_thap");
+        WEAPON_MODELS.put("Thác Tháp Thiên Vương", "wpn_kim_lung_thap");
         WEAPON_MODELS.put("Diêm La Vương", "wpn_phan_quan_but");
-        WEAPON_MODELS.put("Địa Tạng Vương Bồ Tát", "wpn_minh_chau_truong");
+        WEAPON_MODELS.put("Địa Tạng Bồ Tát", "wpn_minh_chau_truong");
         WEAPON_MODELS.put("Hạo Thiên Khuyển", "wpn_hao_thien_khuyen");
     }
 
