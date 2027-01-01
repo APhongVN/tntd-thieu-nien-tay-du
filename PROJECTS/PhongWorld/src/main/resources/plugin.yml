@@ -62,6 +62,27 @@ commands:
     usage: /baoquan
     permission: phong.world.travel
 
+  baisu:
+    description: Bai Su Thu Do
+    usage: /baisu [nhan <su phu>|huy]
+    permission: phong.world.travel
+  daolu:
+    description: Ket Nghia / Dao Lu
+    usage: /daolu [moi <ten>|dongy|tp|huy]
+    permission: phong.world.travel
+  tieco:
+    description: Tiệc Linh Tửu Tông Môn (+30% EXP 30 phút)
+    usage: /tieco
+    permission: phong.world.travel
+  thiendao:
+    description: Thiên Đạo Bảng danh hiệu độc nhất
+    usage: /thiendao
+    permission: phong.world.travel
+  daugia:
+    description: Vạn Bảo Lâu đấu giá trực tiếp
+    usage: /daugia [dat <so tien>]
+    permission: phong.world.travel
+
 permissions:
   phong.world.travel:
     description: Dung /dichchuyen va /nhiemvu

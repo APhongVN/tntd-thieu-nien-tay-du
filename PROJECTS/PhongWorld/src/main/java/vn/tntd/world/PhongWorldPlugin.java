@@ -64,6 +64,7 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
     }
 
     public PhongCore core() { return core; }
+    public WorldExtraService extra() { return extra; }
     public PlatformAdapter adapter() { return adapter; }
     public RpgService rpg() { return rpgPlugin.rpg(); }
     public RealmService realms() { return realms; }
@@ -115,6 +116,7 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
         getServer().getPluginManager().registerEvents(extra, this);
         mobHealthTag = new MobHealthTagTask(this);
         mobHealthTag.start();
+        extra.startDynamicScheduler();
         Bukkit.getScheduler().runTaskLater(this, integrity, 100L);
         // Mỗi 30 giây kiểm tra sự kiện tới giờ (giờ VN) + cảnh báo tellraw trước 10 phút / 3 phút
         Bukkit.getScheduler().runTaskTimer(this, () -> {
@@ -131,7 +133,7 @@ public final class PhongWorldPlugin extends JavaPlugin implements org.bukkit.com
             }
         }, 200L, 600L);
 
-        for (String c : new String[]{"warps", "quests", "flag", "events", "rtp", "code", "lichsu", "dogiam", "bp", "bounty", "phongthuy", "baoquan"}) {
+        for (String c : new String[]{"warps", "quests", "flag", "events", "rtp", "code", "lichsu", "dogiam", "bp", "bounty", "phongthuy", "baoquan", "baisu", "daolu", "tieco", "thiendao", "daugia"}) {
             var cmd = getCommand(c);
             if (cmd != null) { cmd.setExecutor(this); cmd.setTabCompleter(this); }
         }

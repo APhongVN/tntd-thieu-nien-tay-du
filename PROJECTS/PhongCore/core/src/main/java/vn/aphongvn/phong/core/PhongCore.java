@@ -1080,7 +1080,7 @@ public final class PhongCore extends JavaPlugin implements Listener {
         switch (name) {
             case "tongmon", "giatoc" -> {
                 if (args.length == 1) {
-                    for (String s : List.of("create", "join", "leave", "info", "list", "linhmach", "congnap", "top", "taodao", "daolanh", "nangcapdao")) if (s.startsWith(prefix)) out.add(s);
+                    for (String s : List.of("create", "join", "leave", "info", "list", "linhmach", "congnap", "top", "taodao", "daolanh", "nangcapdao", "chucvu")) if (s.startsWith(prefix)) out.add(s);
                 } else if (args.length == 2 && "join".equalsIgnoreCase(args[0])) {
                     var sec = getConfig().getConfigurationSection("clans.list");
                     if (sec != null) for (String k : sec.getKeys(false)) if (k.startsWith(prefix)) out.add(sec.getString(k, k));
@@ -1464,6 +1464,14 @@ public final class PhongCore extends JavaPlugin implements Listener {
         }
         if (sub.equals("nangcapdao") || sub.equals("updao")) {
             if (sectService != null) sectService.upgradeIsland(p);
+            return true;
+        }
+        if (sub.equals("chucvu") || sub.equals("role")) {
+            if (args != null && args.length >= 3 && sectService != null) {
+                String role = args[2].equalsIgnoreCase("truonglao") ? "TruongLao" : (args[2].equalsIgnoreCase("noimon") ? "NoiMon" : "NgoaiMon");
+                if (sectService.assignRole(p, args[1], role)) msg(p, "§aĐã đặt chức vụ §e" + role + " §acho §f" + args[1]);
+                else msg(p, "§cChỉ Tông Chủ mới đổi được chức vụ thành viên.");
+            } else msg(p, "§eDùng: /tongmon chucvu <người chơi> <truonglao|noimon|ngoaimon>");
             return true;
         }
         return rankPerks.handleGiaToc(sender, args);

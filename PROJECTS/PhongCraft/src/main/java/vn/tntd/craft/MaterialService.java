@@ -146,6 +146,13 @@ public final class MaterialService implements Listener {
             default:
                 return;
         }
+        try {
+            org.bukkit.entity.Player pl2 = e.getPlayer();
+            if (core != null && core.sects() != null && core.sects().sectOf(pl2) != null && !core.sects().sectOf(pl2).isBlank()) {
+                String idTxt = String.valueOf(it.getItemMeta() != null && it.getItemMeta().getPersistentDataContainer() != null ? it.getItemMeta().getPersistentDataContainer().get(new NamespacedKey(plugin, "phong_item_id"), org.bukkit.persistence.PersistentDataType.STRING) : "");
+                if (idTxt.startsWith("gen_") || idTxt.contains("_dan")) core.sects().addAlchemyPoint(pl2, 50L);
+            }
+        } catch (Throwable ignored) { }
     }
 
     /** Vật phẩm PhongCraft không bao giờ được dùng để đặt block. */

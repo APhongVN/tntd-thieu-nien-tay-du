@@ -30,7 +30,7 @@ import java.util.UUID;
 /**
  * RankPerksHandler (P47): quyền lợi theo 15 cảnh giới tu tiên:
  *  - /thongbao, /kho, /kit, /fly (từ Thần Du bậc 6), /heal (bậc 8), /feed (bậc 9),
- *    /repair (bậc 12), /buff (bậc 13), /thebai (20 thẻ bài phúc lợi), /giatoc.
+ *    /repair (bậc 12), /buff (bậc 13), /thebai (20 thẻ bài phúc lợi), /tongmon.
  */
 public final class RankPerksHandler implements Listener {
 
@@ -667,14 +667,14 @@ public final class RankPerksHandler implements Listener {
         String cur = plugin.getConfig().getString("clans.members." + uid, "");
         if (args == null || args.length == 0 || "info".equalsIgnoreCase(args[0])) {
             plugin.msg(p, "§fTông môn hiện tại: " + (cur.isBlank() ? "§fChưa gia nhập" : "§b" + cur));
-            plugin.msg(p, "§fDùng: §e/giatoc create <tên> §8| §e/giatoc join <tên> §8| §e/giatoc leave §8| §e/giatoc list");
+            plugin.msg(p, "§fDùng: §e/tongmon create <tên> §8| §e/tongmon join <tên> §8| §e/tongmon leave §8| §e/tongmon list");
             return true;
         }
         String sub = args[0].toLowerCase(Locale.ROOT);
         if ("list".equals(sub)) {
             var sec = plugin.getConfig().getConfigurationSection("clans.list");
             if (sec == null || sec.getKeys(false).isEmpty()) {
-                plugin.msg(p, "§fChưa có tông môn nào được lập. Dùng §e/giatoc create <tên>");
+                plugin.msg(p, "§fChưa có tông môn nào được lập. Dùng §e/tongmon create <tên>");
                 return true;
             }
             List<String> names = new ArrayList<>();
@@ -701,7 +701,7 @@ public final class RankPerksHandler implements Listener {
             } else {
                 String exists = plugin.getConfig().getString("clans.list." + name.toLowerCase(Locale.ROOT), "");
                 if (exists.isEmpty()) {
-                    plugin.msg(p, "§cKhông tìm thấy tông môn: " + name + " §f(dùng /giatoc create " + name + ").");
+                    plugin.msg(p, "§cKhông tìm thấy tông môn: " + name + " §f(dùng /tongmon create " + name + ").");
                     return true;
                 }
                 name = exists;
@@ -712,7 +712,7 @@ public final class RankPerksHandler implements Listener {
             plugin.msg(p, "§a✔ Tông môn hiện tại của bạn: §b" + name + " §f(đã đồng bộ lên Sidebar!).");
             return true;
         }
-        plugin.msg(p, "§fDùng: §e/giatoc create <tên> §8| §e/giatoc join <tên> §8| §e/giatoc leave §8| §e/giatoc list §8| §e/giatoc info");
+        plugin.msg(p, "§fDùng: §e/tongmon create <tên> §8| §e/tongmon join <tên> §8| §e/tongmon leave §8| §e/tongmon list §8| §e/tongmon info");
         return true;
     }
 }

@@ -288,6 +288,18 @@ public final class RpgService implements CultivationService {
                 mult *= plugin.core().sects().xpMultiplier(p);
             }
         } catch (Throwable ignored) { }
+        try {
+            var world = Bukkit.getPluginManager().getPlugin("PhongWorld");
+            if (world != null) {
+                Object ex = world.getClass().getMethod("extra").invoke(world);
+                if (ex != null) {
+                    Object feast = ex.getClass().getMethod("feastMultiplier", Player.class).invoke(ex, p);
+                    if (feast instanceof Number) mult *= ((Number) feast).doubleValue();
+                    Object meteor = ex.getClass().getMethod("meteorMultiplier", Player.class).invoke(ex, p);
+                    if (meteor instanceof Number) mult *= ((Number) meteor).doubleValue();
+                }
+            }
+        } catch (Throwable ignored) { }
         return (int) Math.max(1L, Math.round(rawAmount * mult));
     }
 

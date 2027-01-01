@@ -123,3 +123,5 @@ giftcodes:
 mob-health-tag:
   enabled: true
   range: 16.0
+dynamic-events:
+  enabled: true

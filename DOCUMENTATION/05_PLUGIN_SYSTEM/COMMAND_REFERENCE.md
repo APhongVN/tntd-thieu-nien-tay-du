@@ -65,3 +65,9 @@ Phiên bản: P22 (23/12/2026). Trạng thái: **P21_BASELINE_AUDIT** — plugin
 | `/baoquan` | PhongWorld | Bật/tắt Bế Quan offline |
 | `/npc tp\|rename\|skin ...` | PhongNpc | Admin quản lý NPC (cần `phong.npc.admin`) |
 | `/bot` hoặc `/bot keys health` | PhongBot | Mở GUI xem trạng thái key Gemini |
+| `/baisu [nhan <sư phụ>|huy]` | PhongWorld | Bái Sư Thu Đồ |
+| `/daolu [moi <tên>|dongy|tp|huy]` | PhongWorld | Kết Nghĩa / Đạo Lữ (dịch chuyển tới nhau) |
+| `/tieco` | PhongWorld | Tiệc Linh Tửu Tông Môn (+30% EXP 30 phút, 5.000 Linh Thạch) |
+| `/thiendao` | PhongWorld | Thiên Đạo Bảng — danh hiệu độc nhất (tự gán Top Tông Môn) |
+| `/daugia [dat <số tiền>]` | PhongWorld | Vạn Bảo Lâu — đấu giá trực tiếp |
+| `/tongmon chucvu <người chơi> <truonglao|noimon|ngoaimon>` | PhongCore | Tông Chủ phân chức vụ thành viên (quyền xây đảo) |
