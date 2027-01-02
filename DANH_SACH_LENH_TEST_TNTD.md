@@ -3,7 +3,7 @@
 > Repo: APhongVN/tntd-thieu-nien-tay-du  
 > Server: Paper 1.21.11 localhost:25579  
 > Resource pack: http://127.0.0.1:8126/tntd_resourcepack.zip  
-> Lưu ý: server đang chạy JAR đã deploy; log khởi động báo PhongRpg 10 tướng / 9 bậc và PhongSkills 40 chiêu — đối chiếu trực tiếp khi chấm.
+> Lưu ý: log khởi động P38 gần nhất báo PhongRpg 30 tướng (9 bậc × 9 tầng theo log cũ; mã nguồn ProgressionMath hiện dùng 15 bậc × 9 tầng — cần đối chiếu runtime) và PhongSkills 120 chiêu (30 tướng × 4 chiêu). Resource pack có 31 file hero_token*.png: 1 icon gốc `hero_token.png` + 30 ảnh tướng đã có sẵn, không phải tất cả đều là tướng đang kích hoạt trong profile người chơi.
 
 ## Core
 ```text

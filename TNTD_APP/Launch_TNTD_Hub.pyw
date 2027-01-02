@@ -45,7 +45,7 @@ def main() -> None:
         log_path = APP_DIR / "hub_runtime.log"
         log_f = open(log_path, "a", encoding="utf-8")
         subprocess.Popen(
-            ["python", "-m", "uvicorn", "hub.app:app", "--host", "127.0.0.1", "--port", str(PORT)],
+            [r"C:\Python315\python.exe" if Path(r"C:\Python315\python.exe").exists() else "python", "-m", "uvicorn", "hub.app:app", "--host", "127.0.0.1", "--port", str(PORT)],
             cwd=str(APP_DIR),
             stdout=log_f,
             stderr=log_f,

@@ -7,9 +7,9 @@ from datetime import datetime
 from pathlib import Path
 
 SCAN_ROOTS = [
-    Path.home() / "Desktop",
-    Path.home() / "Documents",
-    Path.home() / "Downloads",
+    Path(r"C:\Users\ASUS\Desktop"),
+    Path(r"C:\Users\ASUS\Documents"),
+    Path(r"C:\Users\ASUS\Downloads"),
     Path(r"E:\ASUS"),
 ]
 
@@ -153,7 +153,7 @@ def main():
         top_sizes[str(root)] = items
 
     # TNTD_WORKSPACE top-level breakdown
-    ws = Path.home() / "Desktop" / "TNTD_WORKSPACE"
+    ws = Path(r"C:\Users\ASUS\Desktop\TNTD_WORKSPACE")
     ws_sizes = []
     if ws.exists():
         for entry in os.scandir(ws):
@@ -212,9 +212,9 @@ def main():
             if "tntd_workspace" not in dp_low and STUDY_KEYWORDS.search(dp_path.name):
                 parent_already = any(str(dp_path).startswith(p + os.sep) for p in seen_study_items)
                 if not parent_already and dp_path.parent in {
-                    Path.home() / "Desktop",
-                    Path.home() / "Documents",
-                    Path.home() / "Downloads",
+                    Path(r"C:\Users\ASUS\Desktop"),
+                    Path(r"C:\Users\ASUS\Documents"),
+                    Path(r"C:\Users\ASUS\Downloads"),
                     Path(r"E:\ASUS"),
                     Path(r"E:\ASUS\Data"),
                     Path(r"E:\ASUS\Development"),

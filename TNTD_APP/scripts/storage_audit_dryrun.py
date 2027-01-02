@@ -16,7 +16,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-WORKSPACE = Path(os.environ.get("TNTD_WORKSPACE", str(Path.home() / "Desktop" / "TNTD_WORKSPACE")))
+WORKSPACE = Path(os.environ.get("TNTD_WORKSPACE", r"C:\Users\ASUS\Desktop\TNTD_WORKSPACE"))
 APP_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 OUT_MD = WORKSPACE / "_DISK_AUDIT_REPORT.md"
 OUT_JSON = APP_DATA_DIR / "disk_audit_result.json"

@@ -23,7 +23,8 @@ The Control Hub source is in `TNTD_APP/`; it must be configured with a separate 
 
 ## Public repository hygiene
 
-- Keep local secrets in ignored `SECRETS/` or the Hub's encrypted Vault; never commit real credentials.
+- Keep local secrets in ignored `SECRETS/` or the Hub's encrypted Vault (AES-256-GCM; Windows DPAPI-protected key); never commit real credentials.
 - Local worlds, staging server folders, plugin databases, build caches, and backup directories are excluded by `.gitignore`.
+- The Control Hub requires `X-API-Key` / Bearer authentication (and optional TOTP 2FA) for non-loopback requests; see `TNTD_APP/README.md`.
 - Mod/Fabric-era project remnants and old mod artifacts were removed from the current repository tree; the historical Git commits are retained, so they may remain visible in commit history.
-- If a credential was ever committed, rotate/revoke it even when the current file has been sanitized.
+- If a credential was ever committed, rotate/revoke it even when the current file has been sanitized. The legacy RCON password from earlier commits has been rotated in the active local server configs and removed from current scripts.

@@ -25,7 +25,7 @@ flowchart TB
 
     subgraph Nodes["Node Agents"]
         WIN["Local PC Windows 11\nBuild Gradle 9.4 · Java 25 · Storage Guard"]
-        VPS["VPS Linux / Windows\nPublic Paper 1.21.11 (25579)"]
+        VPS["VPS Linux / Windows\nPublic Paper 1.21.11 (25565)"]
     end
 
     subgraph External["Hệ sinh thái ngoài"]
@@ -53,16 +53,16 @@ flowchart TB
 ## 2. Triển Khai Trên Windows 11 Local
 
 ```powershell
-cd TNTD_APP
+cd C:\Users\ASUS\Desktop\TNTD_APP
 python -m pip install -r requirements.txt
 # Chạy Hub nền (hoặc bấm đúp shortcut ngoài OneDrive\Máy tính\TNTD Control Hub.lnk)
-python -m uvicorn hub.app:app --host 127.0.0.1 --port 8180
+C:\Python315\python.exe -m uvicorn hub.app:app --host 127.0.0.1 --port 8180
 ```
 
 Đóng gói Desktop bằng Tauri v2 (khi máy cài Rust/Cargo):
 ```powershell
 npm i -g @tauri-apps/cli
-cd TNTD_APP
+cd C:\Users\ASUS\Desktop\TNTD_APP
 tauri build
 ```
 

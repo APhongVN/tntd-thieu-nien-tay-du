@@ -25,15 +25,19 @@ Open http://127.0.0.1:8180. Keep the Hub bound to localhost unless you place it 
 ## Data and security
 
 - Runtime secrets belong in the local encrypted Vault under `.vault/`; never commit real API keys, RCON passwords, Discord tokens, or webhook URLs.
+- **Inbound API authentication is enabled:** loopback (`127.0.0.1`) is trusted locally; any request from LAN/Radmin/reverse proxy must send `X-API-Key: <HUB_API_KEY>` (or `Authorization: Bearer <key>`). When a `TOTP_SECRET` is configured, remote requests also require `X-TOTP-Code: <6 digits>`. Set `TNTD_REQUIRE_TOTP=1` to enforce TOTP on loopback too.
+- **Vault key protection:** on Windows the Vault key is encrypted with Windows DPAPI (Current User) in `.vault/vault.key.dpapi`; legacy `.vault/vault.key` files are migrated automatically. On Linux/macOS use `TNTD_VAULT_KEY` in production.
 - `TNTD_WORKSPACE` and `TNTD_SERVER_DIR` are runtime paths; server files, databases, worlds, backups, and credentials are not part of this app source.
 - Live player snapshots are read from `plugins/PhongOps/live_players.json` when the PhongOps exporter is installed.
-- File editing, server control, process management, and Radmin operations are intended for a trusted local admin only.
+- File editing, server control, process management, and Radmin operations are intended for a trusted local admin only. Do not expose port 8180 directly to the public Internet; put an authenticated TLS proxy in front if remote access is needed.
 
 ## Optional node agent
 
 ```powershell
-python agent/node_agent.py --node-id local-win11 --interval 5
+python agent/node_agent.py --hub http://127.0.0.1:8180 --node-id local-win11 --interval 5
 ```
+
+For a remote LAN/VPS agent set `NODE_AGENT_TOKEN` on both the Hub Vault and the agent; the agent authenticates with `X-Node-Token` and POSTs snapshots to `/api/agent/telemetry`.
 
 ## Tests and validation
 

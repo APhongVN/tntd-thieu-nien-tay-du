@@ -6,6 +6,7 @@
 <title>[TNTD] GUI Studio Pro — Kiểu ItemEdit + MCStacker</title>
 <link rel="stylesheet" href="/static/tokens.css">
 <script src="/static/vscode_mini_editor.js"></script>
+<script src="/static/hub_auth_client.js"></script>
 <style>
   body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   .studio-head {
@@ -346,6 +347,12 @@ let npcGuiLayouts = { default: null, npcs: {} };
 let npcGuiDraft = null;
 let activeCmdIdx = 0;
 let lastFocused = null;
+
+
+// Forward auth errors from iframe to parent shell
+window.addEventListener('tntd-auth-required', e => {
+  try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'tntd-auth-required', message: (e.detail && e.detail.message) || '' }, '*'); } catch (err) {}
+});
 
 // Sync theme with parent shell
 function applyTheme(t) { document.documentElement.setAttribute("data-theme", t || "dawn"); }

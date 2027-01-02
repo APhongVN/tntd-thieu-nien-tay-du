@@ -1,15 +1,13 @@
 # AUDIT PROMPTS — THIẾU NIÊN TÂY DU (chia 5 mảng đều nhau)
 
-**Repo:** `APhongVN/tntd-thieu-nien-tay-du` (PRIVATE) · branch `main` · commit mốc `dac1318`
-**Tổng quy mô thật (đo từ GitHub tree):** 2.670 file / ~207 MB. Con số repo gồm assets/log/test snapshots nên không thể chia đúng bằng file count thuần; cân bằng ở đây theo 10 hạng mục/mảng, độ sâu review dự kiến và 20% trọng số mỗi agent.
+**Repo:** `APhongVN/tntd-thieu-nien-tay-du` (PUBLIC) · branch `main` · đọc HEAD thực tế trên GitHub tại thời điểm audit
+**Tổng quy mô:** xem GitHub tree của HEAD thực tế (repo đã dọn các artifact mod cũ và bổ sung `TNTD_APP/`). Cân bằng chia mảng theo 10 hạng mục/mảng, độ sâu review dự kiến và 20% trọng số mỗi agent.
 **Nguyên tắc chia:** mỗi prompt = **20% khối lượng review**, **10 hạng mục kiểm định**, **cùng 1 thang điểm 7 trục**, **cùng 1 khung báo cáo**. Không prompt nào được chấm phần của prompt khác.
 
-| # | File prompt | Mảng phụ trách | File phụ trách (đếm thật) | Trọng số |
-|---|---|---|---|---|
 | # | File prompt | Mảng phụ trách | File/module phụ trách (đếm từ GitHub tree) | Trọng số |
 |---|---|---|---|---|
 | 1 | [P1_CORE_KERNEL.md](P1_CORE_KERNEL.md) | Lõi nền: PhongCore, core-api, adapter, DB, GUI framework, build/deploy, kiến trúc | PhongCore **142** + GuardTests **5** + Architecture/Plugin System **9** + build subset | 20% |
-| 2 | [P2_PROGRESSION_COMBAT.md](P2_PROGRESSION_COMBAT.md) | Tu vi 15 cảnh giới, tướng, 40 chiêu, VFX, ActionBar, đột phá, tộc | PhongRpg **41** + PhongSkills **36** + Game Design **17** | 20% |
+| 2 | [P2_PROGRESSION_COMBAT.md](P2_PROGRESSION_COMBAT.md) | Tu vi 15 cảnh giới × 9 tầng, 30 tướng, 120 chiêu, VFX, ActionBar, đột phá, tộc | PhongRpg **41** + PhongSkills **36** + Game Design **17** | 20% |
 | 3 | [P3_ECONOMY_ITEMS_PACK.md](P3_ECONOMY_ITEMS_PACK.md) | Kinh tế, chợ, chế tạo, cường hóa, lore item, resource pack, phát hành | PhongEconomy **52** + PhongCraft **33** + Resource Pack **849** + Releases **89** + asset/license docs | 20% |
 | 4 | [P4_WORLD_NPC_BOSS.md](P4_WORLD_NPC_BOSS.md) | 5 cõi, teleport/RTP, NPC + skin + TextDisplay, Boss + BetterModel, bằng chứng visual | PhongWorld **41** + PhongNpc **26** + PhongBoss **25** + World Building **2** + Test Results **448** | 20% |
 | 5 | [P5_SECURITY_AI_OPS_DOCS.md](P5_SECURITY_AI_OPS_DOCS.md) | AuthMe, PhongGuard/GrimAC, PhongBot AI, PhongOps backup, bí mật, quản trị tài liệu, QA | PhongBot **51** + PhongOps **27** + Documentation **207** (các phần còn lại) + Scripts/Logs/LOGS (evidence) | 20% |

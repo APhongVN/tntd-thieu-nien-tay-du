@@ -6,6 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="/static/assets/tntd_logo.svg">
 <link rel="manifest" href="/static/manifest.json">
 <link rel="stylesheet" href="/static/tokens.css">
+<script src="/static/hub_auth_client.js"></script>
 <script src="/static/vscode_mini_editor.js"></script>
 <script src="/static/model_editor_3d.js"></script>
 <script src="/static/ai_orb.js"></script>
@@ -236,6 +237,7 @@
       <button class="tb-btn" onclick="openPalette()">Ctrl+K Lệnh nhanh</button>
     </div>
     <div style="display:flex;align-items:center;gap:7px">
+      <button class="tb-btn" id="btnAuth" onclick="showAuthModal()">🔐 Khóa API</button>
       <button class="tb-btn" onclick="toggleAlerts()">🔔 <span id="alertCount"></span></button>
       <div class="avatar" title="Owner · RBAC + 2FA" onclick="goView('secrets')">AP</div>
     </div>
@@ -671,13 +673,38 @@
 
     <!-- 16. SECRETS & AUDIT -->
     <section id="view-secrets" class="view">
-      <div class="card"><div class="card-title"><span>Encrypted Vault (AES-256-GCM)</span><button class="btn accent" onclick="setupTotp()">Thiết lập 2FA</button></div><table><thead><tr><th>Key</th><th>Mô tả</th><th>Trạng thái</th><th></th></tr></thead><tbody id="secTbody"></tbody></table></div>
+      <div class="card" id="authCard">
+        <div class="card-title"><span>🔐 Xác thực đầu vào Hub (API Key + 2FA TOTP)</span><button class="btn" onclick="loadAuthStatus()">↻</button></div>
+        <div id="authStatus" class="btn-row" style="margin-bottom:8px"></div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="showAuthModal()">Nhập API Key / 2FA</button>
+          <button class="btn accent" onclick="setupTotp()">Thiết lập 2FA TOTP</button>
+          <button class="btn danger" onclick="rotateApiKey()">Tạo lại HUB_API_KEY</button>
+        </div>
+        <div class="kpi-sub" style="margin-top:6px">Localhost (127.0.0.1) được tin cậy; mọi truy cập qua LAN/Radmin/reverse proxy bắt buộc gửi <code>X-API-Key</code> (hoặc <code>Authorization: Bearer</code>) và mã <code>X-TOTP-Code</code> khi đã bật 2FA.</div>
+      </div>
+      <div class="card"><div class="card-title"><span>Encrypted Vault (AES-256-GCM · Windows DPAPI)</span><button class="btn accent" onclick="setupTotp()">Thiết lập 2FA</button></div><table><thead><tr><th>Key</th><th>Mô tả</th><th>Trạng thái</th><th></th></tr></thead><tbody id="secTbody"></tbody></table></div>
       <div class="card"><div class="card-title"><span>Audit Log</span><button class="btn" onclick="loadAudit()">↻</button></div><div style="max-height:230px;overflow-y:auto"><table><thead><tr><th>Thời gian</th><th>Tác nhân</th><th>Hành động</th><th>Chi tiết</th></tr></thead><tbody id="auditTbody"></tbody></table></div></div>
     </section>
   </main>
 </div>
 <div id="alertMenu"><strong style="font-size:12px;color:var(--gold)">Cảnh báo từ Đội ngũ AI</strong><div id="alertList" style="margin-top:6px;font-size:12px"></div></div>
 <div class="modal-bg" id="paletteBg" onclick="if(event.target===this)this.classList.remove('open')"><div class="modal-card"><input id="paletteInput" data-no-expand placeholder="Đi tới mục hoặc thao tác nhanh…" oninput="renderPalette()"><div id="paletteList" style="margin-top:8px;max-height:260px;overflow-y:auto"></div></div></div>
+<div class="modal-bg" id="authModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card" style="width:min(480px,94vw)">
+    <div class="card-title"><span>🔐 Xác thực Hub</span><button class="btn" onclick="document.getElementById('authModal').classList.remove('open')">Đóng</button></div>
+    <div class="kpi-sub" style="margin-bottom:8px">Nhập khóa truy cập (X-API-Key) và mã 2FA 6 số nếu Hub bật TOTP. Trình duyệt local trên máy chủ không cần nhập.</div>
+    <label>API Key (HUB_API_KEY)</label>
+    <input id="authApiKey" type="password" autocomplete="off" placeholder="tntd_...">
+    <label style="margin-top:8px">Mã 2FA (6 số · tùy chọn nếu chưa bật TOTP)</label>
+    <input id="authTotpCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456">
+    <div id="authModalErr" class="kpi-sub" style="color:var(--err);margin-top:6px"></div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn primary" onclick="applyAuthModal()">Lưu &amp; kiểm tra</button>
+      <button class="btn" onclick="clearAuthAndReload()">Xóa khóa đã lưu</button>
+    </div>
+  </div>
+</div>
 <div id="toast"><div id="toastMsg"></div><div id="toastBar"></div></div>
 
 <script>
@@ -726,7 +753,7 @@ function goView(v){
   if(v==='discord') loadDiscord();
   if(v==='taskmgr') loadTaskMgr();
   if(v==='backup') loadBackups();
-  if(v==='secrets'){ loadSecrets(); loadAudit(); }
+  if(v==='secrets'){ loadSecrets(); loadAudit(); loadAuthStatus(); }
 }
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>goView(b.dataset.view));
 
@@ -1123,6 +1150,51 @@ function renderIpTable(){
   </tr>`).join('')||'<tr><td colspan="4" class="kpi-sub">Không có IP phù hợp.</td></tr>';
 }
 
+
+// INBOUND AUTH CLIENT UI
+function showAuthModal(msg){
+  try { const k=document.getElementById('authApiKey'); if(k&&window.tntdAuth) k.value=window.tntdAuth.getKey(); const tc=document.getElementById('authTotpCode'); if(tc&&window.tntdAuth) tc.value=window.tntdAuth.getTotp(); } catch(e){}
+  const err=document.getElementById('authModalErr'); if(err) err.textContent=msg||'';
+  document.getElementById('authModal').classList.add('open');
+  setTimeout(()=>{ try{document.getElementById('authApiKey').focus();}catch(e){} },50);
+}
+function clearAuthAndReload(){ if(window.tntdAuth) window.tntdAuth.clear(); location.reload(); }
+async function applyAuthModal(){
+  const k=document.getElementById('authApiKey').value.trim(), c=document.getElementById('authTotpCode').value.trim();
+  const err=document.getElementById('authModalErr');
+  if(window.tntdAuth){ window.tntdAuth.setKey(k); if(c) window.tntdAuth.setTotp(c); else window.tntdAuth.setTotp(''); }
+  try {
+    const res=await fetch('/api/auth/status');
+    if(!res.ok){ const j=await res.json().catch(()=>({})); err.textContent=(j.detail||('HTTP '+res.status)); return; }
+    if(c){ const vr=await fetch('/api/security/totp/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c})}); if(!vr.ok){ err.textContent='Mã 2FA không đúng hoặc đã hết hạn'; return; } }
+    toast('Xác thực Hub thành công'); document.getElementById('authModal').classList.remove('open'); loadAuthStatus(); connectWS(); loadConsole();
+  } catch(e){ err.textContent='Không kết nối được Hub: '+e.message; }
+}
+async function loadAuthStatus(){
+  const el=document.getElementById('authStatus'); if(!el) return;
+  try {
+    const d=await(await fetch('/api/auth/status')).json();
+    const vk=d.vault_key||{};
+    el.innerHTML=[
+      `<span class="badge ${d.loopback?'info':'ok'}">${d.loopback?'Truy cập local':'Truy cập từ xa'}</span>`,
+      `<span class="badge ${d.api_key_configured?'ok':'warn'}">HUB_API_KEY: ${d.api_key_configured?'Đã tạo':'Chưa tạo'}</span>`,
+      `<span class="badge ${d.totp_configured?'ok':'warn'}">2FA TOTP: ${d.totp_configured?'Đã bật':'Chưa bật'}</span>`,
+      `<span class="badge ${vk.protection&&vk.protection.startsWith('windows-dpapi')?'ok':'warn'}">Vault key: ${escHtml(vk.protection||'?')}</span>`,
+    ].join(' ');
+  } catch(e){ el.innerHTML='<span class="badge warn">Không đọc được trạng thái xác thực</span>'; }
+}
+async function rotateApiKey(){
+  if(!confirm('Tạo HUB_API_KEY mới? Mọi client đang dùng khóa cũ sẽ bị từ chối.')) return;
+  const d=await(await fetch('/api/auth/api-key/rotate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({confirmed:true})})).json();
+  if(!d.ok){ toast(d.detail||'Lỗi tạo khóa'); return; }
+  if(window.tntdAuth) window.tntdAuth.setKey(d.api_key);
+  showAuthModal('Khóa mới (sao chép ngay): '+d.api_key);
+  try{ navigator.clipboard.writeText(d.api_key); }catch(e){}
+  toast('Đã tạo khóa mới & sao chép vào clipboard'); loadAuthStatus();
+}
+window.addEventListener('tntd-auth-required', e => showAuthModal((e.detail&&e.detail.message)||'Cần xác thực API Key'));
+window.addEventListener('message', e => { if(e.data && e.data.type==='tntd-auth-required') showAuthModal(e.data.message||'Cần xác thực API Key'); });
+
 // MULTI-AGENT AI TEAM + TRAINING
 let aiTeam=[];
 async function loadAiTeam(){
@@ -1212,7 +1284,7 @@ function openPalette(){ document.getElementById('paletteBg').classList.add('open
 function renderPalette(){ const q=document.getElementById('paletteInput').value.toLowerCase(); document.getElementById('paletteList').innerHTML=PALETTE.filter(x=>x[0].toLowerCase().includes(q)).map(x=>`<div class="cmd-opt" onclick="document.getElementById('paletteBg').classList.remove('open');PALETTE.find(z=>z[0]==='${x[0]}')[1]()">${x[0]}</div>`).join(''); }
 addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();} });
 
-function connectWS(){ const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws/live`); ws.onopen=()=>document.getElementById('sync-dot').classList.remove('off'); ws.onmessage=ev=>{ const m=JSON.parse(ev.data); applyOverview(m.data); if(m.console_dirty)loadConsole(); }; ws.onclose=()=>{ document.getElementById('sync-dot').classList.add('off'); document.getElementById('sync-text').textContent='Đang nối lại…'; setTimeout(connectWS,2500); }; }
+function connectWS(){ const _wu=(window.tntdAuth?window.tntdAuth.buildWsUrl(`/ws/live`):'/ws/live'); const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}${_wu}`); ws.onopen=()=>document.getElementById('sync-dot').classList.remove('off'); ws.onmessage=ev=>{ const m=JSON.parse(ev.data); applyOverview(m.data); if(m.console_dirty)loadConsole(); }; ws.onclose=()=>{ document.getElementById('sync-dot').classList.add('off'); document.getElementById('sync-text').textContent='Đang nối lại…'; setTimeout(connectWS,2500); }; }
 
 runBoot();
 loadCommands(); loadConsole(); loadRadmin();

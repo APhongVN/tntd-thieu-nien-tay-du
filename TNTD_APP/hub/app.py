@@ -28,7 +28,7 @@ from typing import Any, Deque, Dict, List, Optional
 import httpx
 import psutil
 import pyotp
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -42,13 +42,16 @@ from . import npc_gui_layouts as npc_gui
 from . import model_commands as mcmd
 from .security_translator import build_security_feeds
 from . import v7_helpers as v7h
+from . import auth as hub_auth
+from . import system_ops
+from . import model_ops
 
 APP_DIR = Path(__file__).resolve().parent
 STATIC_DIR = APP_DIR / "static"
 DATA_DIR = APP_DIR / "data"
 ROOT_DIR = APP_DIR.parent
 
-WORKSPACE = Path(os.environ.get("TNTD_WORKSPACE", str(Path.home() / "Desktop" / "TNTD_WORKSPACE")))
+WORKSPACE = Path(os.environ.get("TNTD_WORKSPACE", r"C:\Users\ASUS\Desktop\TNTD_WORKSPACE"))
 PROJECTS_DIR = WORKSPACE / "PROJECTS"
 RELEASES_DIR = WORKSPACE / "RELEASES"
 SCRIPTS_DIR = WORKSPACE / "SCRIPTS"
@@ -388,6 +391,11 @@ vault = SecretsVault()
 pack_svc = PackHostService(PACK_DIR, SERVER_PROPS, PACK_DIST_DIR, port=8126)
 app = FastAPI(title="TNTD Control Hub", version="3.0.0")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+hub_auth.install_auth_middleware(app, vault)
+try:
+    hub_auth.ensure_hub_api_key(vault)
+except Exception:
+    pass
 
 telemetry_history: Deque[Dict[str, Any]] = deque(maxlen=40)
 download_jobs: Dict[str, Dict[str, Any]] = {}
@@ -598,6 +606,19 @@ class NodeInput(BaseModel):
     host: str
 
 
+class AgentTelemetryInput(BaseModel):
+    node_id: str = "local-win11"
+    hostname: str = ""
+    ts: Optional[float] = None
+    cpu_pct: Optional[float] = None
+    ram_pct: Optional[float] = None
+    drives: List[Dict[str, Any]] = []
+    ports: Dict[str, Any] = {}
+    java_procs: List[Dict[str, Any]] = []
+    server_port: Optional[int] = None
+    version: str = ""
+
+
 # --- Core & Boot Check Routes ---
 @app.get("/")
 def index():
@@ -624,7 +645,21 @@ def boot_checks():
 
 @app.get("/api/overview")
 def api_overview():
-    return build_overview()
+    ov = build_overview()
+    # Include live telemetry from remote/LAN node agents (if any) for visibility.
+    try:
+        data = _load_agent_telemetry()
+        now = time.time()
+        ov["agent_nodes"] = [
+            {"node_id": nid, "online": (now - float(rec.get("received_ts") or 0)) <= 30.0,
+             "age_sec": round(max(0.0, now - float(rec.get("received_ts") or 0)), 1),
+             "cpu_pct": rec.get("cpu_pct"), "ram_pct": rec.get("ram_pct"),
+             "java_procs": len(rec.get("java_procs") or [])}
+            for nid, rec in data.items()
+        ]
+    except Exception:
+        ov["agent_nodes"] = []
+    return ov
 
 
 @app.get("/api/nodes")
@@ -643,6 +678,40 @@ def api_add_node(body: NodeInput):
     save_json_file(NODES_FILE, nodes)
     write_audit_event("node.add", detail=body.name)
     return {"ok": True, "nodes": nodes}
+
+
+# --- Node Agent Telemetry Ingest (for LAN/VPS agents) ---
+AGENT_TELEMETRY_FILE = ROOT_DIR / ".vault" / "agent_telemetry.json"
+
+
+def _load_agent_telemetry() -> Dict[str, Any]:
+    data = load_json_file(AGENT_TELEMETRY_FILE, {})
+    return data if isinstance(data, dict) else {}
+
+
+@app.post("/api/agent/telemetry")
+def api_agent_telemetry(body: AgentTelemetryInput):
+    data = _load_agent_telemetry()
+    rec = body.model_dump()
+    rec["received_at"] = datetime.now(timezone.utc).isoformat()
+    rec["received_ts"] = time.time()
+    now_local = time.time()
+    if not rec.get("ts") or abs(now_local - float(rec.get("ts") or 0)) > 300:
+        rec["ts"] = round(now_local, 3)
+    data[body.node_id] = rec
+    save_json_file(AGENT_TELEMETRY_FILE, data)
+    return {"ok": True, "node_id": body.node_id, "received_at": rec["received_at"]}
+
+
+@app.get("/api/agent/telemetry")
+def api_agent_telemetry_list():
+    data = _load_agent_telemetry()
+    now = time.time()
+    nodes = []
+    for nid, rec in data.items():
+        age = round(max(0.0, now - float(rec.get("received_ts") or 0)), 1)
+        nodes.append({"node_id": nid, "online": age <= 30, "age_sec": age, **{k: v for k, v in rec.items() if k not in ("received_ts",)}})
+    return {"nodes": nodes, "count": len(nodes)}
 
 
 # --- Server Control & Console ---
@@ -1443,92 +1512,24 @@ def api_chat_stream(limit: int = 120):
     return {"messages": out[-limit:], "alerts": list(ai_ag.ANOMALY_ALERTS)[:15]}
 
 
-# --- Task Manager & Safe RAM Cleaner ---
-IDLE_SAFE_IGNORE = {
-    "system", "idle", "registry", "smss.exe", "csrss.exe", "wininit.exe", "services.exe",
-    "lsass.exe", "svchost.exe", "winlogon.exe", "explorer.exe", "dwm.exe", "fontdrvhost.exe",
-    "conhost.exe", "msedge.exe", "chrome.exe", "code.exe", "antigravity.exe", "python.exe",
-    "pythonw.exe", "java.exe", "javaw.exe", "audiodg.exe", "sihost.exe", "ctfmon.exe",
-    "runtimebroker.exe", "searchhost.exe", "startmenuexperiencehost.exe", "shellexperiencehost.exe",
-    "textinputhost.exe", "defender", "msmpeng.exe", "securityhealthservice.exe", "taskmgr.exe",
-    "wmiprvse.exe", "spoolsv.exe",
-}
-
-
+# --- Task Manager & Safe RAM Cleaner (logic in hub.system_ops) ---
 @app.get("/api/system/idle-apps")
 def api_idle_apps():
-    """Return non-critical background apps / idle Gradle daemons safe to review and close."""
-    candidates = []
-    for p in psutil.process_iter(["pid", "name", "cmdline", "memory_info", "cpu_percent"]):
-        try:
-            name = (p.info["name"] or "")
-            low = name.lower()
-            cmd = " ".join(p.info["cmdline"] or []).lower()
-            mb = round((p.info["memory_info"].rss if p.info["memory_info"] else 0) / (1024 ** 2), 1)
-            if mb < 30:
-                continue
-            reason = None
-            if "java" in low and "gradle" in cmd and "daemon" in cmd:
-                reason = "Gradle daemon đang rảnh"
-            elif low not in IDLE_SAFE_IGNORE and p.info["pid"] != os.getpid() and (p.info["cpu_percent"] or 0.0) < 2.0:
-                if not any(k in low for k in ("win", "sys", "drv", "nv", "amd", "intel", "realtek", "asus", "defender")):
-                    reason = "App nền tiêu tốn RAM (CPU ~0%)"
-            if reason:
-                candidates.append({"pid": p.info["pid"], "name": name, "ram_mb": mb, "cpu_pct": round(p.info["cpu_percent"] or 0.0, 1), "reason": reason})
-        except (psutil.NoSuchProcess, psutil.AccessDenied):
-            continue
-    candidates.sort(key=lambda x: x["ram_mb"], reverse=True)
-    return {"apps": candidates[:25]}
+    return {"apps": system_ops.list_idle_apps()}
 
 
 @app.post("/api/system/kill-batch")
 def api_kill_batch(body: RecycleInput):
-    """Safely close user-selected PIDs passed as string list."""
     if not body.confirmed:
         raise HTTPException(status_code=400, detail="Cần xác nhận.")
-    closed, freed = [], 0.0
-    for pid_s in body.paths:
-        try:
-            pid = int(pid_s)
-            if pid == os.getpid():
-                continue
-            p = psutil.Process(pid)
-            freed += p.memory_info().rss / (1024 ** 2)
-            nm = p.name()
-            p.terminate()
-            closed.append(f"{nm} ({pid})")
-        except Exception:
-            continue
-    write_audit_event("system.kill_batch", detail=f"closed={len(closed)}, est={round(freed,1)}MB")
-    return {"ok": True, "closed": closed, "est_freed_mb": round(freed, 1)}
+    res = system_ops.kill_batch(body.paths)
+    write_audit_event("system.kill_batch", detail=f"closed={len(res['closed'])}, est={res['est_freed_mb']}MB")
+    return res
 
 
 @app.get("/api/system/processes")
 def api_processes():
-    procs = []
-    for p in psutil.process_iter(["pid", "name", "cmdline", "memory_info", "cpu_percent"]):
-        try:
-            mem = p.info["memory_info"].rss if p.info["memory_info"] else 0
-            mb = round(mem / (1024 ** 2), 1)
-            if mb < 25:
-                continue
-            name = p.info["name"] or ""
-            cmd = " ".join(p.info["cmdline"] or []).lower()
-            tag = "Hệ thống"
-            if "java" in name.lower() and "paper" in cmd:
-                tag = "Paper Server"
-            elif "java" in name.lower() and "gradle" in cmd:
-                tag = "Gradle Daemon"
-            elif "python" in name.lower() and ("uvicorn" in cmd or "node_agent" in cmd):
-                tag = "TNTD Hub"
-            procs.append({
-                "pid": p.info["pid"], "name": name, "tag": tag,
-                "ram_mb": mb, "cpu_pct": round(p.info["cpu_percent"] or 0.0, 1),
-            })
-        except (psutil.NoSuchProcess, psutil.AccessDenied):
-            continue
-    procs.sort(key=lambda x: x["ram_mb"], reverse=True)
-    return {"processes": procs[:35]}
+    return {"processes": system_ops.list_processes()}
 
 
 @app.post("/api/system/kill/{pid}")
@@ -1549,38 +1550,9 @@ def api_kill_pid(pid: int, body: ConfirmBody):
 
 @app.post("/api/system/clean-ram")
 def api_clean_ram():
-    before = psutil.virtual_memory().available
-    gc.collect()
-    stopped_gradle = 0
-    trimmed = 0
-    for p in psutil.process_iter(["pid", "name", "cmdline"]):
-        try:
-            cmd = " ".join(p.info["cmdline"] or []).lower()
-            if "java" in (p.info["name"] or "").lower() and "gradle" in cmd and "daemon" in cmd:
-                p.terminate()
-                stopped_gradle += 1
-        except (psutil.NoSuchProcess, psutil.AccessDenied):
-            continue
-    if os.name == "nt":
-        psapi = ctypes.windll.psapi
-        k32 = ctypes.windll.kernel32
-        for p in psutil.process_iter(["pid", "name"]):
-            try:
-                nm = (p.info["name"] or "").lower()
-                if nm in ("system", "idle", "registry", "smss.exe", "csrss.exe"):
-                    continue
-                handle = k32.OpenProcess(0x0500, False, p.info["pid"])  # PROCESS_QUERY_INFORMATION|SET_QUOTA
-                if handle:
-                    if psapi.EmptyWorkingSet(handle):
-                        trimmed += 1
-                    k32.CloseHandle(handle)
-            except Exception:
-                continue
-    time.sleep(0.4)
-    after = psutil.virtual_memory().available
-    freed_mb = max(0.0, round((after - before) / (1024 ** 2), 1))
-    write_audit_event("system.clean_ram", detail=f"freed={freed_mb}MB, gradle={stopped_gradle}, trimmed={trimmed}")
-    return {"ok": True, "freed_mb": freed_mb, "stopped_gradle": stopped_gradle, "trimmed_procs": trimmed}
+    res = system_ops.clean_ram()
+    write_audit_event("system.clean_ram", detail=f"freed={res['freed_mb']}MB, gradle={res['stopped_gradle']}, trimmed={res['trimmed_procs']}")
+    return res
 
 
 # --- GUI Studio Pro ---
@@ -2106,6 +2078,59 @@ async def api_discord_test(body: DiscordTestInput):
         return {"ok": False, "error": str(e)}
 
 
+# --- Inbound Auth / 2FA info ---
+@app.get("/api/auth/status")
+def api_auth_status(request: Request):
+    totp_configured = bool((vault.get_secret("TOTP_SECRET") or "").strip())
+    key_configured = bool(hub_auth.get_hub_api_key(vault))
+    info = getattr(request.state, "auth", {}) or {}
+    return {
+        "ok": True,
+        "loopback": bool(info.get("loopback")),
+        "auth_required_for_remote": True,
+        "api_key_configured": key_configured,
+        "totp_configured": totp_configured,
+        "totp_required": hub_auth.require_totp_enabled() or totp_configured,
+        "vault_key": vault.key_status(),
+    }
+
+
+class TotpVerifyInput(BaseModel):
+    code: str
+
+
+@app.post("/api/security/totp/verify")
+def api_totp_verify(body: TotpVerifyInput):
+    ok = hub_auth.verify_totp(vault, body.code)
+    if not ok:
+        raise HTTPException(status_code=401, detail="Mã 2FA không đúng hoặc đã hết hạn.")
+    return {"ok": True}
+
+
+class ApiKeyRotateInput(BaseModel):
+    confirmed: bool = False
+
+
+@app.post("/api/auth/api-key/rotate")
+def api_rotate_api_key(body: ApiKeyRotateInput):
+    if not body.confirmed:
+        raise HTTPException(status_code=400, detail="Cần xác nhận.")
+    new_key = hub_auth.ensure_hub_api_key(vault, rotate=True)
+    write_audit_event("auth.api_key.rotate", actor="owner", detail="HUB_API_KEY")
+    return {"ok": True, "api_key": new_key, "msg": "Đã tạo HUB_API_KEY mới — sao lưu ngay vì chỉ hiển thị một lần."}
+
+
+@app.post("/api/security/totp/setup")
+def api_totp_setup():
+    existing = vault.get_secret("TOTP_SECRET")
+    sec = existing or pyotp.random_base32()
+    if not existing:
+        vault.set_secret("TOTP_SECRET", sec)
+    uri = pyotp.TOTP(sec).provisioning_uri(name="owner@thieunientaydu.vn", issuer_name="TNTD Control Hub")
+    write_audit_event("security.totp.view")
+    return {"ok": True, "configured": True, "issuer": "TNTD Control Hub", "provisioning_uri": uri}
+
+
 # --- Secrets, Security (2FA / RBAC) & Audit ---
 @app.get("/api/secrets")
 def api_secrets():
@@ -2126,15 +2151,6 @@ def api_secrets_del(key: str):
     return {"ok": True}
 
 
-@app.post("/api/security/totp/setup")
-def api_totp_setup():
-    existing = vault.get_secret("TOTP_SECRET")
-    sec = existing or pyotp.random_base32()
-    if not existing:
-        vault.set_secret("TOTP_SECRET", sec)
-    uri = pyotp.TOTP(sec).provisioning_uri(name="owner@thieunientaydu.vn", issuer_name="TNTD Control Hub")
-    write_audit_event("security.totp.view")
-    return {"ok": True, "configured": True, "issuer": "TNTD Control Hub", "provisioning_uri_hint": uri[:28] + "… (đã lưu Vault)"}
 
 
 @app.get("/api/audit/events")
@@ -2154,6 +2170,11 @@ def api_audit_events(limit: int = 40):
 # --- Live WebSocket ---
 @app.websocket("/ws/live")
 async def ws_live(ws: WebSocket):
+    try:
+        await hub_auth.authorize_websocket(ws, vault)
+    except HTTPException:
+        await ws.close(code=4401)
+        return
     await ws.accept()
     last_ver = -1
     try:
