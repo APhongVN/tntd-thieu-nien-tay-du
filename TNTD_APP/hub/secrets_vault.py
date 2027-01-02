@@ -104,6 +104,7 @@ class SecretsVault:
 
         if _dpapi_available():
             if self.dpapi_key_file.exists():
+                # NEVER silently overwrite a protected key on decrypt failure: it is the only key to secrets.gcm.
                 try:
                     raw = _dpapi_unprotect(self.dpapi_key_file.read_bytes())
                     if len(raw) == 32:
@@ -115,8 +116,13 @@ class SecretsVault:
                         self.key_protection = "windows-dpapi"
                         self._key_cache = data
                         return data
-                except Exception:
-                    pass
+                    raise ValueError("Khóa giải mã DPAPI sai độ dài (cần 32 byte).")
+                except Exception as ex:
+                    raise RuntimeError(
+                        "Không giải mã được vault.key.dpapi bằng Windows DPAPI của tài khoản hiện tại. "
+                        "Không ghi đè khóa cũ để tránh mất secrets.gcm. Hãy chạy Hub dưới đúng tài khoản Windows đã tạo khóa, "
+                        "hoặc khôi phục bản sao vault.key.dpapi/vault.key tương ứng."
+                    ) from ex
             if self.key_file.exists():
                 # Legacy vault.key: decode, migrate into DPAPI, then remove legacy key.
                 raw = self._decode_file_key(self.key_file.read_bytes())

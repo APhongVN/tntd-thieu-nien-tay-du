@@ -14,18 +14,31 @@ import hmac
 import ipaddress
 import os
 import secrets
+import time
 from typing import Any, Dict, Optional
 
 import pyotp
 from fastapi import HTTPException, Request, status
 
+_WS_TICKETS: Dict[str, Dict[str, Any]] = {}
 
-def is_loopback(host: Optional[str]) -> bool:
+
+def require_auth_enabled() -> bool:
+    """When TNTD_REQUIRE_AUTH=1 every request (even loopback/proxied) needs API key auth."""
+    flag = (os.environ.get("TNTD_REQUIRE_AUTH") or "").strip().lower()
+    return flag in ("1", "true", "yes", "on")
+
+
+def is_loopback(host: Optional[str], allow_testclient: Optional[bool] = None) -> bool:
     if not host:
         return False
     h = host.strip().split("%", 1)[0]
-    if h in ("localhost", "testclient"):
+    if h == "localhost":
         return True
+    if h == "testclient":
+        if allow_testclient is None:
+            allow_testclient = (os.environ.get("TNTD_ALLOW_TESTCLIENT") or "").strip().lower() in ("1", "true", "yes", "on")
+        return bool(allow_testclient)
     try:
         return ipaddress.ip_address(h).is_loopback
     except ValueError:
@@ -112,32 +125,38 @@ def authorize_request(request: Request, vault) -> Dict[str, Any]:
     loopback = is_loopback(client_host)
     creds = extract_request_credentials(request)
     expected_key = get_hub_api_key(vault)
-    path = request.url.path or ""
+    path = request.url.path or "/"
+    method = (request.method or "GET").upper()
+    require_auth = require_auth_enabled()
 
     node_ok = False
-    if not loopback:
-        # Node agents may authenticate with their own token on agent endpoints.
+    # Node agent token is scoped to a single telemetry-ingest endpoint and method.
+    if path == "/api/agent/telemetry" and method == "POST":
         node_token = (request.headers.get("x-node-token") or "").strip()
         expected_node = get_node_token(vault)
-        node_ok = bool(path.startswith("/api/agent/") and expected_node and node_token and _safe_eq(node_token, expected_node))
-        if not node_ok:
-            if not expected_key:
-                raise HTTPException(
-                    status_code=status.HTTP_401_UNAUTHORIZED,
-                    detail="Hub đang mở ngoài localhost nhưng chưa tạo HUB_API_KEY. Hãy tạo khóa trong Vault/Settings trước khi mở LAN.",
-                )
-            if not creds["api_key"] or not _safe_eq(creds["api_key"], expected_key):
-                raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Thiếu hoặc sai X-API-Key / Bearer token.")
+        node_ok = bool(expected_node and node_token and _safe_eq(node_token, expected_node))
 
-    # If a TOTP secret exists and TOTP is enforced, require a valid code (non-loopback always, loopback when enforced).
-    # Node-agent endpoints authenticate by X-Node-Token and are exempt from user TOTP.
-    enforce_totp = require_totp_enabled()
+    if node_ok:
+        return {"client_host": client_host, "loopback": loopback, "api_key_present": False, "totp_used": False, "node_agent": True}
+
+    # Behind a same-host reverse proxy, client.host is 127.0.0.1; TNTD_REQUIRE_AUTH=1 forces key/TOTP anyway.
+    if (not loopback) or require_auth:
+        if not expected_key:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Hub đang yêu cầu xác thực nhưng chưa tạo HUB_API_KEY. Hãy tạo khóa trong Vault/Settings trước khi mở LAN/proxy.",
+            )
+        if not creds["api_key"] or not _safe_eq(creds["api_key"], expected_key):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Thiếu hoặc sai X-API-Key / Bearer token.")
+
+    # TOTP: required for remote requests, when TOTP is enforced, or when TNTD_REQUIRE_AUTH=1 (proxy-safe).
+    enforce_totp = require_totp_enabled() or require_auth
     totp_secret_exists = bool((vault.get_secret("TOTP_SECRET") or "").strip())
-    if totp_secret_exists and not node_ok and (not loopback or enforce_totp):
+    if totp_secret_exists and (not loopback or enforce_totp):
         if not verify_totp(vault, creds["totp"]):
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Thiếu hoặc sai mã 2FA (X-TOTP-Code).")
 
-    return {"client_host": client_host, "loopback": loopback, "api_key_present": bool(creds["api_key"]), "totp_used": bool(creds["totp"]), "node_agent": node_ok}
+    return {"client_host": client_host, "loopback": loopback, "api_key_present": bool(creds["api_key"]), "totp_used": bool(creds["totp"]), "node_agent": False}
 
 
 def _is_public_path(path: str, method: str) -> bool:
@@ -169,21 +188,48 @@ def install_auth_middleware(app, vault) -> None:
 
 
 async def authorize_websocket(ws, vault) -> Dict[str, Any]:
-    """Authenticate a WebSocket handshake using query params (?api_key=&totp=) or headers."""
+    """Authenticate a WebSocket handshake using a short-lived ticket or headers (query key kept as fallback)."""
     host = ws.client.host if ws.client else ""
     loopback = is_loopback(host)
     q = ws.query_params
+    ticket = (q.get("ticket") or "").strip()
+    now = time.time()
+    # Purge expired tickets opportunistically.
+    for k in list(_WS_TICKETS.keys()):
+        if now - float(_WS_TICKETS[k].get("issued") or 0) > 30:
+            _WS_TICKETS.pop(k, None)
+    if ticket:
+        rec = _WS_TICKETS.pop(ticket, None)
+        if not rec or (now - float(rec.get("issued") or 0)) > 20:
+            raise HTTPException(status_code=401, detail="WebSocket ticket không hợp lệ hoặc đã hết hạn.")
+        if rec.get("host") and rec.get("host") != host:
+            # Proxied handshake may change host between ticket issue and WS connect; ticket single-use + short TTL remains authoritative.
+            pass
+        return {"client_host": host, "loopback": loopback, "ticket": True}
+
     api_key = (q.get("api_key") or ws.headers.get("x-api-key") or "").strip()
     auth = (ws.headers.get("authorization") or "").strip()
     if not api_key and auth.lower().startswith("bearer "):
         api_key = auth[7:].strip()
     totp = (q.get("totp") or ws.headers.get("x-totp-code") or "").strip()
     expected_key = get_hub_api_key(vault)
-    if not loopback:
+    require_auth = require_auth_enabled()
+    if (not loopback) or require_auth:
         if not expected_key or not api_key or not _safe_eq(api_key, expected_key):
             raise HTTPException(status_code=401, detail="WebSocket yêu cầu API key hợp lệ.")
     totp_secret_exists = bool((vault.get_secret("TOTP_SECRET") or "").strip())
-    if totp_secret_exists and (not loopback or require_totp_enabled()):
+    if totp_secret_exists and (not loopback or require_totp_enabled() or require_auth):
         if not verify_totp(vault, totp):
             raise HTTPException(status_code=403, detail="WebSocket yêu cầu mã TOTP hợp lệ.")
-    return {"client_host": host, "loopback": loopback}
+    return {"client_host": host, "loopback": loopback, "ticket": False}
+
+
+def issue_ws_ticket() -> str:
+    ticket = secrets.token_urlsafe(24)
+    _WS_TICKETS[ticket] = {"issued": time.time()}
+    # Cap memory usage.
+    if len(_WS_TICKETS) > 200:
+        oldest = sorted(_WS_TICKETS.items(), key=lambda kv: kv[1].get("issued", 0))[:50]
+        for k, _ in oldest:
+            _WS_TICKETS.pop(k, None)
+    return ticket

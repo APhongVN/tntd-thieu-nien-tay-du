@@ -681,7 +681,7 @@
           <button class="btn accent" onclick="setupTotp()">Thiết lập 2FA TOTP</button>
           <button class="btn danger" onclick="rotateApiKey()">Tạo lại HUB_API_KEY</button>
         </div>
-        <div class="kpi-sub" style="margin-top:6px">Localhost (127.0.0.1) được tin cậy; mọi truy cập qua LAN/Radmin/reverse proxy bắt buộc gửi <code>X-API-Key</code> (hoặc <code>Authorization: Bearer</code>) và mã <code>X-TOTP-Code</code> khi đã bật 2FA.</div>
+        <div class="kpi-sub" style="margin-top:6px">Localhost (127.0.0.1) được tin cậy mặc định; mọi truy cập qua LAN/Radmin/reverse proxy bắt buộc gửi <code>X-API-Key</code> (hoặc <code>Authorization: Bearer</code>) và mã <code>X-TOTP-Code</code> khi đã bật 2FA. Khi đặt sau Nginx/Caddy/Cloud Tunnel cùng máy, đặt <code>TNTD_REQUIRE_AUTH=1</code> để bắt buộc xác thực cả request từ loopback; nên tắt log query string hoặc dùng ticket WS một lần.</div>
       </div>
       <div class="card"><div class="card-title"><span>Encrypted Vault (AES-256-GCM · Windows DPAPI)</span><button class="btn accent" onclick="setupTotp()">Thiết lập 2FA</button></div><table><thead><tr><th>Key</th><th>Mô tả</th><th>Trạng thái</th><th></th></tr></thead><tbody id="secTbody"></tbody></table></div>
       <div class="card"><div class="card-title"><span>Audit Log</span><button class="btn" onclick="loadAudit()">↻</button></div><div style="max-height:230px;overflow-y:auto"><table><thead><tr><th>Thời gian</th><th>Tác nhân</th><th>Hành động</th><th>Chi tiết</th></tr></thead><tbody id="auditTbody"></tbody></table></div></div>
@@ -1284,7 +1284,19 @@ function openPalette(){ document.getElementById('paletteBg').classList.add('open
 function renderPalette(){ const q=document.getElementById('paletteInput').value.toLowerCase(); document.getElementById('paletteList').innerHTML=PALETTE.filter(x=>x[0].toLowerCase().includes(q)).map(x=>`<div class="cmd-opt" onclick="document.getElementById('paletteBg').classList.remove('open');PALETTE.find(z=>z[0]==='${x[0]}')[1]()">${x[0]}</div>`).join(''); }
 addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();} });
 
-function connectWS(){ const _wu=(window.tntdAuth?window.tntdAuth.buildWsUrl(`/ws/live`):'/ws/live'); const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}${_wu}`); ws.onopen=()=>document.getElementById('sync-dot').classList.remove('off'); ws.onmessage=ev=>{ const m=JSON.parse(ev.data); applyOverview(m.data); if(m.console_dirty)loadConsole(); }; ws.onclose=()=>{ document.getElementById('sync-dot').classList.add('off'); document.getElementById('sync-text').textContent='Đang nối lại…'; setTimeout(connectWS,2500); }; }
+async function connectWS(){
+  let _wu='/ws/live';
+  try {
+    let tk='';
+    if(window.tntdAuth && window.tntdAuth.wsTicket) tk=await window.tntdAuth.wsTicket();
+    if(window.tntdAuth) _wu=window.tntdAuth.buildWsUrl('/ws/live', tk);
+  } catch(e) {}
+  const _acc=(location.protocol==='https:'?'wss':'ws')+'://'+location.host;
+  const ws=new WebSocket(_acc+_wu);
+  ws.onopen=()=>document.getElementById('sync-dot').classList.remove('off');
+  ws.onmessage=ev=>{ const m=JSON.parse(ev.data); applyOverview(m.data); if(m.console_dirty)loadConsole(); };
+  ws.onclose=()=>{ document.getElementById('sync-dot').classList.add('off'); document.getElementById('sync-text').textContent='Đang nối lại…'; setTimeout(connectWS,2500); };
+}
 
 runBoot();
 loadCommands(); loadConsole(); loadRadmin();

@@ -15,15 +15,27 @@
   function getTotp() { try { return sessionStorage.getItem(TOTP_SS) || ''; } catch (e) { return ''; } }
   function setTotp(v) { try { if (v) sessionStorage.setItem(TOTP_SS, v); else sessionStorage.removeItem(TOTP_SS); } catch (e) {} }
   function clear() { setKey(''); setTotp(''); }
-  function buildWsUrl(base) {
+  function buildWsUrl(base, ticket) {
     var q = [];
-    var k = getKey(), t = getTotp();
-    if (k) q.push('api_key=' + encodeURIComponent(k));
-    if (t) q.push('totp=' + encodeURIComponent(t));
+    if (ticket) {
+      q.push('ticket=' + encodeURIComponent(ticket));
+    } else {
+      var k = getKey(), t = getTotp();
+      if (k) q.push('api_key=' + encodeURIComponent(k));
+      if (t) q.push('totp=' + encodeURIComponent(t));
+    }
     return base + (q.length ? (base.indexOf('?') >= 0 ? '&' : '?') + q.join('&') : '');
   }
+  async function wsTicket() {
+    try {
+      var r = await window.fetch('/api/auth/ws-ticket', { method: 'POST' });
+      if (!r.ok) return '';
+      var j = await r.json();
+      return (j && j.ticket) || '';
+    } catch (e) { return ''; }
+  }
 
-  window.tntdAuth = { getKey: getKey, setKey: setKey, getTotp: getTotp, setTotp: setTotp, clear: clear, buildWsUrl: buildWsUrl };
+  window.tntdAuth = { getKey: getKey, setKey: setKey, getTotp: getTotp, setTotp: setTotp, clear: clear, buildWsUrl: buildWsUrl, wsTicket: wsTicket };
 
   if (!origFetch) return;
   window.fetch = async function (input, init) {

@@ -2099,6 +2099,12 @@ class TotpVerifyInput(BaseModel):
     code: str
 
 
+@app.post("/api/auth/ws-ticket")
+def api_ws_ticket(request: Request):
+    # Middleware already authenticated this request (loopback or API key + TOTP when required).
+    return {"ok": True, "ticket": hub_auth.issue_ws_ticket()}
+
+
 @app.post("/api/security/totp/verify")
 def api_totp_verify(body: TotpVerifyInput):
     ok = hub_auth.verify_totp(vault, body.code)
