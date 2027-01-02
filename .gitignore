@@ -1,6 +1,6 @@
-# --- TNTD workspace root .gitignore ---
-# P47 FULL PUSH: chi loai runtime junk + legacy git objects; giu moi thu khac
-# (user yeu cau day TUYET DOI MOI THU, repo private)
+﻿# --- TNTD workspace root .gitignore ---
+# Public source repository: keep plugin/app source, documentation, and pack source.
+# Never track local live server state, worlds, credentials, or machine-specific build caches.
 SECRETS/
 SERVER_PAPER/
 BACKUPS/
@@ -16,23 +16,47 @@ DATAPACKS/
 *.sqlite
 *.hprof
 .env
+.env.*
 __pycache__/
+*.py[cod]
+*.log
+*.tmp
 SCRIPTS/_p47_jar_extract/
 SCRIPTS/ProbePlugin/
-# legacy project copies mang .git rieng (868MB, co object >100MB se bi GitHub tu choi)
+# Legacy Fabric project trees are intentionally excluded from the active public tree.
 PROJECTS/ThieuNienTayDu/
 PROJECTS/TntdBackup/
-# build outputs tam (jar van duoc giu qua RELEASES; build/ chi la artifact cache)
+PROJECTS/.git_merged_backup/
+# Regenerated build products / Gradle state.
 **/build/
 **/.gradle/
+**/run/
+**/verify/
 *~
 DOCUMENTATION/15_COMPREHENSIVE_AUDIT_READONLY/
 !DOCUMENTATION/16_REMEDIATION_TRACKER.md
-PROJECTS/.git_merged_backup/
-config.yml
-plugin.yml
+PROJECTS/**/src/main/resources/config.yml
+PROJECTS/**/src/main/resources/plugin.yml
 /kotlin/
 /com/
 /org/
-/enchants/
 /META-INF/
+/enchants/
+# Local Hub state and user-specific output.
+TNTD_APP/.vault/
+TNTD_APP/dist_pack/
+TNTD_APP/hub_runtime.log
+TNTD_APP/audit_log.jsonl
+TNTD_APP/data/disk_audit_result.json
+TNTD_APP/**/__pycache__/
+TNTD_APP/**/.venv/
+TNTD_APP/**/venv/
+TNTD_APP/**/*.bak
+TNTD_APP/**/*.bak_*
+TNTD_APP/.env
+TNTD_APP/.env.*
+
+# Plugin defaults accidentally extracted from local plugin jars; not source.
+/config.yml
+/plugin.yml
+

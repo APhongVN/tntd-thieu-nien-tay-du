@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "tntd_custom_boss",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "grip",
+      "from": [
+        7.5,
+        0,
+        7.5
+      ],
+      "to": [
+        8.5,
+        8,
+        8.5
+      ],
+      "origin": [
+        8,
+        4,
+        8
+      ]
+    },
+    {
+      "name": "guard",
+      "from": [
+        6,
+        8,
+        7
+      ],
+      "to": [
+        10,
+        9.2,
+        9
+      ],
+      "origin": [
+        8,
+        8.5,
+        8
+      ]
+    },
+    {
+      "name": "blade",
+      "from": [
+        7.2,
+        9.2,
+        7.7
+      ],
+      "to": [
+        8.8,
+        22,
+        8.3
+      ],
+      "origin": [
+        8,
+        12,
+        8
+      ]
+    }
+  ],
+  "outliner": [
+    {
+      "name": "root",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "children": [
+        {
+          "name": "body",
+          "origin": [
+            8,
+            12,
+            8
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "name": "idle",
+      "loop": "loop",
+      "length": 2.0,
+      "animators": {}
+    }
+  ]
+}

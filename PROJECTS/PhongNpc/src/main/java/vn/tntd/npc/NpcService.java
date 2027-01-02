@@ -879,8 +879,13 @@ public final class NpcService implements Listener {
 
     public void openDialogue(Player p, NpcDef d) {
         openNpc.put(p.getUniqueId(), d.id);
-        // P46: Mỗi NPC thực thi thẳng lệnh/GUI chức năng riêng của NPC đó.
-        runAction(p, d.action);
+        // Giao diện GUI riêng cho từng NPC (plugins/PhongNpc/gui.yml) — bấm nút trong GUI để chạy chức năng.
+        NpcGuiLayout layout = NpcGuiLayout.forNpc(plugin, d);
+        if (layout == null || layout.openOnClick) {
+            new NpcGui(plugin, this).openGui(p, d);
+        } else {
+            runAction(p, d.action);
+        }
         try {
             p.getWorld().playSound(p.getLocation(), "ENTITY_VILLAGER_YES", 0.8f, 1.2f);
         } catch (Throwable err) { vn.aphongvn.phong.api.Diag.debug("PhongNpc/src/main/java/vn/tntd/npc/NpcService.java", err); }
@@ -889,6 +894,11 @@ public final class NpcService implements Listener {
     /** Thực thi hành động khi người chơi chọn trong GUI hội thoại (đóng GUI trước khi mở lệnh/GUI khác). */
     public void runAction(Player p, String action) {
         if (p == null) return;
+        if (action != null && action.startsWith("/")) {
+            p.closeInventory();
+            p.performCommand(action.substring(1).trim());
+            return;
+        }
         switch (action == null ? "" : action) {
             case "huongdan":
                 // V2 Gate A2/A7: KHÔNG bắn tường chat tellraw — mở GUI hướng dẫn 54 ô ngay

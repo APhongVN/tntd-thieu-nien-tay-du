@@ -151,29 +151,84 @@ public final class NpcGui {
     }
 
     public void openGui(Player p, NpcService.NpcDef d) {
-        MenuService.Menu menu = base.create(buildTitle(d), SIZE);
+        NpcGuiLayout layout = NpcGuiLayout.forNpc(plugin, d);
+        int size = layout != null ? layout.size : SIZE;
+        String title = layout != null ? NpcGuiLayout.titleFor(d, layout) : buildTitle(d);
+        if (title == null || title.isBlank()) title = buildTitle(d);
+        MenuService.Menu menu = base.create(title, size);
 
-        List<String> headLore = headLore(d);
-        ItemStack head = PlayerHeadUtil.head(p, "§6✦ " + (d == null ? "NPC" : d.name), headLore);
-        menu.getInventory().setItem(HEADER_SLOT, head);
-
-        for (Object[] raw : ACTIONS) {
-            Object[] a = resolveAction(raw);
-            int slot = (Integer) a[0];
-            String act = (String) a[4];
-            @SuppressWarnings("unchecked")
-            List<String> lore = (List<String>) a[3];
-            base.buttonNoDebounce(menu, slot, icon((Material) a[1], (String) a[2], lore), player -> {
-                player.closeInventory();
-                npcs.runAction(player, act);
-            });
+        if (layout != null && layout.headerSlot >= 0 && layout.headerSlot < size && layout.headerMaterial != Material.PLAYER_HEAD) {
+            List<String> hl = new ArrayList<>();
+            for (String s : layout.headerLore) hl.add(NpcGuiLayout.placeholders(s, d));
+            menu.getInventory().setItem(layout.headerSlot, icon(layout.headerMaterial, NpcGuiLayout.placeholders(layout.headerName, d), hl));
+        } else {
+            int hSlot = layout != null ? layout.headerSlot : HEADER_SLOT;
+            String hName = layout != null ? NpcGuiLayout.placeholders(layout.headerName, d) : ("§6✦ " + (d == null ? "NPC" : d.name));
+            List<String> hLore = new ArrayList<>();
+            if (layout != null) {
+                for (String s : layout.headerLore) hLore.add(NpcGuiLayout.placeholders(s, d));
+            } else {
+                hLore.addAll(headLore(d));
+            }
+            ItemStack head = PlayerHeadUtil.head(p, hName, hLore);
+            if (hSlot >= 0 && hSlot < size) menu.getInventory().setItem(hSlot, head);
         }
-        base.buttonNoDebounce(menu, HALL_SLOT, icon(Material.COMPASS, "§6Về Đại Sảnh",
-                List.of("§7Mở /tntd — Đại Sảnh Menu 54 ô")), player -> {
-            player.closeInventory();
-            player.performCommand("tntd");
-        });
-        base.setCloseAt(menu, CLOSE_SLOT);
+
+        boolean hasButtons = layout != null && !layout.buttons.isEmpty();
+        if (hasButtons) {
+            for (NpcGuiLayout.ButtonDef b : layout.buttons) {
+                if (b.slot < 0 || b.slot >= size) continue;
+                List<String> bl = new ArrayList<>();
+                for (String s : b.lore) bl.add(NpcGuiLayout.placeholders(s, d));
+                String bName = NpcGuiLayout.placeholders(b.name, d);
+                final String act = b.action;
+                base.buttonNoDebounce(menu, b.slot, icon(b.material, bName, bl), player -> {
+                    player.closeInventory();
+                    npcs.runAction(player, act);
+                });
+            }
+        } else {
+            for (Object[] raw : ACTIONS) {
+                Object[] a = resolveAction(raw);
+                int slot = (Integer) a[0];
+                if (slot >= size) continue;
+                String act = (String) a[4];
+                @SuppressWarnings("unchecked")
+                List<String> lore = (List<String>) a[3];
+                base.buttonNoDebounce(menu, slot, icon((Material) a[1], (String) a[2], lore), player -> {
+                    player.closeInventory();
+                    npcs.runAction(player, act);
+                });
+            }
+        }
+        if (layout != null) {
+            int hSlot = layout.hallSlot;
+            if (hSlot >= 0 && hSlot < size && hSlot != layout.closeSlot) {
+                List<String> hl = new ArrayList<>();
+                for (String s : layout.hallLore) hl.add(NpcGuiLayout.placeholders(s, d));
+                base.buttonNoDebounce(menu, hSlot, icon(layout.hallMaterial, layout.hallName, hl), player -> {
+                    player.closeInventory();
+                    player.performCommand("tntd");
+                });
+            }
+            int cSlot = layout.closeSlot;
+            if (cSlot >= 0 && cSlot < size) {
+                List<String> cl = new ArrayList<>();
+                for (String s : layout.closeLore) cl.add(NpcGuiLayout.placeholders(s, d));
+                base.buttonNoDebounce(menu, cSlot, icon(layout.closeMaterial, layout.closeName, cl), player -> {
+                    player.closeInventory();
+                });
+            }
+        } else {
+            if (HALL_SLOT < size) {
+                base.buttonNoDebounce(menu, HALL_SLOT, icon(Material.COMPASS, "§6Về Đại Sảnh",
+                        List.of("§7Mở /tntd — Đại Sảnh Menu 54 ô")), player -> {
+                    player.closeInventory();
+                    player.performCommand("tntd");
+                });
+            }
+            if (CLOSE_SLOT < size) base.setCloseAt(menu, CLOSE_SLOT);
+        }
         plugin.core().menus().open(p, menu);
     }
 

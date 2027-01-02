@@ -1,0 +1,163 @@
+/*
+ * TNTD Control Hub — Design Tokens & 3 Instant Themes
+ * Default: Dawn Jade (Light) | Dark: Obsidian Celestial | Accent: Tây Du Gold
+ * Typography: Plus Jakarta Sans (UI + tabular-nums), Cinzel / Be Vietnam Pro (accent), JetBrains Mono (code/console)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root,
+[data-theme="dawn"] {
+  --bg: #F8FAFC;
+  --bg-ambient: radial-gradient(circle at 8% 12%, rgba(233, 196, 106, 0.12), transparent 38%),
+                radial-gradient(circle at 92% 88%, rgba(142, 202, 230, 0.14), transparent 40%);
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --text-soft: #64748B;
+  --gold: #B45309;
+  --gold-raw: #E9C46A;
+  --gold-soft: #FEF3C7;
+  --jade: #0369A1;
+  --jade-raw: #8ECAE6;
+  --jade-soft: #E0F2FE;
+  --amber: #C2410C;
+  --amber-raw: #F4A261;
+  --ok: #047857;
+  --ok-raw: #34D399;
+  --ok-soft: #D1FAE5;
+  --warn: #B45309;
+  --warn-raw: #FBBF24;
+  --warn-soft: #FEF3C7;
+  --err: #BE123C;
+  --err-raw: #F87171;
+  --err-soft: #FFE4E6;
+  --console-bg: #0F172A;
+  --console-fg: #E2E8F0;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07), 0 16px 32px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="obsidian"] {
+  --bg: #0B0F17;
+  --bg-ambient: radial-gradient(circle at 12% 10%, rgba(233, 196, 106, 0.075), transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(142, 202, 230, 0.08), transparent 44%);
+  --surface: rgba(17, 24, 39, 0.82);
+  --surface-2: #172033;
+  --surface-glass: rgba(17, 24, 39, 0.78);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-soft: #64748B;
+  --gold: #E9C46A;
+  --gold-raw: #E9C46A;
+  --gold-soft: rgba(233, 196, 106, 0.14);
+  --jade: #8ECAE6;
+  --jade-raw: #8ECAE6;
+  --jade-soft: rgba(142, 202, 230, 0.14);
+  --amber: #F4A261;
+  --amber-raw: #F4A261;
+  --ok: #34D399;
+  --ok-raw: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #FBBF24;
+  --warn-raw: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --err: #F87171;
+  --err-raw: #F87171;
+  --err-soft: rgba(248, 113, 113, 0.14);
+  --console-bg: #070B12;
+  --console-fg: #E2E8F0;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="gold"] {
+  --bg: #120F0A;
+  --bg-ambient: radial-gradient(circle at 18% 8%, rgba(233, 196, 106, 0.13), transparent 45%),
+                radial-gradient(circle at 86% 90%, rgba(244, 162, 97, 0.10), transparent 44%);
+  --surface: rgba(28, 22, 15, 0.88);
+  --surface-2: #241C12;
+  --surface-glass: rgba(28, 22, 15, 0.84);
+  --border: rgba(233, 196, 106, 0.18);
+  --border-strong: rgba(233, 196, 106, 0.36);
+  --text: #FEF9E7;
+  --text-muted: #D6C3A5;
+  --text-soft: #9C8A6E;
+  --gold: #E9C46A;
+  --gold-raw: #E9C46A;
+  --gold-soft: rgba(233, 196, 106, 0.18);
+  --jade: #8ECAE6;
+  --jade-raw: #8ECAE6;
+  --jade-soft: rgba(142, 202, 230, 0.14);
+  --amber: #F4A261;
+  --amber-raw: #F4A261;
+  --ok: #34D399;
+  --ok-raw: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #FBBF24;
+  --warn-raw: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --err: #F87171;
+  --err-raw: #F87171;
+  --err-soft: rgba(248, 113, 113, 0.16);
+  --console-bg: #0D0A06;
+  --console-fg: #FEF3C7;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(233, 196, 106, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.56);
+}
+
+/* Global typography & spacing (4px scale) */
+:root {
+  --font-ui: "Plus Jakarta Sans", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Cinzel", "Be Vietnam Pro", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --radius-card: 16px;
+  --radius-ctrl: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  background-color: var(--bg);
+  background-image: var(--bg-ambient);
+  background-attachment: fixed;
+  color: var(--text);
+  transition: background-color 250ms ease, color 250ms ease;
+}
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -11,6 +11,7 @@ dependencies {
     testImplementation 'com.destroystokyo.paper:paper-api:1.16.5-R0.1-SNAPSHOT'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testImplementation files('../PhongCore/build/libs/PhongCore-2.0.0.jar')
+    testImplementation files('../PhongCore/core-api/build/libs/core-api-2.0.0.jar')
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 tasks.withType(JavaCompile).configureEach { options.release = 16; options.encoding = 'UTF-8' }

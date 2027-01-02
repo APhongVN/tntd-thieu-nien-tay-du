@@ -1,0 +1,86 @@
+settings:
+  open-gui-on-click: true
+default:
+  title: "{name} · {title}"
+  size: 54
+  border: BLACK_STAINED_GLASS_PANE
+  header:
+    slot: 4
+    material: PLAYER_HEAD
+    name: "§6✦ {name}"
+    lore:
+      - "{title}"
+      - "§7Bấm các nút bên dưới để trò chuyện"
+      - "§8Mã NPC: {id}"
+  hall-slot: 45
+  hall:
+    slot: 45
+    material: COMPASS
+    name: "§6Về Đại Sảnh"
+    lore:
+      - "§7Mở /tntd — Đại Sảnh Menu 54 ô"
+  close-slot: 53
+  close:
+    slot: 53
+    material: BARRIER
+    name: "§cĐóng"
+    lore:
+      - "§7Bấm để đóng cửa sổ"
+  buttons:
+    - slot: 20
+      material: BOOK
+      name: "§eHướng dẫn"
+      lore:
+        - "§7Mở Đại Sảnh Menu 54 ô"
+        - "§7và các lệnh chính"
+      action: huongdan
+    - slot: 21
+      material: EXPERIENCE_BOTTLE
+      name: "§6Tu vi & Đột phá"
+      lore:
+        - "§7Mở tu vi, chọn tướng,"
+        - "§7đột phá cảnh giới"
+      action: tudao
+    - slot: 22
+      material: NETHER_STAR
+      name: "§fChiêu thức"
+      lore:
+        - "§7Xem 4 chiêu của tướng"
+        - "§7và vũ khí chiến đấu"
+      action: kynang
+    - slot: 23
+      material: COMPASS
+      name: "§dDịch chuyển 5 cõi"
+      lore:
+        - "§7Hoa Quả Sơn, Long Cung,"
+        - "§7Địa Phủ, Thiên Đình, Tây Thiên"
+      action: dichchuyen
+    - slot: 24
+      material: GOLD_INGOT
+      name: "§aCửa hàng"
+      lore:
+        - "§7Mua bán Linh Thạch"
+        - "§7và chợ người chơi"
+      action: thuongnhan
+    - slot: 29
+      material: ANVIL
+      name: "§bChế tạo & Cường hóa"
+      lore:
+        - "§7Chế tạo đan dược, bùa"
+        - "§7và cường hóa vũ khí +12"
+      action: renluyen
+    - slot: 30
+      material: DRAGON_EGG
+      name: "§cBoss & Nhiệm vụ"
+      lore:
+        - "§7Xem lịch boss trong tuần"
+        - "§7và nhiệm vụ ngày"
+      action: sukien
+    - slot: 31
+      material: ENDER_PEARL
+      name: "§9Liên kết Discord"
+      lore:
+        - "§7Nhận mã liên kết"
+        - "§7và hỏi trợ lý AI"
+      action: cholink
+npcs: {}

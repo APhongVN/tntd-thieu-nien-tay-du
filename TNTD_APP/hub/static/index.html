@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dawn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/static/assets/tntd_logo.svg">
+<link rel="manifest" href="/static/manifest.json">
+<link rel="stylesheet" href="/static/tokens.css">
+<script src="/static/vscode_mini_editor.js"></script>
+<script src="/static/model_editor_3d.js"></script>
+<script src="/static/ai_orb.js"></script>
+<title>TNTD Control Hub</title>
+<style>
+  body { display: flex; overflow: hidden; }
+  #splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #0B0F17; color: #F1F5F9; cursor: pointer; transition: opacity 380ms var(--ease-spring), visibility 380ms; }
+  #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  #splashCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .splash-emblem { position: relative; width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; }
+  .splash-halo { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(142,202,230,0.45); animation: spinSlow 18s linear infinite; }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  .draw-path { stroke-dasharray: 420; stroke-dashoffset: 420; animation: strokeDraw 1s ease forwards; }
+  @keyframes strokeDraw { to { stroke-dashoffset: 0; } }
+  .splash-title { font-family: var(--font-display); font-size: 20px; letter-spacing: 3px; color: #E9C46A; position: relative; }
+  .splash-step { font-size: 12px; color: #94A3B8; font-family: var(--font-mono); min-height: 18px; position: relative; }
+  .splash-bar-wrap { width: 240px; height: 2px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden; position: relative; }
+  .splash-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #E9C46A, #8ECAE6); transition: width 200ms; }
+
+  aside#sidebar { width: 244px; flex-shrink: 0; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--border); backdrop-filter: blur(18px); transition: width 220ms var(--ease-spring); height: 100vh; z-index: 20; overflow: hidden; }
+  aside#sidebar.collapsed { width: 68px; }
+  .sb-brand { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-bottom: 1px solid var(--border); min-height: 52px; }
+  .sb-brand img { width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0; cursor: pointer; }
+  .sb-brand .b-txt { min-width: 0; flex: 1; }
+  .sb-brand h1 { margin: 0; font-size: 14px; color: var(--gold); font-weight: 800; white-space: nowrap; }
+  .sb-brand .sub { font-size: 10.5px; color: var(--text-soft); white-space: nowrap; }
+  .sb-toggle { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); width: 24px; height: 24px; border-radius: 7px; cursor: pointer; font-size: 11px; flex-shrink: 0; }
+  aside.collapsed .b-txt, aside.collapsed .nav-label, aside.collapsed .nav-group, aside.collapsed .sb-foot, aside.collapsed .sb-toggle { display: none; }
+  aside.collapsed .sb-brand { justify-content: center; padding: 10px 4px; }
+  aside.collapsed .nav-btn { justify-content: center; padding: 9px; }
+
+  .sb-nav { flex: 1; overflow-y: auto; padding: 6px 9px; display: flex; flex-direction: column; gap: 1px; }
+  .nav-group { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--text-soft); padding: 8px 10px 3px; }
+  .nav-btn { position: relative; display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; border: 1px solid transparent; background: transparent; color: var(--text); padding: 7px 9px; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 500; }
+  .nav-btn .ico { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+  .nav-btn .nav-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn:hover { background: var(--surface-2); }
+  .nav-btn.active { background: var(--gold-soft); color: var(--gold); font-weight: 700; }
+  .nav-btn.active::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 0 3px 3px 0; background: var(--gold-raw); }
+  .nav-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: var(--warn-soft); color: var(--warn); display: none; }
+  .nav-badge.show { display: inline-block; }
+
+  .sb-foot { border-top: 1px solid var(--border); padding: 9px 11px; background: var(--surface-2); display: flex; flex-direction: column; gap: 6px; font-size: 11px; }
+  .sb-sync { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-raw); flex-shrink: 0; }
+  .dot.off { background: var(--err-raw); }
+  .sb-git { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-power { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; }
+  .pwr-btn { border: none; border-radius: 7px; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit; color: #fff; }
+  .pwr-btn.off { background: #DC2626; }
+  .pwr-btn.on { background: #059669; }
+  .sb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .sb-pill { display: flex; align-items: center; justify-content: space-between; padding: 3px 7px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; font-size: 10.5px; font-weight: 600; }
+  .theme-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+  .theme-seg button { border: none; background: transparent; color: var(--text-muted); padding: 4px 2px; border-radius: 6px; font-size: 10.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .theme-seg button.active { background: var(--gold-soft); color: var(--gold); }
+
+  .shell { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+  header.topbar { height: 50px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 18px; background: var(--surface-glass); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+  .node-select { width: auto; min-width: 205px; padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 12px; }
+  .tb-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--gold-soft); border: 1px solid var(--gold); color: var(--gold); font-weight: 800; font-size: 11.5px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+  main.workspace { flex: 1; padding: 14px 18px; overflow-y: auto; display: flex; flex-direction: column; min-height: 0; }
+  .view { display: none; }
+  .view.active { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-sm); backdrop-filter: blur(18px); min-width: 0; }
+  .card-title { margin: 0 0 9px; font-size: 13px; font-weight: 700; color: var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .grid-3 { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-2 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
+  @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
+  .kpi-val { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+  .badge.ok { color: var(--ok); background: var(--ok-soft); }
+  .badge.warn { color: var(--warn); background: var(--warn-soft); }
+  .badge.err { color: var(--err); background: var(--err-soft); }
+  .badge.info { color: var(--jade); background: var(--jade-soft); }
+  .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 6px 11px; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+  .btn:hover:not(:disabled) { border-color: var(--jade); color: var(--jade); background: var(--jade-soft); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn.primary { background: #0284C7; border-color: #0284C7; color: #fff; }
+  .btn.success { background: #059669; border-color: #059669; color: #fff; }
+  .btn.accent { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+  .btn.danger { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  input, textarea, select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 7px 10px; border-radius: 9px; font-family: inherit; font-size: 12.5px; width: 100%; min-width: 0; }
+  label { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-muted); margin: 7px 0 3px; }
+
+  /* AI EVAL BANNER (PER SECTION /10 SCORE) */
+  .eval-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--gold-raw); margin-bottom: 10px; }
+  .eval-score { font-size: 20px; font-weight: 900; color: var(--gold); white-space: nowrap; }
+
+  /* CHAT LIVE FEED (REPLACES RAW BLACK CONSOLE) */
+  .chat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; overflow-y: auto; flex: 1; min-height: 340px; display: flex; flex-direction: column; gap: 6px; }
+  .chat-row { display: flex; align-items: flex-start; gap: 8px; padding: 7px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 12.6px; line-height: 1.45; }
+  .chat-row.ERROR { border-color: rgba(248,113,113,0.6); background: var(--err-soft); color: var(--err); font-weight: 600; }
+  .chat-row.WARN { border-color: rgba(251,191,36,0.5); background: var(--warn-soft); }
+  .chat-row.CMD { border-color: rgba(142,202,230,0.5); background: var(--jade-soft); }
+  .chat-row.USER { background: #0284C7; color: #fff; border-color: #0284C7; margin-left: 15%; }
+  .chat-row .ts { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.65; white-space: nowrap; }
+  .chat-banner { width: 100%; padding: 9px 14px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 12.5px; }
+  .chat-banner.START { background: linear-gradient(90deg, rgba(16,185,129,0.2), rgba(14,165,233,0.12)); border: 1px solid rgba(52,211,153,0.55); color: var(--ok); }
+  .chat-banner.STOP { background: linear-gradient(90deg, rgba(239,68,68,0.2), rgba(244,63,94,0.1)); border: 1px solid rgba(248,113,113,0.55); color: var(--err); }
+
+  .cmd-wrap { position: relative; margin-top: 9px; }
+  .cmd-bar { display: flex; gap: 7px; align-items: center; flex-wrap: nowrap; }
+  .cmd-popup { position: absolute; bottom: calc(100% + 6px); left: 0; right: 0; max-height: 250px; overflow-y: auto; background: var(--surface); border: 1px solid var(--jade); border-radius: 12px; box-shadow: var(--shadow-md); z-index: 40; display: none; }
+  .cmd-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 11px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .cmd-opt:hover, .cmd-opt.active { background: var(--jade-soft); }
+
+  .pl-layout { display: grid; grid-template-columns: 310px 1fr; gap: 12px; flex: 1; min-height: 76vh; }
+  @media (max-width: 960px) { .pl-layout { grid-template-columns: 1fr; } }
+  .player-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap; padding: 7px 9px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); margin-bottom: 5px; }
+  .player-row.active { border-color: var(--gold); background: var(--gold-soft); }
+  .player-row .p-info { min-width: 0; flex: 1; display: flex; align-items: center; gap: 6px; overflow: hidden; }
+  .player-row .p-name { font-size: 12.2px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub-tabs { display: flex; gap: 5px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .inv-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+  .inv-slot { background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 5px 4px; text-align: center; font-size: 9.8px; min-height: 52px; display: flex; flex-direction: column; justify-content: center; gap: 2px; position: relative; overflow: hidden; }
+  .inv-slot.filled { background: var(--surface); border-color: var(--jade); }
+  .inv-slot .del-x { position: absolute; top: 1px; right: 3px; font-size: 9px; color: var(--err); cursor: pointer; font-weight: 800; }
+  .stat-tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+  .stat-tile .k { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
+  .stat-tile .v { font-size: 15px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .studio3d { display: grid; grid-template-columns: 205px 1fr 245px; gap: 10px; min-height: 430px; }
+  @media (max-width: 1120px) { .studio3d { grid-template-columns: 1fr; } }
+  #m3dCanvas { width: 100%; height: 360px; background: radial-gradient(circle at center, #1E293B, #0B0F17); border: 1px solid var(--border); border-radius: 12px; cursor: grab; display: block; }
+  #m3dOutliner { max-height: 330px; overflow-y: auto; }
+
+  .ide-layout { display: grid; grid-template-columns: 250px 1fr; gap: 12px; flex: 1; min-height: 72vh; }
+  .ide-tree { overflow-y: auto; max-height: 70vh; }
+  .ide-file { padding: 5px 8px; border-radius: 7px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-mono); font-size: 11.2px; }
+  .ide-file.active { background: var(--gold-soft); color: var(--gold); font-weight: 700; }
+  #ideFallback { width: 100%; height: 100%; min-height: 460px; background: #0D1117; color: #E6EDF3; border: 1px solid #334155; border-radius: 10px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; padding: 12px; resize: none; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.3px; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--gold); background: var(--surface-2); font-weight: 700; position: sticky; top: 0; }
+  .clean-list { display: flex; flex-direction: column; gap: 5px; max-height: 260px; overflow-y: auto; }
+  .clean-item { padding: 7px 10px; border: 1px solid var(--border); background: var(--surface-2); border-radius: 9px; font-size: 12px; }
+  .prog-bg { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #0284C7, #34D399); border-radius: 99px; transition: width 240ms; }
+
+  #alertMenu { position: fixed; top: 54px; right: 150px; width: 320px; max-height: 400px; overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-md); padding: 10px; display: none; z-index: 60; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.58); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 80; padding: 18px; }
+  .modal-bg.open { display: flex; }
+  .modal-card { width: min(520px, 94vw); max-height: 86vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-md); }
+  #toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); min-width: 230px; max-width: 440px; background: var(--surface-glass); backdrop-filter: blur(18px); color: var(--text); border: 1px solid var(--gold); border-radius: 11px; padding: 9px 14px; box-shadow: var(--shadow-md); display: none; z-index: 9500; font-size: 12.2px; }
+  #toastBar { height: 2px; background: var(--gold-raw); margin-top: 6px; width: 100%; }
+</style>
+</head>
+<body>
+
+<div id="splash" onclick="hideSplash()">
+  <canvas id="splashCanvas"></canvas>
+  <div class="splash-emblem">
+    <div class="splash-halo"></div>
+    <svg width="84" height="84" viewBox="0 0 120 120" fill="none">
+      <rect class="draw-path" x="10" y="10" width="100" height="100" rx="24" stroke="#E9C46A" stroke-width="3.5"/>
+      <path class="draw-path" d="M36 44 C44 26, 54 26, 60 38 C66 26, 76 26, 84 44" stroke="#F4A261" stroke-width="3.5" stroke-linecap="round"/>
+      <path class="draw-path" d="M36 52 H84 M60 52 V86" stroke="#E9C46A" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="60" cy="94" r="4.5" fill="#8ECAE6"/>
+    </svg>
+  </div>
+  <div class="splash-title">TNTD CONTROL HUB</div>
+  <div class="splash-step" id="splashStep">Đang khởi động…</div>
+  <div class="splash-bar-wrap"><div class="splash-bar" id="splashBar"></div></div>
+</div>
+
+<!-- SIDEBAR — EVERY MODULE SEPARATED CLEANLY -->
+<aside id="sidebar">
+  <div class="sb-brand">
+    <img src="/static/assets/tntd_logo.svg" alt="TNTD" onclick="toggleSidebar(false)">
+    <div class="b-txt"><h1>TNTD Hub</h1><div class="sub">Paper 1.21.11 · Java 25</div></div>
+    <button class="sb-toggle" onclick="toggleSidebar()" title="Thu gọn">◀</button>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-group">Tổng quan</div>
+    <button class="nav-btn active" data-view="dashboard"><span class="ico">🖥️</span><span class="nav-label">Dashboard & Chat Live</span></button>
+    <div class="nav-group">Minecraft</div>
+      <button class="nav-btn" data-view="players"><span class="ico">👥</span><span class="nav-label">Người chơi</span></button>
+      <button class="nav-btn" data-view="guistudio"><span class="ico">🎨</span><span class="nav-label">GUI Studio Pro</span><span class="nav-badge" id="bdg-fb"></span></button>
+      <button class="nav-btn" data-view="boss"><span class="ico">🐉</span><span class="nav-label">Boss</span></button>
+      <button class="nav-btn" data-view="npc"><span class="ico">🧙</span><span class="nav-label">NPC</span></button>
+      <button class="nav-btn" data-view="models"><span class="ico">🧊</span><span class="nav-label">Model 3D</span></button>
+      <button class="nav-btn" data-view="events"><span class="ico">🎉</span><span class="nav-label">Sự kiện</span></button>
+      <button class="nav-btn" data-view="donate"><span class="ico">💰</span><span class="nav-label">Donate</span></button>
+      <button class="nav-btn" data-view="security"><span class="ico">🛡️</span><span class="nav-label">Bảo mật & IP</span></button>
+      <button class="nav-btn" data-view="plugins"><span class="ico">🔌</span><span class="nav-label">Plugins & Files</span></button>
+    <div class="nav-group">Kết nối</div>
+    <button class="nav-btn" data-view="network"><span class="ico">🌐</span><span class="nav-label">Mạng & Radmin VPN</span></button>
+    <button class="nav-btn" data-view="ai"><span class="ico">🤖</span><span class="nav-label">Đội ngũ Trợ lý AI</span></button>
+    <button class="nav-btn" data-view="discord"><span class="ico">💬</span><span class="nav-label">Discord Hub</span></button>
+    <div class="nav-group">Hệ thống</div>
+    <button class="nav-btn" data-view="taskmgr"><span class="ico">⚡</span><span class="nav-label">Task Manager & RAM</span></button>
+    <button class="nav-btn" data-view="backup"><span class="ico">💾</span><span class="nav-label">Backup & Cloud</span></button>
+    <button class="nav-btn" data-view="secrets"><span class="ico">🔐</span><span class="nav-label">Settings → Secrets</span></button>
+  </nav>
+  <div class="sb-foot">
+    <div class="sb-sync"><span class="dot" id="sync-dot"></span><span id="sync-text" class="num">Đang đồng bộ…</span></div>
+    <div class="sb-git" id="sb-git">—</div>
+    <div class="sb-power">
+      <span style="font-weight:700">Server: <span id="sb-srv" style="color:var(--warn)">Đang tắt</span></span>
+      <button class="pwr-btn off" id="sbPowerBtn" onclick="toggleServerPower()">● Bật</button>
+    </div>
+    <div class="sb-grid">
+      <div class="sb-pill"><span id="sb-port-label">25579</span><span id="sb-25565" style="color:var(--warn)">OFF</span></div>
+      <div class="sb-pill"><span>8126</span><span id="sb-8126" style="color:var(--warn)">OFF</span></div>
+    </div>
+    <div class="sb-pill" style="cursor:pointer" onclick="goView('network')"><span>Radmin VPN</span><span id="sb-radmin" style="color:var(--text-soft)">…</span></div>
+    <div class="theme-seg">
+      <button data-t="dawn" class="active" onclick="setTheme('dawn')">Sáng</button>
+      <button data-t="obsidian" onclick="setTheme('obsidian')">Tối</button>
+      <button data-t="gold" onclick="setTheme('gold')">Gold</button>
+    </div>
+  </div>
+</aside>
+
+<div class="shell">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:8px">
+      <select class="node-select" id="nodeSelect" onchange="toast('Node: ' + this.options[this.selectedIndex].text)">
+        <option value="local-win11">Local PC — Windows 11</option>
+        <option value="vps-public">VPS Public — mc.thieunientaydu.vn</option>
+      </select>
+      <button class="tb-btn" onclick="openPalette()">Ctrl+K Lệnh nhanh</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:7px">
+      <button class="tb-btn" onclick="toggleAlerts()">🔔 <span id="alertCount"></span></button>
+      <div class="avatar" title="Owner · RBAC + 2FA" onclick="goView('secrets')">AP</div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 1. DASHBOARD: CPU, RAM, CLOCK + CHAT LIVE TIẾNG VIỆT (KHÔNG CÒN KIỂU CONSOLE) -->
+    <section id="view-dashboard" class="view active">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title"><span>CPU</span><span class="badge info num" id="d-pid">PID —</span></div>
+          <div class="kpi-val num" id="d-cpu">—</div>
+          <div class="kpi-sub" id="d-srv-txt">Đang tắt</div>
+          <div class="prog-bg"><div class="prog-fill" id="cpuBar" style="width:0%"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>RAM</span><button class="btn" style="padding:2px 8px;font-size:11px" onclick="cleanRam()">Dọn RAM</button></div>
+          <div class="kpi-val num" id="d-ram">—</div>
+          <div class="kpi-sub" id="d-ram-sub">—</div>
+          <div class="prog-bg"><div class="prog-fill" id="ramBar" style="width:0%"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Đồng hồ</span><span class="badge info" id="d-mc-phase">—</span></div>
+          <div class="kpi-val num" id="d-clock-vn">—</div>
+          <div class="kpi-sub num" id="d-clock-mc">Giờ Minecraft: —</div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;flex:1;min-height:420px">
+        <div class="card-title">
+          <span>Nhật ký Server (Chat Live tiếng Việt dễ đọc)</span>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+            <select id="logLevel" style="width:auto;padding:3px 7px;font-size:11.5px" onchange="renderLogs()">
+              <option value="ALL">Tất cả</option><option value="INFO">Thông tin</option><option value="WARN">Cảnh báo</option><option value="ERROR">Lỗi</option><option value="CMD">Lệnh đã gửi</option>
+            </select>
+            <input id="logSearch" data-no-expand style="width:140px;padding:3px 8px;font-size:11.5px" placeholder="Tìm nội dung…" oninput="renderLogs()">
+            <button class="btn" style="padding:3px 8px;font-size:11px" id="btnPause" onclick="togglePauseLog()">Tạm dừng</button>
+            <button class="btn" style="padding:3px 8px;font-size:11px" onclick="reloadLog()">↻</button>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:8px">
+          <button class="btn success" onclick="srvAction('start')">Khởi động</button>
+          <button class="btn danger" onclick="srvAction('stop')">Dừng</button>
+          <button class="btn" onclick="srvAction('restart')">Khởi động lại</button>
+          <button class="btn accent" onclick="sendCommand('save-all')">Lưu Thế Giới</button>
+          <button class="btn" onclick="sendCommand('/tntd reload')">Nạp Lại TNTD</button>
+          <button class="btn" onclick="sendCommand('tps')">Xem TPS</button>
+          <button class="btn" onclick="sendCommand('heal @a')">Hồi Máu Toàn Server</button>
+          <button class="btn" onclick="promptBroadcast()">Thông Báo Toàn Server</button>
+          <button class="btn" onclick="sendCommand('time set day')">Chuyển Ban Ngày</button>
+          <button class="btn" onclick="sendCommand('weather clear')">Hết Mưa</button>
+          <button class="btn" onclick="sendCommand('/clearlag')">Dọn Rác Giảm Lag</button>
+          <button class="btn danger" onclick="sendCommand('gamerule pvp false')">Khóa PvP Khẩn Cấp</button>
+        </div>
+        <div class="chat-box" id="consoleBox"></div>
+        <div class="cmd-wrap">
+          <div class="cmd-popup" id="cmdPopup"></div>
+          <div class="cmd-bar">
+            <button class="btn accent" onclick="updateAutocomplete(true)">Gợi ý</button>
+            <input id="cmdInput" autocomplete="off" data-expand="Nhập lệnh hoặc trò chuyện với Server" placeholder="Bấm vào đây để gõ lệnh hoặc nhắn tin (hiện nút ⤢ mở rộng · Alt+E mở trình nhập lớn)…"
+              oninput="updateAutocomplete()" onfocus="updateAutocomplete()" onkeydown="handleCmdKey(event)">
+            <button class="btn primary" onclick="submitCmdInput()">Gửi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PLAYERS MANAGER -->
+    <section id="view-players" class="view">
+      <div class="pl-layout">
+        <div class="card" style="display:flex;flex-direction:column;min-height:0">
+          <div class="card-title"><span>Danh sách người chơi</span><button class="btn" style="padding:2px 8px;font-size:11px" onclick="loadPlayers()">↻</button></div>
+          <input id="plSearch" data-no-expand placeholder="Tìm tên hoặc tướng…" oninput="renderPlayersList()" style="margin-bottom:7px;padding:6px 9px">
+          <div class="btn-row" style="margin-bottom:8px">
+            <button class="btn accent" id="pfAll" onclick="setPlFilter('all')" style="padding:3px 9px;font-size:11px">Tất cả</button>
+            <button class="btn" id="pfOn" onclick="setPlFilter('online')" style="padding:3px 9px;font-size:11px">Online</button>
+            <button class="btn" id="pfOff" onclick="setPlFilter('offline')" style="padding:3px 9px;font-size:11px">Offline</button>
+            <button class="btn" id="pfMulti" onclick="setPlFilter('multi')" style="padding:3px 9px;font-size:11px">Trùng IP</button>
+          </div>
+          <div id="plListBody" style="flex:1;overflow-y:auto"></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;min-height:0;overflow-y:auto" id="plDetailPane">
+          <div class="kpi-sub">Chọn 1 người chơi bên trái để xem IP đầy đủ, tài khoản chung IP, hồ sơ NBT, RPG, AuthMe và chỉnh sửa trực tiếp.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GUI STUDIO PRO -->
+    <section id="view-guistudio" class="view">
+      <iframe id="studioFrame" src="/static/gui_studio_pro.html" style="width:100%;flex:1;min-height:80vh;border:1px solid var(--border);border-radius:14px;background:var(--surface)"></iframe>
+    </section>
+
+    <!-- 4. BOSS (SEPARATE PAGE + LINKED TO MODEL 3D & EVENTS) -->
+    <section id="view-boss" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Danh sách Boss Thế Giới (PhongBoss)</span><button class="btn" onclick="loadBossPage()">↻</button></div>
+          <div id="bossPageList" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Thêm / Sửa Boss & Gắn Model 3D</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div><label>Mã Boss (ID)</label><input id="bId" placeholder="HonTheMaVuong"></div>
+            <div><label>Tên hiển thị</label><input id="bName" placeholder="Hỗn Thế Ma Vương"></div>
+            <div><label>Cõi</label><input id="bRealm" placeholder="Hoa Quả Sơn"></div>
+            <div><label>Ngày xuất hiện</label><input id="bDay" placeholder="MON / WED / FRI / SAT / SUN"></div>
+            <div><label>Máu cơ bản (HP)</label><input id="bHp" type="number" value="5000"></div>
+            <div><label>Tọa độ đấu trường</label><input id="bArena" placeholder="world,-600,142,-600"></div>
+            <div><label>Loại quái (Mob)</label><input id="bMob" placeholder="ZOMBIE"></div>
+            <div><label>Màu tên</label><input id="bColor" placeholder="RED"></div>
+            <div><label>Mã MythicMobs</label><input id="bMythicId" placeholder="HonTheMaVuong_Boss"></div>
+            <div><label>Mã Model 3D (BetterModel)</label><input id="bModelId" placeholder="tntd_boss_honthe_mavuong"></div>
+            <div><label>Telegraph % HP</label><input id="bTelegraphPercent" type="number" step="0.01" value="0.12"></div>
+            <div><label>Telegraph bán kính</label><input id="bTelegraphRadius" type="number" step="0.5" value="5"></div>
+            <div><label>Telegraph chu kỳ (giây)</label><input id="bTelegraphInterval" type="number" value="12"></div>
+          </div>
+          <div style="margin-top:8px">
+            <label>Model 3D liên kết</label>
+            <select id="bModelSelect"></select>
+          </div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn primary" onclick="saveBossPage()">Lưu Boss (config.yml)</button>
+            <button class="btn accent" onclick="linkBossToModel()">Gắn Model 3D</button>
+            <button class="btn" onclick="goView('models')">Mở Model 3D ↗</button>
+            <button class="btn" onclick="goView('events')">Lịch Sự Kiện ↗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NPC (SEPARATE PAGE + LINKED TO GUI STUDIO & SKINS) -->
+    <section id="view-npc" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Danh sách NPC (PhongNpc)</span><button class="btn" onclick="loadNpcPage()">↻</button></div>
+          <div id="npcPageList" style="display:flex;flex-direction:column;gap:6px;max-height:440px;overflow-y:auto"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Thêm / Sửa NPC</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div><label>Mã NPC</label><input id="nId" placeholder="hub_huongdan"></div>
+            <div><label>Tên NPC</label><input id="nName" placeholder="Hướng Dẫn Viên"></div>
+            <div><label>Danh hiệu</label><input id="nTitle" placeholder="§eSứ giả nhập môn"></div>
+            <div><label>Hành động mở GUI</label><input id="nAction" placeholder="huongdan / thuongnhan / renluyen"></div>
+            <div><label>Tọa độ (world,x,y,z)</label><input id="nCoords" value="world,0,142,0"></div>
+            <div><label>Nghề hiển thị</label><input id="nProf" placeholder="LIBRARIAN"></div>
+            <div><label>Cõi (realm)</label><input id="nRealm" placeholder="hoaquason / longcung / …"></div>
+          </div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn primary" onclick="saveNpcPage()">Lưu NPC (config.yml)</button>
+            <button class="btn accent" onclick="openNpcGuiStudio(document.getElementById('nId').value.trim())">🎨 Thiết kế giao diện GUI NPC ↗</button>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+          <strong style="font-size:12.5px;color:var(--gold)">Tạo Skin Base64 (PlayerProfile)</strong>
+          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+            <input id="skinUrl" placeholder="URL skin PNG public → Base64" style="flex:1">
+            <input type="file" id="skinFile" accept=".png" style="width:auto;font-size:11px;padding:3px">
+            <button class="btn accent" onclick="convertSkinB64()">Xuất Base64</button>
+          </div>
+          <textarea id="skinOut" rows="2" placeholder="PlayerHeadUtil.headFromBase64(...)" style="margin-top:6px;font-family:var(--font-mono);font-size:11px"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MODEL 3D (SEPARATE PAGE + LINKED TO BOSS) -->
+    <section id="view-models" class="view">
+      <div class="card" style="border-color:var(--gold)">
+        <div class="card-title"><span>🛠 Tạo Model Mới Từ Mẫu (Blockbench-style Generator)</span><button class="btn primary" onclick="m3dGenerateFromSpec()">⚡ Dựng Model Ngay</button></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+          <div><label>Loại Model</label><select id="mbKind"><option value="hero">Nhân vật / Boss / NPC</option><option value="weapon">Vũ khí / Pháp bảo</option></select></div>
+          <div><label>Chiều cao (x1.0)</label><input id="mbHeight" type="number" step="0.1" value="1.0"></div>
+          <div><label>Độ to (x1.0)</label><input id="mbWidth" type="number" step="0.1" value="1.0"></div>
+          <div><label>Màu chính</label><input id="mbColorMain" type="color" value="#E9C46A" style="height:34px;padding:2px"></div>
+          <div><label>Màu phụ</label><input id="mbColorSub" type="color" value="#8ECAE6" style="height:34px;padding:2px"></div>
+          <div><label>Màu viền/giáp</label><input id="mbColorDark" type="color" value="#334155" style="height:34px;padding:2px"></div>
+        </div>
+        <div class="btn-row" style="margin-top:9px">
+          <label style="margin:0;gap:5px"><input type="checkbox" id="mbOptHalo" checked style="width:auto"> Hào quang</label>
+          <label style="margin:0;gap:5px"><input type="checkbox" id="mbOptWings" style="width:auto"> Cánh thần</label>
+          <label style="margin:0;gap:5px"><input type="checkbox" id="mbOptWeapon" checked style="width:auto"> Cầm vũ khí</label>
+          <button class="btn" onclick="genModelTemplate()">+ Tạo file .bbmodel mới</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>Model 3D Studio (.bbmodel / BetterModel)</span>
+          <div class="btn-row">
+            <select id="modelSelect" style="width:auto;min-width:210px;padding:4px 8px;font-size:12px" onchange="loadSelectedModel()"></select>
+            <button class="btn" onclick="genModelTemplate()">+ Tạo mới</button>
+            <button class="btn primary" onclick="m3dSave()">Lưu .bbmodel</button>
+            <button class="btn" onclick="m3dExport()">Tải xuống</button>
+            <button class="btn accent" onclick="goView('boss')">Gắn vào Boss ↗</button>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px">
+          <div class="card" style="background:var(--surface-2);padding:10px">
+            <div class="card-title" style="font-size:12px;margin-bottom:6px"><span>📥 Nhập file Model (.bbmodel / .json)</span></div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <input type="file" id="m3dImportFile" accept=".bbmodel,.json,application/json" style="flex:1;min-width:170px;padding:4px 7px;font-size:11.5px">
+              <label style="margin:0;gap:4px;font-size:11px"><input type="checkbox" id="m3dImportOverwrite" style="width:auto"> Ghi đè nếu trùng</label>
+              <button class="btn primary" onclick="m3dImportSelectedFile()">Nhập &amp; mở</button>
+            </div>
+            <div class="kpi-sub" style="margin-top:5px">Có thể kéo-thả file .bbmodel thẳng vào khung 3D bên dưới. File được lưu vào <code>RESOURCEPACKS/blockbench/</code>.</div>
+            <div style="display:flex;gap:6px;margin-top:6px">
+              <input id="m3dServerPath" placeholder="Hoặc nhập đường dẫn file trên máy (vd D:\models\boss.bbmodel)" style="flex:1" data-no-expand>
+              <button class="btn" onclick="m3dImportServerPath()">Nhập từ đường dẫn</button>
+            </div>
+          </div>
+          <div class="card" style="background:var(--surface-2);padding:10px">
+            <div class="card-title" style="font-size:12px;margin-bottom:6px"><span>⌨ Nhập lệnh Model 3D</span><button class="btn" style="padding:2px 8px;font-size:11px" onclick="m3dRunCommand('help')">help</button></div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input id="m3dCmdInput" placeholder="vd: add crown · set from 2 30 2 · move 0 2 0 · scale 1.15 · mirror x · save boss_moi" style="flex:1;font-family:var(--font-mono);font-size:11.5px" data-expand="Nhập lệnh Model 3D" onkeydown="if(event.key==='Enter'){event.preventDefault();m3dRunCommand();}">
+              <button class="btn primary" onclick="m3dRunCommand()">Chạy lệnh</button>
+            </div>
+            <div class="btn-row" style="margin-top:6px">
+              <button class="btn" style="padding:3px 7px;font-size:10.5px" onclick="m3dRunCommand('help')">help</button>
+              <button class="btn" style="padding:3px 7px;font-size:10.5px" onclick="m3dRunCommand('info')">info</button>
+              <button class="btn" style="padding:3px 7px;font-size:10.5px" onclick="m3dRunCommand('audit')">audit</button>
+              <button class="btn" style="padding:3px 7px;font-size:10.5px" onclick="m3dRunCommand('mirror x')">mirror x</button>
+              <button class="btn" style="padding:3px 7px;font-size:10.5px" onclick="m3dRunCommand('scale 1.1')">scale 1.1</button>
+              <button class="btn" style="padding:3px 7px;font-size:10.5px" onclick="m3dRunCommand('center')">center</button>
+              <button class="btn" style="padding:3px 7px;font-size:10.5px" onclick="m3dRunCommand('add halo')">add halo</button>
+              <button class="btn" style="padding:3px 7px;font-size:10.5px" onclick="m3dRunCommand('save')">save</button>
+            </div>
+            <div id="m3dCmdLog" class="clean-item mono" style="margin-top:6px;max-height:74px;overflow-y:auto;font-size:11px;white-space:pre-wrap;color:var(--text-muted)">Sẵn sàng nhận lệnh Model 3D…</div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:8px">
+          <button class="btn" onclick="m3dCamera('iso')">Iso</button>
+          <button class="btn" onclick="m3dCamera('front')">Trước</button>
+          <button class="btn" onclick="m3dCamera('back')">Sau</button>
+          <button class="btn" onclick="m3dCamera('left')">Trái</button>
+          <button class="btn" onclick="m3dCamera('right')">Phải</button>
+          <button class="btn" onclick="m3dCamera('top')">Trên</button>
+          <button class="btn" onclick="m3dToggleWire(this)">Wireframe</button>
+          <select id="m3dAnim" style="width:auto;padding:4px 8px;font-size:11.5px" onchange="m3dSetAnimMode(this.value)"></select>
+          <button class="btn" onclick="m3dToggleAnim(this)">Tạm dừng</button>
+          <button class="btn" onclick="m3dUndo()">Undo</button>
+          <button class="btn" onclick="m3dRedo()">Redo</button>
+        </div>
+        <div class="studio3d">
+          <div class="card" style="padding:10px;background:var(--surface-2)">
+            <div class="card-title" style="font-size:12px;margin-bottom:6px"><span>Outliner</span><span class="badge info" id="m3dCount">0 khối</span></div>
+            <div class="btn-row" style="margin-bottom:6px">
+              <button class="btn primary" style="padding:3px 8px;font-size:11px" onclick="m3dAddCube('cube')">+ Khối</button>
+              <button class="btn accent" style="padding:3px 7px;font-size:10.5px" onclick="m3dAddCube('crown')">+ Miện</button>
+              <button class="btn accent" style="padding:3px 7px;font-size:10.5px" onclick="m3dAddCube('halo')">+ Hào quang</button>
+              <button class="btn accent" style="padding:3px 7px;font-size:10.5px" onclick="m3dAddCube('wing_l');m3dAddCube('wing_r')">+ Cánh</button>
+              <button class="btn accent" style="padding:3px 7px;font-size:10.5px" onclick="m3dAddCube('weapon')">+ Gậy</button>
+              <button class="btn accent" style="padding:3px 7px;font-size:10.5px" onclick="m3dAddCube('cape')">+ Áo choàng</button>
+            </div>
+            <div id="m3dOutliner"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+            <canvas id="m3dCanvas"></canvas>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+              <div id="m3dAudit" style="flex:1;min-width:200px"></div>
+              <div id="m3dTextures" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+            </div>
+          </div>
+          <div class="card" style="padding:10px;background:var(--surface-2)">
+            <div class="card-title" style="font-size:12px;margin-bottom:6px"><span>Thuộc tính khối</span></div>
+            <div id="m3dInspector"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EVENTS -->
+    <section id="view-events" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Lịch Sự Kiện Server</span><button class="btn" onclick="loadEvents()">↻</button></div>
+          <div id="evList"></div>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <input id="evTitle" placeholder="Tên sự kiện mới">
+            <input id="evSched" placeholder="Lịch (vd: CN 20:30)">
+            <button class="btn primary" onclick="addEvent()">Thêm</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>In-Game Bot</span><span id="botLoc" class="badge info">—</span></div>
+          <div class="btn-row">
+            <select id="botMode" style="width:auto"><option value="patrol">Tuần tra tự động</option><option value="guard">Giám sát spam & hack</option><option value="idle">Đứng sảnh chờ lệnh</option></select>
+            <label style="margin:0;gap:5px"><input type="checkbox" id="botSpam" style="width:auto"> Chống spam</label>
+            <label style="margin:0;gap:5px"><input type="checkbox" id="botRep" style="width:auto"> Báo cáo tự động</label>
+            <button class="btn primary" onclick="saveBotState()">Cập nhật</button>
+          </div>
+          <div class="kpi-sub" style="margin-top:7px">Bot quản lý trực tiếp trong game: tuần tra, lọc spam và báo bất thường về Hub.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7b. DONATE & REVENUE -->
+    <section id="view-donate" class="view">
+      <div class="card">
+        <div class="card-title"><span>Donate & Doanh Thu</span><span class="badge ok num" id="donTotal">0 đ</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin-bottom:8px">
+          <input id="dPlayer" placeholder="Người ủng hộ">
+          <input id="dAmount" type="number" placeholder="VNĐ">
+          <input id="dPkg" placeholder="Gói">
+          <button class="btn primary" onclick="addDonate()">Ghi nhận</button>
+        </div>
+        <div style="max-height:340px;overflow-y:auto"><table><thead><tr><th>Thời gian</th><th>Người chơi</th><th>Gói</th><th>Số tiền</th></tr></thead><tbody id="donTbody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- 8. SECURITY & IP (COLLAPSIBLE LOGS + LIVE FEEDS) -->
+    <section id="view-security" class="view">
+      <div class="card">
+        <div class="card-title"><span>Trung tâm Bảo mật — GrimAC · AntiBot · AntiLog</span><button class="btn" onclick="loadSecurity()">↻ Quét lại</button></div>
+        <div id="secSummary" class="btn-row" style="margin-bottom:10px"></div>
+        <div class="grid-2" style="margin-bottom:10px">
+          <div class="stat-tile"><div class="k">AntiBot (Join Flood)</div><div class="v">Đang bật</div><div class="kpi-sub">Tự cảnh báo khi > 5 tài khoản vào trong 12 giây</div></div>
+          <div class="stat-tile"><div class="k">AntiLog (Chống chuyển đồ trái phép)</div><div class="v">Đang bật</div><div class="kpi-sub">Theo dõi IP chung tài khoản & cảnh báo giao dịch bất thường</div></div>
+        </div>
+        <strong style="font-size:12.5px;color:var(--gold)">IP người chơi & Tài khoản dùng chung IP</strong>
+        <div class="btn-row" style="margin:6px 0">
+          <input id="ipFilter" data-no-expand placeholder="Lọc theo IP hoặc tên tài khoản…" oninput="renderIpTable()" style="max-width:290px;padding:5px 9px">
+        </div>
+        <div style="max-height:260px;overflow-y:auto"><table><thead><tr><th>Địa chỉ IP</th><th>Số tài khoản</th><th>Mức rủi ro</th><th>Danh sách tài khoản</th></tr></thead><tbody id="ipTbody"></tbody></table></div>
+      </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><button class="btn" style="padding:3px 9px;font-size:11.5px" onclick="toggleSecFeed('grimLog')">▾ Thu gọn / Mở rộng GrimAC Live</button><span class="badge ok" id="grimCount">0 sự kiện</span></div>
+            <div id="grimLog" class="chat-box" style="min-height:120px;max-height:230px"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><button class="btn" style="padding:3px 9px;font-size:11.5px" onclick="toggleSecFeed('authLog')">▾ Thu gọn / Mở rộng Đăng nhập & IP</button><span class="badge info" id="authCount">0 sự kiện</span></div>
+            <div id="authLog" class="chat-box" style="min-height:120px;max-height:230px"></div>
+          </div>
+        </div>
+    </section>
+
+    <!-- 9. PLUGINS & FILES (UNIFIED) -->
+    <section id="view-plugins" class="view">
+      <div class="card">
+        <div class="card-title"><span>11 Module Phong*</span><div class="btn-row"><button class="btn" onclick="loadModules();loadPlugins();loadDiff()">↻</button><button class="btn primary" onclick="triggerBuild('build_only')">Build All</button><button class="btn accent" onclick="triggerBuild('deploy')">Build & Deploy</button></div></div>
+        <table><thead><tr><th>Module</th><th>Trạng thái</th><th>Chi tiết</th></tr></thead><tbody id="modTbody"></tbody></table>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Bản vá Java 25 — PlayerHeadUtil.java</span><span id="phBadge" class="badge ok">—</span></div>
+        <div class="clean-item mono" id="phDiff" style="white-space:pre-wrap;font-size:11.5px">—</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Plugin JAR (plugins/ server đang chạy)</span></div>
+        <div style="max-height:340px;overflow-y:auto"><table><thead><tr><th>File</th><th>Size</th><th>SHA-256</th><th>Cập nhật</th><th>TT</th><th></th></tr></thead><tbody id="plTbody"></tbody></table></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;flex:1;min-height:0">
+        <div class="card-title">
+          <span>Plugins & Files IDE (tự backup trước khi lưu)</span>
+          <div class="btn-row">
+            <span id="ideSyntax" class="badge ok">Sẵn sàng</span>
+            <input id="ideReloadCmd" style="width:150px;padding:4px 8px;font-size:11.5px" placeholder="Lệnh reload (vd: /tntd reload)">
+            <button class="btn primary" onclick="saveIdeFile(false)">Lưu</button>
+            <button class="btn accent" onclick="saveIdeFile(true)">Lưu & Hot-Reload</button>
+          </div>
+        </div>
+        <div class="ide-layout">
+          <div class="card" style="padding:10px;display:flex;flex-direction:column;min-height:0">
+            <input id="ideFilter" data-no-expand placeholder="Tìm file .yml, .json, .java…" oninput="renderIdeTree()" style="margin-bottom:6px;padding:5px 8px">
+            <div class="ide-tree" id="ideTree"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;min-width:0">
+            <div id="ideCurPath" style="font-family:var(--font-mono);font-size:11.5px;color:var(--jade);margin-bottom:6px">Chọn 1 file bên trái</div>
+            <textarea id="ideFallback" spellcheck="false" placeholder="Nội dung file sẽ hiển thị ở đây…"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. NETWORK & RADMIN VPN -->
+    <section id="view-network" class="view">
+      <div class="card" style="border-color:var(--jade)">
+        <div class="card-title"><span>Radmin VPN (Tích hợp sẵn — không cần mở app ngoài)</span><span class="badge warn" id="radBadge">Đang kiểm tra…</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div><div class="kpi-val num" id="radIp">—</div><div class="kpi-sub">Địa chỉ gửi bạn bè vào server: <strong id="radAddr">—</strong></div></div>
+          <div class="btn-row">
+            <button class="btn" id="btnCopyRadmin" onclick="copyRadminAddr()">Copy IP</button>
+            <button class="btn success" onclick="radminToggle('start')">Bật Radmin</button>
+            <button class="btn danger" onclick="radminToggle('stop')">Tắt Radmin</button>
+            <button class="btn primary" onclick="radminOpen()">Mở app Radmin</button>
+            <button class="btn" onclick="loadRadmin()">↻</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><div class="card-title"><span>Kiểm tra cập nhật</span><button class="btn primary" onclick="checkNetwork()">Quét ngay</button></div><div id="netPaper" style="font-size:12.5px;line-height:1.6">Bấm “Quét ngay” để kiểm tra PaperMC 1.21.11, GitHub, Java 25 & Gradle 9.4.</div></div>
+        <div class="card"><div class="card-title"><span>Resource Pack Hosting (8126)</span><span class="badge warn" id="packBadge">OFF</span></div><div class="btn-row" style="margin-bottom:8px"><button class="btn" onclick="packAction('validate')">Validate</button><button class="btn primary" onclick="packAction('build')">Build ZIP</button><button class="btn success" onclick="packAction('start')">Bật 8126</button><button class="btn danger" onclick="packAction('stop')">Tắt 8126</button><button class="btn accent" onclick="packSyncProps()">Đồng bộ props</button></div><div id="packOut" class="clean-item" style="font-size:12px">—</div></div>
+      </div>
+      <div class="card"><div class="card-title"><span>Cài đặt Plugin (Modrinth API)</span></div><div style="display:flex;gap:8px;margin-bottom:8px"><input id="modSearchQ" placeholder="Tìm plugin Paper 1.21.11…" onkeydown="if(event.key==='Enter')searchModrinth()"><button class="btn primary" onclick="searchModrinth()">Tìm</button></div><div id="modrinthRes"></div></div>
+      <div class="card"><div class="card-title"><span>Tiến trình tải</span></div><div id="dlJobs">Không có tác vụ đang tải.</div></div>
+    </section>
+
+    <!-- 12. MULTI-AGENT AI TEAM & STRICT TRAINING -->
+    <section id="view-ai" class="view">
+      <div class="card">
+        <div class="card-title"><span>Đội ngũ 5 Trợ lý AI Chuyên biệt (Huấn luyện riêng từng con)</span></div>
+        <div class="grid-2" id="aiTeamGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Cấu hình AI Provider & Model (tùy chọn để nâng cấp bộ não LLM)</span></div>
+        <div class="grid-2">
+          <div><label>Provider</label><select id="aiProvider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="openrouter">OpenRouter</option><option value="ollama">Ollama / Local</option><option value="custom">Custom URL</option></select></div>
+          <div><label>Base URL</label><input id="aiBaseUrl" placeholder="https://api.example.com/v1"></div>
+          <div><label>API Key (Vault AES-256-GCM)</label><div style="display:flex;gap:6px"><input id="aiApiKey" type="password" placeholder="Dán key mới…"><button class="btn" onclick="const i=document.getElementById('aiApiKey');i.type=i.type==='password'?'text':'password'">Hiện</button></div></div>
+          <div><label>Model</label><input id="aiModel" list="aiModelList" placeholder="Nhập hoặc chọn model…"><datalist id="aiModelList"></datalist></div>
+        </div>
+        <div class="btn-row" style="margin-top:10px"><button class="btn" onclick="fetchAiModels()">Tự động tải Model</button><button class="btn primary" onclick="testAiConn()">Kiểm tra kết nối</button><button class="btn accent" onclick="saveAiConfig()">Lưu cấu hình</button><span id="aiStatus" class="kpi-sub"></span></div>
+      </div>
+    </section>
+
+    <!-- 13. DISCORD -->
+    <section id="view-discord" class="view">
+      <div class="card"><div class="card-title"><span>Discord Bot & Webhook</span></div><div id="dcState" style="margin-bottom:10px">—</div><div style="display:flex;gap:8px"><input id="dcTestMsg" placeholder="Nội dung thông báo thử…"><button class="btn primary" onclick="testDiscord()">Gửi thử</button></div></div>
+    </section>
+
+    <!-- 14. TASK MANAGER & RAM -->
+    <section id="view-taskmgr" class="view">
+      <div class="grid-3">
+        <div class="card"><div class="card-title"><span>RAM Đang dùng</span></div><div class="kpi-val num" id="tmRam">—</div><div class="kpi-sub" id="tmRamSub">—</div><div class="prog-bg"><div class="prog-fill" id="tmRamBar" style="width:0%"></div></div></div>
+        <div class="card"><div class="card-title"><span>CPU Máy</span></div><div class="kpi-val num" id="tmCpu">—</div><div class="kpi-sub" id="tmProcCount">— tiến trình ≥ 25 MB</div></div>
+        <div class="card"><div class="card-title"><span>Dọn nhanh</span></div><div class="btn-row" style="margin-top:4px"><button class="btn primary" onclick="cleanRamPage()">Dọn RAM ngay</button><button class="btn accent" onclick="loadTaskMgr()">↻ Quét lại</button></div></div>
+      </div>
+      <div class="card"><div class="card-title"><span>App nền không dùng & Gradle daemon</span><button class="btn danger" onclick="closeSelectedIdleApps()">Đóng các app đã chọn</button></div><div style="max-height:210px;overflow-y:auto"><table><thead><tr><th></th><th>App</th><th>PID</th><th>RAM</th><th>CPU</th><th>Gợi ý</th></tr></thead><tbody id="idleTbody"></tbody></table></div></div>
+      <div class="card"><div class="card-title"><span>Tất cả tiến trình đang chạy</span><div class="btn-row"><input id="tmSearch" data-no-expand style="width:165px;padding:4px 8px;font-size:12px" placeholder="Tìm tiến trình…" oninput="renderTaskTable()"><select id="tmSort" style="width:auto;padding:4px 8px;font-size:12px" onchange="renderTaskTable()"><option value="ram">RAM cao nhất</option><option value="cpu">CPU cao nhất</option><option value="name">Tên A-Z</option></select></div></div><div style="max-height:330px;overflow-y:auto"><table><thead><tr><th>Tiến trình</th><th>Nhóm</th><th>PID</th><th>CPU</th><th>RAM</th><th></th></tr></thead><tbody id="tmTbody"></tbody></table></div></div>
+    </section>
+
+    <!-- 15. BACKUP -->
+    <section id="view-backup" class="view">
+      <div class="card"><div class="card-title"><span>Bản sao lưu (BACKUPS/)</span><div class="btn-row"><button class="btn" onclick="loadBackups()">↻</button><button class="btn primary" onclick="createBackup()">Tạo Backup Config + DB</button></div></div><table><thead><tr><th>Tên</th><th>Dung lượng</th><th>Cập nhật</th><th>Bảo vệ</th></tr></thead><tbody id="bkTbody"></tbody></table></div>
+    </section>
+
+    <!-- 16. SECRETS & AUDIT -->
+    <section id="view-secrets" class="view">
+      <div class="card"><div class="card-title"><span>Encrypted Vault (AES-256-GCM)</span><button class="btn accent" onclick="setupTotp()">Thiết lập 2FA</button></div><table><thead><tr><th>Key</th><th>Mô tả</th><th>Trạng thái</th><th></th></tr></thead><tbody id="secTbody"></tbody></table></div>
+      <div class="card"><div class="card-title"><span>Audit Log</span><button class="btn" onclick="loadAudit()">↻</button></div><div style="max-height:230px;overflow-y:auto"><table><thead><tr><th>Thời gian</th><th>Tác nhân</th><th>Hành động</th><th>Chi tiết</th></tr></thead><tbody id="auditTbody"></tbody></table></div></div>
+    </section>
+  </main>
+</div>
+<div id="alertMenu"><strong style="font-size:12px;color:var(--gold)">Cảnh báo từ Đội ngũ AI</strong><div id="alertList" style="margin-top:6px;font-size:12px"></div></div>
+<div class="modal-bg" id="paletteBg" onclick="if(event.target===this)this.classList.remove('open')"><div class="modal-card"><input id="paletteInput" data-no-expand placeholder="Đi tới mục hoặc thao tác nhanh…" oninput="renderPalette()"><div id="paletteList" style="margin-top:8px;max-height:260px;overflow-y:auto"></div></div></div>
+<div id="toast"><div id="toastMsg"></div><div id="toastBar"></div></div>
+
+<script>
+// Splash
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c=document.getElementById('splashCanvas'), ctx=c.getContext('2d');
+  c.width=innerWidth; c.height=innerHeight;
+  const pts=Array.from({length:32},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.6+0.5,vy:-(Math.random()*0.4+0.15),a:Math.random()*0.5+0.2}));
+  (function loop(){ if(document.getElementById('splash').classList.contains('hide'))return; ctx.clearRect(0,0,c.width,c.height); pts.forEach(p=>{p.y+=p.vy; if(p.y<0)p.y=c.height; ctx.fillStyle=`rgba(233,196,106,${p.a})`; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();}); requestAnimationFrame(loop); })();
+})();
+function hideSplash(){ document.getElementById('splash').classList.add('hide'); }
+async function runBoot(){
+  const bar=document.getElementById('splashBar'), step=document.getElementById('splashStep');
+  try { const steps=(await(await fetch('/api/boot-checks')).json()).steps||[]; for(let i=0;i<steps.length;i++){ step.textContent=`${steps[i].label} — ${steps[i].detail}`; bar.style.width=`${((i+1)/steps.length)*100}%`; await new Promise(r=>setTimeout(r,150)); } } catch {}
+  hideSplash();
+}
+
+function setTheme(t){ document.documentElement.setAttribute('data-theme',t); localStorage.setItem('tntd_theme',t); document.querySelectorAll('.theme-seg button').forEach(b=>b.classList.toggle('active',b.dataset.t===t)); const fr=document.getElementById('studioFrame'); if(fr?.contentWindow)fr.contentWindow.postMessage({theme:t},'*'); }
+setTheme(localStorage.getItem('tntd_theme')||'dawn');
+function toggleSidebar(force){ const s=document.getElementById('sidebar'); typeof force==='boolean'?s.classList.toggle('collapsed',force):s.classList.toggle('collapsed'); }
+function toast(msg,ms=3000){ const el=document.getElementById('toast'), bar=document.getElementById('toastBar'); document.getElementById('toastMsg').textContent=msg; el.style.display='block'; bar.style.transition='none'; bar.style.width='100%'; requestAnimationFrame(()=>{bar.style.transition=`width ${ms}ms linear`; bar.style.width='0%';}); clearTimeout(window.__tt); window.__tt=setTimeout(()=>el.style.display='none',ms); }
+
+// Collapsible security feeds
+function toggleSecFeed(id){ const el=document.getElementById(id); if(!el)return; const hid=el.style.display==='none'; el.style.display=hid?'flex':'none'; }
+
+// AI Evaluator /10 for each view
+async function loadEval(sec){ return; }
+
+let curView='dashboard';
+function goView(v){
+  curView=v;
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
+  if(v==='events'){ loadEvents(); loadBotState(); }
+  if(v==='donate') loadDonate();
+  if(v==='players') loadPlayers();
+  if(v==='boss') loadBossPage();
+  if(v==='npc') loadNpcPage();
+  if(v==='models') loadModelList();
+  if(v==='security') loadSecurity();
+  if(v==='plugins'){ loadModules(); loadPlugins(); loadDiff(); loadIdeTree(); }
+  if(v==='ide') loadIdeTree();
+  if(v==='network'){ loadRadmin(); loadPackStatus(); loadJobs(); }
+  if(v==='ai'){ loadAiTeam(); loadAiConfig(); }
+  if(v==='discord') loadDiscord();
+  if(v==='taskmgr') loadTaskMgr();
+  if(v==='backup') loadBackups();
+  if(v==='secrets'){ loadSecrets(); loadAudit(); }
+}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>goView(b.dataset.view));
+
+// Clock
+function tickClock(){
+  const now=new Date();
+  document.getElementById('d-clock-vn').textContent=now.toLocaleTimeString('vi-VN',{hour12:false});
+  const mcH=Math.floor((((now.getMinutes()*60+now.getSeconds())*20)%24000/1000+6)%24);
+  document.getElementById('d-clock-mc').textContent=`Giờ Minecraft: ${String(mcH).padStart(2,'0')}:00`;
+  document.getElementById('d-mc-phase').textContent=(mcH>=6&&mcH<18)?'Ban ngày':'Ban đêm';
+}
+setInterval(tickClock,1000); tickClock();
+
+// Overview
+let lastOv=null;
+function applyOverview(o){
+  lastOv=o;
+  document.getElementById('sync-text').textContent=`Auto-Sync · ${o.server_time}`;
+  document.getElementById('sb-git').textContent=`${o.git.branch} (${o.git.commit})`;
+  const st=o.server;
+  const sbSrv=document.getElementById('sb-srv'); sbSrv.textContent=st.label; sbSrv.style.color=st.code==='running'?'var(--ok)':'var(--warn)';
+  const pb=document.getElementById('sbPowerBtn');
+  if(st.code==='running'||st.code==='starting'){ pb.textContent='● Tắt'; pb.className='pwr-btn on'; } else { pb.textContent='● Bật'; pb.className='pwr-btn off'; }
+  document.getElementById('d-pid').textContent=st.pid?`PID ${st.pid}`:'PID —';
+  document.getElementById('d-srv-txt').textContent=st.label;
+  document.getElementById('d-cpu').textContent=`${o.cpu_pct}%`;
+  document.getElementById('cpuBar').style.width=`${Math.min(100,o.cpu_pct)}%`;
+  document.getElementById('d-ram').textContent=`${o.ram_used_gb} / ${o.ram_total_gb} GB`;
+  document.getElementById('d-ram-sub').textContent=`Đang dùng ${o.ram_used_pct}%`;
+  document.getElementById('ramBar').style.width=`${o.ram_used_pct}%`;
+  const s25=document.getElementById('sb-25565'); s25.textContent=o.ports.game_25565?'ON':'OFF'; s25.style.color=o.ports.game_25565?'var(--ok)':'var(--warn)';
+  const portLabel=document.getElementById('sb-port-label'); if(portLabel&&(o.game_port||o.server?.port)) portLabel.textContent=String(o.game_port||o.server.port);
+  const s81=document.getElementById('sb-8126'); s81.textContent=o.ports.pack_8126?'ON':'OFF'; s81.style.color=o.ports.pack_8126?'var(--ok)':'var(--warn)';
+  const bFb=document.getElementById('bdg-fb'); if(bFb){ bFb.textContent=o.feedback_fix_count; bFb.classList.toggle('show',o.feedback_fix_count>0); }
+  const bDk=document.getElementById('bdg-disk'); if(bDk){ bDk.textContent=o.disk_warning_count; bDk.classList.toggle('show',o.disk_warning_count>0); }
+  document.getElementById('alertCount').textContent=o.alerts.length>0?o.alerts.length:'';
+  document.getElementById('alertList').innerHTML=o.alerts.map(a=>`<div style="padding:5px 0;border-bottom:1px solid var(--border)">${a.text}</div>`).join('')||'Không có cảnh báo.';
+}
+
+// CHAT LIVE (NO RAW BLACK CONSOLE!)
+let logLines=[], logPaused=false, cmdData={commands:[],suggestions:{players:[],items:[]}}, popupList=[], popupIdx=0;
+function toggleServerPower(){ srvAction((lastOv?.server?.code==='running'||lastOv?.server?.code==='starting')?'stop':'start'); }
+async function srvAction(act){ const d=await(await fetch('/api/server/'+act,{method:'POST'})).json(); toast(d.msg||d.detail||act); loadConsole(); }
+async function sendCommand(c){ const d=await(await fetch('/api/server/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command:c})})).json(); toast(d.msg||d.detail||'Đã gửi lệnh'); loadConsole(); }
+function promptBroadcast(){ const m=prompt('Nội dung thông báo toàn server:'); if(m)sendCommand('say '+m); }
+async function loadConsole(){ if(logPaused)return; const d=await(await fetch('/api/chat/stream?limit=140')).json(); logLines=d.messages||[]; renderLogs(); }
+async function reloadLog(){ await fetch('/api/console/reload_log',{method:'POST'}); logPaused=false; document.getElementById('btnPause').textContent='Tạm dừng'; loadConsole(); }
+function togglePauseLog(){ logPaused=!logPaused; document.getElementById('btnPause').textContent=logPaused?'Tiếp tục':'Tạm dừng'; }
+function escHtml(s){ return String(s??'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function renderLogs(){
+  const lv=document.getElementById('logLevel').value, q=document.getElementById('logSearch').value.trim().toLowerCase();
+  const list=logLines.filter(l=>(lv==='ALL'||l.level===lv||l.kind==='banner')&&(!q||`${l.vi||''} ${l.text||''}`.toLowerCase().includes(q)));
+  const box=document.getElementById('consoleBox');
+  box.innerHTML=list.map(l=>{
+    if(l.kind==='hidden' || !l.vi) return '';
+    if(l.kind==='banner') return `<div class="chat-banner ${l.banner||'START'}"><span>${l.banner==='START'?'▲ SERVER BẮT ĐẦU KHỞI ĐỘNG':'■ SERVER ĐÃ DỪNG'}</span><span class="num">${escHtml(l.ts||'')}</span></div><div class="kpi-sub" style="margin:-2px 0 2px 4px">${escHtml(l.vi||'')}</div>`;
+    const cat=l.category?`[${escHtml(l.category)}]`:'';
+    return `<div class="chat-row ${escHtml(l.level||'INFO')}">${l.level==='CMD'?'<span class="ts">Bạn</span>':''}<span class="ts">${escHtml(l.ts||'')} ${cat}</span><span style="flex:1;word-break:break-word;white-space:pre-wrap">${escHtml(l.vi||l.text||'')}</span></div>`;
+  }).join('')||'<div class="chat-row">Chưa có hoạt động nào. Bấm Khởi động để bắt đầu theo dõi server bằng ngôn ngữ dễ hiểu.</div>';
+  box.scrollTop=box.scrollHeight;
+}
+async function loadCommands(){ cmdData=await(await fetch('/api/commands')).json(); }
+function updateAutocomplete(forceAll=false){
+  const val=document.getElementById('cmdInput').value, box=document.getElementById('cmdPopup');
+  let items=[];
+  if(val.startsWith('give ')){ const p=val.split(/\s+/); items=p.length===2?cmdData.suggestions.players.map(x=>({fill:`give ${x} `,code:x,desc:'Người chơi',cat:'Player'})):cmdData.suggestions.items.filter(n=>!p[2]||n.toLowerCase().includes(p.slice(2).join(' ').toLowerCase())).map(n=>({fill:`give ${p[1]} ${n}`,code:n,desc:'Vật phẩm',cat:'Item'})); }
+  else { const q=forceAll?'':val.trim().toLowerCase(); items=cmdData.commands.filter(c=>!q||`${c.cmd} ${c.alias} ${c.desc}`.toLowerCase().includes(q)).slice(0,12).map(c=>({fill:c.cmd,code:c.cmd,alias:c.alias,desc:c.desc,cat:c.cat})); }
+  popupList=items; if(!items.length){box.style.display='none';return;}
+  popupIdx=0;
+  box.innerHTML=items.map((it,i)=>`<div class="cmd-opt ${i===0?'active':''}" onclick="applyAuto(${i})"><div><code class="mono" style="color:var(--jade)">${it.code}</code>${it.alias?` <span style="font-size:11px;color:var(--gold)">(${it.alias})</span>`:''}<div style="font-size:11px;color:var(--text-muted)">${it.desc||''}</div></div><span class="badge info">${it.cat}</span></div>`).join('');
+  box.style.display='block';
+}
+function applyAuto(i){ const it=popupList[i]; if(!it)return; const el=document.getElementById('cmdInput'); el.value=it.fill; el.focus(); if(!it.fill.endsWith(' '))document.getElementById('cmdPopup').style.display='none'; }
+function handleCmdKey(e){
+  const box=document.getElementById('cmdPopup');
+  if(e.key==='Escape'){box.style.display='none';return;}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&box.style.display==='block'){e.preventDefault();popupIdx=(popupIdx+(e.key==='ArrowDown'?1:-1)+popupList.length)%popupList.length;[...box.children].forEach((c,i)=>c.classList.toggle('active',i===popupIdx));return;}
+  if(e.key==='Tab'&&box.style.display==='block'&&popupList.length){e.preventDefault();applyAuto(popupIdx);return;}
+  if(e.key==='Enter'){e.preventDefault();submitCmdInput();}
+}
+async function submitCmdInput(){ const el=document.getElementById('cmdInput'); const v=el.value.trim(); if(!v)return; document.getElementById('cmdPopup').style.display='none'; el.value=''; await sendCommand(v); }
+document.addEventListener('click',e=>{ if(!e.target.closest('.cmd-wrap')) document.getElementById('cmdPopup').style.display='none'; });
+
+// PLAYERS (WITH REAL IP & MULTI-ACCOUNT)
+let allPlayers=[], plFilter='all', selUid='', selName='', plSub='overview', curProf=null, ipGroupsCache=[];
+function setPlFilter(f){ plFilter=f; ['pfAll','pfOn','pfOff','pfMulti'].forEach(id=>document.getElementById(id).className='btn'); const m={all:'pfAll',online:'pfOn',offline:'pfOff',multi:'pfMulti'}; document.getElementById(m[f]).className='btn accent'; renderPlayersList(); }
+async function loadPlayers(){
+  const [d, sec] = await Promise.all([fetch('/api/players').then(r=>r.json()), fetch('/api/security/grimac').then(r=>r.json())]);
+  allPlayers=d.players||[]; ipGroupsCache=sec.ip_groups||[];
+  document.getElementById('pfOn').textContent=`Online (${d.online_count||0})`;
+  document.getElementById('pfAll').textContent=`Tất cả (${d.total_count||allPlayers.length})`;
+  if(d.live_feed && d.online_count===0) toast('Server đang tắt hoặc chưa có ảnh chụp live của PhongOps');
+  renderPlayersList();
+  if(!selUid && allPlayers.length) selectPlayer(allPlayers[0].uuid, allPlayers[0].name);
+}
+function renderPlayersList(){
+  const q=(document.getElementById('plSearch').value||'').toLowerCase();
+  const list=allPlayers.filter(p=>(plFilter==='all'||(plFilter==='online'&&p.online)||(plFilter==='offline'&&!p.online)||(plFilter==='multi'&&p.multi_ip))&&(!q||`${p.name} ${p.hero}`.toLowerCase().includes(q)));
+  // Sort: newest/recently online first
+  list.sort((a,b)=>{
+    if(a.online!==b.online) return a.online?-1:1;
+    const ta=a.joined_at||'', tb=b.joined_at||'';
+    if(ta!==tb) return tb.localeCompare(ta);
+    return (b.playtime_min||0)-(a.playtime_min||0);
+  });
+  document.getElementById('plListBody').innerHTML=list.map(p=>{
+    const hms=p.playtime_hms || (()=>{const s=Math.round((p.playtime_min||0)*60);return `${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;})();
+    const pingTxt=p.online?`<span class="badge ${(p.ping??0)<60?'ok':((p.ping??0)<140?'warn':'err')}">${p.ping ?? 0}ms</span>`:`<span class="badge info">${hms}</span>`;
+    return `<div class="player-row ${p.uuid===selUid?'active':''}" style="cursor:pointer" onclick="selectPlayer('${p.uuid}','${p.name}')">
+      <div class="p-info"><span class="dot ${p.online?'':'off'}"></span><div style="min-width:0"><div class="p-name">${p.name} ${p.is_op?'<span style="color:var(--gold)">★</span>':''} ${p.multi_ip?'<span class="badge warn">IP chung</span>':''}</div><div style="font-size:10px;color:var(--text-soft)">${hms} · ${p.hero!=='Chưa chọn'?p.hero:'Chưa chọn tướng'}</div></div></div>${pingTxt}
+    </div>`;
+  }).join('')||'<div class="kpi-sub">Không có người chơi phù hợp.</div>';
+}
+async function selectPlayer(uid,name){
+  selUid=uid; selName=name; renderPlayersList();
+  curProf=await(await fetch(`/api/player/${encodeURIComponent(uid)}/profile?name=${encodeURIComponent(name)}`)).json();
+  renderPlayerDetail();
+}
+function renderPlayerDetail(){
+  const p=curProf; if(!p)return;
+  const nbt=p.nbt||{}, st=p.stats||{}, rpg=p.rpg||{}, au=p.auth||{}, fl=p.flags||{};
+  let body='';
+  if(plSub==='overview'){
+    body=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px">
+      <div class="stat-tile"><div class="k">Địa chỉ IP (đầy đủ)</div><div class="v" style="font-size:13px">${au.ip||'—'}</div></div>
+      <div class="stat-tile"><div class="k">Thời gian chơi</div><div class="v">${(()=>{const s=Math.round((p.playtime_min||parseFloat(st.playtime_text||'0')||0)*60);return st.playtime_text||'00:00:00';})()}</div></div>
+      <div class="stat-tile"><div class="k">Sinh lực / Đói</div><div class="v">${nbt.hp??'—'} / ${nbt.food??'—'}</div></div>
+      <div class="stat-tile"><div class="k">Cấp / Chế độ</div><div class="v">Lv ${nbt.level??0} · ${nbt.gamemode||'—'}</div></div>
+      <div class="stat-tile"><div class="k">Tọa độ (${nbt.dimension||'—'})</div><div class="v" style="font-size:12.5px">${nbt.pos?nbt.pos.join(', '):'—'}</div></div>
+      <div class="stat-tile"><div class="k">Tướng / Tu vi</div><div class="v" style="font-size:13px">${rpg.hero||'Chưa chọn'} (B${rpg.rank||1}·T${rpg.stage||1})</div></div>
+      <div class="stat-tile"><div class="k">Giết quái / Chết</div><div class="v">${st.mob_kills||0} / ${st.deaths||0}</div></div>
+      <div class="stat-tile"><div class="k">Số tài khoản cùng IP</div><div class="v">${au.same_ip_accounts?.length||1} tài khoản</div></div>
+      ${p.online?`<div class="stat-tile"><div class="k">Live trong game</div><div class="v" style="font-size:12.5px">${p.live?.world||'—'} ${p.live?.pos?'('+p.live.pos.map(v=>Math.round(v)).join(', ')+')':''}</div></div>`:''}
+    </div>
+    ${au.same_ip_accounts?.length>1?`<div class="clean-item" style="margin-top:8px;border-color:var(--warn)"><strong>Cảnh báo chung IP:</strong> ${au.same_ip_accounts.map(x=>x.username).join(', ')}</div>`:''}`;
+  } else if(plSub==='inv'){
+    const rslot=(x,k)=>`<div class="inv-slot ${x?'filled':''}">${x?`<span class="del-x" onclick="clearSlot('${k}',${x.slot})">×</span><div style="font-weight:700">${x.name}</div><div style="color:var(--gold)">x${x.count}</div>`:'<span style="opacity:.3">—</span>'}</div>`;
+    const im={}; (nbt.inventory||[]).forEach(x=>im[x.slot]=x);
+    const em={}; (nbt.enderchest||[]).forEach(x=>em[x.slot]=x);
+    body=`<strong>Giáp & Tay phụ</strong><div class="inv-grid" style="grid-template-columns:repeat(5,1fr)">${['head','chest','legs','feet','offhand'].map(k=>`<div class="inv-slot ${nbt.armor?.[k]?'filled':''}"><div style="font-size:9px">${k}</div><div style="font-weight:700">${nbt.armor?.[k]?.name||'Trống'}</div></div>`).join('')}</div>
+      <strong style="display:block;margin-top:10px">Túi đồ (36 ô)</strong><div class="inv-grid">${Array.from({length:36},(_,i)=>rslot(im[i],'inv')).join('')}</div>
+      <strong style="display:block;margin-top:10px">EnderChest (27 ô)</strong><div class="inv-grid">${Array.from({length:27},(_,i)=>rslot(em[i],'ec')).join('')}</div>`;
+  } else {
+    body=`<div class="grid-2">
+      <div class="card" style="background:var(--surface-2);padding:12px"><strong style="color:var(--gold);font-size:12.5px">Chỉnh thông số nhân vật</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+          <div><label>HP</label><input id="edHp" type="number" step="0.5" value="${nbt.hp??20}"></div>
+          <div><label>Đói</label><input id="edFood" type="number" value="${nbt.food??20}"></div>
+          <div><label>Level XP</label><input id="edLv" type="number" value="${nbt.level??0}"></div>
+          <div><label>Gamemode</label><select id="edGm"><option ${nbt.gamemode==='survival'?'selected':''}>survival</option><option ${nbt.gamemode==='creative'?'selected':''}>creative</option><option ${nbt.gamemode==='adventure'?'selected':''}>adventure</option><option ${nbt.gamemode==='spectator'?'selected':''}>spectator</option></select></div>
+          <div><label>X</label><input id="edX" type="number" step="0.5" value="${nbt.pos?.[0]??0}"></div>
+          <div><label>Y</label><input id="edY" type="number" step="0.5" value="${nbt.pos?.[1]??142}"></div>
+          <div><label>Z</label><input id="edZ" type="number" step="0.5" value="${nbt.pos?.[2]??0}"></div>
+        </div><button class="btn primary" style="margin-top:8px" onclick="savePlayerNbt()">Lưu NBT</button></div>
+      <div class="card" style="background:var(--surface-2);padding:12px"><strong style="color:var(--gold);font-size:12.5px">Chỉnh tu vi & tướng</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+          <div><label>Tướng</label><input id="edHero" value="${rpg.hero||''}"></div>
+          <div><label>Bậc</label><input id="edRank" type="number" value="${rpg.rank??1}"></div>
+          <div><label>Tầng</label><input id="edStage" type="number" value="${rpg.stage??1}"></div>
+          <div><label>XP</label><input id="edXp" type="number" value="${rpg.xp??0}"></div>
+        </div><button class="btn accent" style="margin-top:8px" onclick="savePlayerRpg()">Lưu RPG</button></div>
+    </div>`;
+  }
+  document.getElementById('plDetailPane').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <div><h2 style="margin:0;color:var(--gold);font-size:18px">${escHtml(p.name)} ${p.online?`<span class="badge ok">${p.ping ?? '—'}ms</span>`:'<span class="badge warn">Offline</span>'} ${fl.is_op?'<span class="badge info">OP</span>':''} ${fl.is_banned?'<span class="badge err">Banned</span>':''}</h2>
+      <div class="mono" style="font-size:11px;color:var(--text-soft)">UUID: ${escHtml(p.uuid)}</div></div>
+      <div class="btn-row">
+        <button class="btn" onclick="listAction('${fl.is_op?'deop':'op'}')">${fl.is_op?'Gỡ OP':'Cấp OP'}</button>
+        <button class="btn" onclick="listAction('${fl.is_whitelisted?'whitelist_remove':'whitelist_add'}')">${fl.is_whitelisted?'Bỏ WL':'+ WL'}</button>
+        <button class="btn danger" onclick="listAction('${fl.is_banned?'pardon':'ban'}')">${fl.is_banned?'Unban':'Ban'}</button>
+        <button class="btn danger" ${p.online?'':'disabled'} onclick="listAction('${fl.is_banned?'pardon_ip':'ban_ip'}')">${fl.is_banned?'Gỡ Ban IP':'Chặn IP'}</button>
+        <button class="btn success" ${p.online?'':'disabled'} onclick="sendCommand('heal ${p.name}')">Heal</button>
+        <button class="btn" ${p.online?'':'disabled'} onclick="sendCommand('tp ${p.name}')">TP</button>
+        <button class="btn" ${p.online?'':'disabled'} onclick="sendCommand('kick ${p.name}')">Kick</button>
+      </div>
+    </div>
+    <div class="sub-tabs">
+      <button class="btn ${plSub==='overview'?'accent':''}" onclick="plSub='overview';renderPlayerDetail()">Tổng quan & IP</button>
+      <button class="btn ${plSub==='inv'?'accent':''}" onclick="plSub='inv';renderPlayerDetail()">Kho đồ & Giáp</button>
+      <button class="btn ${plSub==='edit'?'accent':''}" onclick="plSub='edit';renderPlayerDetail()">Chỉnh sửa Offline</button>
+    </div>${body}`;
+}
+async function listAction(action){ if(!curProf)return; let reason=''; if(action==='ban'||action==='ban_ip')reason=prompt('Lý do '+(action==='ban_ip'?'chặn IP':'ban')+':','Vi phạm nội quy')||''; const d=await(await fetch('/api/player/list-action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,name:curProf.name,uuid:curProf.uuid,reason})})).json(); toast(d.ok?`Đã ${action} ${curProf.name}${d.ip?' ('+d.ip+')':''}`:(d.error||d.detail||'Lỗi')); loadPlayers(); selectPlayer(curProf.uuid,curProf.name); }
+async function clearSlot(kind,slot){ if(!curProf||curProf.online)return toast('Chỉ xóa slot khi Offline'); const body={confirmed:true}; if(kind==='inv')body.clear_slot=slot; else body.clear_ec_slot=slot; await fetch(`/api/player/${curProf.uuid}/edit-nbt`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); toast('Đã xóa slot'); selectPlayer(curProf.uuid,curProf.name); }
+async function savePlayerNbt(){ if(!curProf||curProf.online)return toast('Chỉ sửa NBT khi Offline'); const body={confirmed:true,hp:Number(document.getElementById('edHp').value),food:Number(document.getElementById('edFood').value),level:Number(document.getElementById('edLv').value),gamemode:document.getElementById('edGm').value,x:Number(document.getElementById('edX').value),y:Number(document.getElementById('edY').value),z:Number(document.getElementById('edZ').value)}; const d=await(await fetch(`/api/player/${curProf.uuid}/edit-nbt`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json(); toast(d.ok?`Đã lưu NBT`:d.error); selectPlayer(curProf.uuid,curProf.name); }
+async function savePlayerRpg(){ if(!curProf)return; const body={confirmed:true,hero:document.getElementById('edHero').value,rank:Number(document.getElementById('edRank').value),stage:Number(document.getElementById('edStage').value),xp:Number(document.getElementById('edXp').value)}; const d=await(await fetch(`/api/player/${curProf.uuid}/edit-rpg`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json(); toast(d.ok?'Đã lưu RPG':d.error); selectPlayer(curProf.uuid,curProf.name); }
+
+// BOSS PAGE + MODEL LINKS
+let _bossLinks = {};
+async function loadBossPage(){
+  const [bd, ml, rel] = await Promise.all([
+    fetch('/api/studio/bosses').then(r => r.json()),
+    fetch('/api/models/list').then(r => r.json()),
+    fetch('/api/relations').then(r => r.json())
+  ]);
+  const links = rel.boss_links || {};
+  _bossLinks = links;
+  const modelSel = document.getElementById('bModelSelect');
+  const prev = modelSel.value;
+  modelSel.innerHTML = (ml.models || []).map(m => `<option value="${escHtml(m.rel)}">${escHtml(m.name)}</option>`).join('');
+  if (prev && [...modelSel.options].some(o => o.value === prev)) modelSel.value = prev;
+  document.getElementById('bossPageList').innerHTML = (bd.bosses || []).map(b => {
+    const linked = links[b.id] ? '<span class="badge ok">Có Model 3D</span>' : '<span class="badge warn">Chưa gắn Model</span>';
+    return `<div class="player-row"><div class="p-info"><div style="min-width:0"><div class="p-name">${escHtml(b.display)} ${linked}</div><div style="font-size:10.5px;color:var(--text-soft)">${escHtml(b.realm)} · ${escHtml(b.day)} · HP ${Number(b['base-hp'] || 0)} · ${escHtml(b.arena)}</div></div></div><button class="btn" style="padding:2px 8px;font-size:11px" onclick="editBossRow('${escHtml(b.id)}')">Sửa</button></div>`;
+  }).join('') || '<div class="kpi-sub">Chưa có cấu hình Boss.</div>';
+}
+function editBossRow(id){
+  fetch('/api/studio/bosses').then(r => r.json()).then(d => {
+    const b = (d.bosses || []).find(x => x.id === id); if (!b) return;
+    document.getElementById('bId').value = b.id || '';
+    document.getElementById('bName').value = b.display || '';
+    document.getElementById('bRealm').value = b.realm || '';
+    document.getElementById('bDay').value = b.day || '';
+    document.getElementById('bHp').value = b['base-hp'] || 5000;
+    document.getElementById('bArena').value = b.arena || '';
+    document.getElementById('bMob').value = b.mob || 'ZOMBIE';
+    document.getElementById('bColor').value = b.color || 'RED';
+    const setv = (eid, v) => { const el = document.getElementById(eid); if (el) el.value = v; };
+    setv('bMythicId', b['mythic-id'] || '');
+    setv('bModelId', b['model-id'] || '');
+    setv('bTelegraphPercent', b['telegraph-percent'] ?? 0.12);
+    setv('bTelegraphRadius', b['telegraph-radius'] ?? 5);
+    setv('bTelegraphInterval', b['telegraph-interval-sec'] ?? 12);
+  });
+}
+async function saveBossPage(){
+  const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  const body = {
+    id: val('bId').trim(), display: val('bName').trim(), realm: val('bRealm') || 'Hoa Quả Sơn',
+    day: val('bDay') || 'SUN', base_hp: Number(val('bHp') || 5000), arena: val('bArena') || 'world,0,142,0',
+    mob: val('bMob') || 'ZOMBIE', color: val('bColor') || 'RED',
+    'mythic-id': val('bMythicId'), 'model-id': val('bModelId'),
+    'telegraph-percent': Number(val('bTelegraphPercent') || 0.12),
+    'telegraph-radius': Number(val('bTelegraphRadius') || 5),
+    'telegraph-interval-sec': Number(val('bTelegraphInterval') || 12)
+  };
+  if (!body.id) return toast('Nhập mã Boss');
+  const d = await (await fetch('/api/studio/bosses', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) })).json();
+  if (d.detail) return toast('Lỗi lưu Boss: ' + d.detail);
+  toast('Đã lưu Boss ' + d.id); loadBossPage();
+}
+async function linkBossToModel(){
+  const bid = document.getElementById('bId').value.trim();
+  const mp = document.getElementById('bModelSelect').value;
+  if (!bid || !mp) return toast('Chọn Boss và Model');
+  const d = await (await fetch('/api/relations/boss-model', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ boss_id: bid, model_path: mp }) })).json();
+  const mid = (mp.split('/').pop() || '').replace(/\.bbmodel$/i, '');
+  const mi = document.getElementById('bModelId'); if (mi) mi.value = mid;
+  await fetch('/api/studio/bosses', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ id: bid, 'model-id': mid }) });
+  toast(d.ok ? 'Đã gắn Model 3D cho ' + bid : 'Lỗi gắn model');
+  loadBossPage();
+}
+
+// NPC PAGE
+let _npcPageData=[];
+async function loadNpcPage(){
+  const d=await(await fetch('/api/studio/npcs')).json();
+  _npcPageData=d.npcs||[];
+  document.getElementById('npcPageList').innerHTML=_npcPageData.map(n=>`<div class="player-row"><div class="p-info"><div style="min-width:0"><div class="p-name">${escHtml(n.name)} <span class="badge info">${escHtml(n.action)}</span>${n.gui_customized?' <span class="badge ok">GUI riêng</span>':''}</div><div style="font-size:10.5px;color:var(--text-soft)">${escHtml(n.world||'world')} (${n.x||0},${n.y||142},${n.z||0}) · ${escHtml(n.profession||'')}</div></div></div><div class="btn-row" style="gap:4px"><button class="btn" style="padding:2px 8px;font-size:11px" onclick="editNpcRow(${_npcPageData.indexOf(n)})">Sửa</button><button class="btn accent" style="padding:2px 8px;font-size:11px" onclick="openNpcGuiStudio('${escHtml(n.id)}')">🎨 GUI</button></div></div>`).join('');
+}
+function editNpcRow(i){
+  const n=_npcPageData[i]; if(!n) return;
+  document.getElementById('nId').value=n.id||'';
+  document.getElementById('nName').value=n.name||'';
+  document.getElementById('nTitle').value=n.title||'';
+  document.getElementById('nAction').value=n.action||'huongdan';
+  document.getElementById('nProf').value=n.profession||'LIBRARIAN';
+  document.getElementById('nRealm').value=n.realm||'';
+  document.getElementById('nCoords').value=`${n.world||'world'},${n.x||0},${n.y||142},${n.z||0}`;
+}
+function openNpcGuiStudio(npcId){
+  try { localStorage.setItem('tntd_focus_npc_id', npcId || ''); } catch(e) {}
+  goView('guistudio');
+  const f=document.getElementById('studioFrame');
+  if(f){ const send=()=>{ try { f.contentWindow.postMessage({mode:'npc', npc_id:npcId||''}, '*'); } catch(e) {} }; send(); f.addEventListener('load', send, {once:true}); }
+}
+async function saveNpcPage(){
+  const [world,x,y,z]=(document.getElementById('nCoords').value||'world,0,142,0').split(',');
+  const body={id:document.getElementById('nId').value.trim(),name:document.getElementById('nName').value.trim(),title:document.getElementById('nTitle').value||'§eSứ giả',action:document.getElementById('nAction').value||'huongdan',realm:document.getElementById('nRealm').value.trim(),world:(world||'world').trim(),x:Number(x||0),y:Number(y||142),z:Number(z||0),profession:document.getElementById('nProf').value||'LIBRARIAN'};
+  if(!body.id||!body.name) return toast('Nhập mã và tên NPC');
+  const d=await(await fetch('/api/studio/npcs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json();
+  if(d.detail) return toast('Lỗi: '+d.detail);
+  toast('Đã lưu NPC '+d.id); loadNpcPage();
+}
+async function convertSkinB64(){ const f=document.getElementById('skinFile').files[0], url=document.getElementById('skinUrl').value.trim(); const send=async(png='')=>{ const d=await(await fetch('/api/skins/to-base64',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({label:'NPC Tây Du',png_data_url:png,skin_url:url})})).json(); document.getElementById('skinOut').value=d.ok?d.java_snippet:d.error; }; if(f){const r=new FileReader(); r.onload=()=>send(r.result); r.readAsDataURL(f);} else send(''); }
+
+// 3D MODEL STUDIO
+let _lastModelAudit=null;
+async function loadModelList(selectRel, skipAutoLoad){
+  try {
+    const d=await(await fetch('/api/models/list')).json();
+    const sel=document.getElementById('modelSelect');
+    const models=d.models||[];
+    sel.innerHTML=models.map(m=>`<option value="${escHtml(m.rel)}">${escHtml(m.name)} (${m.size_kb} KB)</option>`).join('');
+    if(selectRel){
+      const hit=models.find(m=>m.rel===selectRel||m.path===selectRel||m.name===selectRel.split('/').pop());
+      if(hit){ sel.value=hit.rel; }
+      else {
+        const opt=document.createElement('option');
+        opt.value=selectRel; opt.textContent=selectRel.split('/').pop();
+        sel.appendChild(opt); sel.value=selectRel;
+      }
+    }
+    if(!sel.value && models.length) sel.value=models[0].rel;
+    if(!skipAutoLoad && sel.value) loadSelectedModel();
+    return models;
+  } catch(e) {
+    toast('Không tải được danh sách model: '+e.message);
+    return [];
+  }
+}
+async function loadSelectedModel(){ const p=document.getElementById('modelSelect').value; if(!p)return; const d=await(await fetch('/api/models/read?path='+encodeURIComponent(p))).json(); if(d.detail){ toast('Lỗi đọc model: '+d.detail); return; } _lastModelAudit=d.audit||null; if(window.m3dSetModel)window.m3dSetModel(d.model,d.audit); }
+async function genModelTemplate(){ const nm=prompt('Tên model mới:','boss_tay_du_moi'); if(!nm)return; const kind=confirm('OK = Nhân vật / Boss · Cancel = Vũ khí')?'boss':'weapon'; const d=await(await fetch('/api/models/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,kind})})).json(); toast('Đã tạo '+(d.name||nm)); const models=await loadModelList(); const hit=models.find(m=>m.path===d.path||m.name===d.name); if(hit){ document.getElementById('modelSelect').value=hit.rel||hit.path; loadSelectedModel(); } }
+function m3dCmdLog(msg, ok=true){ const el=document.getElementById('m3dCmdLog'); if(!el) return; el.style.color = ok ? 'var(--text-muted)' : 'var(--err)'; el.textContent = msg; }
+async function m3dImportSelectedFile(){
+  const f=document.getElementById('m3dImportFile').files[0];
+  if(!f) return toast('Chọn file .bbmodel hoặc .json trước');
+  try {
+    const txt=await f.text();
+    const ov=!!document.getElementById('m3dImportOverwrite').checked;
+    const d=await(await fetch('/api/models/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:f.name,content:txt,overwrite:ov})})).json();
+    if(d.detail||!d.ok) return toast('Lỗi nhập file: '+(d.detail||d.error||'Không đọc được JSON'));
+    m3dCmdLog(`Đã nhập ${f.name} → ${d.rel} (${d.elements_count} khối)${d.renamed?' · đổi tên tránh trùng':''}`);
+    toast('Đã nhập model '+d.name);
+    await loadModelList(d.rel, true);
+    if(window.m3dSetModel) window.m3dSetModel(d.model, d.audit);
+    document.getElementById('m3dImportFile').value='';
+  } catch(err) { toast('File lỗi: '+err.message); }
+}
+async function m3dImportServerPath(){
+  const p=document.getElementById('m3dServerPath').value.trim();
+  if(!p) return toast('Nhập đường dẫn file .bbmodel trên máy');
+  const ov=!!document.getElementById('m3dImportOverwrite')?.checked;
+  try {
+    const res=await(await fetch('/api/models/import-path',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:p,overwrite:ov})})).json();
+    if(res.detail||!res.ok) return toast('Lỗi nhập: '+(res.detail||res.error||'Không đọc được file'));
+    m3dCmdLog(`Đã nhập từ đường dẫn → ${res.rel} (${res.elements_count} khối)`);
+    toast('Đã nhập model '+res.name);
+    await loadModelList(res.rel, true);
+    if(window.m3dSetModel) window.m3dSetModel(res.model,res.audit);
+  } catch(err){ toast('Lỗi: '+err.message); }
+}
+async function m3dRunCommand(preset){
+  const inp=document.getElementById('m3dCmdInput');
+  const cmd=(preset!==undefined ? String(preset) : inp.value).trim();
+  if(!cmd) return;
+  if(preset===undefined) inp.value='';
+  const doc = (window.m3dGetDoc ? window.m3dGetDoc() : null);
+  const payload={command:cmd, path: doc ? '' : (document.getElementById('modelSelect').value||''), doc};
+  try {
+    const d=await(await fetch('/api/models/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})).json();
+    m3dCmdLog('> '+cmd+'\n'+(d.message||d.detail||''), !!d.ok);
+    if(!d.ok) return toast(d.message||'Lệnh lỗi');
+    if(d.model) window.m3dSetModel(d.model, d.audit || null, d.selected_idx);
+    if(d.new_model) toast('Đã tạo model mới — bấm Lưu .bbmodel để ghi file');
+    if(d.saved || d.loaded) {
+      const rel = d.rel || (d.path && d.path.toLowerCase().includes('resourcepacks') ? d.path.replace(/\\/g,'/').split(/resourcepacks[\\/]/i)[1] : '');
+      if(rel) await loadModelList('RESOURCEPACKS/' + rel.replace(/^resourcepacks[\\/]/i,''), true);
+      if(d.model) window.m3dSetModel(d.model, null, d.selected_idx);
+    }
+  } catch(err){ m3dCmdLog('> '+cmd+'\nLỗi: '+err.message, false); }
+}
+window.addEventListener('dragover', e=>{ const v=document.getElementById('view-models'); if(v && v.classList.contains('active')){ e.preventDefault(); } });
+window.addEventListener('drop', async e=>{ const v=document.getElementById('view-models'); if(!v || !v.classList.contains('active')) return; const f=e.dataTransfer?.files?.[0]; if(!f) return; e.preventDefault(); try { const txt=await f.text(); const ov=!!document.getElementById('m3dImportOverwrite')?.checked; const d=await(await fetch('/api/models/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:f.name,content:txt,overwrite:ov})})).json(); if(d.ok){ toast('Đã nhập '+d.name); await loadModelList(d.rel); if(window.m3dSetModel) window.m3dSetModel(d.model,d.audit); } else toast('Lỗi: '+(d.detail||d.error)); } catch(err){ toast('File lỗi: '+err.message); } });
+
+// SECURITY (FULL IP + MULTI-ACCOUNT)
+let deepSec=null;
+async function loadSecurity(){
+  deepSec=await(await fetch('/api/security/grimac')).json();
+  const d=deepSec;
+  document.getElementById('secSummary').innerHTML=`<span class="badge ${d.grimac_installed?'ok':'warn'}">GrimAC: ${d.grimac_installed?'Đang bảo vệ':'Chưa cài'}</span><span class="badge ${d.multi_ip_count>0?'err':'ok'}">IP dùng chung: ${d.multi_ip_count} nhóm</span><span class="badge info">Tổng IP duy nhất: ${d.total_unique_ips}</span><span class="badge info">Player bị ban: ${(d.banned_players||[]).length}</span><span class="badge ok">Đã lọc bỏ ${d.hidden_noise_count||0} dòng log kỹ thuật rối</span>`;
+  renderIpTable();
+  const renderSecFeed=(elId, cntId, rows)=>{
+    const el=document.getElementById(elId), cnt=document.getElementById(cntId);
+    cnt.textContent=`${(rows||[]).length} sự kiện`;
+    el.innerHTML=(rows||[]).map(r=>{
+      const cls=r.severity==='danger'?'ERROR':(r.severity==='warn'?'WARN':'INFO');
+      return `<div class="chat-row ${cls}"><span class="ts">${r.ts||''} [${r.category||'Bảo mật'}]</span><span style="flex:1">${r.readable}</span></div>`;
+    }).join('')||'<div class="chat-row">Không có sự kiện bảo mật nào.</div>';
+  };
+  renderSecFeed('grimLog','grimCount',d.grim_feed);
+  renderSecFeed('authLog','authCount',d.auth_feed);
+}
+function renderIpTable(){
+  if(!deepSec)return;
+  const q=(document.getElementById('ipFilter')?.value||'').toLowerCase();
+  const list=(deepSec.ip_groups||[]).filter(g=>!q||g.ip.toLowerCase().includes(q)||g.accounts.some(a=>a.username.toLowerCase().includes(q)));
+  document.getElementById('ipTbody').innerHTML=list.map(g=>`<tr>
+    <td class="mono"><strong>${g.ip}</strong></td>
+    <td class="num"><span class="badge ${g.count>=3?'err':(g.count===2?'warn':'ok')}">${g.count} tài khoản</span></td>
+    <td>${g.risk==='high'?'Cao (≥3)':(g.risk==='medium'?'Trung bình (2)':'Thấp')}</td>
+    <td>${g.accounts.map(a=>`${a.username}${a.realname&&a.realname!==a.username?' ('+a.realname+')':''}`).join(', ')}</td>
+  </tr>`).join('')||'<tr><td colspan="4" class="kpi-sub">Không có IP phù hợp.</td></tr>';
+}
+
+// MULTI-AGENT AI TEAM + TRAINING
+let aiTeam=[];
+async function loadAiTeam(){
+  const d=await(await fetch('/api/ai/agents')).json();
+  aiTeam=d.agents||[];
+  document.getElementById('aiTeamGrid').innerHTML=aiTeam.map(a=>`
+    <div class="card" style="background:var(--surface-2);border-left:4px solid ${a.color}">
+      <div class="card-title" style="margin-bottom:6px"><span>${a.emoji} ${a.name} <span class="badge info">${a.strictness}</span></span><span class="badge ${a.auto_watch?'ok':'warn'}">${a.auto_watch?'Giám sát 24/7':'Thủ công'}</span></div>
+      <div class="kpi-sub" style="margin-bottom:6px">${a.role}</div>
+      <label>Nguyên tắc huấn luyện nghiêm khắc (sửa và lưu riêng cho từng AI)</label>
+      <textarea id="train-${a.id}" rows="5" style="font-size:12px">${a.training_rules}</textarea>
+      <div class="btn-row" style="margin-top:7px">
+        <select id="strict-${a.id}" style="width:auto;padding:4px 8px;font-size:11.5px">${['Nghiêm khắc','Cân bằng','Linh hoạt'].map(x=>`<option ${a.strictness===x?'selected':''}>${x}</option>`).join('')}</select>
+        <button class="btn primary" style="padding:4px 10px;font-size:11.5px" onclick="saveAgentTraining('${a.id}')">Lưu huấn luyện</button>
+        <button class="btn accent" style="padding:4px 10px;font-size:11.5px" onclick="askAgentDirect('${a.id}')">Hỏi nhanh AI này</button>
+      </div>
+    </div>`).join('');
+}
+async function saveAgentTraining(id){
+  const rules=document.getElementById('train-'+id).value;
+  const strict=document.getElementById('strict-'+id).value;
+  const d=await(await fetch('/api/ai/agents/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({training_rules:rules,strictness:strict})})).json();
+  toast(d.ok?`Đã lưu huấn luyện cho ${d.agent.name}`:'Lỗi lưu'); loadAiTeam();
+}
+async function askAgentDirect(id){ const q=prompt('Nhập câu hỏi cho AI này:'); if(!q)return; const d=await(await fetch('/api/ai/agents/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent_id:id,message:q})})).json(); alert(d.reply); }
+async function loadAiConfig(){ const d=await(await fetch('/api/ai/config')).json(); document.getElementById('aiProvider').value=d.provider||'gemini'; document.getElementById('aiBaseUrl').value=d.base_url||''; document.getElementById('aiModel').value=d.model||''; document.getElementById('aiStatus').textContent=d.has_key?'Đã lưu key trong Vault':'Đang dùng bộ não AI nội bộ miễn phí'; }
+async function fetchAiModels(){ const d=await(await fetch('/api/ai/models',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:document.getElementById('aiProvider').value,base_url:document.getElementById('aiBaseUrl').value,api_key:document.getElementById('aiApiKey').value})})).json(); document.getElementById('aiModelList').innerHTML=(d.models||[]).map(m=>`<option value="${m}">`).join(''); document.getElementById('aiStatus').textContent=d.ok?`OK · ${d.models.length} model · ${d.latency_ms}ms`:`Lỗi: ${d.error}`; }
+async function testAiConn(){ const d=await(await fetch('/api/ai/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:document.getElementById('aiProvider').value,base_url:document.getElementById('aiBaseUrl').value,api_key:document.getElementById('aiApiKey').value})})).json(); document.getElementById('aiStatus').textContent=d.ok?`OK · ${d.latency_ms} ms`:`Lỗi: ${d.error}`; }
+async function saveAiConfig(){ await fetch('/api/ai/config',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:document.getElementById('aiProvider').value,base_url:document.getElementById('aiBaseUrl').value,model:document.getElementById('aiModel').value,api_key:document.getElementById('aiApiKey').value})}); document.getElementById('aiApiKey').value=''; toast('Đã lưu'); loadAiConfig(); }
+
+// RADMIN & NETWORK
+let _radminAddr='';
+async function loadRadmin(){ const d=await(await fetch('/api/radmin/status')).json(); const b=document.getElementById('radBadge'), sb=document.getElementById('sb-radmin'); b.textContent=d.label; b.className='badge '+(d.running?'ok':'warn'); sb.textContent=d.running?'ON':'OFF'; sb.style.color=d.running?'var(--ok)':'var(--warn)'; document.getElementById('radIp').textContent=d.ip||'Chưa có IP'; _radminAddr=d.server_addr||''; document.getElementById('radAddr').textContent=_radminAddr||'—'; const cp=document.getElementById('btnCopyRadmin'); if(cp) cp.textContent='Copy IP'+(d.server_addr?':'+d.server_addr.split(':').pop():''); }
+function copyRadminAddr(){ if(!_radminAddr)return toast('Chưa có IP'); navigator.clipboard.writeText(_radminAddr).then(()=>toast('Đã copy '+_radminAddr)); }
+async function radminToggle(a){ const d=await(await fetch('/api/radmin/toggle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:a})})).json(); toast(d.msg); setTimeout(loadRadmin,1200); }
+async function radminOpen(){ toast((await(await fetch('/api/radmin/open',{method:'POST'})).json()).msg); }
+async function checkNetwork(){ const d=await(await fetch('/api/network/check')).json(); const p=d.paper||{}; document.getElementById('netPaper').innerHTML=`<div>Java 25: ${d.env.java25?'OK':'Thiếu'} · Gradle 9.4: ${d.env.gradle94?'OK':'Thiếu'}</div><div>Paper mới nhất: ${p.ok?`#${p.latest_build} (${p.size_mb} MB)`:p.error}</div>${p.ok?`<button class="btn primary" style="margin-top:6px" onclick="startDownload('${p.url}','${p.filename}','server','${p.sha256}')">Tải ${p.filename}</button>`:''}`; }
+async function searchModrinth(){ const q=document.getElementById('modSearchQ').value.trim()||'spark'; const d=await(await fetch('/api/network/modrinth/search?q='+encodeURIComponent(q))).json(); document.getElementById('modrinthRes').innerHTML=(d.hits||[]).map(h=>`<div class="player-row"><div class="p-info"><span class="p-name">${h.title}</span><span class="badge ${h.compat_12111?'ok':'warn'}">${h.compat_12111?'1.21':'Check'}</span></div><button class="btn primary" onclick="installModrinth('${h.slug}')">Cài đặt</button></div>`).join(''); }
+async function installModrinth(slug){ const v=await(await fetch('/api/network/modrinth/latest/'+encodeURIComponent(slug))).json(); startDownload(v.url,v.filename,'plugins',''); }
+async function startDownload(url,filename,dest,sha){ await fetch('/api/network/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,filename,dest,expected_sha256:sha})}); toast('Đang tải '+filename); loadJobs(); }
+async function loadJobs(){ const d=await(await fetch('/api/network/jobs')).json(); const jobs=d.jobs||[]; document.getElementById('dlJobs').innerHTML=jobs.length?jobs.map(j=>`<div><strong class="mono">${j.filename}</strong> ${j.pct}% · ${j.speed_mb_s} MB/s · ${j.status}<div class="prog-bg"><div class="prog-fill" style="width:${j.pct}%"></div></div></div>`).join(''):'Không có tác vụ.'; if(jobs.some(j=>j.status==='downloading'))setTimeout(loadJobs,800); }
+async function loadPackStatus(){ const d=await(await fetch('/api/pack/status')).json(); const b=document.getElementById('packBadge'); b.textContent=d.running?'ON':'OFF'; b.className='badge '+(d.running?'ok':'warn'); }
+async function packAction(a){ const d=await(await fetch('/api/pack/'+a,{method:'POST'})).json(); document.getElementById('packOut').textContent=d.msg||(d.ok?`Hợp lệ · format ${d.pack_format||d.validation?.pack_format} · ${d.png_count||d.validation?.png_count} PNG`:JSON.stringify(d.errors)); loadPackStatus(); }
+async function packSyncProps(){ const u=prompt('URL public pack (trống = 127.0.0.1:8126):',''); const d=await(await fetch('/api/pack/sync-props',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({public_url:u||''})})).json(); document.getElementById('packOut').textContent=d.ok?`Đã đồng bộ (backup: ${d.backup})`:d.msg; }
+
+// EVENTS, IDE, TASKMGR, PLUGINS, DISCORD, BACKUP, STORAGE, SECRETS
+let ideFiles=[], activeIdePath='';
+async function loadIdeTree(){ if(!ideFiles.length){ const d=await(await fetch('/api/files/tree')).json(); ideFiles=(d.roots||[]).flatMap(r=>r.files); } renderIdeTree(); }
+function renderIdeTree(){ const q=(document.getElementById('ideFilter').value||'').toLowerCase(); document.getElementById('ideTree').innerHTML=ideFiles.filter(f=>!q||f.rel.toLowerCase().includes(q)).slice(0,140).map(f=>`<div class="ide-file ${f.path===activeIdePath?'active':''}" onclick="openIdeFile('${f.path.replace(/\\/g,'\\\\')}')">${f.rel}</div>`).join(''); }
+async function openIdeFile(p){ const d=await(await fetch('/api/files/read?path='+encodeURIComponent(p))).json(); activeIdePath=d.path; document.getElementById('ideCurPath').textContent=d.path; const sb=document.getElementById('ideSyntax'); sb.textContent=d.syntax.ok?`Hợp lệ (${d.syntax.lang})`:d.syntax.error; sb.className='badge '+(d.syntax.ok?'ok':'err'); document.getElementById('ideFallback').value=d.content; renderIdeTree(); }
+async function saveIdeFile(hr){ if(!activeIdePath)return toast('Chưa chọn file'); const d=await(await fetch('/api/files/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:activeIdePath,content:document.getElementById('ideFallback').value,reload_cmd:hr?(document.getElementById('ideReloadCmd').value||'/tntd reload'):''})})).json(); toast(d.ok?`Đã lưu (backup: ${d.backup})`:'Lỗi'); }
+async function loadEvents(){ const d=await(await fetch('/api/events')).json(); document.getElementById('evList').innerHTML=(d.events||[]).map(e=>`<div class="player-row"><div class="p-info"><div style="min-width:0"><div class="p-name">${escHtml(e.title)} <span class="badge ${e.enabled===false?'warn':'ok'}">${e.enabled===false?'Tắt':'Đang bật'}</span></div><div style="font-size:10.5px;color:var(--text-soft)">${escHtml(e.schedule||'')}${e.source?' · '+escHtml(e.source):''}</div></div></div><div class="btn-row" style="gap:4px"><button class="btn" style="padding:2px 7px;font-size:11px" onclick="toggleEvent('${escHtml(e.id)}',${e.enabled===false})">${e.enabled===false?'Bật':'Tắt'}</button><button class="btn danger" style="padding:2px 7px;font-size:11px" onclick="deleteEvent('${escHtml(e.id)}')">Xóa</button></div></div>`).join('')||'<div class="kpi-sub">Chưa có sự kiện.</div>'; }
+async function toggleEvent(id, enabled){ await fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,enabled:!!enabled})}); loadEvents(); }
+async function deleteEvent(id){ if(!confirm('Xóa sự kiện này?'))return; await fetch('/api/events/'+encodeURIComponent(id),{method:'DELETE'}); loadEvents(); }
+async function addEvent(){ const t=document.getElementById('evTitle').value.trim(); if(!t)return toast('Nhập tên sự kiện'); const d=await(await fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'ev_'+Date.now(),title:t,schedule:document.getElementById('evSched').value||'Hằng ngày',enabled:true})})).json(); if(d.detail) return toast('Lỗi: '+d.detail); document.getElementById('evTitle').value=''; document.getElementById('evSched').value=''; loadEvents(); }
+async function loadDonate(){ const d=await(await fetch('/api/donate')).json(); document.getElementById('donTotal').textContent=d.total_vnd.toLocaleString('vi-VN')+' đ'; document.getElementById('donTbody').innerHTML=(d.records||[]).map(r=>`<tr><td>${escHtml(r.ts)}</td><td>${escHtml(r.player)}</td><td>${escHtml(r.package)}</td><td class="num">${Number(r.amount_vnd).toLocaleString('vi-VN')} đ</td></tr>`).join('')||'<tr><td colspan="4" class="kpi-sub">Chưa có giao dịch donate nào.</td></tr>'; }
+async function addDonate(){ const p=document.getElementById('dPlayer').value.trim(), a=Number(document.getElementById('dAmount').value||0); if(!p||!a)return toast('Nhập người ủng hộ và số tiền'); const d=await(await fetch('/api/donate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({player:p,amount_vnd:a,package:document.getElementById('dPkg').value||'Linh Thạch'})})).json(); if(d.detail) return toast('Lỗi: '+d.detail); document.getElementById('dPlayer').value=''; document.getElementById('dAmount').value=''; document.getElementById('dPkg').value=''; loadDonate(); }
+async function loadBotState(){ const d=await(await fetch('/api/bot/status')).json(); document.getElementById('botMode').value=d.mode; document.getElementById('botSpam').checked=!!d.spam_guard; document.getElementById('botRep').checked=!!d.auto_report; document.getElementById('botLoc').textContent=d.location; document.getElementById('botLoc').className='badge '+(d.server_running?'ok':'warn'); if(!d.server_running) document.getElementById('botLoc').title='Server đang tắt'; else document.getElementById('botLoc').title='Cấu hình được lưu; trạng thái bot in-game phụ thuộc PhongBot.'; }
+async function saveBotState(){ const d=await(await fetch('/api/bot/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:document.getElementById('botMode').value,spam_guard:document.getElementById('botSpam').checked,auto_report:document.getElementById('botRep').checked})})).json(); toast(d.ok?'Đã lưu cấu hình Bot quản lý':'Lỗi lưu cấu hình Bot'); loadBotState(); }
+let tmProcs=[];
+async function loadTaskMgr(){ const [ov,pr,idl]=await Promise.all([fetch('/api/overview').then(r=>r.json()),fetch('/api/system/processes').then(r=>r.json()),fetch('/api/system/idle-apps').then(r=>r.json())]); document.getElementById('tmRam').textContent=`${ov.ram_used_gb} / ${ov.ram_total_gb} GB`; document.getElementById('tmRamSub').textContent=`Đang dùng ${ov.ram_used_pct}%`; document.getElementById('tmRamBar').style.width=ov.ram_used_pct+'%'; document.getElementById('tmCpu').textContent=ov.cpu_pct+'%'; tmProcs=pr.processes||[]; document.getElementById('tmProcCount').textContent=`${tmProcs.length} tiến trình ≥ 25 MB`; renderTaskTable(); document.getElementById('idleTbody').innerHTML=(idl.apps||[]).map(a=>`<tr><td><input type="checkbox" class="idle-chk" value="${a.pid}" style="width:auto"></td><td><strong>${a.name}</strong></td><td class="num">${a.pid}</td><td class="num">${a.ram_mb} MB</td><td class="num">${a.cpu_pct}%</td><td><span class="badge warn">${a.reason}</span></td></tr>`).join('')||'<tr><td colspan="6">Không có app nền dư thừa.</td></tr>'; }
+function renderTaskTable(){ const q=(document.getElementById('tmSearch')?.value||'').toLowerCase(), s=document.getElementById('tmSort')?.value||'ram'; let l=tmProcs.filter(p=>!q||`${p.name} ${p.tag} ${p.pid}`.toLowerCase().includes(q)); l.sort((a,b)=>s==='cpu'?b.cpu_pct-a.cpu_pct:s==='name'?a.name.localeCompare(b.name):b.ram_mb-a.ram_mb); document.getElementById('tmTbody').innerHTML=l.map(p=>`<tr><td><strong>${p.name}</strong></td><td><span class="badge ${p.tag==='Paper Server'?'ok':'info'}">${p.tag}</span></td><td class="num">${p.pid}</td><td class="num">${p.cpu_pct}%</td><td class="num">${p.ram_mb} MB</td><td><button class="btn danger" style="padding:2px 7px;font-size:11px" ${p.tag==='TNTD Hub'?'disabled':''} onclick="killPid(${p.pid},'${p.name}')">End</button></td></tr>`).join(''); }
+async function cleanRamPage(){ await cleanRam(); loadTaskMgr(); }
+async function closeSelectedIdleApps(){ const pids=[...document.querySelectorAll('.idle-chk:checked')].map(e=>e.value); if(!pids.length)return toast('Chưa chọn app'); if(!confirm(`Đóng ${pids.length} app?`))return; const d=await(await fetch('/api/system/kill-batch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paths:pids,confirmed:true})})).json(); toast(`Đã đóng ${d.closed.length} app (~${d.est_freed_mb} MB)`); loadTaskMgr(); }
+async function killPid(pid,nm){ if(!confirm(`Dừng ${nm} (${pid})?`))return; const d=await(await fetch('/api/system/kill/'+pid,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({confirmed:true})})).json(); toast(d.msg||d.detail); loadTaskMgr(); }
+async function cleanRam(){ const d=await(await fetch('/api/system/clean-ram',{method:'POST'})).json(); toast(`Giải phóng ${d.freed_mb} MB`); }
+async function loadModules(){ const d=await(await fetch('/api/modules')).json(); document.getElementById('modTbody').innerHTML=d.modules.map(m=>`<tr><td><strong>${m.name}</strong></td><td><span class="badge ${m.has_source?'ok':'warn'}">${m.status_label}</span></td><td>${m.has_source?m.java_files+' .java':(m.prebuilt_jars||[]).join(', ')}</td></tr>`).join(''); }
+async function loadDiff(){ const d=await(await fetch('/api/git/diff/playerheadutil')).json(); document.getElementById('phBadge').textContent=d.fixed?'Đã vá Java 25':'Chưa vá'; document.getElementById('phDiff').textContent=d.diff||'Đã khớp.'; }
+async function loadPlugins(){ const d=await(await fetch('/api/plugins')).json(); document.getElementById('plTbody').innerHTML=d.plugins.map(p=>`<tr><td class="mono">${p.filename}</td><td class="num">${p.size_mb} MB</td><td class="mono">${p.sha256}</td><td class="num">${p.updated}</td><td><span class="badge ${p.enabled?'ok':'err'}">${p.enabled?'BẬT':'TẮT'}</span></td><td><button class="btn" style="padding:2px 8px" onclick="togglePlugin('${p.filename}')">${p.enabled?'Tắt':'Bật'}</button></td></tr>`).join(''); }
+async function togglePlugin(f){ if(!confirm('Đổi trạng thái '+f+'?'))return; await fetch('/api/plugins/toggle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:f,confirmed:true})}); loadPlugins(); }
+async function triggerBuild(t){ if(!confirm('Chạy '+t+'?'))return; toast((await(await fetch('/api/build/deploy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({confirmed:true,target:t})})).json()).msg); goView('dashboard'); }
+async function loadDiscord(){ const d=await(await fetch('/api/discord/status')).json(); document.getElementById('dcState').innerHTML=`Bot: <span class="badge ${d.bot_configured?'ok':'warn'}">${d.bot_configured?'OK':'Chưa nhập'}</span> · Webhook: <span class="badge ${d.webhook_configured?'ok':'warn'}">${d.webhook_configured?'OK':'Chưa nhập'}</span>`; }
+async function testDiscord(){ const d=await(await fetch('/api/discord/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:document.getElementById('dcTestMsg').value||'Test'})})).json(); toast(d.ok?'Đã gửi':'Lỗi: '+d.error); }
+async function loadBackups(){ const d=await(await fetch('/api/backups')).json(); document.getElementById('bkTbody').innerHTML=d.backups.map(b=>`<tr><td class="mono">${b.name}</td><td>${b.is_dir?'Thư mục':(b.size_mb+' MB')}</td><td class="num">${b.updated}</td><td>${b.protected?'<span class="badge ok">Khóa bảo vệ</span>':'Thường'}</td></tr>`).join(''); }
+async function createBackup(){ toast((await(await fetch('/api/backups/create',{method:'POST'})).json()).msg); setTimeout(loadBackups,1500); }
+async function loadStorage(){ const d=await(await fetch('/api/storage/summary')).json(); if(document.getElementById('stSummary')) document.getElementById('stSummary').textContent=`Tiết kiệm tiềm năng: ${(d.reclaimable_bytes/1024**3).toFixed(2)} GB`; if(document.getElementById('stCleanup')) document.getElementById('stCleanup').textContent=d.cleanup_md||'Chưa có log.'; if(document.getElementById('stDupsTbody')) document.getElementById('stDupsTbody').innerHTML=''; }
+async function rescanStorage(){ toast((await(await fetch('/api/storage/rescan',{method:'POST'})).json()).msg); }
+async function recycleSelected(){ const paths=[...document.querySelectorAll('.dup-chk:checked')].flatMap(e=>JSON.parse(e.dataset.paths||'[]')); if(!paths.length)return toast('Chưa chọn mục'); if(!confirm(`Đưa ${paths.length} file trùng vào Recycle Bin?`))return; const d=await(await fetch('/api/storage/recycle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paths,confirmed:true})})).json(); toast(`Đã đưa ${d.moved.length} file vào Recycle Bin`); loadStorage(); }
+async function loadSecrets(){ const d=await(await fetch('/api/secrets')).json(); document.getElementById('secTbody').innerHTML=d.secrets.map(s=>`<tr><td class="mono">${s.key}</td><td>${s.desc}</td><td><span class="badge ${s.configured?'ok':'warn'}">${s.configured?`Đã lưu (${s.source})`:'Trống'}</span></td><td><button class="btn" style="padding:2px 8px" onclick="setSecret('${s.key}')">Nhập</button></td></tr>`).join(''); }
+async function setSecret(k){ const v=prompt(`Giá trị mới cho ${k}:`); if(!v)return; await fetch('/api/secrets',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k,value:v})}); toast('Đã lưu'); loadSecrets(); }
+async function setupTotp(){ const d=await(await fetch('/api/security/totp/setup',{method:'POST'})).json(); toast('2FA: '+d.provisioning_uri_hint); }
+async function loadAudit(){ const d=await(await fetch('/api/audit/events')).json(); document.getElementById('auditTbody').innerHTML=d.events.map(e=>`<tr><td class="num">${(e.ts||'').slice(0,19).replace('T',' ')}</td><td>${e.actor}</td><td class="mono">${e.action}</td><td>${e.detail||''}</td></tr>`).join(''); }
+function toggleAlerts(){ const e=document.getElementById('alertMenu'); e.style.display=e.style.display==='block'?'none':'block'; }
+
+const PALETTE=[['Dashboard & Chat Live',()=>goView('dashboard')],['Người chơi',()=>goView('players')],['GUI Studio Pro',()=>goView('guistudio')],['Boss',()=>goView('boss')],['NPC',()=>goView('npc')],['Model 3D',()=>goView('models')],['Sự kiện & Donate',()=>goView('events')],['Bảo mật & IP',()=>goView('security')],['Mạng & Radmin VPN',()=>goView('network')],['Đội ngũ AI',()=>goView('ai')],['Task Manager & RAM',()=>goView('taskmgr')],['Dọn RAM',()=>cleanRam()],['Khởi động Server',()=>srvAction('start')],['Dừng Server',()=>srvAction('stop')]];
+function openPalette(){ document.getElementById('paletteBg').classList.add('open'); document.getElementById('paletteInput').value=''; renderPalette(); document.getElementById('paletteInput').focus(); }
+function renderPalette(){ const q=document.getElementById('paletteInput').value.toLowerCase(); document.getElementById('paletteList').innerHTML=PALETTE.filter(x=>x[0].toLowerCase().includes(q)).map(x=>`<div class="cmd-opt" onclick="document.getElementById('paletteBg').classList.remove('open');PALETTE.find(z=>z[0]==='${x[0]}')[1]()">${x[0]}</div>`).join(''); }
+addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();} });
+
+function connectWS(){ const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws/live`); ws.onopen=()=>document.getElementById('sync-dot').classList.remove('off'); ws.onmessage=ev=>{ const m=JSON.parse(ev.data); applyOverview(m.data); if(m.console_dirty)loadConsole(); }; ws.onclose=()=>{ document.getElementById('sync-dot').classList.add('off'); document.getElementById('sync-text').textContent='Đang nối lại…'; setTimeout(connectWS,2500); }; }
+
+runBoot();
+loadCommands(); loadConsole(); loadRadmin();
+fetch('/api/overview').then(r=>r.json()).then(applyOverview);
+connectWS();
+</script>
+</body>
+</html>

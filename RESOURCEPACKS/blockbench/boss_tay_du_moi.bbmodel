@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "boss_tay_du_moi",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "uuid": "799466f9-af5f-49f9-86ef-e5aa7725e406",
+      "name": "leg_l",
+      "from": [
+        4,
+        0,
+        6
+      ],
+      "to": [
+        7.8,
+        12,
+        10
+      ],
+      "origin": [
+        6,
+        12,
+        8
+      ],
+      "_tntd_hex": "#334155"
+    },
+    {
+      "uuid": "ca7e7c52-57e4-4b3a-b07f-0685081c88d6",
+      "name": "leg_r",
+      "from": [
+        8.2,
+        0,
+        6
+      ],
+      "to": [
+        12,
+        12,
+        10
+      ],
+      "origin": [
+        10,
+        12,
+        8
+      ],
+      "_tntd_hex": "#334155"
+    },
+    {
+      "uuid": "6c6bf781-1360-4100-962a-eb7fcba83c94",
+      "name": "torso",
+      "from": [
+        4,
+        12,
+        5.5
+      ],
+      "to": [
+        12,
+        24,
+        10.5
+      ],
+      "origin": [
+        8,
+        12,
+        8
+      ],
+      "_tntd_hex": "#991B1B"
+    },
+    {
+      "uuid": "dcf7574b-136f-4af2-9a6f-6beb1c1da411",
+      "name": "chest_plate",
+      "from": [
+        3.6,
+        16,
+        5.1
+      ],
+      "to": [
+        12.4,
+        23,
+        10.9
+      ],
+      "origin": [
+        8,
+        19,
+        8
+      ],
+      "_tntd_hex": "#E9C46A"
+    },
+    {
+      "uuid": "b4f2e4fb-075c-4a4f-af8f-42637eafb69c",
+      "name": "head",
+      "from": [
+        4,
+        24,
+        4
+      ],
+      "to": [
+        12,
+        32,
+        12
+      ],
+      "origin": [
+        8,
+        24,
+        8
+      ],
+      "_tntd_hex": "#F5D0B5"
+    },
+    {
+      "uuid": "d09a8185-9b49-4e0b-8655-f3a16992ce7a",
+      "name": "crown",
+      "from": [
+        3.5,
+        31.5,
+        3.5
+      ],
+      "to": [
+        12.5,
+        34,
+        12.5
+      ],
+      "origin": [
+        8,
+        32,
+        8
+      ],
+      "_tntd_hex": "#F4A261"
+    },
+    {
+      "uuid": "1ca44095-7584-4393-8bda-522f0a6e5405",
+      "name": "arm_l",
+      "from": [
+        0,
+        12,
+        6
+      ],
+      "to": [
+        4,
+        24,
+        10
+      ],
+      "origin": [
+        4,
+        22,
+        8
+      ],
+      "_tntd_hex": "#7C2D12"
+    },
+    {
+      "uuid": "39fecac6-3ca5-4eaa-8f6f-9f2150c7b20f",
+      "name": "arm_r",
+      "from": [
+        12,
+        12,
+        6
+      ],
+      "to": [
+        16,
+        24,
+        10
+      ],
+      "origin": [
+        12,
+        22,
+        8
+      ],
+      "_tntd_hex": "#7C2D12"
+    },
+    {
+      "uuid": "b9584d89-fb90-4b8f-a868-642f6921c3f8",
+      "name": "halo",
+      "from": [
+        2,
+        27,
+        13
+      ],
+      "to": [
+        14,
+        39,
+        14
+      ],
+      "origin": [
+        8,
+        33,
+        13.5
+      ],
+      "_tntd_hex": "#8ECAE6"
+    }
+  ],
+  "groups": [
+    {
+      "name": "root",
+      "origin": [
+        8,
+        0,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "origin": [
+        8,
+        12,
+        8
+      ]
+    }
+  ],
+  "outliner": [
+    {
+      "name": "root",
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "children": [
+        {
+          "name": "body",
+          "origin": [
+            8,
+            12,
+            8
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "name": "idle",
+      "loop": "loop",
+      "length": 2.0,
+      "animators": {}
+    }
+  ]
+}

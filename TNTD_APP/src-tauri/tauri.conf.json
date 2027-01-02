@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TNTD Control Hub",
+  "version": "3.0.0",
+  "identifier": "vn.thieunientaydu.controlhub",
+  "build": {
+    "frontendDist": "../hub/static"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "TNTD Control Hub",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 680,
+        "resizable": true,
+        "decorations": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' http://127.0.0.1:8180 ws://127.0.0.1:8180 https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "../hub/static/assets/tntd_logo.ico",
+      "../hub/static/assets/tntd_logo.png"
+    ]
+  }
+}

@@ -43,6 +43,9 @@ public final class PhongNpcPlugin extends JavaPlugin {
             return;
         }
         saveDefaultConfig();
+        if (!new java.io.File(getDataFolder(), "gui.yml").isFile()) {
+            try { saveResource("gui.yml", false); } catch (Throwable ignored) { }
+        }
         adapter = core.adapter();
         npcs = new NpcService(this);
         getServer().getPluginManager().registerEvents(npcs, this);

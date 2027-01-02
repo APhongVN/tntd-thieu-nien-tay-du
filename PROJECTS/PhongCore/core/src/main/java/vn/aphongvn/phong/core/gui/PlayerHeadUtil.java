@@ -56,7 +56,7 @@ public final class PlayerHeadUtil {
                         .newInstance("textures", base64.trim());
                 profile.getClass().getMethod("setProperty", propCls).invoke(profile, prop);
                 Class<?> profCls = Class.forName("org.bukkit.profile.PlayerProfile");
-                meta.getClass().getMethod("setPlayerProfile", profCls).invoke(meta, profile);
+                org.bukkit.inventory.meta.SkullMeta.class.getMethod("setPlayerProfile", profCls).invoke(meta, profile);
             } catch (Throwable ignored) { /* fallback nếu server không hỗ trợ Paper profile API */ }
         }
         meta.displayName(TextStyle.legacy(name));
@@ -73,7 +73,7 @@ public final class PlayerHeadUtil {
         if (meta == null) return it;
         try {
             Class<?> profCls = Class.forName("org.bukkit.profile.PlayerProfile");
-            meta.getClass().getMethod("setPlayerProfile", profCls).invoke(meta, profile);
+            org.bukkit.inventory.meta.SkullMeta.class.getMethod("setPlayerProfile", profCls).invoke(meta, profile);
         } catch (Throwable ignored) { /* giữ đầu mặc định */ }
         meta.displayName(TextStyle.legacy(name));
         List<Component> lore = new ArrayList<>();

@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dawn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[TNTD] GUI Studio Pro — Kiểu ItemEdit + MCStacker</title>
+<link rel="stylesheet" href="/static/tokens.css">
+<script src="/static/vscode_mini_editor.js"></script>
+<style>
+  body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  .studio-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .studio-head h1 { margin: 0; font-size: 14.5px; color: var(--gold); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .studio-mode-tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 3px; border-radius: 10px; border: 1px solid var(--border); }
+  .mode-btn {
+    border: none; background: transparent; color: var(--text-muted); font-family: inherit;
+    font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 8px; cursor: pointer; transition: 160ms;
+  }
+  .mode-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  button.btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 6px 11px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600; transition: 140ms;
+  }
+  button.btn:hover { border-color: var(--jade); color: var(--jade); background: var(--jade-soft); }
+  button.btn.primary { background: #0284C7; border-color: #0284C7; color: #fff; }
+  button.btn.primary:hover { background: #0369A1; color: #fff; }
+  button.btn.accent { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+  .filter-bar {
+    display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+    background: var(--surface-2); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .cat-chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; cursor: pointer; white-space: nowrap;
+  }
+  .cat-chip.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+  /* Strictly balanced percentage 4-column workspace — Lore Editor can NEVER be pushed off-screen! */
+  .panes {
+    flex: 1; display: grid; min-height: 0; min-width: 0; width: 100%; overflow: hidden;
+    grid-template-columns: calc(var(--p1, 19%) - 4.5px) 6px calc(var(--p2, 29%) - 4.5px) 6px calc(var(--p3, 23%) - 4.5px) 6px calc(var(--p4, 29%) - 4.5px);
+  }
+  .col-resizer {
+    cursor: col-resize; background: transparent; position: relative; transition: background 120ms;
+  }
+  .col-resizer::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 2px; width: 2px; background: var(--border);
+  }
+  .col-resizer:hover::after, .col-resizer.dragging::after { background: var(--gold-raw); width: 3px; left: 1.5px; }
+  .pane {
+    display: flex; flex-direction: column; min-width: 0; min-height: 0; width: 100%;
+    background: var(--surface); padding: 11px; overflow-y: auto; overflow-x: hidden;
+  }
+  #paneEditor { min-width: 0; }
+  .file-chip {
+    display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 4px 8px; font-family: var(--font-mono); font-size: 11px; color: var(--jade);
+    cursor: pointer; margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .file-chip:hover { border-color: var(--jade); background: var(--jade-soft); }
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(22px, 1fr)); gap: 4px; width: 100%; margin: 4px 0 6px; }
+  .swatch { width: 100%; aspect-ratio: 1; height: auto; border-radius: 5px; border: 1px solid rgba(15,23,42,0.25); cursor: pointer; padding: 0; }
+  .sym-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 4px; width: 100%; margin: 4px 0; }
+  .pane h2 {
+    margin: 0 0 8px; font-size: 12.5px; color: var(--jade); font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .item-row {
+    display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px;
+    cursor: pointer; border: 1px solid transparent; margin-bottom: 3px; transition: 120ms;
+  }
+  .item-row:hover { background: var(--surface-2); }
+  .item-row.active { background: var(--gold-soft); border-color: var(--gold); }
+  .item-row img { width: 24px; height: 24px; image-rendering: pixelated; border-radius: 5px; background: #1E293B; padding: 2px; flex-shrink: 0; }
+  .item-row .ic { font-size: 17px; width: 24px; text-align: center; flex-shrink: 0; }
+  .item-row .meta-col { min-width: 0; flex: 1; }
+  .item-row .nm { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item-row .sub { font-size: 10.5px; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dot-st { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-st.fix { background: #F87171; }
+  .dot-st.keep { background: #34D399; }
+
+  .chest-title {
+    font-family: var(--font-mono); font-size: 12px; color: #FEF3C7;
+    background: #1E293B; padding: 7px 10px; border-radius: 10px 10px 0 0; border: 1px solid #334155; border-bottom: none;
+  }
+  .chest {
+    display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px;
+    background: #64748B; padding: 5px; border: 2px solid #334155; border-radius: 0 0 10px 10px;
+  }
+  .slot {
+    aspect-ratio: 1; background: var(--surface-2); border: 1px solid var(--border-strong);
+    border-radius: 5px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 2px; cursor: pointer; position: relative; overflow: hidden; min-height: 44px;
+  }
+  .slot.glass { opacity: 0.45; cursor: default; }
+  .slot.has-item { background: var(--surface); border-color: var(--jade); }
+  .slot.selected { border: 2px solid var(--gold-raw); background: var(--gold-soft); }
+  .slot img { width: 22px; height: 22px; image-rendering: pixelated; }
+  .slot .ic { font-size: 15px; line-height: 1; }
+  .slot .lbl { font-size: 8.5px; font-weight: 600; color: var(--text); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .slot .b { position: absolute; top: 2px; right: 2px; width: 7px; height: 7px; border-radius: 50%; }
+  .slot .b.fix { background: #F87171; }
+  .slot .b.keep { background: #34D399; }
+
+  .mc-box {
+    background: #100010F5; border: 2px solid #6B21A8; box-shadow: 0 0 0 2px #09000B, var(--shadow-md);
+    border-radius: 10px; padding: 12px 13px; font-family: var(--font-mono); font-size: 12px;
+    line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: #E2E8F0;
+    min-height: 190px; max-width: 100%; overflow: auto;
+  }
+  .cmd-out {
+    background: var(--console-bg); color: #93C5FD; border: 1px solid #334155; border-radius: 10px;
+    padding: 8px 10px; font-family: var(--font-mono); font-size: 11px; max-height: 130px; overflow: auto;
+    white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin-top: 6px; max-width: 100%;
+  }
+  .lint-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); }
+  .pill.good { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+  .pill.bad { color: var(--err); background: var(--err-soft); border-color: transparent; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; align-items: center; width: 100%; min-width: 0; }
+  .sym { padding: 3px 4px; font-size: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 5px; cursor: pointer; min-width: 0; }
+  label { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-muted); margin: 9px 0 3px; text-transform: uppercase; letter-spacing: .3px; gap: 4px; }
+  input[type="text"], textarea, select {
+    width: 100%; min-width: 0; max-width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 7px 10px; font-family: inherit; font-size: 12.5px;
+  }
+  textarea { font-family: var(--font-mono); font-size: 12px; line-height: 1.45; resize: vertical; }
+  .cmd-out {
+    background: var(--console-bg); color: #93C5FD; border: 1px solid #334155; border-radius: 10px;
+    padding: 8px 10px; font-family: var(--font-mono); font-size: 11px; max-height: 130px; overflow: auto;
+    white-space: pre-wrap; word-break: break-all; margin-top: 6px;
+  }
+  .npc-card, .cmd-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px;
+  }
+  .npc-btn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .npc-btn {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px;
+    font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(2,6,23,0.68); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; z-index: 900; padding: 24px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px;
+    padding: 18px; width: min(760px, 100%); max-height: 88vh; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: var(--shadow-md);
+  }
+  .toast {
+    position: fixed; right: 16px; bottom: 16px; background: #0F172A; color: #F8FAFC;
+    border: 1px solid var(--gold-raw); padding: 9px 14px; border-radius: 12px; display: none;
+    font-size: 12px; z-index: 9999; box-shadow: var(--shadow-md);
+  }
+</style>
+</head>
+<body>
+<header class="studio-head">
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <h1>✦ [ᴛɴᴛᴅ] GUI Studio Pro</h1>
+    <div class="studio-mode-tabs">
+      <button class="mode-btn active" data-mode="chest" onclick="setMode('chest')">Chest GUI (54 ô)</button>
+      <button class="mode-btn" data-mode="npc" onclick="setMode('npc')">GUI NPC</button>
+      <button class="mode-btn" data-mode="cmd" onclick="setMode('cmd')">GUI Lệnh</button>
+    </div>
+  </div>
+  <div class="actions">
+    <div class="studio-mode-tabs" title="Chế độ hiển thị Hero">
+      <button class="mode-btn active" id="heroModeBasic" onclick="setHeroLoreMode('basic')">Hero Cơ bản</button>
+      <button class="mode-btn" id="heroModeDetail" onclick="setHeroLoreMode('detail')">Hero Chi tiết</button>
+    </div>
+    <button class="btn accent" onclick="openBatchLoreModal()" title="Sửa Lore cho toàn bộ item trong GUI cùng lúc">✎ Sửa Lore cả loạt</button>
+    <button class="btn" onclick="resetStudioCols()" title="Đặt lại tỷ lệ 4 cột cân đối">↺ Đặt lại cột</button>
+    <button class="btn" onclick="loadCatalog(true)">↻ Quét lại</button>
+    <button class="btn" id="btnCopyPrompt">Copy Prompt</button>
+    <button class="btn primary" id="btnSaveFeedback">Lưu gui_feedback.json</button>
+    <button class="btn accent" id="btnDeploy">Build & Deploy</button>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <input type="text" id="searchBox" placeholder="Tìm theo tên item, vũ khí, NPC, lệnh…" style="max-width:260px;padding:5px 10px" oninput="renderAll()">
+  <div id="catBar" style="display:flex;gap:5px;overflow-x:auto;flex:1"></div>
+  <span class="pill" id="statsPill">—</span>
+</div>
+
+<div class="panes" id="panesRoot">
+  <!-- COL 1: ITEM / NPC / CMD LIST BY REAL NAME -->
+  <section class="pane" id="paneList">
+    <h2><span id="listTitle">Danh sách</span><span class="pill" id="listCount">0</span></h2>
+    <div id="listBody" style="flex:1;overflow-y:auto"></div>
+  </section>
+
+  <div class="col-resizer" data-idx="0"></div>
+
+  <!-- COL 2: VISUAL GUI CANVAS (54-slot Chest / NPC / Command Menu) -->
+  <section class="pane" id="paneCanvas">
+    <h2><span id="canvasTitle">Chest GUI 54 ô</span><select id="guiSelect" style="width:auto;padding:3px 8px;font-size:11.5px" onchange="onGuiChange()"></select></h2>
+    <div id="canvasBody"></div>
+    <div class="lint-bar" style="margin-top:8px">
+      <span class="pill bad">Chấm đỏ = CẦN SỬA</span>
+      <span class="pill good">Chấm xanh = GIỮ NGUYÊN</span>
+    </div>
+  </section>
+
+  <div class="col-resizer" data-idx="1"></div>
+
+  <!-- COL 3: TOOLTIP PREVIEW + EXPAND + COMMAND EXPORT -->
+  <section class="pane" id="panePreview">
+    <h2><span>Tooltip Minecraft</span><button class="btn" style="padding:3px 8px;font-size:11px" onclick="openExpand()">⤢ Mở rộng</button></h2>
+    <div class="mc-box" id="tooltipPreview"></div>
+    <div class="lint-bar" id="lintBar"></div>
+    <h2 style="margin-top:12px">Xuất lệnh 1.21.11</h2>
+    <div style="display:flex;gap:6px;align-items:center">
+      <select id="cmdMode" style="flex:1;padding:5px 8px" onchange="renderTooltip()">
+        <option value="itemedit">/itemedit name + lore</option>
+        <option value="give">/give 1.21.11 components</option>
+      </select>
+      <button class="btn" onclick="copyCmd()">Copy</button>
+    </div>
+    <div class="cmd-out" id="cmdOut"></div>
+  </section>
+
+  <div class="col-resizer" data-idx="2"></div>
+
+  <!-- COL 4: ITEMEDIT + MCSTACKER EDITOR -->
+  <section class="pane" id="paneEditor">
+    <h2>Trình soạn thảo</h2>
+    <button type="button" class="file-chip" id="sourcePath" onclick="copySourcePath()" title="Bấm để copy đường dẫn file">Chọn 1 mục</button>
+    <div class="btn-row" style="margin-top:6px;flex-wrap:wrap">
+      <button class="btn primary" style="padding:4px 9px;font-size:11.5px" id="btnEditWholeItem" title="Mở 1 trình soạn thảo lớn chỉnh Tên + toàn bộ Lore + áp dụng cả item cùng lúc">✎ Sửa cả Item (1 lần)</button>
+      <button class="btn accent" style="padding:4px 9px;font-size:11.5px" id="btnApplyAllSame" title="Áp dụng mẫu Lore hiện tại cho toàn bộ item trong GUI này">Áp dụng cho cả nhóm</button>
+      <button class="btn" style="padding:4px 9px;font-size:11.5px" onclick="openBatchLoreModal()">Sửa Lore hàng loạt</button>
+    </div>
+    <div style="margin-top:7px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <select id="editStatus" style="width:auto;min-width:115px;padding:5px 8px;flex:1">
+        <option value="keep">GIỮ NGUYÊN</option>
+        <option value="fix">CẦN SỬA</option>
+      </select>
+      <button class="btn" style="white-space:nowrap;padding:5px 9px" id="btnSmallCaps">ᴀʙᴄ Small Caps</button>
+      <button class="btn" style="white-space:nowrap;padding:5px 9px" id="btnFooter">+ Footer</button>
+    </div>
+    <label>Bảng màu</label>
+    <div class="swatch-grid" id="mcPalette"></div>
+    <div class="toolbar" id="p49Palette"></div>
+    <label>Định dạng & Gradient</label>
+    <div class="toolbar" id="fmtToolbar">
+      <button class="sym" onclick="insertText('&l')"><b>B</b></button>
+      <button class="sym" onclick="insertText('&o')"><i>I</i></button>
+      <button class="sym" onclick="insertText('&n')"><u>U</u></button>
+      <button class="sym" onclick="insertText('&m')"><s>S</s></button>
+      <button class="sym" onclick="insertText('&k')">k</button>
+      <button class="sym" onclick="insertText('&r')">r</button>
+      <input type="color" id="gradA" value="#FDE68A" style="width:26px;height:24px;border:none;background:none;cursor:pointer">
+      <input type="color" id="gradB" value="#F97316" style="width:26px;height:24px;border:none;background:none;cursor:pointer">
+      <button class="btn accent" style="padding:3px 9px;white-space:nowrap" id="btnGradient">Gradient</button>
+    </div>
+    <label>Ký tự đặc biệt</label>
+    <div class="sym-grid" id="symBar"></div>
+  <div class="hero-preview" id="heroHeadBox" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);margin-bottom:8px">
+    <div id="heroHeadImg" style="width:44px;height:44px;border-radius:10px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;flex-shrink:0">🧙</div>
+    <div style="min-width:0;flex:1"><div id="heroHeadName" style="font-weight:700;font-size:13px">Hero</div><div id="heroHeadMeta" style="font-size:11px;color:var(--text-muted)">Chọn 1 tướng để xem ảnh & 4 kỹ năng</div></div>
+  </div>
+  <div id="heroSkillsStrip" style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px"></div>
+  <div id="itemEditorBody">
+      <label>Tên hiển thị</label>
+      <input type="text" id="editName" data-expand="Tên hiển thị vật phẩm">
+      <label>Lore (≤ 30 ký tự / dòng)</label>
+      <textarea id="editLore" rows="6" data-expand="Soạn thảo Lore (màu & / <#RRGGBB>)"></textarea>
+      <label style="color:var(--amber)">Lời nhắn chỉnh sửa (trống = giữ nguyên)</label>
+      <textarea id="editNote" rows="2" data-expand="Lời nhắn chỉnh sửa" placeholder="Nhập yêu cầu chỉnh sửa cụ thể…"></textarea>
+  </div>
+  <div id="npcGuiEditor" style="display:none;margin-bottom:10px"></div>
+  </section>
+</div>
+
+<!-- EXPAND TOOLTIP MODAL -->
+<div class="modal-bg" id="expandModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="color:var(--gold)">Xem trước Tooltip đầy đủ</strong>
+      <button class="btn" onclick="document.getElementById('expandModal').classList.remove('open')">Đóng</button>
+    </div>
+    <div class="mc-box" id="expandBody" style="flex:1;font-size:14.5px;min-height:360px"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- MODAL SỬA LORE HÀNG LOẠT (1 LẦN CẢ ITEM / CẢ NHÓM) -->
+<div class="modal-bg" id="batchLoreModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="width:min(700px,95vw)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="color:var(--gold)">Sửa Lore 1 lần cho cả Item / Nhóm Item</strong>
+      <button class="btn" onclick="document.getElementById('batchLoreModal').classList.remove('open')">Đóng</button>
+    </div>
+    <div style="font-size:12px;color:var(--text-muted)">Chọn phạm vi áp dụng và nhập mẫu Lore mới. Toàn bộ item được chọn sẽ cập nhật đồng thời và đánh dấu CẦN SỬA.</div>
+    <label>Phạm vi áp dụng</label>
+    <select id="batchScope">
+      <option value="gui">Toàn bộ item trong GUI hiện tại</option>
+      <option value="category">Toàn bộ item cùng phân loại hiện tại</option>
+      <option value="heroes">Toàn bộ 30 Tướng (Vũ khí + Lệnh Bài Tướng)</option>
+      <option value="all">Toàn bộ tất cả GUI</option>
+    </select>
+    <label>Mẫu Lore mới (mỗi dòng 1 ý; giữ nguyên tên từng item)</label>
+    <textarea id="batchLoreText" rows="7" placeholder="▸ Sát thương: +50
+▸ Bạo kích: +15%
+<#E2E8F0>Vật phẩm Tây Du cao cấp
+<#4A5568>✦ <#E9C46A>[ᴛɴᴛᴅ] ᴛʜɪᴇ̂́ᴜ ɴɪᴇ̂ɴ ᴛᴀ̂ʏ ᴅᴜ <#4A5568>✦"></textarea>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+      <button class="btn primary" onclick="applyBatchLore(false)">Áp dụng & giữ tên riêng</button>
+      <button class="btn accent" onclick="applyBatchLore(true)">Áp dụng & đánh dấu CẦN SỬA</button>
+      <button class="btn" onclick="openMiniEditor(document.getElementById('batchLoreText'),'Mẫu Lore hàng loạt')">⤢ Mở rộng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const FOOTER = "<#4A5568>✦ <#E9C46A>[ᴛɴᴛᴅ] ᴛʜɪᴇ̂́ᴜ ɴɪᴇ̂ɴ ᴛᴀ̂ʏ ᴅᴜ <#4A5568>✦";
+const MC_COLORS = {"0":"#000000","1":"#0000AA","2":"#00AA00","3":"#00AAAA","4":"#AA0000","5":"#AA00AA","6":"#FFAA00","7":"#AAAAAA","8":"#555555","9":"#5555FF","a":"#55FF55","b":"#55FFFF","c":"#FF5555","d":"#FF55FF","e":"#FFFF55","f":"#FFFFFF"};
+const P49_SWATCHES = [["#4A5568","Divider"],["#E9C46A","Tiêu đề"],["#8ECAE6","Tên mục"],["#F4A261","Chỉ số"],["#E2E8F0","Mô tả"]];
+const SYMBOLS = ["✦","✧","★","☆","◈","◇","◆","▸","▹","⚔","❤","⚡","🛡","🧭","👑","─","━","│","┤","├","•","·","❖","⚜"];
+const SC_MAP = {A:"ᴀ",B:"ʙ",C:"ᴄ",D:"ᴅ",E:"ᴇ",F:"ꜰ",G:"ɢ",H:"ʜ",I:"ɪ",J:"ᴊ",K:"ᴋ",L:"ʟ",M:"ᴍ",N:"ɴ",O:"ᴏ",P:"ᴘ",Q:"ǫ",R:"ʀ",S:"ꜱ",T:"ᴛ",U:"ᴜ",V:"ᴠ",W:"ᴡ",X:"x",Y:"ʏ",Z:"ᴢ"};
+const CATS = ["Tất cả","Vũ khí","Giáp & Phụ kiện","Thẻ bài","Tín vật","Nguyên liệu","Kỹ năng","Menu Hệ thống"];
+
+const toSC = s => [...s].map(c => c.charCodeAt(0)<128 && SC_MAP[c.toUpperCase()] ? SC_MAP[c.toUpperCase()] : c).join("");
+const stripMc = s => (s||"").replace(/<#[0-9a-fA-F]{6}>|&#[0-9a-fA-F]{6}|[&§]x([&§][0-9a-fA-F]){6}|[&§][0-9a-fk-orA-FK-OR]/g, "");
+const esc = s => (s||"").replace(/[&<>]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+const isBorder = s => s < 9 || s >= 45 || s % 9 === 0 || s % 9 === 8;
+
+let catalog = { guis: [], npcs: [], commands_gui: [], pack_textures: [] };
+let mode = "chest";
+let activeCat = "Tất cả";
+let activeGuiIdx = 0;
+let activeSlot = -1;
+let activeNpcIdx = 0;
+let activeNpcEditSlot = -1;
+let _draftNpcId = '';
+let npcGuiLayouts = { default: null, npcs: {} };
+let npcGuiDraft = null;
+let activeCmdIdx = 0;
+let lastFocused = null;
+
+// Sync theme with parent shell
+function applyTheme(t) { document.documentElement.setAttribute("data-theme", t || "dawn"); }
+applyTheme(localStorage.getItem("tntd_theme") || "dawn");
+window.addEventListener("message", e => {
+  const d = e.data || {};
+  if (d.theme) applyTheme(d.theme);
+  if (d.mode) {
+    const applyFocus = () => {
+      if (d.npc_id && catalog.npcs && catalog.npcs.length) {
+        const i = catalog.npcs.findIndex(n => n.id === d.npc_id);
+        if (i >= 0) { activeNpcIdx = i; _draftNpcId = ''; activeNpcEditSlot = -1; }
+      }
+      setMode(d.mode);
+    };
+    if (!catalog.npcs || !catalog.npcs.length) loadCatalog().then(applyFocus); else applyFocus();
+  }
+});
+window.addEventListener("storage", e => { if (e.key === "tntd_theme") applyTheme(e.newValue); });
+
+// Strict percentage 4-column resizer (sums ALWAYS to 100%; Lore editor can NEVER hide!)
+const DEFAULT_PCTS = [19, 29, 23, 29];
+const MIN_PCTS = [13, 20, 16, 22];
+const panesRoot = document.getElementById("panesRoot");
+let colPcts = (() => {
+  try {
+    const s = JSON.parse(localStorage.getItem("tntd_studio_cols_v2") || "null");
+    if (Array.isArray(s) && s.length === 4 && Math.abs(s.reduce((a,b)=>a+b,0) - 100) < 1) return s;
+  } catch {}
+  return [...DEFAULT_PCTS];
+})();
+function applyStudioCols() {
+  colPcts.forEach((p, i) => panesRoot.style.setProperty(`--p${i+1}`, p.toFixed(2) + "%"));
+}
+function resetStudioCols() {
+  colPcts = [...DEFAULT_PCTS];
+  localStorage.setItem("tntd_studio_cols_v2", JSON.stringify(colPcts));
+  applyStudioCols();
+  toast("Đã đặt lại bố cục 4 cột");
+}
+applyStudioCols();
+document.querySelectorAll(".col-resizer").forEach(bar => {
+  bar.addEventListener("dblclick", resetStudioCols);
+  bar.addEventListener("mousedown", e => {
+    e.preventDefault();
+    const idx = Number(bar.dataset.idx);
+    bar.classList.add("dragging");
+    const totalW = Math.max(400, panesRoot.getBoundingClientRect().width - 18);
+    const startX = e.clientX;
+    const startPair = [colPcts[idx], colPcts[idx + 1]];
+    const pairSum = startPair[0] + startPair[1];
+    const onMove = ev => {
+      const dp = ((ev.clientX - startX) / totalW) * 100;
+      const a = Math.max(MIN_PCTS[idx], Math.min(pairSum - MIN_PCTS[idx + 1], startPair[0] + dp));
+      colPcts[idx] = a;
+      colPcts[idx + 1] = pairSum - a;
+      applyStudioCols();
+    };
+    const onUp = () => {
+      bar.classList.remove("dragging");
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+      localStorage.setItem("tntd_studio_cols_v2", JSON.stringify(colPcts));
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+  });
+});
+
+document.addEventListener("focusin", e => {
+  if (e.target.id === "editName" || e.target.id === "editLore") lastFocused = e.target;
+});
+
+function toast(m) {
+  const el = document.getElementById("toast");
+  el.textContent = m; el.style.display = "block";
+  clearTimeout(window._t); window._t = setTimeout(() => el.style.display = "none", 2600);
+}
+
+function parseMcToHtml(raw) {
+  let color = "#E2E8F0", bold = false, italic = false, under = false, strike = false, out = "";
+  const re = /<#([0-9a-fA-F]{6})>|&#([0-9a-fA-F]{6})|[&§]x([&§][0-9a-fA-F]){6}|[&§]([0-9a-fk-orA-FK-OR])/g;
+  let last = 0, m;
+  const emit = t => {
+    if (!t) return;
+    let st = `color:${color};`;
+    if (bold) st += "font-weight:700;";
+    if (italic) st += "font-style:italic;";
+    const dec = [under?"underline":"", strike?"line-through":""].filter(Boolean).join(" ");
+    if (dec) st += `text-decoration:${dec};`;
+    out += `<span style="${st}">${esc(t)}</span>`;
+  };
+  while ((m = re.exec(raw||"")) !== null) {
+    emit((raw||"").slice(last, m.index));
+    if (m[1]) color = "#" + m[1];
+    else if (m[2]) color = "#" + m[2];
+    else if (m[0].length === 14) color = "#" + m[0].replace(/[&§]x|[&§]/gi, "");
+    else if (m[4]) {
+      const c = m[4].toLowerCase();
+      if (MC_COLORS[c]) { color = MC_COLORS[c]; bold = italic = under = strike = false; }
+      else if (c === "l") bold = true;
+      else if (c === "o") italic = true;
+      else if (c === "n") under = true;
+      else if (c === "m") strike = true;
+      else if (c === "r") { color = "#E2E8F0"; bold = italic = under = strike = false; }
+    }
+    last = re.lastIndex;
+  }
+  emit((raw||"").slice(last));
+  return out;
+}
+
+function currentEditable() {
+  if (mode === "chest") return catalog.guis[activeGuiIdx]?.items?.[activeSlot] || null;
+  if (mode === "npc") {
+    const n = catalog.npcs[activeNpcIdx];
+    if (!n) return null;
+    if (!n._edit) n._edit = { name: `<#E9C46A>${n.name}`, lore: n.dialogue || [], note: n.note || "", status: n.status || "keep", file: n.file };
+    return n._edit;
+  }
+  const c = catalog.commands_gui[activeCmdIdx];
+  if (!c) return null;
+  if (!c._edit) c._edit = { name: `<#8ECAE6>${c.cmd}`, lore: [c.description || "", `▸ Alias: ${(c.aliases||[]).join(", ") || "—"}`, `▸ Quyền: ${c.permission || "default"}`, FOOTER], note: c.note || "", status: c.status || "keep", file: c.file };
+  return c._edit;
+}
+
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+  renderAll();
+}
+
+async function loadCatalog(force = false) {
+  const res = await fetch(`/api/gui/catalog${force ? "?refresh=true" : ""}`);
+  catalog = await res.json();
+  if (catalog.guis.length) {
+    activeGuiIdx = 0;
+    const ks = Object.keys(catalog.guis[0].items || {}).map(Number);
+    activeSlot = ks.length ? ks[0] : -1;
+  }
+  if (catalog.npc_gui_layouts) { npcGuiLayouts = catalog.npc_gui_layouts; _draftNpcId = ''; }
+  renderCatBar();
+  renderAll();
+  toast(`Nạp ${catalog.guis.length} GUI · ${catalog.npcs.length} NPC · ${catalog.commands_gui.length} lệnh`);
+}
+
+function renderCatBar() {
+  document.getElementById("catBar").innerHTML = CATS.map(c =>
+    `<button class="cat-chip ${c===activeCat?"active":""}" onclick="activeCat='${c}';renderCatBar();renderAll()">${c}</button>`
+  ).join("");
+}
+
+function renderAll() {
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  const listEl = document.getElementById("listBody");
+  const canvasEl = document.getElementById("canvasBody");
+  const selEl = document.getElementById("guiSelect");
+  const heroTabs = document.querySelectorAll(".studio-head .studio-mode-tabs")[1];
+  if (heroTabs) heroTabs.style.display = (mode === "npc") ? "none" : "";
+  const batchHeadBtn = document.querySelector('.studio-head button[onclick="openBatchLoreModal()"]');
+  if (batchHeadBtn) batchHeadBtn.style.display = (mode === "npc") ? "none" : "";
+  const deployBtn = document.getElementById("btnDeploy"); if (deployBtn) deployBtn.style.display = (mode === "npc") ? "none" : "";
+  const saveFbBtn = document.getElementById("btnSaveFeedback");
+  if (saveFbBtn) saveFbBtn.style.display = (mode === "npc") ? "none" : "";
+
+  let fixTotal = 0;
+  catalog.guis.forEach(g => Object.values(g.items||{}).forEach(it => { if (it.status==="fix" || (it.note||"").trim()) fixTotal++; }));
+  document.getElementById("statsPill").textContent = fixTotal > 0 ? `${fixTotal} cần sửa` : "Tất cả giữ nguyên";
+
+  if (mode === "chest") {
+    selEl.style.display = "block";
+    selEl.innerHTML = catalog.guis.map((g, i) => `<option value="${i}" ${i===activeGuiIdx?"selected":""}>${esc(g.label)}</option>`).join("");
+    document.getElementById("listTitle").textContent = "Item & Vũ khí";
+    document.getElementById("canvasTitle").textContent = "Chest GUI 54 ô";
+    const rows = [];
+    catalog.guis.forEach((g, gi) => {
+      if (activeCat !== "Tất cả" && g.category !== activeCat) return;
+      Object.entries(g.items || {}).forEach(([sl, it]) => {
+        const hay = `${it.plain_name} ${g.label} ${g.category}`.toLowerCase();
+        if (!q || hay.includes(q)) rows.push({ gi, slot: Number(sl), it, gLabel: g.label });
+      });
+    });
+    document.getElementById("listCount").textContent = rows.length;
+    listEl.innerHTML = rows.map(r => {
+      const fix = r.it.status === "fix" || (r.it.note||"").trim();
+      const ic = r.it.texture_url ? `<img src="${r.it.texture_url}">` : `<span class="ic">${r.it.icon||"⚔"}</span>`;
+      const act = r.gi === activeGuiIdx && r.slot === activeSlot;
+      return `<div class="item-row ${act?"active":""}" onclick="activeGuiIdx=${r.gi};activeSlot=${r.slot};renderAll()">
+        ${ic}<div class="meta-col"><div class="nm">${esc(r.it.plain_name)}</div><div class="sub">${esc(r.gLabel)}</div></div>
+        <span class="dot-st ${fix?"fix":"keep"}"></span>
+      </div>`;
+    }).join("") || '<div style="padding:12px;color:var(--text-soft)">Không có mục khớp bộ lọc.</div>';
+
+    const gui = catalog.guis[activeGuiIdx];
+    if (gui) {
+      let grid = `<div class="chest-title">${esc(gui.title)}</div><div class="chest">`;
+      for (let s = 0; s < 54; s++) {
+        const it = gui.items[s];
+        if (it) {
+          const fix = it.status === "fix" || (it.note||"").trim();
+          const ic = it.texture_url ? `<img src="${it.texture_url}">` : `<span class="ic">${it.icon||"⚔"}</span>`;
+          const nm = (it.plain_name || "").split(" ").slice(0,2).join(" ");
+          grid += `<div class="slot has-item ${s===activeSlot?"selected":""}" title="${esc(it.plain_name)}" onclick="activeSlot=${s};renderAll()">${ic}<span class="lbl">${esc(nm)}</span><span class="b ${fix?"fix":"keep"}"></span></div>`;
+        } else if (isBorder(s)) {
+          grid += `<div class="slot glass"></div>`;
+        } else {
+          grid += `<div class="slot"></div>`;
+        }
+      }
+      canvasEl.innerHTML = grid + "</div>";
+    }
+  } else if (mode === "npc") {
+    selEl.style.display = "none";
+    document.getElementById("listTitle").textContent = "Danh sách NPC";
+    document.getElementById("canvasTitle").textContent = "Thiết kế giao diện GUI NPC (khung Chest)";
+    if (catalog.npcs.length && activeNpcIdx >= catalog.npcs.length) activeNpcIdx = 0;
+    const list = catalog.npcs.map((n, idx) => ({ n, idx })).filter(({ n }) => !q || `${n.name} ${n.title} ${n.action} ${n.id}`.toLowerCase().includes(q));
+    document.getElementById("listCount").textContent = list.length;
+    listEl.innerHTML = list.map(({ n, idx }) => {
+      return `<div class="item-row ${idx===activeNpcIdx?"active":""}" onclick="selectNpcForGui(${idx})">
+        <span class="ic">🧙</span><div class="meta-col"><div class="nm">${esc(n.name)}</div><div class="sub">${esc(n.title||n.world)}</div></div>
+        ${n.gui_customized?'<span class="pill good">Riêng</span>':'<span class="pill">Mặc định</span>'}
+      </div>`;
+    }).join("") || '<div style="padding:12px;color:var(--text-soft)">Không có NPC khớp bộ lọc.</div>';
+    const n = catalog.npcs[activeNpcIdx];
+    if (n) ensureNpcDraft(activeNpcIdx);
+    canvasEl.innerHTML = (n && npcGuiDraft) ? renderNpcGuiCanvas(n, npcGuiDraft) : "Chưa có dữ liệu NPC.";
+  } else {
+    selEl.style.display = "none";
+    document.getElementById("listTitle").textContent = "Menu Lệnh VN–EN";
+    document.getElementById("canvasTitle").textContent = "Thiết kế GUI Lệnh";
+    if (catalog.commands_gui.length && activeCmdIdx >= catalog.commands_gui.length) activeCmdIdx = 0;
+    const list = catalog.commands_gui.map((c, idx) => ({ c, idx })).filter(({ c }) => !q || `${c.cmd} ${(c.aliases||[]).join(" ")} ${c.description}`.toLowerCase().includes(q));
+    document.getElementById("listCount").textContent = list.length;
+    listEl.innerHTML = list.map(({ c, idx }) => {
+      return `<div class="item-row ${idx===activeCmdIdx?"active":""}" onclick="activeCmdIdx=${idx};renderAll()">
+        <span class="ic">⌨</span><div class="meta-col"><div class="nm mono">${esc(c.cmd)}</div><div class="sub">${esc(c.module)} · ${(c.aliases||[]).join(", ")}</div></div>
+        <span class="dot-st ${(c._edit?.note||"").trim()?"fix":"keep"}"></span>
+      </div>`;
+    }).join("");
+    const c = catalog.commands_gui[activeCmdIdx];
+    canvasEl.innerHTML = c ? `
+      <div class="cmd-card">
+        <div style="font-size:16px;font-weight:700;color:var(--jade)" class="mono">${esc(c.cmd)}</div>
+        <div style="font-size:12.5px;margin:6px 0">${esc(c.description || "Chưa có mô tả")}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <span class="pill">Module: ${esc(c.module)}</span>
+          <span class="pill">Permission: ${esc(c.permission || "default")}</span>
+          ${(c.aliases||[]).map(a => `<span class="pill good">/${esc(a)}</span>`).join("")}
+        </div>
+      </div>` : "Chưa có dữ liệu lệnh.";
+  }
+  // Update hero head preview + 4 skills strip (guard undefined)
+  const curHeroItem = mode === 'chest' ? (catalog.guis[activeGuiIdx]?.items?.[activeSlot] || null) : (mode === 'cmd' ? currentEditable() : null);
+  const hBox = document.getElementById('heroHeadBox');
+  if (hBox) {
+    hBox.style.display = curHeroItem ? 'flex' : 'none';
+    const skillsBox = document.getElementById('heroSkillsStrip');
+    if (skillsBox) skillsBox.style.display = curHeroItem ? 'grid' : 'none';
+    if (curHeroItem) {
+      const hImg = document.getElementById('heroHeadImg');
+      const tx = curHeroItem.texture_url;
+      const cube = () => `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><rect width='48' height='48' fill='%232b3646'/><rect x='10' y='8' width='28' height='28' rx='6' fill='%23e2c29a'/><rect x='15' y='20' width='5' height='5' fill='%230f172a'/><rect x='28' y='20' width='5' height='5' fill='%230f172a'/><rect x='17' y='29' width='14' height='3' fill='%2378350f'/></svg>`;
+      if (tx) hImg.innerHTML = `<img src="${tx}" style="width:100%;height:100%;object-fit:cover;image-rendering:pixelated">`;
+      else hImg.innerHTML = `<img src="${cube()}" style="width:100%;height:100%">`;
+      document.getElementById('heroHeadName').textContent = `Đầu nhân vật · ${curHeroItem.hero_name || curHeroItem.plain_name || 'Nhân vật'}`;
+      document.getElementById('heroHeadMeta').textContent = `${curHeroItem.hero_role || 'DPS'} · ${curHeroItem.hero_race || 'Yêu tộc'} · Vũ khí: ${curHeroItem.hero_weapon || '—'}`;
+      const skills = curHeroItem.hero_skills || [];
+      document.getElementById('heroSkillsStrip').innerHTML = skills.slice(0,4).map((sk, i) => `
+        <div style="padding:5px 7px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:11px;min-width:0">
+          <div style="font-weight:700;color:var(--jade);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i+1}. ${sk.label}</div>
+          <div style="font-size:10px;color:var(--text-muted)">⚡${sk.mana} · ⏱${sk.cd}s · ${sk.range}m</div>
+        </div>`).join('') || '<div style="font-size:11px;color:var(--text-muted);grid-column:1/-1">Chưa có dữ liệu kỹ năng.</div>';
+    }
+  }
+  renderTooltip();
+  renderEditor();
+}
+
+
+function onGuiChange() {
+  activeGuiIdx = Number(document.getElementById("guiSelect").value);
+  const ks = Object.keys(catalog.guis[activeGuiIdx]?.items || {}).map(Number);
+  activeSlot = ks.length ? ks[0] : -1;
+  renderAll();
+}
+
+function renderTooltip() {
+  if (mode === "npc") {
+    renderNpcTooltip();
+    return;
+  }
+  const it = currentEditable();
+  const box = document.getElementById("tooltipPreview");
+  const lb = document.getElementById("lintBar");
+  const co = document.getElementById("cmdOut");
+  if (!it) { box.innerHTML = ""; lb.innerHTML = ""; co.textContent = ""; return; }
+  const html = [parseMcToHtml(it.name), ...(it.lore||[]).map(parseMcToHtml)].join("\n");
+  box.innerHTML = html;
+  document.getElementById("expandBody").innerHTML = html;
+  const all = (it.name||"") + "\n" + (it.lore||[]).join("\n");
+  const over = (it.lore||[]).filter(l => { const p = stripMc(l); return !p.includes("───┤") && !p.includes("✦") && p.length > 30; });
+  const bold = /[&§][lLoO]/.test(all);
+  const ft = (it.lore||[]).some(l => stripMc(l).includes("ᴛʜɪᴇ̂́ᴜ ɴɪᴇ̂ɴ ᴛᴀ̂ʏ ᴅᴜ"));
+  lb.innerHTML = [
+    `<span class="pill ${over.length?"bad":"good"}">${over.length?`${over.length} dòng >30`:"≤30 ký tự"}</span>`,
+    `<span class="pill ${bold?"bad":"good"}">${bold?"Có &l/&o":"Không Bold/Italic"}</span>`,
+    `<span class="pill ${ft?"good":"bad"}">${ft?"Đủ footer":"Thiếu footer"}</span>`,
+  ].join("");
+  if (document.getElementById("cmdMode").value === "give") {
+    co.textContent = `/give @p paper[custom_name=${JSON.stringify(stripMc(it.name))},lore=[${(it.lore||[]).map(l=>JSON.stringify(stripMc(l))).join(",")}]]`;
+  } else {
+    co.textContent = [`/itemedit name ${(it.name||"").replace(/<#(......)>/g,"&#$1")}`, ...(it.lore||[]).map((l,i)=>`/itemedit lore set ${i+1} ${l.replace(/<#(......)>/g,"&#$1")}`)].join("\n");
+  }
+}
+
+let _curSourcePath = "";
+let heroLoreMode = "basic"; // basic | detail
+
+function setHeroLoreMode(m) {
+  heroLoreMode = m;
+  document.getElementById('heroModeBasic').classList.toggle('active', m === 'basic');
+  document.getElementById('heroModeDetail').classList.toggle('active', m === 'detail');
+  // If viewing a Hero GUI, regenerate lore of current item in chosen mode (basic vs detail)
+  const g = catalog.guis[activeGuiIdx];
+  const it = g?.items?.[activeSlot];
+  if (it && /Vũ Khí Tướng|Lệnh Bài Tướng|Kỹ Năng Tướng/.test(g?.label || '')) {
+    const heroName = (it.hero_name || it.plain_name || "Tướng").replace(/^Lệnh Bài /, '');
+    const heroObj = (catalog.guis[0]?.items ? Object.values(catalog.guis[0].items).find(x => (x.hero_name || x.plain_name) === heroName) : null) || it;
+    if (m === "basic") {
+      it.lore = [
+        "<#4A5568>──────┤ <#E9C46A>ᴛᴏ́ᴍ ᴛᴀ̆́ᴛ <#4A5568>├──────",
+        `<#F4A261>▸ Tướng: <#E2E8F0>${heroName}`,
+        `<#F4A261>▸ Vai trò: <#E2E8F0>${heroObj.hero_role || "DPS"}`,
+        `<#F4A261>▸ Vũ khí: <#8ECAE6>${heroObj.hero_weapon || it.plain_name}`,
+        FOOTER,
+      ];
+    } else {
+      it.lore = [
+        "<#4A5568>──────┤ <#E9C46A>ᴄʜɪ ᴛɪᴇ̂́ᴛ <#4A5568>├──────",
+        `<#F4A261>▸ Tướng: <#E2E8F0>${heroName}`,
+        `<#F4A261>▸ Vai trò: <#E2E8F0>${heroObj.hero_role || "DPS"}`,
+        `<#F4A261>▸ Hệ tộc: <#E2E8F0>${heroObj.hero_race || "Yêu tộc"}`,
+        `<#F4A261>▸ Vũ khí: <#8ECAE6>${heroObj.hero_weapon || it.plain_name}`,
+        `<#F4A261>▸ Chỉ số: <#E2E8F0>${heroObj.hero_stats || "atk 4 · def 3 · cc 3 · mob 4"}`,
+        `<#E2E8F0>${(heroObj.hero_lore || "Tướng Tây Du uy lực bậc nhất hành trình thỉnh kinh.").slice(0, 30)}`,
+        `<#F4A261>▸ Kỹ năng: <#8ECAE6>${(heroObj.hero_skills || []).map(s => s.label).slice(0, 4).join(" · ") || "4 chiêu thức"}`,
+        FOOTER,
+      ];
+    }
+    renderAll();
+    toast(m === 'basic' ? 'Đã chuyển Hero sang dạng Cơ bản (gọn)' : 'Đã chuyển Hero sang dạng Chi tiết (đầy đủ)');
+  } else {
+    toast(m === 'basic' ? 'Chế độ Hero: Cơ bản' : 'Chế độ Hero: Chi tiết');
+  }
+}
+
+function openBatchLoreModal() {
+  const it = currentEditable();
+  if (it) document.getElementById('batchLoreText').value = (it.lore || []).join('\n');
+  document.getElementById('batchLoreModal').classList.add('open');
+}
+
+function applyBatchLore(markFix) {
+  const scope = document.getElementById('batchScope').value;
+  const newLore = document.getElementById('batchLoreText').value.split('\n');
+  let count = 0;
+  const curGui = catalog.guis[activeGuiIdx];
+  const curCat = curGui?.category || '';
+  catalog.guis.forEach(g => {
+    Object.values(g.items || {}).forEach(it => {
+      const match = scope === 'all' || (scope === 'gui' && g.id === curGui?.id) || (scope === 'category' && g.category === curCat) || (scope === 'heroes' && /Vũ Khí Tướng|Lệnh Bài Tướng|Kỹ Năng Tướng/.test(g.label || ''));
+      if (!match) return;
+      it.lore = [...newLore];
+      if (markFix) it.status = 'fix';
+      count++;
+    });
+  });
+  document.getElementById('batchLoreModal').classList.remove('open');
+  renderAll();
+  toast(`Đã áp dụng Lore mới cho ${count} item cùng lúc!`);
+}
+
+function openWholeItemEditor() {
+  const it = currentEditable(); if (!it) return;
+  const combined = `TÊN: ${it.name || ''}\n---LORE---\n${(it.lore || []).join('\n')}`;
+  const tmp = document.createElement('textarea'); tmp.value = combined;
+  openMiniEditor(tmp, `Sửa toàn bộ Item: ${it.plain_name || it.name || ''}`);
+  // Hook apply by listening once
+  const applyBtn = document.getElementById('meApply');
+  const oldHandler = applyBtn.onclick;
+  applyBtn.onclick = () => {
+    const raw = document.getElementById('meTa').value;
+    const [namePart, ...rest] = raw.split(/---LORE---/);
+    const newName = namePart.replace(/^TÊN:\s*/i, '').trim();
+    const newLore = rest.join('---LORE---').replace(/^\n/, '').split('\n');
+    if (newName) { it.name = newName; if (mode === 'chest') it.plain_name = stripMc(newName).trim() || it.plain_name; }
+    it.lore = newLore;
+    document.getElementById('batchLoreModal').classList.remove('open');
+    if (typeof closeModalInternal === 'function') closeModalInternal(true);
+    else { document.getElementById('meModal').classList.remove('open'); }
+    applyBtn.onclick = oldHandler;
+    renderAll();
+    toast('Đã cập nhật toàn bộ Item (Tên + Lore) trong 1 lần!');
+  };
+}
+
+function copySourcePath() {
+  if (!_curSourcePath) return;
+  navigator.clipboard.writeText(_curSourcePath).then(() => toast("Đã copy đường dẫn"));
+}
+function renderEditor() {
+  const it = currentEditable();
+  _curSourcePath = it ? (it.file || "") : "";
+  const sp = document.getElementById("sourcePath");
+  const npcMode = (mode === "npc");
+  const itemBody = document.getElementById("itemEditorBody");
+  const npcBody = document.getElementById("npcGuiEditor");
+  const itemOnly = ["btnEditWholeItem","btnApplyAllSame","editStatus","btnSmallCaps","btnFooter","mcPalette","p49Palette","gradA","gradB","btnGradient","symBar"];
+  function setItemOnlyVisible(show) {
+    itemOnly.forEach(id => { const el = document.getElementById(id); if (el) { const t = el.closest(".btn-row") || el.closest(".toolbar-row") || el; t.style.display = show ? "" : "none"; } });
+    document.querySelectorAll("#paneEditor > label, #paneEditor > .toolbar, #paneEditor > .swatch-grid, #paneEditor > .sym-grid").forEach(el => { el.style.display = show ? "" : "none"; });
+  }
+  if (npcMode) {
+    if (itemBody) itemBody.style.display = "none";
+    if (npcBody) npcBody.style.display = "block";
+    setItemOnlyVisible(false);
+    const fml = document.getElementById("fmtToolbar"); if (fml) fml.style.display = "none";
+    sp.textContent = "🎨 Giao diện GUI NPC (tiêu đề, kích thước, ô, nút, hành động)";
+    sp.title = "Chỉnh giao diện Chest GUI của từng NPC";
+    renderNpcGuiEditor();
+    return;
+  }
+  if (itemBody) itemBody.style.display = "block";
+  if (npcBody) npcBody.style.display = "none";
+  setItemOnlyVisible(true);
+  const fml2 = document.getElementById("fmtToolbar"); if (fml2) fml2.style.display = "";
+  sp.textContent = _curSourcePath ? ("📄 " + _curSourcePath.split(/[\\/]/).pop()) : "Chọn 1 mục";
+  sp.title = _curSourcePath || "";
+  document.getElementById("editStatus").value = (it && (it.status==="fix" || (it.note||"").trim())) ? "fix" : "keep";
+  document.getElementById("editName").value = it ? (it.name||"") : "";
+  document.getElementById("editLore").value = it ? (it.lore||[]).join("\n") : "";
+  document.getElementById("editNote").value = it ? (it.note||"") : "";
+  if (document.getElementById('btnEditWholeItem')) document.getElementById('btnEditWholeItem').onclick = openWholeItemEditor;
+  if (document.getElementById('btnApplyAllSame')) document.getElementById('btnApplyAllSame').onclick = () => {
+    const it = currentEditable(); const g = catalog.guis[activeGuiIdx];
+    if (!it || !g) return;
+    let n = 0;
+    Object.values(g.items || {}).forEach(x => { x.lore = [...(it.lore || [])]; n++; });
+    renderAll(); toast(`Đã áp dụng mẫu Lore cho ${n} item trong ${g.label}!`);
+  };
+  if (window.attachMiniEditors) window.attachMiniEditors();
+  // Sync Hero head preview in editor
+  const hBox = document.getElementById('heroHeadBox');
+  if (hBox && mode === 'chest') {
+    hBox.style.display = it ? 'flex' : 'none';
+    const skillsBox = document.getElementById('heroSkillsStrip');
+    if (skillsBox) skillsBox.style.display = it ? 'grid' : 'none';
+    if (it) {
+      const hImg = document.getElementById('heroHeadImg');
+      if (it.texture_url) hImg.innerHTML = `<img src="${it.texture_url}" style="width:100%;height:100%;object-fit:cover;image-rendering:pixelated">`;
+      document.getElementById('heroHeadName').textContent = `Đầu nhân vật · ${it.hero_name || it.plain_name || 'Nhân vật'}`;
+      document.getElementById('heroHeadMeta').textContent = `${it.hero_role || 'DPS'} · ${it.hero_race || 'Yêu tộc'} · Vũ khí: ${it.hero_weapon || '—'}`;
+      const skills = it.hero_skills || [];
+      document.getElementById('heroSkillsStrip').innerHTML = skills.slice(0,4).map((sk, i) => `
+        <div style="padding:5px 7px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:11px;min-width:0">
+          <div style="font-weight:700;color:var(--jade);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i+1}. ${sk.label}</div>
+          <div style="font-size:10px;color:var(--text-muted)">⚡${sk.mana} · ⏱${sk.cd}s · ${sk.range}m</div>
+        </div>`).join('') || '<div style="font-size:11px;color:var(--text-muted);grid-column:1/-1">Chưa có dữ liệu kỹ năng.</div>';
+    }
+  }
+}
+
+// ===== PER-NPC GUI LAYOUT EDITOR (Chest GUI visual layout, independent from item lore) =====
+function defaultNpcLayoutShell() {
+  return { title: "{name} · {title}", size: 54, border: "BLACK_STAINED_GLASS_PANE",
+    header: { slot: 4, material: "PLAYER_HEAD", name: "§6✦ {name}", lore: ["{title}", "§7Bấm các nút bên dưới để trò chuyện", "§8Mã NPC: {id}"] },
+    hall_slot: 45, hall: { slot: 45, material: "COMPASS", name: "§6Về Đại Sảnh", lore: ["§7Mở /tntd — Đại Sảnh Menu 54 ô"] },
+    close_slot: 53, close: { slot: 53, material: "BARRIER", name: "§cĐóng", lore: ["§7Bấm để đóng cửa sổ"] },
+    buttons: [], open_on_click: true };
+}
+function cloneJson(o) { return JSON.parse(JSON.stringify(o)); }
+function mergeNpcLayout(base, over) {
+  const out = cloneJson(base || defaultNpcLayoutShell());
+  Object.entries(over || {}).forEach(([k, v]) => {
+    if ((k === 'header' || k === 'hall' || k === 'close') && v && typeof v === 'object') out[k] = Object.assign({}, out[k] || {}, cloneJson(v));
+    else out[k] = cloneJson(v);
+  });
+  return out;
+}
+function ensureNpcDraft(idx) {
+  const n = catalog.npcs[idx]; if (!n) { npcGuiDraft = null; return; }
+  if (npcGuiDraft && _draftNpcId === n.id) return;
+  _draftNpcId = n.id;
+  const def = (catalog.npc_gui_layouts && catalog.npc_gui_layouts.default) || defaultNpcLayoutShell();
+  const saved = (catalog.npc_gui_layouts && catalog.npc_gui_layouts.npcs && catalog.npc_gui_layouts.npcs[n.id]) || null;
+  const base = saved ? mergeNpcLayout(def, saved) : mergeNpcLayout(def, n.gui_layout || {});
+  if (!saved && n.gui_layout) base.title = base.title || "{name} · {title}";
+  npcGuiDraft = base;
+  activeNpcEditSlot = -1;
+}
+function selectNpcForGui(idx) {
+  activeNpcIdx = idx;
+  _draftNpcId = '';
+  ensureNpcDraft(idx);
+  renderAll();
+}
+function onNpcDraftChange(field, value) {
+  if (!npcGuiDraft) return;
+  if (field.indexOf('.') >= 0) {
+    const [grp, key] = field.split('.');
+    if (!npcGuiDraft[grp]) npcGuiDraft[grp] = {};
+    npcGuiDraft[grp][key] = key === 'lore' ? String(value).split('\n') : value;
+    if (grp === 'hall' && key === 'slot') npcGuiDraft.hall_slot = Number(value) || 0;
+    if (grp === 'close' && key === 'slot') npcGuiDraft.close_slot = Number(value) || 0;
+  } else {
+    npcGuiDraft[field] = value;
+  }
+  renderNpcCanvasOnly();
+  renderNpcTooltip();
+}
+function renderNpcCanvasOnly() {
+  if (mode !== 'npc') return;
+  const n = catalog.npcs[activeNpcIdx];
+  const el = document.getElementById('canvasBody');
+  if (el && n && npcGuiDraft) el.innerHTML = renderNpcGuiCanvas(n, npcGuiDraft);
+}
+function npcPlaceholder(text, n) {
+  const map = { '{name}': n.name || '', '{title}': n.title || '', '{id}': n.id || '', '{world}': n.world || '', '{profession}': n.profession || '' };
+  let s = String(text || '');
+  Object.entries(map).forEach(([k, v]) => { s = s.split(k).join(v); });
+  return s;
+}
+function renderNpcGuiCanvas(n, lay) {
+  const size = Math.max(9, Math.min(54, Number(lay.size) || 54));
+  const borderSlots = new Set();
+  for (let s = 0; s < size; s++) {
+    const row = Math.floor(s / 9), col = s % 9;
+    if (row === 0 || row === Math.floor((size - 1) / 9) || col === 0 || col === 8) borderSlots.add(s);
+  }
+  const bySlot = {};
+  (lay.buttons || []).forEach((b, i) => { bySlot[Number(b.slot)] = { type: 'button', idx: i, data: b }; });
+  if (lay.header) bySlot[Number(lay.header.slot)] = { type: 'header', data: lay.header };
+  if (lay.hall) bySlot[Number(lay.hall.slot ?? lay.hall_slot)] = { type: 'hall', data: lay.hall };
+  if (lay.close) bySlot[Number(lay.close.slot ?? lay.close_slot)] = { type: 'close', data: lay.close };
+  const title = npcPlaceholder(lay.title || '{name} · {title}', n) || (n.name + ' · ' + n.title);
+  let html = `<div class="chest-title" style="display:flex;justify-content:space-between;align-items:center"><span>${esc(title)}</span><span style="opacity:.65;font-size:10.5px">${size} ô · ${(lay.buttons || []).length} nút</span></div><div class="chest">`;
+  for (let s = 0; s < size; s++) {
+    const hit = bySlot[s];
+    if (hit) {
+      const nm = npcPlaceholder(hit.data.name || hit.type, n);
+      const short = stripMc(nm).split(/\s+/).slice(0, 2).join(' ');
+      const icon = hit.type === 'header' ? '🧙' : hit.type === 'close' ? '✖' : hit.type === 'hall' ? '🧭' : '🎁';
+      const isSelBtn = hit.type === 'button' && hit.idx === activeNpcEditSlot;
+      html += `<div class="slot has-item ${isSelBtn ? 'selected' : ''}" title="${esc(stripMc(nm))}" onclick="npcCanvasSlotClick('${hit.type}',${hit.type === 'button' ? hit.idx : -1},${s})"><span class="ic">${icon}</span><span class="lbl">${esc(short)}</span><span class="b ${hit.type === 'button' ? 'fix' : 'keep'}"></span></div>`;
+    } else if (borderSlots.has(s)) {
+      html += `<div class="slot glass" title="Viền: ${esc(lay.border || '')}"></div>`;
+    } else {
+      html += `<div class="slot" onclick="npcCanvasSlotClick('empty',-1,${s})" title="Ô trống #${s} — bấm để thêm nút"></div>`;
+    }
+  }
+  html += '</div>';
+  html += `<div class="btn-row" style="margin-top:8px;flex-wrap:wrap">
+    <button class="btn accent" style="padding:4px 9px;font-size:11.5px" onclick="npcAddButton()">+ Thêm nút ở ô trống</button>
+    <button class="btn" style="padding:4px 9px;font-size:11.5px" onclick="npcDraftResetDefault()">↺ Lấy mẫu mặc định</button>
+    <button class="btn" style="padding:4px 9px;font-size:11.5px" onclick="loadNpcGuiLayouts()">↻ Nạp lại gui.yml</button>
+  </div>
+  <div style="font-size:11px;color:var(--text-muted);margin-top:5px">Bấm vào ô ở lưới để chọn nút / đầu NPC / nút Đóng / Về Đại Sảnh rồi chỉnh bên phải. Thay đổi lưu vào <code>PhongNpc/gui.yml</code> + <code>.vault/npc_gui_layouts.json</code>.</div>`;
+  return html;
+}
+function npcCanvasSlotClick(type, idx, slot) {
+  if (type === 'button') { activeNpcEditSlot = idx; renderNpcCanvasOnly(); renderNpcGuiEditor(); return; }
+  if (type === 'empty') {
+    const n = catalog.npcs[activeNpcIdx]; if (!n || !npcGuiDraft) return;
+    const b = { slot, material: 'PAPER', name: '§eNút mới', lore: ['§7Bấm để thực hiện'], action: 'huongdan' };
+    npcGuiDraft.buttons = npcGuiDraft.buttons || [];
+    npcGuiDraft.buttons.push(b);
+    npcGuiDraft.buttons.sort((a, c) => a.slot - c.slot);
+    activeNpcEditSlot = npcGuiDraft.buttons.indexOf(b);
+    renderNpcCanvasOnly(); renderNpcGuiEditor();
+    return;
+  }
+  activeNpcEditSlot = -1;
+  renderNpcCanvasOnly(); renderNpcGuiEditor();
+}
+function npcAddButton() {
+  if (!npcGuiDraft) return;
+  const used = new Set([npcGuiDraft.header?.slot, npcGuiDraft.hall?.slot, npcGuiDraft.close?.slot, ...(npcGuiDraft.buttons || []).map(b => Number(b.slot))]);
+  const size = Number(npcGuiDraft.size) || 54;
+  let free = -1;
+  for (let s = 9; s < size - 9; s++) if (!used.has(s)) { free = s; break; }
+  if (free < 0) return toast('Khung đã đầy ô trống — xoá nút hoặc tăng kích thước');
+  npcDraftAddAtSlot(free);
+}
+function npcDraftAddAtSlot(slot) {
+  const b = { slot, material: 'PAPER', name: '§eNút mới', lore: ['§7Bấm để thực hiện'], action: 'huongdan' };
+  npcGuiDraft.buttons = npcGuiDraft.buttons || [];
+  npcGuiDraft.buttons.push(b);
+  npcGuiDraft.buttons.sort((a, c) => a.slot - c.slot);
+  activeNpcEditSlot = npcGuiDraft.buttons.indexOf(b);
+  renderNpcCanvasOnly(); renderNpcGuiEditor();
+}
+function npcSelectButton(i) { activeNpcEditSlot = i; renderNpcCanvasOnly(); renderNpcGuiEditor(); }
+function npcUpdateButton(i, key, value) {
+  if (!npcGuiDraft?.buttons?.[i]) return;
+  const b = npcGuiDraft.buttons[i];
+  if (key === 'lore') b.lore = String(value).split('\n');
+  else if (key === 'slot') b.slot = Number(value) || 0;
+  else b[key] = value;
+  renderNpcCanvasOnly(); renderNpcTooltip();
+}
+function npcDeleteButton(i) { if (!npcGuiDraft?.buttons?.[i]) return; npcGuiDraft.buttons.splice(i, 1); activeNpcEditSlot = Math.min(i, npcGuiDraft.buttons.length - 1); renderNpcCanvasOnly(); renderNpcGuiEditor(); }
+function npcDraftResetDefault() {
+  const n = catalog.npcs[activeNpcIdx]; if (!n) return;
+  const def = (catalog.npc_gui_layouts && catalog.npc_gui_layouts.default) || defaultNpcLayoutShell();
+  npcGuiDraft = mergeNpcLayout(def, n.gui_layout || {});
+  activeNpcEditSlot = -1;
+  renderNpcCanvasOnly(); renderNpcGuiEditor(); renderNpcTooltip();
+  toast('Đã đặt lại giao diện NPC theo mẫu mặc định');
+}
+async function loadNpcGuiLayouts() {
+  const d = await (await fetch('/api/npc-gui/layouts')).json();
+  if (d.default) {
+    npcGuiLayouts = { default: d.default, npcs: d.npcs || {} };
+    catalog.npc_gui_layouts = npcGuiLayouts;
+    _draftNpcId = '';
+    ensureNpcDraft(activeNpcIdx);
+    renderNpcCanvasOnly(); renderNpcGuiEditor(); renderNpcTooltip();
+    toast('Đã nạp lại giao diện từ gui.yml');
+  }
+}
+function renderNpcGuiEditor() {
+  const box = document.getElementById('npcGuiEditor'); if (!box) return;
+  const n = catalog.npcs[activeNpcIdx];
+  if (!n || !npcGuiDraft) { box.innerHTML = '<div class="kpi-sub">Chọn 1 NPC để chỉnh giao diện.</div>'; return; }
+  const lay = npcGuiDraft, btn = lay.buttons?.[activeNpcEditSlot];
+  const matInput = (id, val) => `<input id="${id}" value="${esc(val || '')}" oninput="onNpcDraftChange('${id}', this.value)" style="font-family:var(--font-mono);font-size:11.5px">`;
+  box.innerHTML = `
+    <div class="card-title" style="font-size:12.5px;margin-bottom:6px"><span>🎨 Giao diện GUI · ${esc(n.name)}</span><span class="badge info">${esc(n.id)}</span></div>
+    <label>Tiêu đề cửa sổ (dùng {name}, {title}, {id})</label>
+    <input id="ngTitle" data-expand="Tiêu đề GUI NPC" value="${esc(lay.title || '')}" oninput="onNpcDraftChange('title', this.value)">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <div><label>Kích thước (9–54 ô)</label><select id="ngSize" onchange="onNpcDraftChange('size', Number(this.value))">${[9,18,27,36,45,54].map(v => `<option value="${v}" ${Number(lay.size)===v?'selected':''}>${v} ô (${v/9} hàng)</option>`).join('')}</select></div>
+      <div><label>Khối viền</label><input id="ngBorder" value="${esc(lay.border || '')}" oninput="onNpcDraftChange('border', this.value)" style="font-family:var(--font-mono);font-size:11.5px"></div>
+    </div>
+    <details open style="margin-top:8px;border:1px solid var(--border);border-radius:9px;padding:7px 9px;background:var(--surface-2)">
+      <summary style="cursor:pointer;font-weight:700;font-size:11.5px;color:var(--gold)">Đầu NPC hiển thị (Header)</summary>
+      <div style="display:grid;grid-template-columns:70px 1fr;gap:5px;margin-top:5px">
+        <div><label>Ô (slot)</label><input type="number" min="0" max="53" value="${Number(lay.header?.slot ?? 4)}" onchange="onNpcDraftChange('header.slot', Number(this.value))"></div>
+        <div><label>Vật phẩm (Material)</label><input value="${esc(lay.header?.material || 'PLAYER_HEAD')}" oninput="onNpcDraftChange('header.material', this.value)" style="font-family:var(--font-mono);font-size:11.5px"></div>
+      </div>
+      <label>Tên đầu NPC</label><input value="${esc(lay.header?.name || '')}" oninput="onNpcDraftChange('header.name', this.value)">
+      <label>Lore đầu NPC (mỗi dòng 1 ý)</label><textarea rows="3" data-expand="Lore đầu NPC" oninput="onNpcDraftChange('header.lore', this.value)">${esc((lay.header?.lore || []).join('\n'))}</textarea>
+    </details>
+    <details style="margin-top:6px;border:1px solid var(--border);border-radius:9px;padding:7px 9px;background:var(--surface-2)">
+      <summary style="cursor:pointer;font-weight:700;font-size:11.5px;color:var(--jade)">Nút Về Đại Sảnh &amp; Đóng</summary>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px">
+        <div><label>Đại Sảnh — ô</label><input type="number" min="0" max="53" value="${Number(lay.hall_slot ?? lay.hall?.slot ?? 45)}" onchange="onNpcDraftChange('hall.slot', Number(this.value))"></div>
+        <div><label>Đại Sảnh — Material</label><input value="${esc(lay.hall?.material || 'COMPASS')}" oninput="onNpcDraftChange('hall.material', this.value)" style="font-family:var(--font-mono);font-size:11.5px"></div>
+      </div>
+      <label>Tên nút Đại Sảnh</label><input value="${esc(lay.hall?.name || '')}" oninput="onNpcDraftChange('hall.name', this.value)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px">
+        <div><label>Đóng — ô</label><input type="number" min="0" max="53" value="${Number(lay.close_slot ?? lay.close?.slot ?? 53)}" onchange="onNpcDraftChange('close.slot', Number(this.value))"></div>
+        <div><label>Đóng — Material</label><input value="${esc(lay.close?.material || 'BARRIER')}" oninput="onNpcDraftChange('close.material', this.value)" style="font-family:var(--font-mono);font-size:11.5px"></div>
+      </div>
+      <label>Tên nút Đóng</label><input value="${esc(lay.close?.name || '')}" oninput="onNpcDraftChange('close.name', this.value)">
+    </details>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px">
+      <strong style="font-size:11.5px;color:var(--gold)">Nút chức năng (${(lay.buttons || []).length})</strong>
+      <button class="btn accent" style="padding:3px 8px;font-size:11px" onclick="npcAddButton()">+ Thêm nút</button>
+    </div>
+    <div style="max-height:150px;overflow-y:auto;margin-top:4px;display:flex;flex-direction:column;gap:3px">
+      ${(lay.buttons || []).map((b, i) => `<div onclick="npcSelectButton(${i})" style="display:flex;justify-content:space-between;align-items:center;gap:5px;padding:4px 7px;border-radius:7px;border:1px solid ${i===activeNpcEditSlot?'var(--gold)':'var(--border)'};background:${i===activeNpcEditSlot?'var(--gold-soft)':'var(--surface)'};cursor:pointer;font-size:11.5px">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">#${b.slot} · ${esc(stripMc(b.name || ''))}</span>
+        <code style="font-size:10px;color:var(--jade);flex-shrink:0">${esc(b.action || '')}</code>
+      </div>`).join('') || '<div class="kpi-sub">Chưa có nút — bấm “+ Thêm nút”.</div>'}
+    </div>
+    ${btn ? `<div style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2)">
+      <label style="margin-top:0">Nút #${activeNpcEditSlot} — Ô (slot)</label>
+      <input type="number" min="0" max="${(Number(lay.size)||54)-1}" value="${Number(btn.slot)||0}" onchange="npcUpdateButton(${activeNpcEditSlot},'slot',this.value)">
+      <label>Vật phẩm (Material)</label>
+      <input value="${esc(btn.material || '')}" oninput="npcUpdateButton(${activeNpcEditSlot},'material',this.value)" style="font-family:var(--font-mono);font-size:11.5px">
+      <label>Tên nút (hỗ trợ &amp; / § / {name})</label>
+      <input value="${esc(btn.name || '')}" oninput="npcUpdateButton(${activeNpcEditSlot},'name',this.value)">
+      <label>Lore (mỗi dòng 1 ý)</label>
+      <textarea rows="3" data-expand="Lore nút NPC" oninput="npcUpdateButton(${activeNpcEditSlot},'lore',this.value)">${esc((btn.lore || []).join('\n'))}</textarea>
+      <label>Hành động khi bấm (huongdan / tudao / kynang / dichchuyen / thuongnhan / renluyen / sukien / cholink / lệnh)</label>
+      <input value="${esc(btn.action || '')}" oninput="npcUpdateButton(${activeNpcEditSlot},'action',this.value)" style="font-family:var(--font-mono);font-size:11.5px">
+      <div class="btn-row" style="margin-top:6px"><button class="btn" style="padding:3px 8px;font-size:11px" onclick="toast('Đã cập nhật nút')">OK</button><button class="btn danger" style="padding:3px 8px;font-size:11px" onclick="npcDeleteButton(${activeNpcEditSlot})">Xoá nút</button></div>
+    </div>` : '<div class="kpi-sub" style="margin-top:6px">Bấm 1 ô nút trên lưới hoặc danh sách trên để sửa.</div>'}
+    <div class="btn-row" style="margin-top:9px">
+      <button class="btn primary" onclick="saveNpcGuiLayout()">💾 Lưu giao diện GUI NPC</button>
+      <label style="margin:0;gap:4px;font-size:11px"><input type="checkbox" id="ngApplyDefault" style="width:auto"> Áp dụng làm mặc định cho mọi NPC</label>
+    </div>
+    <div class="kpi-sub" style="margin-top:5px">Lưu xong sẽ ghi <code>.vault/npc_gui_layouts.json</code> và <code>${esc(catalog.npcs_path ? 'STAGING/P38_SMOKE_TEST/plugins/PhongNpc/gui.yml' : 'PhongNpc/gui.yml')}</code>, rồi tự gửi <code>/phongadmin npc reload</code> nếu server đang chạy.</div>`;
+  if (window.attachMiniEditors) window.attachMiniEditors();
+}
+function renderNpcTooltip() {
+  const n = catalog.npcs[activeNpcIdx];
+  const box = document.getElementById('tooltipPreview');
+  const lb = document.getElementById('lintBar');
+  const co = document.getElementById('cmdOut');
+  if (!n || !npcGuiDraft) { if (box) box.innerHTML = ''; if (lb) lb.innerHTML = ''; if (co) co.textContent = ''; document.getElementById('expandBody').innerHTML = ''; return; }
+  const lay = npcGuiDraft, btn = lay.buttons?.[activeNpcEditSlot];
+  const headName = npcPlaceholder(lay.header?.name || '§6✦ {name}', n);
+  const headLore = (lay.header?.lore || []).map(l => npcPlaceholder(l, n));
+  let html = parseMcToHtml(headName) + '\n' + headLore.map(parseMcToHtml).join('\n');
+  if (btn) html += '\n' + '\n' + '§7─── Nút #' + btn.slot + ' ───\n' + parseMcToHtml(btn.name || '') + '\n' + (btn.lore || []).map(parseMcToHtml).join('\n');
+  const titlePlain = npcPlaceholder(lay.title || '', n);
+  if (box) box.innerHTML = `<div style="opacity:.75;margin-bottom:4px">${esc(titlePlain)}</div>` + html;
+  const exp = document.getElementById('expandBody');
+  if (exp) exp.innerHTML = `<div style="opacity:.75;margin-bottom:4px">${esc(titlePlain)}</div>` + html;
+  if (lb) {
+    const badSlot = !btn ? [] : [];
+    const conflicts = {};
+    (lay.buttons || []).forEach(b => { conflicts[b.slot] = (conflicts[b.slot] || 0) + 1; });
+    const dup = Object.entries(conflicts).filter(([, c]) => c > 1).length;
+    const fixedSlots = new Set([lay.header?.slot, lay.hall?.slot, lay.close?.slot].map(Number));
+    const overlap = (lay.buttons || []).filter(b => fixedSlots.has(Number(b.slot))).length;
+    const badAct = (lay.buttons || []).filter(b => !(b.action || '').trim()).length;
+    lb.innerHTML = [
+      `<span class="pill ${dup || overlap ? 'bad' : 'good'}">${dup || overlap ? 'Có nút trùng ô' : 'Vị trí nút hợp lệ'}</span>`,
+      `<span class="pill ${badAct ? 'bad' : 'good'}">${badAct ? badAct + ' nút thiếu action' : 'Đủ hành động'}</span>`,
+      `<span class="pill ${Number(lay.size) === 54 ? 'good' : ''}">Khung ${Number(lay.size) || 54} ô</span>`,
+    ].join('');
+  }
+  if (co) {
+    const yml = `gui.yml → npcs.${n.id}:\n  title: ${lay.title}\n  size: ${lay.size}\n  header: {slot: ${lay.header?.slot}, material: ${lay.header?.material}}\n  hall-slot: ${lay.hall?.slot ?? lay.hall_slot}\n  close-slot: ${lay.close?.slot ?? lay.close_slot}\n  buttons: ${(lay.buttons || []).length} nút`;
+    co.textContent = yml;
+  }
+}
+async function saveNpcGuiLayout() {
+  const n = catalog.npcs[activeNpcIdx]; if (!n || !npcGuiDraft) return;
+  const applyDef = !!document.getElementById('ngApplyDefault')?.checked;
+  const res = await fetch('/api/npc-gui/layout', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ npc_id: n.id, layout: npcGuiDraft, apply_to_default: applyDef, reload_plugin: true }) });
+  const d = await res.json();
+  if (!d.ok) { toast('Lỗi: ' + (d.detail || d.error || 'Không lưu được')); return; }
+  n.gui_layout = d.layout; n.gui_customized = true; n.buttons = (d.layout.buttons || []).map(b => ({ label: b.name, action: b.action, slot: b.slot, material: b.material, lore: b.lore }));
+  if (d.layouts) { npcGuiLayouts = d.layouts; catalog.npc_gui_layouts = d.layouts; }
+  toast(`Đã lưu giao diện GUI cho ${n.name} (${(d.layout.buttons || []).length} nút)`);
+  renderAll();
+}
+
+function openExpand() { document.getElementById("expandModal").classList.add("open"); }
+function copyCmd() { navigator.clipboard.writeText(document.getElementById("cmdOut").textContent).then(() => toast("Đã copy lệnh")); }
+
+window.insertText = txt => {
+  const el = lastFocused || document.getElementById("editName");
+  const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? el.value.length;
+  el.value = el.value.slice(0,s) + txt + el.value.slice(e);
+  el.focus(); el.selectionStart = el.selectionEnd = s + txt.length;
+  el.dispatchEvent(new Event("input"));
+};
+document.getElementById("mcPalette").innerHTML = Object.entries(MC_COLORS).map(([k,h]) => `<button class="swatch" style="background:${h}" title="&${k}" onclick="insertText('&${k}')"></button>`).join("");
+document.getElementById("p49Palette").innerHTML = P49_SWATCHES.map(([h,l]) => `<button class="btn" style="padding:3px 7px;font-size:11px;border-color:${h}" onclick="insertText('<${h}>')">${l}</button>`).join("");
+document.getElementById("symBar").innerHTML = SYMBOLS.map(s => `<button class="sym" onclick="insertText('${s}')">${s}</button>`).join("");
+
+const h2r = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+const r2h = (r,g,b) => "#" + [r,g,b].map(v => Math.round(v).toString(16).padStart(2,"0")).join("").toUpperCase();
+document.getElementById("btnGradient").onclick = () => {
+  const el = lastFocused || document.getElementById("editName");
+  const a = h2r(document.getElementById("gradA").value), b = h2r(document.getElementById("gradB").value);
+  const s = el.selectionStart, e = el.selectionEnd;
+  const raw = stripMc(s!==e ? el.value.slice(s,e) : el.value);
+  const chars = [...raw];
+  const rep = chars.map((ch,i) => ch===" " ? " " : `<${r2h(a[0]+(b[0]-a[0])*(chars.length===1?0:i/(chars.length-1)), a[1]+(b[1]-a[1])*(chars.length===1?0:i/(chars.length-1)), a[2]+(b[2]-a[2])*(chars.length===1?0:i/(chars.length-1)))}>${ch}`).join("");
+  el.value = s!==e ? el.value.slice(0,s)+rep+el.value.slice(e) : rep;
+  el.dispatchEvent(new Event("input"));
+};
+document.getElementById("btnSmallCaps").onclick = () => {
+  const el = lastFocused || document.getElementById("editName");
+  const s = el.selectionStart, e = el.selectionEnd;
+  el.value = s!==e ? el.value.slice(0,s)+toSC(el.value.slice(s,e))+el.value.slice(e) : toSC(el.value);
+  el.dispatchEvent(new Event("input"));
+};
+document.getElementById("btnFooter").onclick = () => {
+  const el = document.getElementById("editLore");
+  el.value = el.value.trimEnd() + "\n" + FOOTER;
+  el.dispatchEvent(new Event("input"));
+};
+
+["editStatus","editName","editLore","editNote"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    const it = currentEditable(); if (!it) return;
+    it.name = document.getElementById("editName").value;
+    if (mode === "chest") it.plain_name = stripMc(it.name).trim() || it.plain_name;
+    it.lore = document.getElementById("editLore").value.split("\n");
+    it.note = document.getElementById("editNote").value;
+    it.status = it.note.trim() ? "fix" : document.getElementById("editStatus").value;
+    document.getElementById("editStatus").value = it.status;
+    renderTooltip();
+  });
+});
+
+async function saveFeedback() {
+  const changes = [];
+  catalog.guis.forEach(g => Object.entries(g.items||{}).forEach(([sl,it]) => {
+    if (it.status === "fix" || (it.note||"").trim()) {
+      changes.push({ gui_id: g.id, gui_title: g.title, slot: Number(sl), item_name: it.plain_name, file: it.file, status: "fix", name: it.name, lore: it.lore, note: it.note });
+    }
+  }));
+  const res = await fetch("/api/gui/feedback", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ changes }) });
+  const d = await res.json();
+  toast(`Lưu gui_feedback.json (${d.count} mục cần sửa)`);
+  renderAll();
+  return d;
+}
+document.getElementById("btnSaveFeedback").onclick = () => { saveFeedback(); };
+
+document.getElementById("btnDeploy").onclick = async () => {
+  if (!confirm("Lưu gui_feedback.json và chạy Build & Deploy?")) return;
+  await saveFeedback();
+  const d = await (await fetch("/api/build/deploy", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ confirmed: true, target: "deploy" }) })).json();
+  toast(d.msg || "Đang deploy");
+};
+
+document.getElementById("btnCopyPrompt").onclick = () => {
+  navigator.clipboard.writeText(`Đọc ./gui_feedback.json. Sửa các mục status="fix" hoặc có note theo đúng file Java, tuân thủ quy chuẩn TNTD (<=30 ký tự/dòng, không &l/&o, footer ✦ [ᴛɴᴛᴅ] ᴛʜɪᴇ̂́ᴜ ɴɪᴇ̂ɴ ᴛᴀ̂ʏ ᴅᴜ ✦). Chạy python SCRIPTS/_p47_run_deploy.py.`).then(() => toast("Đã copy prompt"));
+};
+
+loadCatalog().then(() => {
+  try {
+    const focusId = localStorage.getItem('tntd_focus_npc_id') || '';
+    if (focusId) {
+      localStorage.removeItem('tntd_focus_npc_id');
+      const i = catalog.npcs.findIndex(n => n.id === focusId);
+      if (i >= 0) activeNpcIdx = i;
+      setMode('npc');
+    }
+  } catch (e) {}
+});
+</script>
+</body>
+</html>

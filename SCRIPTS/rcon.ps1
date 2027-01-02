@@ -1,16 +1,10 @@
-﻿<#
-  rcon.ps1 — P22 (A_PhongVN / Thieu Nien Tay Du)
-  RCON client toi gian (Source RCON protocol) de gui lenh vao Paper server.
-  Dung localhost, KHONG dung cho Internet.
-
-  Vi du:
-    & .\rcon.ps1 -Commands @('lp group list','say hello')
-#>
+﻿# PowerShell RCON helper
+# Pass the password securely at runtime; do not put credentials in this file.
 param(
     [string[]]$Commands = @(),
     [string]$Host_ = '127.0.0.1',
     [int]$Port = 25575,
-    [string]$Password = 'tntd_p22_local',
+    [Parameter(Mandatory = $true)][string]$Password,
     [int]$TimeoutMs = 8000,
     [int]$CommandIntervalMs = 1200
 )
@@ -38,16 +32,16 @@ function Read-Packet {
     $read = 0
     while ($read -lt 4) {
         $n = $Stream.Read($hdr, $read, 4 - $read)
-        if ($n -le 0) { throw 'ket noi dong' }
+        if ($n -le 0) { throw 'connection closed' }
         $read += $n
     }
     $len = [BitConverter]::ToInt32($hdr, 0)
-    if ($len -lt 10 -or $len -gt 4096*64) { throw "do dai goi la: $len" }
+    if ($len -lt 10 -or $len -gt 4096*64) { throw "Invalid packet length: $len" }
     $buf = New-Object byte[] $len
     $read = 0
     while ($read -lt $len) {
         $n = $Stream.Read($buf, $read, $len - $read)
-        if ($n -le 0) { throw 'ket noi dong giua goi' }
+        if ($n -le 0) { throw 'connection closed mid-packet' }
         $read += $n
     }
     $id = [BitConverter]::ToInt32($buf, 0)
@@ -65,13 +59,11 @@ $stream = $client.GetStream()
 
 Send-Packet -Stream $stream -Id 1 -Type 3 -Body $Password
 $auth = Read-Packet -Stream $stream
-if ($auth.Id -eq -1) { $client.Close(); throw 'RCON: sai mat khau' }
+if ($auth.Id -eq -1) { $client.Close(); throw 'RCON authentication failed' }
 Write-Output '[RCON] auth OK'
 
 function Read-Response {
     param($Stream, [int]$WaitMs)
-    # Minecraft RCON: phan hoi la goi type=0 (co the bi cat thanh nhieu goi).
-    # -> doc goi dau tien (cho toi da $WaitMs), roi doc tiep cac manh trong 300ms.
     $sb = New-Object Text.StringBuilder
     $deadline = (Get-Date).AddMilliseconds($WaitMs)
     $got = $false
@@ -83,7 +75,6 @@ function Read-Response {
         $got = $true
         if ($r.Body) { [void]$sb.Append($r.Body) }
         if ($got -and $remain -gt 400) {
-            # da co phan hoi -> thu doc them manh con lai
             $deadline2 = (Get-Date).AddMilliseconds(350)
             while ((Get-Date) -lt $deadline2) {
                 $Stream.ReadTimeout = 200
@@ -104,4 +95,3 @@ foreach ($c in $Commands) {
 }
 
 $client.Close()
-

@@ -48,6 +48,7 @@ public final class PhongOpsPlugin extends JavaPlugin {
     private PlatformAdapter adapter;
     private BukkitTask backupTask;
     private BukkitTask healthTask;
+    private BukkitTask livePlayersTask;
     private ResourcePackService resourcePack;
     private CompensationService compensation;
     private volatile long lastAlertAt = 0L;
@@ -82,6 +83,7 @@ public final class PhongOpsPlugin extends JavaPlugin {
         long ticks = hours * 3600L * 20L;
         backupTask = Bukkit.getScheduler().runTaskTimer(this, () -> runBackup("định kỳ"), ticks, ticks);
         healthTask = Bukkit.getScheduler().runTaskTimer(this, this::checkHealth, 600L, 1200L);
+        livePlayersTask = Bukkit.getScheduler().runTaskTimer(this, this::exportLivePlayers, 20L, 100L);
         Bukkit.getScheduler().runTaskTimer(this, this::runAuditTick, 400L, 1200L);
         resourcePack = new ResourcePackService(this);
         compensation = new CompensationService(core.database());
@@ -100,6 +102,7 @@ public final class PhongOpsPlugin extends JavaPlugin {
     public void onDisable() {
         if (backupTask != null) backupTask.cancel();
         if (healthTask != null) healthTask.cancel();
+        if (livePlayersTask != null) livePlayersTask.cancel();
         if (resourcePack != null) resourcePack.disable();
         // Cho tiến trình sao lưu đang chạy xong tối đa 20 giây để không bị ngắt giữa chừng
         long deadline = System.currentTimeMillis() + 20_000L;
@@ -177,6 +180,65 @@ public final class PhongOpsPlugin extends JavaPlugin {
     }
 
     // ===================== BACKUP =====================
+
+    /** Xuất ảnh chụp người chơi đang online (ping thật, HP, thế giới, tọa độ) cho Control Hub đọc. */
+    private void exportLivePlayers() {
+        try {
+            List<Player> online = new ArrayList<>(Bukkit.getOnlinePlayers());
+            StringBuilder sb = new StringBuilder(online.size() * 120 + 64);
+            sb.append("{\"updated\":").append(System.currentTimeMillis()).append(",\"players\":[");
+            boolean first = true;
+            for (Player p : online) {
+                if (p == null || !p.isOnline()) continue;
+                if (!first) sb.append(',');
+                first = false;
+                sb.append('{');
+                sb.append("\"name\":\"").append(escJson(p.getName())).append("\",");
+                sb.append("\"uuid\":\"").append(escJson(p.getUniqueId().toString())).append("\",");
+                sb.append("\"world\":\"").append(escJson(p.getWorld() == null ? "world" : p.getWorld().getName())).append("\",");
+                sb.append("\"ping\":").append(Math.max(0, p.getPing())).append(',');
+                sb.append("\"hp\":").append(Math.round(p.getHealth() * 10.0) / 10.0).append(',');
+                sb.append("\"food\":").append(p.getFoodLevel()).append(',');
+                sb.append("\"gamemode\":\"").append(escJson(p.getGameMode() == null ? "survival" : p.getGameMode().name().toLowerCase(Locale.ROOT))).append("\",");
+                sb.append("\"pos\":[").append(Math.round(p.getLocation().getX() * 10.0) / 10.0).append(',')
+                        .append(Math.round(p.getLocation().getY() * 10.0) / 10.0).append(',')
+                        .append(Math.round(p.getLocation().getZ() * 10.0) / 10.0).append(']');
+                sb.append('}');
+            }
+            sb.append("]}");
+            File dir = getDataFolder();
+            if (!dir.exists()) dir.mkdirs();
+            File tmp = new File(dir, "live_players.json.tmp");
+            File dst = new File(dir, "live_players.json");
+            Files.write(tmp.toPath(), sb.toString().getBytes(StandardCharsets.UTF_8));
+            try {
+                Files.move(tmp.toPath(), dst.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (IOException atomicFail) {
+                Files.move(tmp.toPath(), dst.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (Throwable t) {
+            getLogger().warning("exportLivePlayers lỗi: " + t.getMessage());
+        }
+    }
+
+    private static String escJson(String s) {
+        if (s == null) return "";
+        StringBuilder b = new StringBuilder(s.length() + 8);
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            switch (c) {
+                case '"': b.append("\\\""); break;
+                case '\\': b.append("\\\\"); break;
+                case '\n': b.append("\\n"); break;
+                case '\r': b.append("\\r"); break;
+                case '\t': b.append("\\t"); break;
+                default:
+                    if (c < 0x20) b.append(String.format("\\u%04x", (int) c));
+                    else b.append(c);
+            }
+        }
+        return b.toString();
+    }
 
     public void runBackupNow() {
         runBackup("API");

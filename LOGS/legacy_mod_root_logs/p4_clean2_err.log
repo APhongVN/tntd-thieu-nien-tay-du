@@ -1,4 +1,0 @@
-C:\Users\ASUS\AppData\Roaming\PrismLauncher\instances\1.21.11(1)\minecraft\TNTD_WORKSPACE\PROJECTS\ThieuNienTayDu\src\main\java\A_TNTD\rpg\gametest\RaceOtherGameTests.java:14: warning: [removal] createMockCreativeServerPlayerInWorld() in TestContext has been deprecated and marked for removal
-        ServerPlayerEntity p = ctx.createMockCreativeServerPlayerInWorld();
-                                  ^
-1 warning

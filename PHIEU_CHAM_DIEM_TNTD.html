@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiếu Chấm Điểm — Thiếu Niên Tây Du</title>
+<style>
+:root{--bg:#0b1220;--card:#131e36;--text:#e6eefc;--muted:#93a4c3;--gold:#f6c453;--border:#263552;--jade:#34d399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1150px;margin:auto;padding:20px 20px 80px}
+h1{color:var(--gold);margin:8px 0}
+h2{margin-top:30px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0}
+label{display:block;margin:7px 0}
+input[type=text],textarea{width:100%;background:#0f182c;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px;font:inherit}
+textarea{min-height:68px}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid var(--border);padding:8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+td.score{width:96px}
+input.score-input{width:70px;text-align:center}
+.muted{color:var(--muted);font-size:13px}
+.cmd-row{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;margin:7px 0}
+.cmd-code{font-family:Consolas,monospace;background:#0f182c;border:1px solid var(--border);border-radius:6px;padding:7px 10px;color:#f6c453}
+button{background:var(--gold);border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+button.copy{background:#38bdf8;padding:7px 12px;min-width:85px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Phiếu Chấm Điểm — Thiếu Niên Tây Du</h1>
+<p class="muted">Ngày tạo: 31/12/2026 · Server Paper 1.21.11 chạy nội bộ tại <strong>localhost:25579</strong> · Resource pack: <strong>http://127.0.0.1:8126/tntd_resourcepack.zip</strong>.</p>
+<p class="muted">Toàn bộ ô đều trống, không tick sẵn, điểm không điền sẵn. Đây là phiếu để bạn tự vào server chấm và ghi nhận xét thực tế.</p>
+<div class="card">
+<label>Người chấm<br><input type="text" id="grader" placeholder="Nhập tên người chấm"></label>
+<label>Thời gian chấm<br><input type="text" id="time" placeholder="Ví dụ: 31/12/2026 09:00"></label>
+<label>Nhân vật / tài khoản dùng<br><input type="text" id="account" placeholder="Nhập tài khoản Minecraft"></label>
+<label>Phiên bản Minecraft<br><input type="text" id="client" placeholder="Ví dụ: 1.21.11"></label>
+</div>
+<h2>1. Mười tiêu chí chuyên môn — cho điểm 0 đến 10 vào từng ô</h2>
+<table>
+<thead><tr><th>STT</th><th>Tiêu chí (dịch tiếng Việt)</th><th>Điểm 0–10</th><th>Ghi chú của tôi</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Mô hình 15 bậc: tên, thứ tự, giới hạn, tầng, đồng nhất UI/API</td><td class="score"><input class="score-input" type="text" id="s1"></td><td><textarea id="n1"></textarea></td></tr>
+<tr><td>2</td><td>Đường cong XP, nhịp độ tiến trình, tràn số, khả năng gian lận/farm</td><td class="score"><input class="score-input" type="text" id="s2"></td><td><textarea id="n2"></textarea></td></tr>
+<tr><td>3</td><td>Đột phá: điều kiện, chi phí, tỉ lệ thành công, thất bại, bảo hiểm, thưởng</td><td class="score"><input class="score-input" type="text" id="s3"></td><td><textarea id="n3"></textarea></td></tr>
+<tr><td>4</td><td>Liên kết mốc mở khóa bản đồ / thế giới theo bậc tu vi</td><td class="score"><input class="score-input" type="text" id="s4"></td><td><textarea id="n4"></textarea></td></tr>
+<tr><td>5</td><td>Danh mục 30 tướng: giá, độ hiếm, vai trò, mua/sở hữu/trang bị</td><td class="score"><input class="score-input" type="text" id="s5"></td><td><textarea id="n5"></textarea></td></tr>
+<tr><td>6</td><td>Chất lượng kỹ năng: độ khác biệt, vai trò, mana, hồi chiêu, bản sắc chiến đấu</td><td class="score"><input class="score-input" type="text" id="s6"></td><td><textarea id="n6"></textarea></td></tr>
+<tr><td>7</td><td>Sát thương, chọn mục tiêu, công bằng: giới hạn boss/PvP/PvE, friendly-fire, quyền, vùng an toàn</td><td class="score"><input class="score-input" type="text" id="s7"></td><td><textarea id="n7"></textarea></td></tr>
+<tr><td>8</td><td>Phím tắt, bind, combo, HUD và khả năng phục hồi sau GUI/chết/mất kết nối</td><td class="score"><input class="score-input" type="text" id="s8"></td><td><textarea id="n8"></textarea></td></tr>
+<tr><td>9</td><td>VFX: an toàn hiệu năng, dọn task, khoảng cách, HUD hồi chiêu, không rò entity</td><td class="score"><input class="score-input" type="text" id="s9"></td><td><textarea id="n9"></textarea></td></tr>
+<tr><td>10</td><td>Độ phủ kiểm thử và tính nhất quán tài liệu/spec với bản chạy</td><td class="score"><input class="score-input" type="text" id="s10"></td><td><textarea id="n10"></textarea></td></tr>
+</tbody></table>
+<h2>2. Tám nhóm sản phẩm bổ sung — cho điểm 0 đến 10 vào từng ô</h2>
+<table>
+<thead><tr><th>STT</th><th>Nhóm đánh giá (tiếng Việt)</th><th>Điểm 0–10</th><th>Ghi chú của tôi</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Kiến trúc và chất lượng mã nguồn</td><td class="score"><input class="score-input" type="text" id="sa"></td><td><textarea id="na"></textarea></td></tr>
+<tr><td>B</td><td>Toàn vẹn dữ liệu và kinh tế (escrow, giao dịch, ví)</td><td class="score"><input class="score-input" type="text" id="sb"></td><td><textarea id="nb"></textarea></td></tr>
+<tr><td>C</td><td>Thiết kế thế giới và dẫn đường người chơi</td><td class="score"><input class="score-input" type="text" id="sc"></td><td><textarea id="nc"></textarea></td></tr>
+<tr><td>D</td><td>NPC, boss, animation và tương tác</td><td class="score"><input class="score-input" type="text" id="sd"></td><td><textarea id="nd"></textarea></td></tr>
+<tr><td>E</td><td>GUI, trải nghiệm người dùng, tooltip và hướng dẫn tân thủ</td><td class="score"><input class="score-input" type="text" id="se"></td><td><textarea id="ne"></textarea></td></tr>
+<tr><td>F</td><td>Resource pack và chất lượng hình ảnh</td><td class="score"><input class="score-input" type="text" id="sf"></td><td><textarea id="nf"></textarea></td></tr>
+<tr><td>G</td><td>Hiệu năng và độ ổn định (TPS, MSPT, RAM)</td><td class="score"><input class="score-input" type="text" id="sg"></td><td><textarea id="ng"></textarea></td></tr>
+<tr><td>H</td><td>Bảo mật, kiểm duyệt, sao lưu và mức sẵn sàng phát hành</td><td class="score"><input class="score-input" type="text" id="sh"></td><td><textarea id="nh"></textarea></td></tr>
+</tbody></table>
+<h2>3. Ghi lỗi thực tế (có thể ghi robot, lỗi chữ, lỗi chức năng)</h2>
+<table>
+<thead><tr><th>Lỗi / khu vực</th><th>Mức độ</th><th>Cách tái hiện</th><th>Ghi chú / ảnh / log</th></tr></thead>
+<tbody>
+<tr><td><input type="text" placeholder="Nhập lỗi"></td><td><input type="text" placeholder="NGHIÊM TRỌNG/CAO/TRUNG BÌNH/THẤP"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+</tbody></table>
+<h2>4. Trạng thái và kết luận</h2>
+<div class="card">
+<label><input type="radio" name="gate" value="pass"> Đạt phát hành</label>
+<label><input type="radio" name="gate" value="fail"> Chưa đạt</label>
+<label><input type="radio" name="gate" value="conditional"> Đạt có điều kiện</label>
+</div>
+<div class="card">
+<label>Blocker chính (lỗi nghiêm trọng chặn phát hành)<br><textarea id="blockers" placeholder="Ghi rõ lỗi chặn phát hành"></textarea></label>
+<label>Kết luận của người chấm<br><textarea id="conclusion" placeholder="Nhận xét tổng thể sau khi chấm thực tế"></textarea></label>
+</div>
+<div class="card">
+<button onclick="save()">Lưu xuống trình duyệt</button>
+<button onclick="load()">Nạp lại bản đã lưu</button>
+<button onclick="window.print()">In / Xuất PDF</button>
+<span class="muted">Dữ liệu lưu cục bộ trong trình duyệt của máy này.</span>
+</div>
+<h2>5. Lệnh test — mỗi dòng một lệnh, mỗi lệnh có nút Copy riêng</h2>
+<p class="muted">Bấm nút “Copy lệnh” ở bên phải từng dòng để chép đúng lệnh đó; sau đó dán vào ô chat trong Minecraft.</p>
+<div class="card">
+<div class="cmd-row"><span class="cmd-code">/guide</span><button class="copy" onclick="copyCmd('/guide')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/menu</span><button class="copy" onclick="copyCmd('/menu')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/hoso</span><button class="copy" onclick="copyCmd('/hoso')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/rank</span><button class="copy" onclick="copyCmd('/rank')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/stats</span><button class="copy" onclick="copyCmd('/stats')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/stats top</span><button class="copy" onclick="copyCmd('/stats top')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/hero</span><button class="copy" onclick="copyCmd('/hero')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/heroshop</span><button class="copy" onclick="copyCmd('/heroshop')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/race</span><button class="copy" onclick="copyCmd('/race')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/dotpha</span><button class="copy" onclick="copyCmd('/dotpha')">Copy lệnh</button></div>
+</div>
+<div class="card">
+<div class="cmd-row"><span class="cmd-code">/skills</span><button class="copy" onclick="copyCmd('/skills')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/warps</span><button class="copy" onclick="copyCmd('/warps')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/quests</span><button class="copy" onclick="copyCmd('/quests')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/events</span><button class="copy" onclick="copyCmd('/events')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/rtp</span><button class="copy" onclick="copyCmd('/rtp')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/flag list</span><button class="copy" onclick="copyCmd('/flag list')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/craft</span><button class="copy" onclick="copyCmd('/craft')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/enhance</span><button class="copy" onclick="copyCmd('/enhance')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/mail</span><button class="copy" onclick="copyCmd('/mail')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/worth</span><button class="copy" onclick="copyCmd('/worth')">Copy lệnh</button></div>
+</div>
+<div class="card">
+<div class="cmd-row"><span class="cmd-code">/boss</span><button class="copy" onclick="copyCmd('/boss')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/npc list</span><button class="copy" onclick="copyCmd('/npc list')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/npc talk hoaquason_su</span><button class="copy" onclick="copyCmd('/npc talk hoaquason_su')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/ask xin chào</span><button class="copy" onclick="copyCmd('/ask xin chào')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/link</span><button class="copy" onclick="copyCmd('/link')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/bot keys health</span><button class="copy" onclick="copyCmd('/bot keys health')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/phongadmin status</span><button class="copy" onclick="copyCmd('/phongadmin status')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/tntd status</span><button class="copy" onclick="copyCmd('/tntd status')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/kit</span><button class="copy" onclick="copyCmd('/kit')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/thebai draw</span><button class="copy" onclick="copyCmd('/thebai draw')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/settings</span><button class="copy" onclick="copyCmd('/settings')">Copy lệnh</button></div>
+<div class="cmd-row"><span class="cmd-code">/top</span><button class="copy" onclick="copyCmd('/top')">Copy lệnh</button></div>
+</div>
+<h2>6. Kịch bản chấm gợi ý</h2>
+<div class="card">
+<p class="muted">Bạn có thể làm theo thứ tự, ghi chú từng bước vào mục 3:</p>
+<ol>
+<li>Kết nối <strong>localhost:25579</strong>, chấp nhận resource pack, chụp màn hình đầu tiên.</li>
+<li>Chạy <strong>/guide</strong>, <strong>/menu</strong>: kiểm tra chữ tiếng Việt, icon, nút bấm, phản hồi khi click.</li>
+<li>Chạy <strong>/hoso</strong>, <strong>/rank</strong>, <strong>/stats</strong>: đối chiếu số bậc/tầng, mốc tiến trình.</li>
+<li>Chạy <strong>/hero</strong>, <strong>/heroshop</strong>, <strong>/race</strong>, <strong>/dotpha</strong>: thử mua/đổi tướng/tộc/đột phá.</li>
+<li>Chạy <strong>/skills</strong> và phím hotbar 1–4: kiểm tra mana, hồi chiêu, tooltip, trạng thái lỗi.</li>
+<li>Chạy <strong>/warps</strong>, <strong>/quests</strong>, <strong>/events</strong>, <strong>/rtp</strong>: thử cõi bị khóa và đủ bậc.</li>
+<li>Chạy <strong>/craft</strong>, <strong>/enhance</strong>, <strong>/mail</strong>, <strong>/worth</strong>: kiểm tra giao diện và phản hồi.</li>
+<li>Chạy <strong>/boss</strong>, <strong>/npc list</strong>, <strong>/npc talk hoaquason_su</strong>: xem NPC/boss.</li>
+<li>Chạy <strong>/ask xin chào</strong>, <strong>/link</strong>, <strong>/bot keys health</strong>: xem bot/AI.</li>
+<li>Quan sát HUD, chat, thanh hành động, VFX, model NPC/boss, texture/tooltip resource pack.</li>
+<li>Thử chết, dựng lại GUI, thoát ra vào lại server để kiểm tra phục hồi trạng thái.</li>
+<li>Ghi mọi lỗi kèm hình ảnh/log vào mục 3, điền điểm và kết luận, bấm Lưu/In PDF.</li>
+</ol>
+</div>
+<script>
+const keys=['grader','time','account','client','n1','n2','n3','n4','n5','n6','n7','n8','n9','n10','na','nb','nc','nd','ne','nf','ng','nh','blockers','conclusion'];
+const scores=['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','sa','sb','sc','sd','se','sf','sg','sh'];
+function save(){let o={};keys.forEach(k=>{let el=document.getElementById(k);if(el)o[k]=el.value;});scores.forEach(k=>{let el=document.getElementById(k);if(el)o[k]=el.value;});let g=document.querySelector('input[name=gate]:checked');o.gate=g?g.value:'';localStorage.setItem('tntd_score_sheet',JSON.stringify(o));alert('Đã lưu dữ liệu vào trình duyệt.');}
+function load(){let raw=localStorage.getItem('tntd_score_sheet');if(!raw){alert('Chưa có dữ liệu đã lưu.');return;}let o=JSON.parse(raw);keys.forEach(k=>{let el=document.getElementById(k);if(el&&o[k]!==undefined)el.value=o[k];});scores.forEach(k=>{let el=document.getElementById(k);if(el&&o[k]!==undefined)el.value=o[k];});if(o.gate){let r=document.querySelector('input[name=gate][value='+o.gate+']');if(r)r.checked=true;}alert('Đã nạp dữ liệu đã lưu.');}
+function copyCmd(t){const done=()=>{let old=event&&event.target?event.target.innerText:'';alert('Đã copy lệnh: '+t);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>prompt('Trình duyệt chặn clipboard, hãy copy thủ công:',t));}else{prompt('Hãy copy thủ công:',t);}}
+window.addEventListener('beforeunload',save);
+</script>
+</div>
+</body>
+</html>

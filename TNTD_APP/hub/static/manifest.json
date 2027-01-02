@@ -1,0 +1,13 @@
+{
+  "name": "TNTD Control Hub",
+  "short_name": "TNTD Hub",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#E9C46A",
+  "description": "Trung tâm quản trị hợp nhất server Minecraft Thiếu Niên Tây Du ([TNTD]) — Auto-Sync Real-Time",
+  "icons": [
+    { "src": "/static/assets/tntd_logo_192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/assets/tntd_logo.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}
